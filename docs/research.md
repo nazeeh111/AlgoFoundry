@@ -68,7 +68,7 @@ and expose exactly which external information the later learner uses.
   induction is standard. Our obstruction adds an incompatible optimal
   first move in **every** class of a realizable sparse operator.
 - [Fetrat Qharabagh et al.](https://proceedings.mlr.press/v306/fetrat-qharabagh26a.html)
-  analyze exact learning from local instructions. [Wittig et al.](https://arxiv.org/abs/2602.13106)
+  analyze exact learning from local instructions. [Wittig et al.](https://proceedings.mlr.press/v306/wittig26a.html)
   give conditions for learned execution on larger inputs. Our labels
   instead identify possible optimal completions. Many distinct programs
   and scores may satisfy them.
@@ -83,6 +83,17 @@ and expose exactly which external information the later learner uses.
   filter. It is a stronger query than one binary label. Our conclusion
   characterizes membership in a class of correct policies, with no need
   to recover a unique reward or policy.
+
+The question about extrapolating a stopping rule also relates to
+[Hou et al.](https://proceedings.mlr.press/v267/hou25a.html), who
+decompose longer tasks into machine-like steps. Our question concerns
+how large a diagnostic graph must be to distinguish convergence from
+a bounded number of such steps. In the [restricted language](horizon.md)
+we obtain different leading constants for two and three examples.
+Changing the integer weight bound to arbitrary reals also changes
+the leading constant for two examples. The disagreement strategy
+itself belongs to the long-established family of
+[committee methods](https://cdn.aaai.org/AAAI/1997/AAAI97-168.pdf).
 
 ## What is classical, and the specific claims at issue
 

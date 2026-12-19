@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AlgoFoundry · Where can a sum be shared?</title>
-<meta name="description" content="Edit a coastline, run four checkpoints, inspect a certified minimum, and test a 16-choice limit of local learning.">
+<meta name="description" content="Edit a coastline, run four checkpoints, inspect a certified minimum, and test when a learned search should stop.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap top">
   <a href="#coast" class="identity"><img src="mark.svg" width="30" height="30" alt="">AlgoFoundry</a>
-  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a></nav>
+  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a></nav>
   <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
 </div></header>
 <main class="wrap">
@@ -155,11 +155,73 @@
   <div class="explain">
     <article><h2>What the circles mean</h2><p>Each filter adds samples at distinct offsets. A repeated distance can let two pairs share a single addition. Each circle represents one such reuse, and a line means two reuses need the same sample.</p></article>
     <article><h2>How a rule learns</h2><p>Each rule scores circles using their degree <i>d</i>, neighboring degree sum <i>s</i> and a binary observation <i>b</i>. It fits if every top-scoring circle is blue. Ties count, including a single unsafe tie.</p></article>
-    <article><h2>What the proof adds</h2><p>These three filters were extracted from 225 after training. For small weights they teach the same guarantee. The observation choices were supplied. A finite test of 191 inequalities certifies the winning rule.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/three-filters.md">Read the proof →</a></article>
+    <article><h2>What the proof adds</h2><p>These three filters were extracted from 225 after training. For small weights they teach the same guarantee. The observation choices were supplied. A finite test of 191 inequalities certifies the winning rule.</p><a class="textlink" href="#growth">Can the learner build the observation? →</a></article>
+  </div>
+</section>
+<section id="growth" aria-labelledby="growth-title" hidden>
+  <div class="lead"><div><h1 id="growth-title">How far should the model look?</h1>
+    <p>Stretch the paths. Watch a shortcut that fit the smaller examples fail when the loops grow.</p></div>
+    <label class="select"><span>Graph view</span><select id="growth-view">
+      <option value="top">All first choices</option>
+      <option value="loop">Inspect a loop</option>
+      <option value="spoke">Inspect a spoke</option>
+    </select></label>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Program checkpoint">
+          <button id="growth-base" aria-pressed="false">Source</button>
+          <button id="growth-one" aria-pressed="true">After U(5)</button>
+          <button id="growth-full" aria-pressed="false">After U(9)</button>
+        </div>
+        <span class="mono" id="growth-size"></span>
+      </div>
+      <div class="canvas"><svg id="growth-graph" role="img" viewBox="0 0 556 464" aria-label="Reusable choices on three spokes with loops"></svg></div>
+      <div class="legend" id="growth-key">
+        <span><i class="chosen"></i>Safe winner</span><span><i class="unsafe"></i>Unsafe winner</span><span><i class="low"></i>Lower score</span>
+      </div>
+      <div class="legend" id="probe-key" hidden>
+        <span><i class="first"></i>Start</span><span><i class="chosen"></i>Reached</span><span><i class="unsafe"></i>Outside neighbor</span>
+      </div>
+      <div class="controls">
+        <button id="smaller" aria-label="Decrease size">−</button>
+        <input id="growth-k" type="range" min="1" max="16" value="9" aria-label="Arm scale k">
+        <button id="larger" aria-label="Increase size">+</button>
+        <output for="growth-k" id="growth-index">U(9)</output>
+      </div>
+      <p class="hint" id="growth-hint"></p>
+    </div>
+    <aside aria-label="Transfer result">
+      <div class="scoreblock" role="status">
+        <div class="scoretitle">Unsafe first choices</div>
+        <div class="figure"><strong id="growth-unsafe"></strong><span id="growth-total"></span></div>
+        <div id="growth-result"></div>
+      </div>
+      <div class="sideblock">
+        <h2 id="growth-rule"></h2>
+        <p class="sub" id="growth-rule-text"></p>
+        <div class="measures">
+          <div><span>Compatible programs</span><b id="growth-fits"></b></div>
+          <div><span>Maximum savings</span><b id="growth-max"></b></div>
+          <div><span>Guarantee for all sizes</span><b id="growth-exact"></b></div>
+        </div>
+      </div>
+      <div class="sideblock verified"><h2 id="growth-inspect"></h2>
+        <p id="growth-detail"></p>
+        <button id="growth-toggle" class="textbutton">Inspect a loop →</button>
+        <button class="full" id="growth-save">Save program and scores ↓</button>
+      </div>
+    </aside>
+  </div>
+  <div class="explain">
+    <article><h2>What changed in training?</h2><p>After 225 filters, the learner chose two more to label. U(5) changed its weights and taught a way to count exits. U(9) changed just one instruction. Keep going until the set stops growing.</p></article>
+    <article><h2>What makes a choice unsafe?</h2><p>Each vertex saves one addition and rules out its neighbors. Every optimal plan needs the center. Choosing an odd position along a spoke forces the loss of one saving, even with perfect choices later. A favorable tie can still avoid every unsafe move.</p></article>
+    <article><h2>Did it choose well?</h2><p>In this nine-filter pool, the learner needed two more examples. A random order took five on average. Trying the largest first took only one. The model learned within a supplied language of graph operations.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/boundary.md">Read the experiment →</a></article>
   </div>
 </section>
 </main>
-<footer class="wrap"><span>AlgoFoundry · AF3 · seed 101</span><span>Land masks from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
-<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="app.js"></script>
+<footer class="wrap"><span>AlgoFoundry · Addition circuits</span><span>Land masks from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
+<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="app.js"></script>
 </body>
 </html>

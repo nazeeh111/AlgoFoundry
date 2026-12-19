@@ -1,0 +1,11 @@
+**Packet `2d9fb6c4c5cac7749f442dc0f6b303ae6af7b47c819c0f7df4cc0c8d562b942b`**
+
+I read the manifest, `work/horizon-brief.md`, `docs/{horizon,two-filters,cycles,cutoff}.md`, `algofoundry/horizon.py`, and `verification/horizon.py`.
+
+**Verdict.** I found no consequential divergence. The intended result is a worst-case bound on the largest first-move test needed to guarantee exactness under every tie, with the leading constant depending on the test budget and coefficient class. The proof supports all three bounds for every nonnegative integer cap.
+
+- **Lower bounds, `docs/horizon.md`**. A leaf, isolate, or short terminal cycle protects the finite head against any unsafe maximizer across the entire disjoint union. Equality at \(2R+5\) leaves exactly two cycles sharing one junction. For even \(R\), both cycles are odd and every nonjunction vertex is safe. Independent maximum-independent-set calculations confirmed the parity threshold, sharp witness for this head, and unbounded-radius obstruction through \(R=12\).
+- **Two real tests**. The additional heads force all terminal junctions in G to have degree three and a vertex with neighbor degrees \((4,4,4)\). Even when two incident edges share a cycle, the two cycle neighbors supply one outward branch each and the bridge neighbor supplies at least two. Cactus separation and degree-three terminal junctions make four terminal cycles vertex-disjoint.
+- **Upper bounds and examples**. I independently reconstructed F, H, and K from the prose and computed conditional optima by deletion recurrence. For 17 caps from 0 through 32, the orders, optima and unsafe score extremes held for every radius through the cap and closure. At \(R=8\), independently enumerating the 18 stable degree-two comparisons and 625 integer settings each gave 90 survivors in both pairs. The reverse marking is excluded for bounded integers by \(B\ge1,\ A<-2B\). Its real-weight sufficiency follows from \(A<-7B\) and the O comparisons.
+
+No open finding requires a resolving observation. I took the circuit lift and 191 inequalities as given, per the brief. I did not inspect the saved JSON, `verification/pair.py`, or `verification/basis.py`, or run the repository checker. My computations tested the graph theorem independently of those files.

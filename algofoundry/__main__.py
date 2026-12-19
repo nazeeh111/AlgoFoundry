@@ -37,7 +37,11 @@ def solve(a,tmp):
         else:
             data=json.loads(a.matrix.read_text())
             t=Matrix(data["name"],data["n"],data["m"],tuple(map(tuple,data["edges"])))
-        if a.certified or a.priority:
+        if a.boundary:
+            from .boundary import compile_program
+            p,proof=compile_program(t)
+            result=dict(checkpoint="boundary.json",certificate=proof,minimum=len(p["ops"]))
+        elif a.certified or a.priority:
             from .ranker import CONFIG,synthesize_certified
             path=a.priority or CONFIG
             p,proof=synthesize_certified(t,path)
@@ -59,6 +63,7 @@ def main():
     source.add_argument("--mask",type=Path,help="text grid of # active sites and . holes")
     policy=parser.add_mutually_exclusive_group()
     policy.add_argument("--certified",action="store_true",help="learned integer ranker on cactus conflicts only")
+    policy.add_argument("--boundary",action="store_true",help="compiled learned boundary program for cactus conflicts")
     policy.add_argument("--priority",type=Path,help="load and certify a fitted priority JSON")
     policy.add_argument("--weights",type=Path,help="load an AF3 Safetensors file")
     parser.add_argument("--seed",type=int,choices=[101,211,307,401,503],default=101)
@@ -66,9 +71,9 @@ def main():
     parser.add_argument("--attempts",type=int,default=1)
     parser.add_argument("--out",type=Path)
     a=parser.parse_args()
-    if (a.certified or a.priority or a.weights) and (a.seed!=101 or a.checkpoint!="echo"):
+    if (a.boundary or a.certified or a.priority or a.weights) and (a.seed!=101 or a.checkpoint!="echo"):
         parser.error("select a checkpoint or specify a separate model file")
-    if (a.certified or a.priority) and (a.mask or a.attempts!=1):
+    if (a.boundary or a.certified or a.priority) and (a.mask or a.attempts!=1):
         parser.error("a certified ranker accepts one matrix or filter without restarts")
     if a.attempts<1 or (a.mask and a.attempts!=1):
         parser.error("attempts must be positive, and exactly one on a mask")

@@ -252,15 +252,82 @@
     text("lesson-caption",explanation);
     lessonResult={range,weights:r.first,bit:obs[r.first.obs],counts:r,examples:teaching.filter((q,i)=>mask>>i&1)};
   }
+  let growthStage=1, snapshot;
+  const growthTabs=["growth-base","growth-one","growth-full"];
+  function growthView(){
+    const k=Number(byId("growth-k").value), mode=byId("growth-view").value;
+    const entry=experiment.growth[growthStage], model=entry.selected;
+    const g=Growth.run(k,model), scoring=mode==="top", first=g.probes[scoring?"loop":mode];
+    const {visited,outside,bit}=Growth.probe(g.adj,first,model.program);
+    const winners=new Set(scoring?g.top:visited), adverse=new Set(scoring?g.unsafe:outside);
+    const orange="#a13b12", muted="#758394", radius=Math.min(10.5,152/(2*k+1));
+    const lines=[],dots=[];
+    for(const [i,[x,y]] of g.xy.entries()){
+      for(const j of g.adj[i]){
+        if(j<=i)continue;
+        const [u,v]=g.xy[j];
+        const path=!scoring&&winners.has(i)&&winners.has(j);
+        lines.push('<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(path?blue:"#c5cbd2")+'" stroke-width="'+(path?4:2)+'"/>');
+      }
+      const live=winners.has(i), danger=adverse.has(i), selected=!scoring&&i===first;
+      const r=radius*(danger?1.05:live?1:.79);
+      const color=danger?orange:live?blue:muted;
+      dots.push('<g transform="translate('+x+' '+y+')"><title>Choice '+(i+1)+', score '+g.scores[i]+
+        (g.forbidden[i]?', unsafe':', safe')+'</title>'+
+        (selected?'<circle r="'+(radius+3.5)+'" stroke="'+ink+'" stroke-width="2.25" fill="none"/>':'')+
+        (danger?'<path d="M0 -'+r+' L'+r+' 0 0 '+r+' -'+r+' 0 Z" fill="'+orange+'" stroke="'+orange+'" stroke-width="1.4"/>'
+          :'<circle r="'+r+'" fill="'+(live?blue:"white")+'" stroke="'+color+'" stroke-width="'+(live?1:1.5)+'"/>')+'</g>');
+    }
+    const svg=byId("growth-graph");
+    svg.innerHTML=lines.join("")+dots.join("");
+    svg.setAttribute("aria-label",scoring?g.unsafe.length+" unsafe choices among "+g.top.length+" tied winners.":
+      "The highlighted "+mode+" probe reaches "+visited.length+" vertices with "+outside.length+" outside neighbors.");
+    byId("growth-key").hidden=!scoring;byId("probe-key").hidden=scoring;
+    byId("smaller").disabled=k===1;byId("larger").disabled=k===16;
+    growthTabs.forEach((id,i)=>press(id,i===growthStage));
+    text("growth-index","U("+k+")");text("growth-size",g.adj.length+" choices");
+    text("growth-unsafe",g.unsafe.length);text("growth-total","of "+g.top.length+" tied winners");
+    text("growth-result",g.unsafe.length?"A tie can lose one addition.":growthStage===2?
+      "Every winning move is safe at every size.":"Safe here. Try a scale of 9 or more.");
+    text("growth-rule",["Prefer leaves","Stop after eight rounds","Continue until stable"][growthStage]);
+    text("growth-rule-text",growthStage===0?
+      "The initial fit uses local degrees and a leaf bonus. No leaf occurs in these graphs.":
+      "Start at a degree-two choice. Expand through neighbors of that degree. Give a bonus for exactly one outside neighbor.");
+    text("growth-fits",entry.remaining);text("growth-max",g.optimum);text("growth-exact",growthStage===2?"Yes":"No");
+    text("growth-hint","Each spoke and loop has "+(2*k+1)+" edges. "+(k>9?"This size was outside the query pool.":"Sizes 1 through 9 were available for training."));
+    text("growth-inspect",scoring?"Try the same weights":"Probe on a "+mode);
+    text("growth-detail",scoring?(growthStage===0?"Choose After U(5) to see the new observation.":
+      "The last two programs share all four weights. Compare them at size 9, then look at what each probe reaches."):
+      growthStage===0?"This program only probes leaves. The outlined choice has two neighbors.":
+      visited.length+" reached, "+outside.length+" outside. "+(bit?"Both ends return to the same junction, so the bonus applies.":
+      mode==="loop"?"The probe stopped before it could see the return. No bonus.":"The two ends lead to distinct choices. No bonus."));
+    text("growth-toggle",scoring?"Inspect a loop →":mode==="loop"?"Compare a spoke →":"See all choices →");
+    snapshot={model,k,adjacency:g.adj,scores:g.scores,maximizers:g.top,unsafeMaximizers:g.unsafe,
+        maximumSavings:g.optimum,numbering:"Zero-based indices",view:mode};
+    if(!scoring)Object.assign(snapshot,{root:first,visited,outside,bit});
+  }
+  function setupGrowth(){
+    growthTabs.forEach((id,i)=>click(id,()=>{growthStage=i;growthView()}));
+    listen("growth-k","input",growthView);
+    listen("growth-view","change",growthView);
+    click("growth-toggle",()=>{
+      const control=byId("growth-view");
+      control.value={top:"loop",loop:"spoke",spoke:"top"}[control.value];growthView();
+    });
+    click("smaller",()=>{byId("growth-k").stepDown();growthView()});
+    click("larger",()=>{byId("growth-k").stepUp();growthView()});
+    click("growth-save",()=>save("growth-"+snapshot.model.id+"-U"+snapshot.k+".json",snapshot));
+  }
   function route(){
     stop();
-    const active=["#limit","#lessons"].includes(location.hash)?location.hash.slice(1):"coast";
-    for(const id of ["coast","limit","lessons"]){
+    const active=["#limit","#lessons","#growth"].includes(location.hash)?location.hash.slice(1):"coast";
+    for(const id of ["coast","limit","lessons","growth"]){
       byId(id).hidden=id!==active;
       if(id===active)byId(id+"-link").setAttribute("aria-current","page");
       else byId(id+"-link").removeAttribute("aria-current");
     }
     if(active==="lessons")refreshFit();
+    if(active==="growth")growthView();
     window.scrollTo(0,0);
   }
   try{
@@ -309,6 +376,6 @@
     };
     listen("graph","click",pick);listen("graph","keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick(e)}});
     click("challenge-save",()=>save("one-missing-bit.json",challengeDownload));
-    setupLessons();reset();graph();route();window.addEventListener("hashchange",route);
+    setupLessons();setupGrowth();reset();graph();route();window.addEventListener("hashchange",route);
   }catch(e){fail(e)}
 })();

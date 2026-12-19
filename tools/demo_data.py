@@ -7,6 +7,7 @@ from algofoundry.grid import Grid,neighbors
 from algofoundry.specialize import load_table
 from algofoundry.experiment import digest
 from algofoundry.core import ROOT
+from algofoundry.grow import materialize
 
 
 def export(case):
@@ -45,6 +46,12 @@ def main():
         data["examples"].append(export(read(source/(f+".jsonl.gz"))[0]))
     data["obstruction"]=json.loads((ROOT/"results/cycles/obstruction.json").read_text())
     data["teachers"]=json.loads((ROOT/"results/composition/teaching.json").read_text())["teachers"]
+    source=ROOT/"results/growth"
+    initial=json.loads((source/"source.json").read_bytes())["initial_ids"]
+    path=json.loads((source/"active.json").read_bytes())
+    data["growth"]=[dict(k=0,selected=materialize(initial[0]),remaining=len(initial))]
+    for step in path[:2]:
+        data["growth"].append({k:step[k] for k in ("k","selected","remaining")})
     js="const experiment="+json.dumps(data,separators=(",",":"))+";\n"
     js+='if(typeof module!=="undefined"&&module.exports)module.exports=experiment;\n'
     (out/"data.js").write_text(js)

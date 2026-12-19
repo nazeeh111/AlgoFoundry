@@ -47,6 +47,17 @@ A later two-filter fit with unconstrained coefficient magnitudes is in
 `results/pair/priority.json`. Its input grammar was designed following
 the neural model's failures. Neither fit is an update to AF3.
 
+The later `model/boundary.json` joins a synthesized observation to four
+integer weights. The learner searched 433 short programs and 625
+weight settings using the same 225 filters and a pool of nine queries.
+A guarantee emerged after two additional queries. The second changed
+only the stopping instruction. All 90 remaining settings were certified
+by the separate mathematical test. The compiled executor supports the
+selected expression on checked cactus conflicts. This experiment used
+a hand-designed search language. Trying the largest first used fewer
+labels than the disagreement method. See the
+[paper supplement](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/boundary.md).
+
 ## Run the released weights
 
 From the source checkout or the complete model snapshot, use a Python
@@ -60,6 +71,7 @@ python3 -m algofoundry.weights --verify-only
 python3 -m algofoundry --weights model/model.safetensors --taps 0 1 3 5 6 8 10 11 13
 python3 -m algofoundry --mask examples/patch.txt
 python3 -m algofoundry --certified --matrix examples/obstruction.json
+python3 -m algofoundry --boundary --matrix examples/obstruction.json
 ```
 
 The verification command uses the official Safetensors loader, checks

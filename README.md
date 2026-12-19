@@ -36,6 +36,26 @@ perceptron fit passed. Neither single-filter fit did.
 [Inspect the 77- and 80-addition programs](results/pair/circuits.json) ·
 [Try three smaller lessons](https://nazeeh111.github.io/research/algofoundry/#lessons)
 
+## Can the learner invent the observation?
+
+A follow-up removed the named cycle feature. The learner combined
+degree tests, expansion and boundary counts in a small language.
+After 225 filters, its simplest fit could still lose a saving. It
+chose two additional examples. The first changed its weights and
+the second replaced eight rounds by a loop that runs until stable.
+
+[Explore the stopping decision](https://nazeeh111.github.io/research/algofoundry/#growth) ·
+[Experiment](docs/boundary.md) · [Teaching-size theorem](docs/horizon.md) ·
+[Program](model/boundary.json)
+
+Random ordering needed five extra examples on average. Largest first
+needed only one. Without the 225 initial examples, even all nine new
+examples together selected a rule that can fail on a three-vertex path.
+On seven larger four-arm problems the final program was exact under
+every tie. Reversing the tie order let the eight-round fit reach the
+same costs. This study used a designed query pool and a language
+chosen after seeing the neural model fail.
+
 ## Try a discovery
 
 The certified compiler and its independent proof checks work on a CPU.
@@ -50,9 +70,10 @@ make
 python3 -m algofoundry --weights model/model.safetensors --taps 0 1 3 5 6 8 10 11 13
 python3 -m algofoundry --mask examples/patch.txt
 python3 -m algofoundry --certified --matrix examples/obstruction.json
+python3 -m algofoundry --boundary --matrix examples/obstruction.json
 ```
 
-These produce 4, 42 and 23 additions, respectively. The commands print
+These produce 4, 42, 23 and 23 additions, respectively. The commands print
 checked programs as JSON. Add `--out build/result.json` to save to a fresh
 file. Load the two-filter fit with `--priority results/pair/priority.json`
 instead of `--certified`. Run the standalone checks with no installed
@@ -62,6 +83,8 @@ Python packages.
 python3 -I verification/pair.py
 python3 -I verification/basis.py
 python3 -I verification/primary.py
+python3 -I verification/horizon.py
+python3 -I verification/four.py
 ```
 
 For interactive exploration open [demo/index.html](demo/index.html).

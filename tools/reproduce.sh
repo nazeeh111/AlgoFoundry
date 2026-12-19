@@ -13,11 +13,14 @@ case "${1:-all}" in
     "$python_executable" -I verification/primary.py
     "$python_executable" -I verification/basis.py
     "$python_executable" -I verification/pair.py
+    "$python_executable" -I verification/horizon.py
+    "$python_executable" -I verification/four.py results/growth results/grow_test results/control-growth.json
+    "$python_executable" -m verification.growth --report results/grow_test --controls results/control-growth.json
     "$python_executable" -I verification/replicate.py
     node tests/demo.cjs
     ;;
-  primary|discoveries|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|benchmarks|all]" >&2; exit 2 ;;
+  primary|discoveries|growth|benchmarks) ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|benchmarks|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)
@@ -35,9 +38,24 @@ case "${1:-all}" in
     ;;
 esac
 case "${1:-all}" in
+  growth|all)
+    "$python_executable" -m algofoundry.grow --out build/growth
+    diff -qr results/growth build/growth
+    "$python_executable" -m algofoundry.grow_test --src build/growth --out build/grow_test
+    "$python_executable" -m algofoundry.horizon --out build/grow_test/horizon.json
+    diff -qr results/grow_test build/grow_test
+    "$python_executable" -m algofoundry.grow_controls --src build/growth --report build/grow_test --out build/control-growth.json
+    cmp results/control-growth.json build/control-growth.json
+    "$python_executable" -I verification/horizon.py build/grow_test/horizon.json
+    "$python_executable" -I verification/four.py build/growth build/grow_test build/control-growth.json
+    "$python_executable" -m verification.growth --src build/growth --report build/grow_test --controls build/control-growth.json
+    ;;
+esac
+case "${1:-all}" in
   benchmarks|all)
     "$python_executable" -m bench.run --out build/timing-binary
     "$python_executable" -m bench.run --extended --out build/timing-tournament
     "$python_executable" -m bench.stream --out build/timing-stream
+    "$python_executable" -m bench.boundary --out build/timing-boundary.json
     ;;
 esac

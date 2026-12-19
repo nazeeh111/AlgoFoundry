@@ -25,18 +25,21 @@ implementation. For the small mathematical core alone, no build is
 necessary.
 
     python3 -I verification/pair.py
+    python3 -I verification/horizon.py
+    python3 -I verification/four.py
     python3 -I verification/basis.py
     python3 -I verification/primary.py
 
 ## Rebuild the science
 
-The following are the other three modes of the same script. With no
-argument the script runs all four in order. It uses one worker. Timings
+The following are the other four modes of the same script. With no
+argument the script runs all five in order. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
     tools/reproduce.sh primary
     tools/reproduce.sh discoveries
+    tools/reproduce.sh growth
     tools/reproduce.sh benchmarks
 
 The primary mode retrains from initialization, using the earlier published
@@ -120,3 +123,30 @@ directory. To publish a prepared snapshot with an authenticated, authorized
 Hub account, extract it, verify its checksums, and follow the
 [official upload guide](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
 An archive by itself is not evidence of a Hub publication.
+
+## Program synthesis after the primary study
+
+The growth mode consumes the 225 saved source labels, regenerates the
+unlabeled pool, fits all settings and reproduces the registered acquisition
+paths. It refuses to run downstream transfer checks on a different fit.
+It regenerates all four-arm schedules and programs, and constructs the
+two new teaching suites. Both folders are compared file by file before
+independent verification. To review only the archived evidence, run
+
+    python3 -m verification.growth --report results/grow_test
+    python3 -I verification/four.py
+    python3 -I verification/horizon.py
+    python3 -m algofoundry --boundary --matrix examples/obstruction.json
+
+The final command produces 23 additions and a certificate of the
+selected reuses. To construct and check a new teaching suite at an
+alternative radius, for example 12, use
+
+    python3 -m algofoundry.horizon --radius 12 --out build/r12.json
+    python3 -I verification/horizon.py build/r12.json
+
+The graph theorem holds for arbitrary integer caps. The Python scalar
+construction uses explicit lifted offsets and several quadratic routines.
+Keep experimental caps modest. Large scheduling tests build the conflict
+graph directly to avoid charging those representation costs to the
+priority rule. Benchmark output destinations must be fresh.
