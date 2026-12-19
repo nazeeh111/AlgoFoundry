@@ -86,7 +86,7 @@ def cycle_blocks(g):
     return rings
 
 
-def schedule(g,prior=None,*,audit=False):
+def schedule(g,prior=None,*,audit=False,table=None):
     """Linear-time scheduler on a given conflict graph of the accepted class.
 
     In the primary priority layer are leaves, isolated nodes, and degree-two
@@ -104,7 +104,10 @@ def schedule(g,prior=None,*,audit=False):
         junctions.append(sum(len(adj[p])>2 for p in ring))
         for v in ring:
             member[v].append(j)
-    scores=sorted(set(prior.values()),reverse=True) if prior else [0]
+    if prior and table:
+        raise ValueError("choose either the learned table or symbolic tie scores")
+    ranks=table or prior
+    scores=sorted(set(ranks.values()),reverse=True) if ranks else [0]
     rank={s:k for k,s in enumerate(scores)}
     queues=[[] for _ in range(2*len(scores))]
     stamp=[0]*n
@@ -114,6 +117,8 @@ def schedule(g,prior=None,*,audit=False):
         d=len(adj[u])
         on=d==2 and any(intact[i] and junctions[i]==1 for i in member[u])
         sig=tuple(sorted(len(adj[p]) for p in adj[u]))
+        if table:
+            return rank[table[int(on),sig]]
         top=d<=1 or (on and sig[-1]>=3)
         return (0 if top else len(scores))+rank[prior[sig] if prior else 0]
 

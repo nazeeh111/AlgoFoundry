@@ -1,0 +1,304 @@
+{
+  "direct": 1650,
+  "methods": {
+    "AF3": {
+      "cost": 1205,
+      "exact": 75,
+      "rule": "AF3",
+      "top_safe": 75,
+      "universal": false
+    },
+    "degree": {
+      "cost": 1205,
+      "exact": 75,
+      "rule": "degree",
+      "top_safe": 75,
+      "universal": false
+    },
+    "exact-joint": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 7,
+      "top_safe": 75,
+      "universal": true,
+      "w": [
+        -1,
+        0,
+        0,
+        1
+      ]
+    },
+    "exact-joint-no-bit": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        0,
+        0,
+        1
+      ]
+    },
+    "exact-only_cycles": {
+      "cost": 1216,
+      "exact": 64,
+      "obs": 7,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "exact-repeat": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    "exact-shuffled_101": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 1,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        -1,
+        0,
+        -1
+      ]
+    },
+    "exact-shuffled_211": {
+      "cost": 1235,
+      "exact": 45,
+      "obs": 8,
+      "top_safe": 50,
+      "universal": false,
+      "w": [
+        -1,
+        2,
+        2,
+        0
+      ]
+    },
+    "exact-shuffled_307": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 1,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        -1,
+        0,
+        -1
+      ]
+    },
+    "exact-shuffled_401": {
+      "cost": 1245,
+      "exact": 35,
+      "obs": 1,
+      "top_safe": 40,
+      "universal": false,
+      "w": [
+        -1,
+        2,
+        -1,
+        0
+      ]
+    },
+    "exact-shuffled_503": {
+      "cost": 1245,
+      "exact": 35,
+      "obs": 1,
+      "top_safe": 40,
+      "universal": false,
+      "w": [
+        -1,
+        2,
+        -1,
+        0
+      ]
+    },
+    "exact-trees": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    "neighbor": {
+      "cost": 1205,
+      "exact": 75,
+      "rule": "neighbor",
+      "top_safe": 75,
+      "universal": false
+    },
+    "perceptron-joint": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -3,
+        1,
+        0,
+        0
+      ]
+    },
+    "perceptron-joint-no-bit": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -3,
+        1,
+        0,
+        0
+      ]
+    },
+    "perceptron-only_cycles": {
+      "cost": 1213,
+      "exact": 67,
+      "obs": 0,
+      "top_safe": 65,
+      "universal": false,
+      "w": [
+        -2,
+        1,
+        0,
+        0
+      ]
+    },
+    "perceptron-repeat": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    "perceptron-shuffled_101": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 2,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -3,
+        -1,
+        -2,
+        -5
+      ]
+    },
+    "perceptron-shuffled_211": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 2,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -2,
+        -1,
+        -2,
+        -4
+      ]
+    },
+    "perceptron-shuffled_307": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 2,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        -1,
+        -2,
+        -5
+      ]
+    },
+    "perceptron-shuffled_401": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -2,
+        -1,
+        0,
+        0
+      ]
+    },
+    "perceptron-shuffled_503": {
+      "cost": 1300,
+      "exact": 4,
+      "obs": 0,
+      "top_safe": 40,
+      "universal": false,
+      "w": [
+        3,
+        -1,
+        0,
+        0
+      ]
+    },
+    "perceptron-trees": {
+      "cost": 1205,
+      "exact": 75,
+      "obs": 0,
+      "top_safe": 75,
+      "universal": false,
+      "w": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    "zero": {
+      "cost": 1260,
+      "exact": 20,
+      "obs": 0,
+      "top_safe": 40,
+      "universal": false,
+      "w": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "mixed_sha256": "f904e9bf28512d57f7bbc7918561c262d24a86f3cecfa4d27f84d2c651083008",
+  "n": 75,
+  "optimum": 1205,
+  "perfect": 30,
+  "perfect_universal": 30
+}

@@ -1,0 +1,9 @@
+Packet `cc3062d4a6ee8c9810d451b97a2371e32ee0da1010b1ff79dc0c0eb75c09eaf7` verified current. I read `work/basis-requirements.md`, `docs/{cutoff,cycles,packing}.md`, `algofoundry/basis.py`, `verification/basis.py`, and `results/basis/cases.json`. No edits.
+
+**Verdict.** The equivalences and sharp cutoff hold for fixed tables with recomputed signatures, complete choices, and adversarial ties. Each failed guard inequality gives an unsafe maximizer by taking that guard’s highest rival. Conversely, the inequalities preclude unsafe maxima. For the sharpness table, four disjoint branches require at least six vertices each. A six-vertex branch allows exchanging its selected neighbor away. Forcing exclusion of the root requires two larger branches, hence at least \(1+4·6+2=27\) vertices.
+
+**Medium — ambiguous acceptance test, `docs/cutoff.md:32–34`.** Checking only ties misses a unique unsafe winner. With the sharpness scores from lines 75–83, none of the 191 roots ties another maximum, yet `cases.json:159` uniquely maximizes at 2 versus 1 and reduces the optimum from 10 to 9. Require `root_score < max(other_scores)` on every case. The sharpness table should fail at line 159.
+
+**Low — evidence description, `docs/cutoff.md:67–71`.** The JSON lists matrix rows. `verification/basis.py:33–55,108–114` derives adjacency from them. The proof should describe that reconstruction.
+
+The isolated Python verifier passed. Independent column-pair reconstruction, cycle detection, split-set enumeration, and row-pair optimization confirmed all 191 witnesses. Only line 159 reaches 27. Its direct, optimal, and forced costs are 48, 38, and 39 additions. This transfer requires linear, unit-coefficient addition tasks and committing reuse in both rows. The cutoff counts conflicts, with no comparable claim established for matrix dimensions, merely computing a sum, or unrestricted circuit operations.
