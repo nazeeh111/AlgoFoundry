@@ -1,0 +1,122 @@
+# Reproduction guide
+
+## Environment
+
+The recorded system used Python 3.12.13, NumPy 2.5.5, Safetensors 0.8.0,
+Apple Clang 21, C++17, Make and an ARM64 CPU. The demo test uses Node.
+Install dependencies in a fresh Python environment. No model, task, data
+or checkpoint is downloaded during training. Keep all commands at the
+checkout root.
+
+    git clone https://github.com/nazeeh111/AlgoFoundry.git
+    cd AlgoFoundry
+    git checkout v1.0.0
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python3 -m pip install -r requirements-verify.txt
+    tools/reproduce.sh check
+
+The check builds the two synthesis engines and table exporter. It audits
+incremental pair maintenance against complete rebuilding, runs unit tests,
+checks both formats of the weights, reconstructs the main statistics from
+individual decisions, verifies the 191 matrices and the two engineered
+teachers, validates the receipts and runs the separate JavaScript
+implementation. For the small mathematical core alone, no build is
+necessary.
+
+    python3 -I verification/pair.py
+    python3 -I verification/basis.py
+    python3 -I verification/primary.py
+
+## Rebuild the science
+
+The following are the other three modes of the same script. With no
+argument the script runs all four in order. It uses one worker. Timings
+can vary greatly under load. The source tree includes precomputed records
+for comparison, with new outputs placed under build/.
+
+    tools/reproduce.sh primary
+    tools/reproduce.sh discoveries
+    tools/reproduce.sh benchmarks
+
+The primary mode retrains from initialization, using the earlier published
+AF2 policies only as evaluation controls. It reconstructs all evaluations
+and compares histories, fits, feedback controls and non-timing decisions.
+The scorer reads the locked archive, so verify that retraining matches
+before interpreting a separate evaluation as testing the retrained model.
+The full comparison rejects a mismatch. Run the parts directly for earlier
+feedback on this equality.
+
+    export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+    python3 -m algofoundry.experiment --out build/training
+    python3 -I verification/replicate.py --training build/training
+    python3 -m algofoundry.evaluation --out build/evaluation
+    python3 -m algofoundry.statistics build/evaluation
+    python3 -m algofoundry.diagnostics build/evaluation
+    python3 -I verification/replicate.py --training build/training --evaluation build/evaluation
+
+Deterministic native search relies on the C++ library's random distributions,
+math routines and floating point. Use the recorded architecture and
+toolchain for byte-identical reproduction. Different BLAS, standard libraries
+or compiler flags may cause different weights, trajectories or ties even
+with a correct implementation. A changed training or evaluation digest is
+a finding to investigate. It is never silently tolerated. Theoretical tests
+use integers and the standalone Python checks are more portable.
+
+## Obtain the central result first
+
+    python3 -m algofoundry.teaching_pair --out build/two
+    python3 -m algofoundry.teaching_pair --out build/two --evaluate
+    python3 -I verification/pair.py build/two
+    python3 -m algofoundry --priority build/two/priority.json --matrix examples/obstruction.json
+
+The first command constructs two real scalar tap lists, computes the best
+possible saving conditional on each first choice, and fits four models.
+The second rechecks their recorded files, evaluates the joint result and
+exports its JSON weights and programs. The third constructs equal-difference
+pairs independently and proves the two optima by matching and cover.
+The last command deploys the learned priority on a separate matrix with
+16 choices. Its circuit has 23 additions against direct cost 30.
+
+For the bounded experiment only, use
+
+    python3 -m verification.secondary --parts rank --out build/rank-replay
+
+This reruns all finite heads, shuffled controls, the continuous comparison,
+teaching-set reduction, two-teacher fits, and exact mixed test programs.
+The full discoveries mode also regenerates the tree certificates, gradient
+repairs, 19 observation candidates, 621 closed counterexamples, and
+cyclic failures. The earlier subalphabet search can be explored separately
+with `python3 -m research.subalphabet`. The analytical extension to every
+size and the designed teachers were developed after these experiments.
+They are not part of the original validation lock.
+
+## Protocol integrity and reruns
+
+Primary training and evaluation outputs have receipts. On resume the
+programs check complete runs and reject partial or changed artifacts.
+A new compiler build can change the binary digest. Give such a run a fresh
+output directory. Timing runs are new measurements. Use a new checkout
+for a full clean rerun or choose new output names when invoking individual
+modules. The scripts never need write access to archived checkpoints.
+
+See the [original design](protocol.md), [pilot history](../research/README.md),
+[site demo](../demo/README.md), [timing procedure](../bench/README.md)
+and [manuscript build](../paper/README.md). The initial scalar engine
+can also be trained with `python3 -m algofoundry.train --out build/pilot`.
+For the earlier frozen baselines run `python3 -m algofoundry.learn`
+and `python3 -m algofoundry.local_pilot`. Compare build/development/pilot2.af
+and build/cheap/stage2.af to checkpoints/frozen/residual.af and
+checkpoints/frozen/local.af.
+
+## Release files
+
+`python3 tools/bundle.py --revision v1.0.0` packages only files committed
+at that revision. It verifies every ZIP member and creates separate
+checksum lists for the downloadable files and the Hub snapshot. The latter
+includes both root-level Safetensors and the canonical compiler layout.
+Check the files with `shasum -a 256 -c SHA256SUMS` from the download
+directory. To publish a prepared snapshot with an authenticated, authorized
+Hub account, extract it, verify its checksums, and follow the
+[official upload guide](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
+An archive by itself is not evidence of a Hub publication.

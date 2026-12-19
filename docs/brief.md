@@ -21,3 +21,20 @@ The accepted local component review packet is
 3c1b4d5fb01d5813b0a067f84885d1f790cec7e4444a5bbbb682fcaa9d63e805.
 Review inputs and dispositions are under reviews. The proof is limited
 to the stated cost model. Check any new special-case algorithm independently.
+
+## Reviewed evidence
+
+The original review returns and corresponding dispositions are in
+[reviews](../reviews). These were internal fresh-context model checks,
+not outside peer review. The packet digests identify the reviewed snapshot
+in each local revision history. Later extensions can change working files.
+The released tests and source are the executable evidence.
+
+- Bridge 3c33b13cfc3bf9fd66995b4cb1623cd61897729507767b78f885540252996d6b
+- Locked design 783d162a376333902eaed047ea019c3c49e2f39da76f45639ada4cb92e947eda
+- Forest 1efe1025926a95f2f996bcd4ab6bc53754ded00973ec33af5c595f12e1bb0472
+- Cycle 712f17560eee52c479f928de0e75e7c68c14091f6c0201e989384ed283cd9831
+- Sharp cutoff 350692075eeee95590188984b5e9d0c83ffebe5f56ba50f4a1444e019be3fb9d
+- Bounded teaching 7cc332bc36bdbe0a88de2a6dbe7e936e9847184efd5018f8043bef8b3131f4e1
+- Two teachers cc915109ea6d0e3c7b00dbb085e18241f9eade095ceb4d0e8132db1058ca13f0
+- Manuscript afd268704885b978ef36f9a516e6414a5132f2b6777bec991aedeab0d8fe53fd

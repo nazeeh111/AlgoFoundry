@@ -1,37 +1,119 @@
 # AlgoFoundry
 
-Can a learned discovery policy produce shorter exact algorithms for unfamiliar
-neighborhood reductions? The first experiment trains a small network to choose
-which translated expressions a compiler should extract and reuse.
+**Can a model learn which pieces of a computation are worth sharing?**
+AlgoFoundry synthesizes addition circuits, learns from their measured cost
+and tries to disprove its own decision rules. The release includes the
+trained weights, the original negative result and a much smaller model
+whose behavior can be certified on an infinite family of inputs.
 
-## Run a discovery
+[Run the lab](https://nazeeh111.github.io/research/algofoundry/) ·
+[Paper](paper/paper.pdf) · [LaTeX and checks](paper/source.zip) ·
+[Weights](model/model.safetensors) · [Model card](model/README.md) ·
+[Reproduce](docs/reproduction.md)
 
-A C++17 compiler, Make and Python 3.10+ suffice for inference.
+## Two filters can teach a rule for every size
 
-    make
-    python3 - <<'PY'
-    from algofoundry.core import Task, discover
-    t = Task.create("disk", [[(x,y,0) for x in range(-4,5)
-        for y in range(-4,5) if x*x + y*y <= 16]])
-    p, = discover([t], "net", "checkpoints/pilot/pilot.af")
-    print(t.direct, "direct additions,", len(p["ops"]), "synthesized")
-    print(p)
-    PY
-    make check
+Imagine computing four sums. Sharing the middle pair saves one addition.
+Sharing the two outer pairs saves two. Choose the middle first and the
+better program becomes unreachable.
 
-Instruction [a,b,x,y,z] creates a new array by adding array a to a translated
-copy of b. Array zero is the input. The final [a,x,y,z] selects a translated
-output. Each program is checked independently by expanding all integer
-coefficients. The objective counts additions per site on an infinite lattice.
-It excludes memory traffic, boundary treatment and hardware effects.
+The diagram shows two larger examples. Each circle can save an addition.
+A line means two savings conflict. A filled circle can start an optimal
+program. An open circle cannot.
 
-## Recreate the pilot
+[![Two exact teaching instances, with the safe first choices filled](docs/teachers.png)](docs/two-filters.md)
 
-    python3 -m pip install -r requirements.txt
-    python3 -m algofoundry.train --out build/pilot
+For a model with four real coefficients and nine possible observations,
+**two first-move tests suffice, and one cannot**.
+Every rule passing both makes optimal choices on all finite cactus
+conflicts of degree at most four. One complete test cannot force this
+guarantee. The circuit result requires linear four-entry witnesses with
+each entry in at most two witnesses. These deliberately constructed
+filters provide 66 counterfactual labels. Both orders of a joint
+perceptron fit passed. Neither single-filter fit did.
 
-The pilot's 1,088 parameters score structural features for up to ten legal
-merges. The compiler supplies the grammar, matching, proposal set and final
-reduction. Counterfactual rollouts supply costs. The network has no access to
-task names or stored programs. See [pilot results](checkpoints/pilot/pilot.json).
-The development split informed further work. Its scores are exploratory.
+[See the proof](docs/two-filters.md) ·
+[Inspect the 77- and 80-addition programs](results/pair/circuits.json) ·
+[Try three smaller lessons](https://nazeeh111.github.io/research/algofoundry/#lessons)
+
+## Try a discovery
+
+The certified compiler and its independent proof checks work on a CPU.
+Use Python 3.12, a C++17 compiler and Make. Install dependencies in a
+virtual environment from the repository root.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements-verify.txt
+make
+python3 -m algofoundry --weights model/model.safetensors --taps 0 1 3 5 6 8 10 11 13
+python3 -m algofoundry --mask examples/patch.txt
+python3 -m algofoundry --certified --matrix examples/obstruction.json
+```
+
+These produce 4, 42 and 23 additions, respectively. The commands print
+checked programs as JSON. Add `--out build/result.json` to save to a fresh
+file. Load the two-filter fit with `--priority results/pair/priority.json`
+instead of `--certified`. Run the standalone checks with no installed
+Python packages.
+
+```sh
+python3 -I verification/pair.py
+python3 -I verification/basis.py
+python3 -I verification/primary.py
+```
+
+For interactive exploration open [demo/index.html](demo/index.html).
+It runs without a server. Edit a coastline, compare the weights at four
+training stages, inspect a matching proof or challenge a learned first
+move by choosing another.
+
+## What happened to the neural model?
+
+AF3 has **473 learned parameters**. Its two message-passing rounds score
+which matching to contract. It learns from counterfactual rollouts on
+one-dimensional filters. It makes one frozen pass on the primary targets
+without a program archive. The [public lock](https://github.com/nazeeh111/AlgoFoundry/tree/484f4ed9072cc0932c3338b0661a4136b4edd4cd)
+fixed the design, weights and test generators before scoring.
+
+| Policy | Mean regret, five seeds | Additions, seed 101 | Exact masks, seed 101 |
+|---|---:|---:|---:|
+| Initial | 18.666% | 10,845 | 54 / 128 |
+| First trained | 0.233% | 10,658 | 118 / 128 |
+| After sparse filters | 0.904% | 10,682 | 102 / 128 |
+| Released final | 1.008% | 10,675 | 106 / 128 |
+| Shuffled feedback | 11.314% | 10,657 | 119 / 128 |
+| Repeated first batch | 0.290% | 10,661 | 117 / 128 |
+| Hand rule with neighbor tie-break | 0.211% | 10,657 | 119 / 128 |
+| Certified optimum | 0% | 10,648 | 128 / 128 |
+
+The direct cost was 14,184. Regret measures the fraction of possible
+savings missed, averaged per mask. Early training helped. Further
+training lost ground in every seed. The final policy reached 40 optima
+in 48 matched searches, versus 35 for the early policy, but the early
+policy used one fewer addition in total at the common CPU cutoff.
+The simple hand rule is strong. Broad cumulative improvement and
+superiority to general coding agents remain unestablished.
+
+That failure led to the teaching experiment. Local scores can be trapped
+even at arbitrary depth. A symbolic search found a sufficient observation
+in a supplied vocabulary. The two-filter result relies on that change in
+representation. The underlying end-block algorithm is classical. The
+[prior-art review](docs/research.md) explains the narrower contributions.
+
+## Find the evidence
+
+| Question | Code, data and argument |
+|---|---|
+| How are schedules proposed and checked? | [Native engine](src/discover.cpp), [independent verifier](algofoundry/matrix.py), [circuit model](docs/witnesses.md) |
+| What changed in the weights? | [Learner](algofoundry/graph.py), [training log and controls](checkpoints/research), [Safetensors export](algofoundry/weights.py) |
+| Is this a clean transfer test? | [Protocol](docs/protocol.md), [sealed records](results/locked), [replay](results/reproduction), [structural bridge](docs/transfer.md) |
+| Why do the anonymous scores fail? | [Obstruction](docs/cycles.md), [16-choice challenge](https://nazeeh111.github.io/research/algofoundry/#limit) |
+| How can an unbounded policy be certified? | [Sharp 27-vertex cutoff](docs/cutoff.md), [191 witnesses](results/basis/cases.json), [three-filter teaching](docs/three-filters.md) |
+| Is reuse faster? | [Benchmarks](bench/README.md), [changing-field comparison](results/stream/summary.json). Saving additions sometimes slowed execution. |
+
+Source and weights use the [MIT license](LICENSE). The [land layer](data/README.md)
+is public domain. The demo includes Geist fonts under the
+[SIL Open Font License](demo/fonts/OFL.txt). The paper is an unbranded
+research draft with internal reproducibility checks.

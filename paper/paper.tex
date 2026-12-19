@@ -1,0 +1,1386 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.87in,bottom=.94in,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{24,76,118}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={When do learned reuse decisions transfer? Two filters certify a family of exact addition algorithms},
+ pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt plus 1pt minus .4pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\abovecaptionskip}{6pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\degof}{\operatorname{deg}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Rc}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\obs}{b}
+\newcommand{\alink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\repo}{https://github.com/nazeeh111/AlgoFoundry}
+\newcommand{\rev}[2]{\href{\repo/commit/#1}{\texttt{#2}}}
+\newcommand{\lead}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\pfig}[3]{\par\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-7pt}
+  \refstepcounter{figure}\label{fig:#1}\noindent\begin{minipage}{\linewidth}\small
+  \textbf{Figure \thefigure.} #3\end{minipage}\par\medskip}
+\newcommand{\tcap}[2]{\par\medskip\refstepcounter{table}\label{tab:#1}\noindent
+ \begin{minipage}{\linewidth}\small\textbf{Table \thetable.} #2\end{minipage}\par\nobreak}
+\newcommand{\newpart}[1]{\clearpage\section{#1}}
+\newcommand{\smallref}[2]{\href{#1}{#2}}
+\raggedbottom
+\linespread{1.07}
+\renewcommand{\arraystretch}{1.045}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When do learned reuse decisions transfer?\par}
+\vspace{5pt}
+{\large Two filters certify a family of exact addition algorithms\par}
+\end{center}
+\begin{abstract}
+Can solving one synthesis problem change which algorithms a model finds
+elsewhere? We study translation-invariant sums, where a proposed reuse
+can be tested algebraically. A neural policy trained on scalar filters
+recovers most available savings on 128 held-out grid operators. Its mean
+normalized regret falls from 18.67\% at initialization to 0.23\% after
+one phase, then rises to 1.01\% after three. A hand rule reaches 0.21\%.
+The deterioration coincides with loss of a provable guarantee on forests.
+We construct a family on which anonymous multiset messages at any depth
+cannot ensure a safe first commitment. A symbolic search selects a
+nonlocal observation that restores exactness on cactus conflicts. For a
+four-coefficient priority with nine observation choices, we give two
+explicit scalar filters such that passing their first-move tests is
+equivalent to exactness on this entire graph class, for all real weights.
+One test cannot suffice. Both training orders recover a certified policy.
+A separate, more general table test has a sharp cutoff of 27 choices.
+The positive results depend on a supplied hypothesis class and exact
+counterfactual labels. They give a restricted form of compositional
+learning and an explicit failure of the broader cumulative hypothesis.
+\end{abstract}
+
+\section{From better programs to better decisions}
+
+Suppose two rows both need $x+y$. Sharing it saves one addition, but
+may prevent each row from sharing a different pair elsewhere. A compiler
+has to invent a schedule of interdependent choices. Counting its saved
+additions on one task leaves several explanations open. Perhaps a reusable
+decision rule was acquired. Perhaps a lucky tie was broken, or extra
+programs were tried until one worked.
+
+We ask which of these explanations survive when the evaluation fixes the
+budget and then quantifies over \emph{all} tie choices. Our original
+hypothesis was that accumulating feedback on different shapes of
+one-dimensional filters would teach a policy to protect future sharing
+opportunities in unfamiliar operators. We fixed training, checkpoints
+and evaluation before scoring. The later checkpoints failed a prespecified
+comparison with the earliest trained policy. We retained the unfavorable
+release checkpoint and investigated that failure.
+
+The resulting question is more precise. Can a finite collection of solved
+problems force every compatible ranker to synthesize an optimal program
+on infinitely many other inputs? We answer it for a restricted but
+executable circuit language. Our teaching examples label attainable savings,
+never a unique target action. Multiple correct strategies can survive.
+The strongest theorem concerns the information in those labels, and does
+not require the learner to reproduce the optimizer that generated them.
+
+\lead{Reading the results.}
+Sections~\ref{sec:learning}--\ref{sec:results} concern one frozen neural
+inference pass. Section~\ref{sec:search} changes the search budget.
+Theorem~\ref{th:anon} explains why changing only the weights cannot
+repair every failure. Theorem~\ref{th:pair} gives a separate teaching
+result after an explicit change of representation. Its two filters carry
+66 labels, and their design uses knowledge gained from the earlier work.
+
+\newpart{Where transferable knowledge can reside}
+
+\lead{Search and training.}
+AlphaTensor learns tensor decompositions by reinforcement learning
+\cite{tensor}. AlphaDev explores instruction sequences and measures
+real execution effects \cite{dev}. FunSearch and AlphaEvolve combine
+model proposals with evaluation and selected programs
+\cite{fun,evolve,mathscale}. A successful run can leave a useful population,
+a trained policy or both. DeepCoder learns a search prior \cite{deepcoder}.
+DreamCoder also changes its library \cite{dream}. AlphaProof combines
+formal verification with learned proof search \cite{proof}. In each
+case the choice of verifier helps determine which improvements can be
+trusted. A compiler can check semantic equivalence while remaining silent
+about global optimality.
+
+Learning to Discover at Test Time adapts weights using the target problem
+\cite{ttt}. Evolution Fine-Tuning reports cross-task gains after training
+on evolutionary trajectories spanning 371 tasks, including evaluation
+on 22 held-out tasks \cite{eft}. That study
+uses search trajectories to improve a model across optimization problems.
+We ask whether the supervision \emph{logically excludes}
+every bad rule in a declared class. Improvements in external tactics,
+controllers, or the training harness are alternative mechanisms
+\cite{memevo,agar,harness,algoevo,dgm,hyper}. We keep these distinct from
+the effect of an unchanged inference procedure with different weights.
+
+\lead{Algorithmic reasoning and teaching.}
+Graph policies can optimize combinatorial objectives \cite{dai}, though
+careful classical comparisons can reverse apparent advantages
+\cite{angelini,wu}. Anonymous message passing has well-studied symmetry
+limitations \cite{xu}. Recent work on algorithm execution proves
+learnability or extrapolation for classes of local instructions
+\cite{qharabagh,wittig}. Here a safe action is defined by an optimal
+\emph{completion}, so no canonical demonstration is required.
+General message-passing verification faces much stronger difficulties
+\cite{salzer,degree}. Our small alphabet and graph class are essential.
+
+Machine teaching studies how informative examples constrain compatible
+hypotheses \cite{goldman}. Inverse reinforcement learning can teach using
+constraints on reward parameters \cite{brown}. Our unit of supervision
+is an entire first-move labeling of one filter. We teach membership in an
+optimal set of policies, so counting these tests differs from identifying
+one target function by binary labels.
+
+\lead{Arithmetic and graph structure.}
+Stencil compilation already exploits translated computations \cite{chi},
+CircuitBuilder learns arithmetic circuits \cite{circuit},
+and graph aggregation reuses common neighborhoods \cite{jia}. Ensemble
+computation is a classical hard problem \cite{gj}. End-block algorithms
+already solve independent set on cacti \cite{das}. We contribute
+a cost-preserving connection, an obstruction to anonymous scores, and
+finite tests for the transfer of a learned priority. We claim no faster
+general independent-set algorithm.
+
+\lead{Which cost is being optimized?}
+A translated array refers to distinct samples of an arbitrary signal.
+This differs from multiplying one integer by a constant using bit shifts
+and additions, a related complexity question studied by Fiege et
+al.~\cite{fiege}. It also differs from polynomial synthesis with
+multiplication. The restrictions let us test whether a candidate change
+improves an algorithm independently of compiler lowering, and then
+measure the separate question of hardware benefit.
+
+\newpart{Circuits, sharing and conflict graphs}\label{sec:packing}
+
+A task is a finite set of distinct entries $(r,c,p)$ with $p\in\Z^d$.
+Output $r$ sums the arrays $X_c(t+p)$ for its entries at every site $t$.
+Each of the $m$ outputs is nonempty. Use an acyclic circuit of binary
+additions with free fan-out and free translations. Charge one addition
+per gate per site, including output reductions. All identities must hold
+on arbitrary integer inputs. We exclude cancellation, multiplication,
+periodic wraparound and recurrences. With $E$ entries, direct cost is
+$C_0=E-m$. Write $C^*$ for the optimum.
+
+Two entries $(r,a,p),(r,b,p+\delta)$ form a pair of type
+$(a,b,\delta)$, modulo reversal. A forward contraction takes $h\ge2$
+disjoint occurrences and replaces each by a translated copy of a fresh
+input $X_a(t)+X_b(t+\delta)$. It saves $h-1$ additions upon direct
+completion. A reverse step transposes input and output labels, applies
+the same operation, then transposes back. The new accumulator contributes
+to two old outputs. After $F$ forward and $R$ reverse steps with $e$
+entries left, direct completion costs
+\[
+ F+e+2R-(m+R)=e-m+F+R.
+\]
+Forward definitions are evaluated in creation order. Reverse contributions
+are reduced in reverse creation order. Symbolic expansion verifies the
+result, including shifts and multiplicities.
+
+A \emph{witness} is a four-entry set comprising two disjoint occurrences
+of one pair type. Count a set once, regardless of orientation or pairing.
+The witness family is linear if distinct sets intersect in at most one
+entry. The conflict graph $G$ joins intersecting witnesses.
+
+\begin{theorem}[Packing]\label{th:packing}
+For a linear witness family, $C^*=E-m-\alpha(G)$, where $\alpha$ is the
+maximum cardinality of an independent set.
+\end{theorem}
+\begin{proof}
+Disjoint witnesses supply the savings by forward contractions. For the
+converse, expand an optimal circuit into its output trees. Each target
+entry occurs once since multiplicities cannot cancel. Process all gates
+used at least twice in this expansion in topological order. Their
+non-input children are also shared, and occurrences of a given gate are
+disjoint. Each such step is an available forward contraction if arbitrary
+disjoint subsets are allowed. Every remaining gate occurs once, so direct
+completion has the same cost.
+
+Three disjoint occurrences of one key would give witnesses sharing two
+entries. Thus each step takes exactly two pairs. A new witness containing
+the fresh symbol would have to use both of its occurrences. Replacing
+each by its first operand lifts the witness to an old one sharing two
+entries with the contracted set. It differs from that set since both
+second operands were removed. This contradicts linearity. All remaining
+witnesses are exactly the old disjoint ones, giving the upper bound on
+savings by induction.
+\end{proof}
+
+\lead{A four-row example.}
+Request $(a+b,\,a+b+c,\,b+c+d,\,c+d)$. The repeated pairs are
+$a+b$, $b+c$ and $c+d$. They form a path of three witnesses. Committing
+$b+c$ to the middle two rows leaves no further opportunity and costs
+five additions including the outer rows. Sharing both outer pairs
+instead gives $p=a+b$, $q=c+d$ and outputs $(p,p+c,b+q,q)$ at cost four.
+The optimum is certified by the two disjoint endpoints of the path
+and the impossibility of taking all three.
+
+Linearity matters. Taps $\{0,1,10,11,30,31\}$ have three witnesses
+forming a triangle, but each pair shares two entries. Reusing the
+unit-offset sum three times saves two additions, exceeding the
+independence number one.
+
+\newpart{A cost-preserving bridge to scalar filters}\label{sec:bridge}
+
+Let $M$ be a binary incidence matrix with $m$ nonempty rows, $n$ nonempty
+columns and $E$ ones. Let $C(M)$ count the fewest additions for its row
+sums. Allowing shifts in a zero-offset task cannot help, since substituting
+constant arrays recovers an unshifted circuit. For $k$ labels set
+\[
+ u_k(i)=(2k^2+1)i+i^2,\qquad 0\le i<k.
+\]
+Nonzero ordered differences are unique. Equality first forces equal
+index differences since the difference of two square differences is
+strictly smaller in magnitude than $2k^2+1$. Dividing the remaining
+equality by the common nonzero difference gives equality of index sums.
+Set $a_c=u_n(c)$, $b_r=u_m(r)$, $L=2\max_c a_c+1$, and define
+\[
+ T=\{a_c+Lb_r:M_{rc}=1\}.
+\]
+
+\begin{theorem}[Scalar lift]\label{th:bridge}
+The filter $\sum_{p\in T}X(t+p)$ has cost $C(T)=C(M)+m-1$. The two
+instances have identical optimal savings.
+\end{theorem}
+\begin{proof}
+Substitute $X(t+a_c)$ for input $c$, shift row $r$ by $Lb_r$, and add
+the outputs. Conversely expand a live scalar circuit into a tree.
+Differences in $T$ uniquely specify both coordinate differences because
+$2\max a<L$. A nonzero displacement repeated on distinct pairs therefore
+changes only one coordinate. If it changed both, it would determine both
+ordered pairs of labels.
+
+Two copies of any shared gate contain at least two leaves each. Their
+relative displacement occurs at least twice. If only rows change, the
+unique ordered row pair places every leaf of each copy in a common row
+with corresponding columns unchanged. The column case is symmetric.
+A nontrivial set cannot be in both a single row and a single column.
+Thus each shared gate has one type. Its nonleaf descendants are shared
+and have the same type.
+
+Collapse occurrences of shared gates having no shared ancestor. Including
+uncovered leaves, obtain $B$ blocks. Write $F,R$ for the numbers of
+distinct shared row and column gates. The scalar circuit has $F+R+B-1$
+gates. Compute row gates forward. Send each row block or singleton to
+its output and each column block's input to its root accumulator. Process
+column gates backwards, reducing the terms arriving at each gate and
+sending the sum to both children, with leaves denoting outputs. Each
+original incidence contributes exactly once. Those $B+2R$ contributions
+enter $R+m$ nonempty accumulators, costing $B+R-m$ additions beyond
+the $F$ row gates. The claimed inverse follows.
+\end{proof}
+
+Each matrix four-cycle is a scalar witness and conversely, by uniqueness
+of differences. This makes structural leakage possible. The original
+neural training excludes such encodings. Sections~\ref{sec:small}
+and~\ref{sec:two} deliberately use them to study composition.
+
+\lead{What the example becomes.}
+For the four rows above the address sequence on both axes is
+$(0,34,70,108)$ and $L=217$. The ten taps are
+\[
+ 0,\ 34,\ 7378,\ 7412,\ 7448,\ 15224,\ 15260,\ 15298,\ 23506,\ 23544.
+\]
+The optimum costs seven instead of nine. The task has one output and
+no visible matrix labels, yet shares the path of conflicting first moves.
+The reduction explains how related local decisions can survive a
+substantial change in problem description.
+
+\newpart{How the neural inventor acquires experience}\label{sec:learning}
+
+\lead{What the compiler supplies.}
+The state is the residual incidence matrix with its accumulated
+definitions. Enumerate pairs per row in both orientations. For each
+key take a canonical disjoint matching of occurrences. The proposal
+generator favors immediate gain, breaking ties deterministically.
+Training and the general tests expose up to twelve options per step.
+The existence proof in Theorem~\ref{th:packing} allows arbitrary
+subsets. This practical proposal mechanism does not. A move removes
+at least two residual entries. Direct completion is always available.
+
+\lead{What the network sees.}
+Build the bipartite incidence graph between distinct consumed sets $a$
+and entries $i$. Proposals with identical footprints share a logit.
+Let $t_a=\log_2(|a|/4)$ and $u_i=\log_2|\{a:i\in a\}|$, ignoring
+isolated entries. With row vectors of width eight, initialize
+$z_a^0=\tanh(b+t_a s)$. Each of two rounds uses independent parameters,
+with layer indices suppressed on the parameters.
+\begin{align*}
+ v_i^\ell&=\tanh\left(\operatorname{mean}_{a\ni i}(z_a^\ell)W_v+b_v+u_i s_v\right),\\
+ z_a^{\ell+1}&=\tanh\left(z_a^\ell W_s+
+       \operatorname{mean}_{i\in a}(v_i^\ell)W_a+b_a+t_a s_a\right).
+\end{align*}
+The logit is $z_a^2 w+t_a w_t$. This is $16+2(3\cdot64+32)+9=473$
+learned scalars. The network sees neither coordinates, orientation,
+task identity nor a cache of prior solutions. Those first two properties
+still affect proposal construction. Rounding logits to $10^{-6}$ and
+using the original order on ties is part of deployed behavior.
+
+\lead{Feedback and updates.}
+From each nontrivial state, try each shortlisted action and finish with
+the entering checkpoint's greedy decisions. A completion of cost $C_j$
+assigns target mass proportional to $\exp(-1.9 C_j)$. The behavior policy
+uses its own argmax with probability $.5$, a lowest-cost rollout with
+$.3$, and a uniform draw with $.2$. Log all costs. Omit flat decisions
+from the cross-entropy updates. The costs are policy-dependent estimates,
+not optimum labels. Harder failure analysis later uses exact targets.
+
+The three phases draw 256 dense supports, 864 sparse supports and 384
+jittered unions of repeated patterns, with 9--32 taps. We remove duplicates
+up to translation and reflection. Train eight epochs on each accumulated
+prefix, using Adam with batches of at most 96, initial step $.012$ divided
+by $1+.25j$ at zero-based phase $j$, resetting optimizer moments between
+phases. Five independent initializations use seeds 101, 211, 307, 401
+and 503. The last checkpoint of 101 was designated for release before
+testing. The other seeds use the same source tasks.
+
+\lead{Controls on scale.}
+Two earlier 48-wide feedforward scorers used features of current or
+successor states. On a development set of irregular filters, they cost
+771 and 755 additions, against 752 for eight greedy starts. They remained
+frozen competitors. The incidence model was chosen to test a structural
+hypothesis cheaply and to permit an exact analysis of its inputs. These
+comparisons provide no scaling law, and do not motivate a billion-parameter
+training run.
+
+\newpart{A locked model-level transfer test}\label{sec:design}
+
+\lead{Unfamiliar operators with known optima.}
+On a finite subgraph of the square lattice, supply one independent input
+per vertex of a chosen parity. Compute the sum of incident inputs at
+each nonempty opposite vertex. A witness is precisely a complete square.
+Distinct squares intersect in at most one bond, and adjacent squares
+conflict. This dual graph is bipartite. For $q$ squares with a maximum
+matching of size $\nu$, Theorem~\ref{th:packing} and matching--cover
+duality give $C^*=E-m-q+\nu$. A matching and cover of equal size certify
+the answer without trusting the matching algorithm. With bounded degree,
+the assignment is computable in $O(q\sqrt q)$ time by Hopcroft--Karp
+\cite{hk}, plus graph construction and output. The exact solver is
+available to a specialist.
+
+The primary target contains 64 masks with independently deleted bonds
+and 64 with independently deleted sites, conditional on each mask's
+deletion rate. Choose widths and heights uniformly from 9 to 12. Rates
+are uniform in $[.04,.22]$ and $[.05,.25]$, respectively. Alternate
+source parity and permute labels. All targets have more than 32 entries.
+The learner has seen no multi-input or multiple-output tasks. Earlier
+development did include spatial data and abstract neighborhoods. We
+checked canonical identities against 4,107 distinct training and development
+tasks. This is a controlled holdout for the model. The designers knew
+the problem classes. There is no hidden external test server.
+
+\lead{A single program.}
+Evaluate all available choices without lookahead or restarts. Each
+contraction saves exactly one addition. For an instance $x$, use
+\[
+ r_x=\frac{C_x-C_x^*}{\max(1,C_{0,x}-C_x^*)}.
+\]
+Average over seeds within each instance and then equally over masks.
+A separate trained local model uses hand-engineered features. Baselines
+include first maximum-frequency choice, minimum conflict degree, and,
+as an additional comparator, minimum degree with largest neighbor-degree
+sum breaking ties. The last hand rule was fixed before scoring.
+
+\lead{Contrasts.}
+Shuffle costs within each decision, repeat dense data for equal updates,
+refit all data in a single final phase from initialization, and train on
+the last phase alone for matched steps. These controls use the same
+actor-collected records. The last phase can thus inherit earlier experience
+through visited states. For six prespecified paired contrasts, resample
+masks 20,000 times within family and parity using seed 52061. Report
+nominal Bonferroni percentile intervals conditional on the five runs.
+The screen for learned feedback requires positive lower endpoints against
+initialization and shuffled labels. Cumulative improvement additionally
+requires beating dense and repeated dense. We also require separate
+bounded-mean evidence before asserting a population guarantee.
+
+\lead{What is held fixed.}
+The primary unit is a complete mask, including its initial label
+permutation. The same mask is scored by every checkpoint. Additional
+permutations, checkpoints and intermediate solutions are dependent
+measurements. None increases the resampling count. Programs with wrong
+coefficients stop the run before scoring.
+
+\newpart{Transfer improves early and then regresses}\label{sec:results}
+
+\tcap{primary}{One program per mask. Regret and exact rates are percentages.
+The final two columns are sums and counts for the fixed release seed.
+The hand rules are deterministic. All tasks together allow 3,536 savings.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Mean regret}&Exact&\multicolumn{2}{c}{Seed 101}\\
+\cmidrule(lr){2-4}\cmidrule(l){6-7}
+Policy & Bonds & Sites & Both & rate & Additions & Exact/128\\
+\midrule
+Initial &19.295&18.036&18.666&10.31&10,845&54\\
+After dense &0.299&0.168&0.233&92.19&10,658&118\\
+After sparse &0.902&0.905&0.904&78.44&10,682&102\\
+Final &0.968&1.048&1.008&75.63&10,675&106\\
+\midrule
+Shuffled labels &11.530&11.098&11.314&46.09&10,657&119\\
+Repeat dense &0.397&0.183&0.290&91.09&10,661&117\\
+Refit from start &0.784&0.612&0.698&81.88&10,674&109\\
+Last phase only &0.697&0.597&0.647&83.28&10,689&96\\
+Frequency &10.914&11.718&11.316&9.38&11,074&12\\
+Minimum degree &0.831&0.883&0.857&75.78&10,683&97\\
+Neighbor sum &0.261&0.160&0.211&92.97&10,657&119\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct total was 14,184. Matching certifies 10,648. The local frozen
+network took 10,687. The selected final policy made 27 excess additions.
+Dense beat final in every seed. The best hand rule beat both on average.
+The designated seed's shuffled control also beat final, illustrating
+the danger of reading a causal claim from one checkpoint.
+
+\tcap{effects}{Comparator minus final regret in percentage points. Positive
+favors final. W/T/L counts wins, ties and losses of final on mask-level
+means. Intervals condition on these seeds.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Effect & 95\% interval & Adjusted interval & W/T/L\\
+\midrule
+Initial & 17.657 & $[16.735,18.546]$ & $[16.430,18.808]$ &127/1/0\\
+Dense & $-0.775$ & $[-1.032,-0.529]$ & $[-1.130,-0.450]$ &4/72/52\\
+Shuffled & 10.306 & $[9.757,10.844]$ & $[9.570,11.000]$ &127/1/0\\
+Repeated & $-0.718$ & $[-0.936,-0.516]$ & $[-1.021,-0.452]$ &2/74/52\\
+Frequency & 10.308 & $[9.299,11.320]$ & $[8.940,11.644]$ &115/12/1\\
+Minimum degree & $-0.151$ & $[-0.501,0.216]$ & $[-0.623,0.337]$ &24/63/41\\
+\bottomrule
+\end{tabular}
+\end{center}
+The descriptive feedback screen passed. The cumulative screen failed.
+Against shuffled feedback, two seed effects are negative. Seeds 211 and
+401 account for 94.7\% of the summed effect. See the
+\href{https://github.com/nazeeh111/AlgoFoundry/blob/261eb29695f9ac1d63d9de6d21f2ac46ac2a5ced/results/locked/summary.json\#L323-L472}{per-seed contrasts}.
+Discrete
+differences can impair bootstrap coverage. For independent masks and
+differences in $[-1,1]$, simultaneous Hoeffding bands add and subtract
+$100\sqrt{2\log(240)/128}=29.26$ points. Every band contains zero.
+No guaranteed population improvement follows.
+
+\newpart{What extra search buys}\label{sec:search}
+
+Use the first 24 masks in each family. Charge one state for the root and
+one for every generated child, including speculative ones. Every search
+has a direct fallback, a width-12 shortlist and a state cap $1+3E$.
+A partial trace is a legal solution via direct completion. Record every
+improvement, reconstruct credited incumbents and verify coefficients.
+Multistart uses the greedy first pass then noisy logits. Further controls
+use tree search with upper confidence bounds (UCT) \cite{uct}, adaptive
+rollout updates inspired by policy adaptation \cite{rosin}, width-four
+beam search with a charged greedy start and full greedy continuations.
+
+\tcap{search}{Total additions across 48 masks, optimum 3,893. Each row
+uses 22,959 states at full budget. CPU prefix truncates six methods per
+mask at the least total search CPU time among those six. The last column
+is the mean state count at first hit, conditional on success.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & $1+E$ & $1+3E$ & CPU prefix & CPU s & Hits/48 & First hit\\
+\midrule
+Frequency restarts &3976&3957&3959&0.550&18&101.0\\
+Frozen local restarts &3936&3928&3935&0.922&24&56.7\\
+Dense restarts &3910&3909&3910&1.771&35&27.9\\
+Final restarts &3911&3902&3911&1.822&40&73.1\\
+UCT &3971&3951&3951&0.555&19&100.6\\
+Adaptive &3971&3947&3953&0.661&24&160.8\\
+Beam &4020&4020&--&0.800&7&20.3\\
+Greedy continuations &3994&3972&--&0.517&14&98.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pfig{search}{.97}{The deterministic state cap favors final restarts
+late. At the smaller cap dense uses one fewer addition. Flat tails include
+all failures. CPU time excludes emission, I/O and checking.}
+
+The final policy wins this state-budget comparison, but the ordering
+reverses by one addition at the common CPU prefix. The cost per
+state varies. Conditioning on success also changes which tasks enter a
+speed comparison. The data do not
+establish that more experience uniformly reduces experimentation.
+
+\newpart{Distribution shifts and attribution}
+
+\tcap{other}{Total additions across 40 tasks per column, averaged over
+training seeds where applicable. Each system produces one program.
+The successor-based methods perform additional work.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Voxels & Detector strips & Ellipsoidal bands\\
+\midrule
+Direct & 4684 & 5633 & 3142\\
+Initial &3796.0&3508.4&1075.8\\
+Dense &3628.6&3378.0&981.0\\
+Sparse &3609.0&3370.0&974.2\\
+Final &3608.0&3381.0&980.4\\
+Repeated dense &3607.4&3374.4&976.0\\
+Shuffled &3731.4&3516.4&1115.6\\
+\midrule
+Frequency &3708&3419&990\\
+Conflict count &3638&3375&975\\
+Frozen local &3634&3402&964\\
+Frozen successor scorer &3608&3385&866\\
+Two-step gain &3708&3416&894\\
+\bottomrule
+\end{tabular}
+\end{center}
+The operators are three-dimensional nearest-neighbor sums, line integrals
+over digital strips of integer slope, and two translated bands of a
+quadratic form. Each contains 33--260 entries. We verify every output
+without asserting global optimality. On voxels the final mean improves
+on dense by 20.6 additions but falls short of repeated dense. On bands
+the frozen successor model is much stronger, visiting 3,973 states
+versus the release policy's 383. Under the separate matched cap for 24
+tasks per column, final restarts give 2,073, 2,029 and 525, compared with
+2,086, 2,021 and 523 for dense and 2,110, 2,030 and 517 for UCT.
+
+On 24 larger masks with correlated holes and cracks, optimum cost was
+9,892 of 14,303. Release cost was 9,899, against 9,896 for both dense
+and the hand tie-break. On the original masks, changing identifiers
+three times changed the saving on 19 masks for final and 14 for dense.
+Final savings were 3,509, 3,509, 3,504 and 3,509 across the four labelings.
+
+\lead{Local familiarity.}
+For seed 101, 47 of 70 possible local signature types appeared during
+training, and 37 received nonconstant-cost supervision. Of 98,210 offered
+positions on the primary target trajectory, 1,735 had unseen local types.
+All 3,509 selections came from previously encountered types, including
+297 without direct informative supervision. Next, take the first 32 sparse
+filters with nonzero gradient at dense. From the same weights, apply
+a normalized step of length 0.1 separately for each filter, and also its
+opposite. All descent steps lowered their source loss. Neither direction
+changed the selected set on any of 32 fixed masks. These probes offer
+no evidence of an immediate cross-task benefit from a single such step.
+
+We also fit additive utilities of neighbor-degree counts to all 2,415
+unordered signature comparisons. Of 14,641 vectors with four integer
+weights in $[-5,5]$, the best, $(-5,-3,-2,-1)$, still disagreed on
+152 pairs. This rejects that small exact explanation. It need not imply
+a practical advantage because some signatures never occur together.
+
+\newpart{A property acquired and lost}\label{sec:forests}
+
+Assume linear witnesses and at most two witnesses per entry. Each choice
+uses four entries, so the conflict graph has maximum degree four. Every
+action starts with the same embedding. The first round depends only on
+the number of shared entries, hence the degree $d$. In the next round
+each entry receives that representation and possibly one neighboring
+representation. The result depends only on the sorted degrees of the
+neighbors, with $d$ given by the list length. The number of possible
+lists is at most
+\[
+ \sum_{j=0}^4 \binom{3+j}{j}=70.
+\]
+For a given list, attach neighbors with those degrees to a central
+choice, filling their other slots with leaves. This evaluates the table
+from weights alone. To account for rounding, enumerate all $16^4$
+ordered neighborhoods. A slot is private or has one of 15 nonempty
+neighbor sharing masks. At a shared entry, adding two finite vectors
+is order symmetric. The enumeration varies the order of the four terms
+at every affected vertex. We checked the rounded native scores against
+independent array evaluation. A heap rescores affected neighborhoods
+in $O(q\log(q+1))$ priority work for $q$ choices. We also checked native
+trajectories directly on all primary masks for dense and final seed 101.
+
+\lead{A complete forest test.}
+Call a vertex safe if it lies in some maximum independent set. A greedy
+policy is universally exact on a deletion-closed class precisely when
+every possible maximum-score vertex is safe in every member. The reverse
+direction follows by induction. For a rooted tree the advantage of
+including a vertex over excluding it in its branch satisfies
+\[
+ \Delta(v)=1-\sum_{w\text{ child of }v}\max(0,\Delta(w)).
+\]
+A child contributes one bit since $\Delta\le1$. The root is unsafe
+exactly when at least two incoming bits are positive. A branch has at
+most $4\cdot4\cdot2=32$ boundary states recording parent degree,
+own degree and the bit. Compute the least possible peak score of a finite branch by
+minimizing over child types the maximum of the current score and child
+peaks. Repetition on a path is unnecessary. Replacing the ancestor by
+the descendant preserves the boundary and does not raise the peak.
+A height of 32 suffices. A second pass minimizing order at a fixed
+violating threshold gives smallest failures.
+
+The number of universally exact tables out of five was $1,5,0,0$ for
+initial, dense, sparse and final, then $2,3,0,0$ for repeat, shuffled,
+refit and last-only. All final tables first fail at order eleven. A
+separate grid census found the release policy using 16 additions against
+15 at eleven complete squares, after 7,224 connected realizable patterns
+in a $4\times4$ box. This census fixes labels and does not establish
+unrestricted grid minimality.
+
+An equivalent test requires each leaf score $[k]$, $k=2,3,4$, to beat
+all nonleaf lists of length $k$ and all nonleaf lists without a 1.
+Isolated edges are exempt. An independent check agrees on 124 certificates:
+23 safe, 100 failing neural policies with matrices and the constant failure
+without a stored matrix. The audit also enumerates 1,435 small labeled trees.
+
+\newpart{Why more rounds alone cannot suffice}\label{sec:obstruction}
+
+We next studied \emph{cacti}, simple graphs in which cycles share no
+edge. The class includes forests and is closed under vertex deletion.
+Take a star on four vertices with one loop at each outer vertex.
+Replace each of the six edges, loops included, by a path of length
+$2k+1$, with fresh interior vertices, $k\ge1$. Call the simple result
+$U_k$. It has $4+12k$ vertices.
+
+\begin{theorem}[Anonymous obstruction]\label{th:anon}
+For every $k$, no number of shared multiset message-passing rounds
+with uniform initial labels within the degree classes ensures an optimal
+first commitment on $U_k$ under arbitrary ties. A uniform draw from
+maximizers loses at least one saving with probability at least $1/4$.
+\end{theorem}
+\begin{proof}
+Fix the subset $S$ of selected original vertices. Each path supplies
+$k$ internal choices, except when both endpoints are selected, when
+it supplies $k-1$. A loop has the same endpoint twice. Writing $c$ for
+the center, the best resulting size is
+\[
+ 6k+\ind_{\{c\in S\}}(1-|S\setminus\{c\}|).
+\]
+Every optimum includes $c$ and no outer junction. On each spoke, even
+internal positions from $c$ are forced and odd ones are forbidden.
+
+All junctions form a class. Classify interior vertices by distance from
+the nearer endpoint. Neighbor counts by class agree within classes,
+including the central pair on each path. This equitable partition also
+lifts to action-entry incidence by labeling a shared entry with its
+endpoint classes and a private one with its sole incident class.
+The common update cannot separate members, even with a shared global
+pooled vector. The original class has three forbidden vertices out of
+four. Each interior class has twelve vertices and at least one forbidden
+position per spoke, since reflected positions have opposite parity.
+The same lower fraction holds in any union of maximizing classes.
+\end{proof}
+\pfig{limit}{.93}{Filled vertices are safe first moves. Open ones cannot
+start any optimum. The rings show terminal-cycle neighbors. In (a), $U_1$
+has optimum seven. In (b), equal degree and neighbor sum can conceal
+whether a choice belongs to an end cycle.}
+
+This concerns an irrevocable two-occurrence reuse. Computing the pair sum
+alone leaves open using it just once. Labels, individualized probes,
+backtracking or a separate tie solver can evade the obstruction.
+
+\newpart{From counterexamples to a representation}\label{sec:feature}
+
+\lead{Repair.}
+At each failed final forest policy, generate a smallest obstruction,
+compute optimal completions subject to each first choice, and take eight
+full-batch Adam steps on the accumulated examples with learning rate
+$.004$ and inverse temperature 3. Stop at a forest certificate or 24
+rounds. Correct feedback restored the guarantee in $6,7,14,8,12$ rounds.
+Shuffling each task's costs also restored it, in $5,4,6,7,2$. On the 128
+masks the two repaired branches averaged 45 and 15.4 excess additions,
+respectively. The stopping rule itself provides information. We cannot
+credit recovery exclusively to the correct feedback. All 32 tested
+policies, including both repairs and the degree baselines, fail somewhere
+on cacti.
+
+\lead{Searching for a missing observation.}
+For an allowed alphabet of signatures, ask which can occur at an unsafe
+root of a graph using only those signatures. Remove all signatures that
+cannot, placing them in a highest priority layer. Repeat on the remainder.
+A stall gives a certificate of impossibility if each remaining signature
+has a concrete unsafe root using only remaining labels. Whatever the
+ranking, one such root maximizes on its own example. Pruning the original
+alphabet produced the two lists $[2,3]$ and $[2,2,2]$. Their witnesses
+shared the form in Figure~\ref{fig:limit}a. Extending this to all $k$
+was an analytical step.
+
+The generator combines bridge messages with paths closing a cycle.
+For each path vertex, the effective inclusion weight is one minus its
+off-path penalties. Maintain four path optima with either endpoint
+free or forbidden. Normalize by the unrestricted optimum. If the tuple
+is $(0,x,y,z)$ with $x$ forbidding the last endpoint, appending weight
+$w$ gives
+\[
+ (0,-a,\max(y,w+z)-a,y-a),\qquad a=\max(0,w+x).
+\]
+The exclusion penalty for both endpoints is at most two. Finite state
+closure and minimization give candidate obstructions. Our impossibility
+claims rely only on the recovered finite graphs, checked by a separate
+independent-set solver.
+
+Among 19 tested observations from a supplied grammar of cycle membership,
+parity and degree counts, the first 18 failed with 621 checked rival
+witnesses. The first sufficient bit marks a degree-two vertex on a cycle
+with exactly one vertex of degree at least three, called a junction.
+The search proposed prioritizing isolates, leaves and marked neighbors
+of the junction. This recovers a classical end-block idea \cite{das}.
+The bit computes global information. It does not arise from simply
+increasing network depth.
+
+\lead{A concrete failure.}
+Realize $U_1$ by 46 matrix entries on 15 inputs and 16 outputs. Number
+the two source columns of a forbidden maximizer first. With the full
+frontier and ascending lexicographic tie rule, direct cost 30 falls to
+24 under the designated neural checkpoint. The matching pair is actually
+used in both contested outputs. The extra observation yields cost 23,
+which is optimal by enumerating all $2^{16}$ subsets and checking that
+each of the 46 coefficients occurs exactly once. Even a cost-23 schedule
+can compute the first sum if it is used in one output only.
+
+\newpart{A sharp finite certificate for arbitrary tables}\label{sec:cutoff}
+
+Use the one-junction bit from Section~\ref{sec:feature}. Write $[s]^*$
+for a marked list of neighboring degrees. A \emph{guard} is a leaf of
+type $L_k=[k]$, $k=2,3,4$, or a type $J_k=[2,k]^*$, $k=3,4$. The only
+other realizable marked type is $[2,2]^*$. Let $R$ be the unmarked
+lists of length two through four without a 1.
+
+\begin{theorem}[Sharp cutoff]\label{th:cutoff}
+For a fixed real table on the current augmented signatures, the following
+statements are equivalent on finite cacti of maximum degree four.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every sequence of maximizing choices attains the optimum.
+\item Each $L_k$ strictly outranks $R$ and all unmarked lists of
+length $k$. Each $J_k$ strictly outranks $R$ and $[2,2]^*$.
+\item No indicated root is a maximizer in the 191 supplied tests.
+\item The policy is exact on all such graphs through 27 vertices.
+\end{enumerate}
+The number 27 cannot be reduced.
+\end{theorem}
+
+\begin{proof}[Proof of equivalence]
+Isolates and leaves are safe by exchange. On a cycle of length $l$
+with a unique junction, exclude the junction and take alternating vertices
+of the remaining path starting next to it. This attains $\lfloor l/2\rfloor$
+on the cycle and relaxes all outside constraints. Either direction works,
+so both junction neighbors are safe.
+
+A nonleaf with a leaf neighbor loses to that leaf by (2). An unmarked
+nonleaf without such a neighbor loses to any guard. A marked $[2,2]^*$
+loses to its own cycle's guard. Without guards only isolates, isolated
+edges and pure cycles remain. Indeed a larger connected cactus with
+several blocks has an end block, either a leaf edge or a cycle with a
+single junction. Every vertex of a pure cycle is safe. Deletion preserves
+the class, giving (1).
+
+For necessity we supply a finite certificate. For each guard $g$ and
+listed rival $r$, a matrix realizes an unsafe root of type $r$, using
+only $g$ and rivals of $g$. If an inequality fails, take the
+highest-scoring rival of that guard. Its designated root is a maximizer,
+possibly unique. In guard order $L_2,L_3,L_4,J_3,J_4$ the witness counts
+are $35,41,51,32,32$ and maximum orders $21,19,21,27,23$. A standalone
+checker reconstructs squares from matrix rows, enumerates cycles and
+checks both unconstrained and forced optima by include/exclude recursion.
+Thus (4) gives (3), and (3) gives (2). The remaining implication is immediate.
+\end{proof}
+
+\lead{Checking the finite step.}
+The \href{https://github.com/nazeeh111/AlgoFoundry/blob/549e7c71ae3f19f954024c8196bf487f8e8d67ce/results/basis/cases.json}{witness file}
+lists input columns for each row. Columns and rows zero and one specify
+the root. Intersect pairs of rows, enumerating every two-element subset
+of each intersection. Verify linearity and multiplicity, derive the
+conflict graph, then compare $\alpha(G)$ to $1+\alpha(G-N[r])$ for
+the designated root $r$. Here $N[r]$ includes $r$. The latter value
+must be strictly smaller. The tests require no trusted search heuristic.
+
+\newpart{Why 27 is necessary, and what the graphs cost}
+
+\begin{proof}[Sharpness of Theorem~\ref{th:cutoff}]
+Score every guard except $J_3$ at 3, the unmarked $[4,4,4,4]$ at 2,
+$J_3$ at 1 and all others at 0. The only violated comparison has a
+27-vertex witness. Its incidence matrix costs 48 directly, 38 optimally
+and 39 with the indicated reuse forced. Consider a smallest failure.
+It must have an unsafe maximizing root $r$ of degree four with all four
+neighbors of degree four. Otherwise the chosen vertex is safe and the
+failure survives on a smaller graph. Its component has no leaf and
+no end cycle with a degree-four junction.
+
+For each neighbor $x$ of $r$, count $x$ and its branches away from the
+block containing $rx$. These four sets are disjoint. A bridge leading
+away contributes at least three new vertices: the far side must contain
+a cycle since it has no available leaf except possibly the endpoint.
+An outward cycle at $x$ has at least two new vertices and must have a
+second junction $y$. At least three further vertices extend from $y$.
+An outward bridge gives this immediately. If the continuation is another
+cycle, $y$ has degree four so that cycle needs another junction and
+a vertex beyond it.
+
+If $rx$ is a bridge, $x$ has three outward slots, costing at least
+eight extra vertices. If $rx$ is on a cycle, $x$ has two outward slots.
+Two bridges cost at least six extra vertices. A cycle costs at least
+five, with equality only for a triangle whose third corner $z$ has
+degree two. Thus every counted set has size at least six.
+
+Take a maximum independent set after deleting $r$. In each six-vertex
+set, replace a selected $x$ by $z$. Both neighbors of $z$ are $x$ or
+adjacent to $x$, so these exchanges are valid and independent. At order
+at most 26, at most one counted set exceeds size six. Adding $r$ now
+requires removing at most one neighbor. Hence $r$ was safe, a
+contradiction.
+\end{proof}
+
+\lead{Realization as additions.}
+Every such cactus is a conflict graph of matrix four-cycles. Begin with
+one square. At a bridge glue a square along an unused side. At a cycle
+of length $l$, take two adjacent unused sides at the current square.
+Complete a fan of $l$ squares sharing their common corner, with this
+square as one sector. Each sector has a fresh opposite corner joining
+consecutive spoke ends. New sectors have two adjacent free sides.
+A bridge child has three consecutive free sides. Allocate cycles first.
+No extra four-cycle occurs inside a fan because no pair of spokes is
+used twice. A crossing four-cycle through a shared square would require
+an external two-edge path between opposite corners. That would already
+give two common sides in one piece. Gluing along a single edge adds no
+crossing four-cycle either. Thus intersections and multiplicities have
+the required form.
+
+\lead{What the cutoff measures.}
+The order counts distinct opportunities for reuse, not matrix dimensions
+or circuit gates. The 27-vertex test is necessary for arbitrary tables.
+The number of inequalities is also irredundant. To isolate any one,
+score all other guards at 3, its rival at 2, that guard at 1 and all
+remaining signatures at 0. No other comparison fails. This does not
+prove that 191 separate input graphs are necessary.
+
+\newpart{Can source outcomes teach the observation?}\label{sec:small}
+
+In a second experiment the compiler generates a sparse scalar filter
+from each of 225 subcubic conflicts. There are 17 paths or three-arm
+trees and 208 chains of two or three cycles. No example contains a
+degree-four vertex or both a leaf and a cycle. Recover the witnesses
+from the taps. For each possible first choice, label the maximum
+attainable savings subject to that commitment. This gives 2,863 exact
+labels and no supervision at subsequent steps. The examples are
+structured to test composition under a known reduction.
+
+\lead{A small model.}
+Let $d$ denote degree and $s$ the sum of neighboring degrees. The
+priority is
+\begin{equation}\label{eq:rank}
+        f(v)=A d+B s+b(C d+D s).
+\end{equation}
+Choose a single observation $b$ shared by all tasks. Off a cycle and
+at any degree other than two it is zero. At eligible vertices it may be
+zero, one, the parity of cycle length, or an indicator that the cycle
+contains zero, one or at least two vertices of a specified kind. The
+kinds are degree two and degree above two. These nine supplied options
+include a redundant constant. Zero degree-two vertices is impossible
+at an eligible vertex. We retain it in all counts.
+
+Fit integer weights in $[-2,2]$ by minimizing the number of examples
+with an unsafe maximizer. Update all 5,625 losses after each observation.
+Among minimizers use least $\ell_1$ norm, then the above feature order,
+then lexicographic weights. Only one observation index and four
+coefficients are used at inference. A second learner uses 32 online
+perceptron passes per phase, taking the feature difference of its best
+safe and best unsafe choices on a margin violation. It can exceed the
+integer box. Both learners use the same examples. Neither is the
+original neural model.
+
+\lead{Falsification.}
+The joint finite fit selected $-d+bs$ with the single-junction bit.
+All 30 zero-error settings passed Theorem~\ref{th:cutoff}. Trees alone
+selected $-d$, cycles alone $bs$. Both fail, as do matched repetition,
+all five within-task label permutations and removing the selected bit.
+The repeated-tree arm matches 225 tasks, with 1,474 labels versus
+2,863 in the joint fit. The loss sum is order independent. The
+experiment demonstrates complementary information, without a claim
+about phase order.
+
+For a more conventional test, join two cycles of lengths three through
+seven at one vertex. Attach a leaf and a path of length one through
+three at successive vertices of the first cycle. Both joint learners,
+the original neural policy and minimum degree all reached 1,205 additions
+from 1,650 across the 75 matrices with fixed labels. Only the discrete
+joint fit of those four passes the universal test.
+
+\lead{What the fit did not receive.}
+The learner used only the scalar taps and first-step outcomes. It did
+not receive the guard comparisons, failing matrices or labels for the
+mixed family. Its designers had already derived the sufficient bit.
+The observation grammar and integer bound therefore form a substantial
+inductive bias. We can expose its effect exactly by enumerating all
+settings and comparing the whole set of fitting policies.
+
+\newpart{A three-filter teaching set}\label{sec:three}
+
+\begin{proposition}
+Within the specified integer box, passing three of the 225 source
+first-move tests is equivalent to universal exactness. Fewer than three
+members of that corpus cannot suffice.
+\end{proposition}
+\begin{proof}
+Take paths of orders three and seven and the chain in
+Figure~\ref{fig:limit}b. The path of order three forces $A<0$ by
+comparing leaves to the middle. On the path of order seven, both
+$(d,s)=(2,3)$ and $(2,4)$ include unsafe vertices. The unique maximum
+alternates from a leaf. Thus $-A>2B$, implying $B\le0$ in the box.
+
+The chain consists of three squares joined by paths of lengths two and
+three meeting adjacent middle vertices. Its independence number is eight.
+Among its vertices of type $(2,5)$, the four terminal junction neighbors
+are safe, the two middle nonjunctions are mixed, and the two interior
+vertices of the long connector are mixed. The two opposite terminal
+vertices $(2,4)$ are unsafe. These facts can be checked over $2^{15}$
+subsets. The unmarked mixed connector matches or beats the short
+connector and all degree-three choices. Only the terminal neighbors
+can win safely. Their bit must distinguish them from both other $(2,5)$
+types. Only the single-junction feature works. Beating the opposite
+terminal vertices forces $B+D>0$.
+
+A leaf with neighbor degree $k$ beats a nonleaf of degree $k$ seeing
+a leaf since $A+kB>k(A+B)$. Other unmarked nonleaves score at most
+$2A+4B$. Even the lower-scoring junction neighbor beats this by
+$2C+B+5D>0$ since $C\ge-2$, $D\ge1$ and $B+D\ge1$.
+This gives all guard comparisons. The survivors have $A\in\{-2,-1\}$,
+$(B,D)\in\{(-1,2),(0,1),(0,2)\}$ and arbitrary $C$ in the box.
+
+For minimality, enumerate the sets of parameter settings eliminated by
+each source. Among 81 distinct sets only three are inclusion-maximal.
+None lies in the union of the other two. Omitting each in turn leaves
+35, 249 or 1,350 settings instead of 30. This finite check is reproducible
+from equal tap sums and independent-subset enumeration.
+\end{proof}
+
+\pfig{transfer}{.93}{Left, circles denote individual seeds and diamonds
+their means. Right, the fraction of settings fitting all 225 examples
+that pass universally. These are parameter counts, not sampling probabilities.}
+
+\newpart{Two tests for arbitrary real weights}\label{sec:two}
+
+The three-filter proof breaks at $-A>2B$ when $A=-3$, $B=1$.
+Indeed the online learner selected $(-3,1,0,0)$ and no bit. It allowed only optimal first moves
+on every training task, yet
+fails on $U_1$. With integer bounds 1 through 5, the perfect-fit counts
+are $3,30,490,1562,4418$, and the universal counts are $3,30,123,352,800$.
+Increasing capacity admits errors even though the least-norm fit can
+remain unchanged. The perceptron comparison also changes optimization.
+
+We now allow arbitrary real coefficients in~\eqref{eq:rank}, with the
+same nine observations. A test labels every first choice of a finite
+subquartic cactus. A scalar realization must have linear witnesses
+and at most two witnesses per entry. Passing requires that \emph{every} maximizing choice can extend to an optimum.
+
+\begin{theorem}[Two tests]\label{th:pair}
+Passing the two tests in Figure~\ref{fig:pair} is equivalent to universal
+exactness. This holds precisely for the one-junction bit with
+\[
+\begin{gathered}
+ A<0,\qquad A+6B<0,\qquad B+D>0,\\
+ 2(A+C)+5(B+D)>\max\{2A+4B,\;2A+8B\}.
+\end{gathered}
+\]
+No single first-move test suffices.
+\end{theorem}
+
+\pfig{pair}{.92}{The two engineered filter conflicts. Filled vertices
+extend to an optimum. In H, rings show the twelve safe terminal-cycle
+neighbors. Both graphs have independence number 18. The corresponding
+filters cost 77 and 80 additions, down from 95 and 98.}
+
+\newpart{Proof of the two-test theorem}
+
+\begin{proof}
+In F take a path on three vertices, a pair of hubs at distance two with
+three two-edge arms per hub, and a star with four three-edge arms.
+Every leaf has $(d,s)=(1,2)$. Types $(2,2)$ and $(2,8)$ have unsafe
+representatives at the path center and between the hubs. Taking both
+hubs and all six leaves saves eight, whereas taking their common neighbor
+saves at most seven. The four-arm center has type $(4,8)$ and is unsafe.
+Its inclusion loses one choice per arm. Thus every nonleaf type that can maximize score over its degree has
+an unsafe representative, or ties one at an extreme neighbor sum. Thus the leaf must strictly beat the
+two degree-two extremes, requiring
+\[
+   A+2B>2A+2B,\qquad A+2B>2A+8B.
+\]
+Equivalently $A<0$ and $A+6B<0$. These imply
+superiority to $(4,8)$ as well.
+
+In H again use two hubs at distance two. Each has three branches ending
+in squares, normally joined to the hub by a single edge. At one hub,
+lengthen one attachment to five edges. In a second attachment insert
+a middle square with adjacent entry and exit vertices, with a single
+edge at either end. Every terminal square supplies two choices even
+with its junction excluded. The middle square can supply two while
+avoiding the entry. The four internal path vertices can supply two
+with the hub selected. These give 16 choices besides the hubs and their
+common neighbor. Both hubs are therefore forced to attain 18.
+
+This forbids the common neighbor $(2,8)$ and forces an alternating
+solution on the three available internal path positions, forbidding a
+$(2,4)$ there. Every terminal junction is excluded. In the middle
+square the exit is forced, with one of the two nonjunctions forbidden.
+All nonjunctions there have $(2,5)$, as do the safe neighbors of the
+terminal junctions. Opposite terminal vertices have $(2,4)$ and are
+unsafe.
+
+Under F's inequalities every unmarked vertex of degree above two scores
+below the largest unmarked degree-two extreme. For $B\le0$, use
+$s\ge2d$. For $B>0$, use $s\le4d$ and $A+4B<0$. Both unmarked
+extremes have unsafe representatives. A safe maximum must be marked.
+Every cycle is even and has at least two degree-two vertices. Marking
+all cycles or the middle one alone leaves an unsafe tie or winner.
+Only the one-junction bit marks just the ends. Beating their opposite
+corners and both unmarked extremes requires
+\[
+  2(A+C)+5(B+D)>\max\{2(A+C)+4(B+D),\ 2A+4B,\ 2A+8B\}.
+\]
+These are the last two inequalities.
+
+Conversely, for $B\le0$ use the leaf comparison of the three-filter
+proof. For $B>0$ all unmarked nonleaves score at most $2A+8B<A+2B$.
+Both junction-neighbor types strictly beat every required rival, giving
+Theorem~\ref{th:cutoff}.
+
+Finally, if a single test has an isolate or a leaf, $-d$ passes but
+fails H. Otherwise $bs$ with the single-junction bit passes by the
+end-cycle exchange, or all components are pure cycles. It fails F.
+The empty graph imposes no condition.
+\end{proof}
+
+\newpart{Learning from the two diagnostic filters}
+
+Theorem~\ref{th:pair} specifies the information in two sets of outcomes.
+We also ran an actual training procedure. Build F and H as matrix
+instances by gluing squares and lift each matrix to a scalar support.
+Use disjoint rows and columns for the three components of F. Recover
+witnesses from equal tap differences, discarding the construction.
+For each vertex, determine the best saving under that first commitment
+with a separate include/exclude optimizer. Both graphs are bipartite.
+A second verifier recomputes all 66 forced values by matching and
+cover certificates on the graphs with closed neighborhoods removed.
+
+For each observation, consider the distinct feature vectors
+$x=(d,s,bd,bs)$ of safe actions. Discard vectors that occur at any
+unsafe action of the same example. Enumerate proposed safe vectors $x_i^+$ in ascending
+lexicographic order. For each tuple start from zero. In example order,
+visit distinct unsafe vectors $x_i^-$ in descending lexicographic order
+(equivalently, ascending differences), and update
+\[
+  w\gets w+x_i^+-x_i^-\quad\text{if}\quad
+                  w\cdot(x_i^+-x_i^-)\le0.
+\]
+Check every inequality after each pass. Stop on a strict fit or restart
+with the next proposal after 128 passes. The order of observations and
+lexicographic enumeration were fixed before fitting. The limit is a
+compute policy, not an infeasibility proof. The theorem applies regardless
+of how a fit is obtained.
+
+\tcap{pairfit}{Fitting the engineered examples. The update count includes
+failed hypotheses. The last column uses fixed ties on the 75 mixed
+matrices, with optimum 1,205.}
+\begin{center}\small
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Source & $(A,B,C,D)$ & Proposals & Updates & Universal & Cost\\
+\midrule
+F & $(-3,-6,0,0)$ &1&1& No&1205\\
+H & $(1,1,0,0)$ &1&1& No&1275\\
+F then H & $(-3,-5,2,6)$ &33&16,235& Yes&1205\\
+H then F & $(-1,-4,2,5)$ &33&16,189& Yes&1205\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The joint fits selected the one-junction observation. The forest-only
+fit tied seven unsafe choices with one safe choice on H. The H-only fit
+tied one unsafe choice with two safe ones on F. These are reasons to
+specify tie semantics before testing. The order rows permute a joint
+fit. They do not measure continuing training from the single-filter
+weights. Both induced tests and the observation vocabulary reflect prior
+knowledge. With labels provided, they determine whether a compatible
+priority must work on every task in scope. They do not measure how
+frequently generic self-play would find these teachers. The large tap
+positions are used as sparse addresses, with no allocation proportional
+to their span.
+
+The joint coefficients give $A+6B=-33$ and $B+D=1$. The lower
+terminal-neighbor score is 3 against a largest unmarked nonleaf
+score of $-26$ on H. The reverse order gives $-25$ and 1 in the first
+two expressions. The class admits many distinct correct weight vectors.
+The output certificate establishes sufficiency without requiring a
+particular numerical solution.
+
+\newpart{Does saving additions save time?}\label{sec:time}
+
+The external inputs are eight $28\times20$ longitude--latitude windows
+and one $180\times90$ global ocean mask from Natural Earth
+\cite{earth}. These are discrete neighbor aggregations with synthetic
+fields. We make no claim about continuum model accuracy. On the global
+mask the learned schedule costs 10,232 additions versus 15,032 directly,
+10,214 optimally, 11,147 by frequency and 10,231 after dense.
+
+\pfig{coast}{.96}{Blue diagonals denote reused pairs on the Japan window,
+reducing 581 additions to the minimum 401. Right, with a fixed field and
+binary reduction, diamonds show top-eight merging and
+circles show sums. Ratios above one favor the learned schedule.}
+
+We reused the same C++ gather loop for every schedule. Sum 32 lanes of
+unsigned integers modulo $2^{32}$, or merge sorted lists, retaining
+the largest eight values with multiplicity. Top-eight truncation commutes
+with subsequent multiset union followed by the same truncation. This
+justifies reusing disjoint sums as merges. The integer-circuit lower bound
+does not apply to comparison operations. Warm up once, shuffle plan order
+for eleven rounds, take medians per plan, then the median of the nine
+direct-to-learned CPU ratios. Allocation, planning and validation are
+excluded. Check against direct sums or a full sort on every test input.
+
+\tcap{time}{Single-thread results on shared ARM64 hardware, Apple Clang
+21, optimization level 3. The last row takes each plan's faster median
+in the same shuffled stream run. A win means ratio above one.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kernel and workload & Median ratio & Wins/9 & Global ratio\\
+\midrule
+Lane sums, repeated &0.788&0&0.888\\
+Binary top-eight, repeated &1.198&9&1.089\\
+Fused tournament, longer repeated run &0.729&1&1.405\\
+Binary top-eight, changing &1.071&7&1.096\\
+Fused tournament, changing &1.648&9&1.021\\
+Faster of both, changing &1.096&8&1.096\\
+Exact plan, faster kernel, changing &1.101&9&1.022\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first speed result reversed in all eight regional windows with a
+fused direct comparator and a longer run. On changing fields, frequency
+alone had median ratio 1.092. The data support possible schedule benefits,
+with little evidence of a distinct neural runtime advantage.
+
+\newpart{Complexity, accounting and reproducibility}\label{sec:cost}
+
+\lead{Why the general problem is difficult.}
+For a simple graph with $m$ edges and no isolated vertices request
+$z+u+v$ per edge $uv$ using one extra input $z$. A vertex cover of
+size $\tau$ supplies $\tau$ pairs with $z$ and one final addition per
+edge. Conversely, each distinct triple requires a distinct gate and a
+two-element subexpression. Select $u$ for a used pair $z+u$, and one
+endpoint for a used edge pair $u+v$, which serves only its own edge.
+This covers every edge with at most the number of pair gates. Hence the
+optimum is $m+\tau$. This is the ensemble-computation reduction
+\cite{gj}. Theorem~\ref{th:bridge} gives scalar optimum $2m+\tau-1$
+on $3m$ taps with polynomially bounded addresses. The scalar decision
+problem is in NP. Direct cost bounds certificate length. Normalize each
+live gate's minimum address to zero, moving shifts to uses. Every live
+support occurs inside the target, bounding all internal shifts by its
+diameter. Check the tagged supports, rejecting overlap or excessive
+size. Thus the scalar problem is NP-complete. No arithmetic bit shifts
+or carries occur in this model.
+
+\lead{Scaling.}
+With $e$ live entries a fresh pair enumeration uses $O(e^2)$ candidate
+pairs. A rollout contracts at least two entries per step. Feature and
+sorting work depends on the frontier. In the special graph class,
+the fit needs a fixed-size priority table. After the initial graph is
+available, depth-first search lists edge-disjoint cycles. Each intact
+cycle's junction count can only decrease. Invalidate the cycle on its
+first deletion and rescore on crossing one or zero junctions. All other
+updates are at bounded distance. A bounded set of lazy priority queues
+therefore gives $O(q)$ scheduling work with amortized constant-time
+hashing, excluding graph construction, circuit output and checking.
+
+\lead{Costs.}
+The five neural runs collected 19,107 decisions, 10,969 informative,
+173,350 counterfactual costs and 180,870 completions including behavior
+trajectories. The main fits used 1,784 updates, or 8,080 including
+controls. Seed 101 used 360 main updates. Collection performed 412,900
+state visits. Total parent CPU was 65.48 s and native collection CPU
+5.28 s, excluding separate verification subprocesses. Elapsed training
+time including controls was 1,543 s. Evaluation, statistics and diagnostics
+used 3,381, 60 and 360 elapsed seconds. Host contention was substantial.
+These are measured phases, excluding research, development, reviews
+and later replay. The intervention and search archives account for
+additional work separately. No paid compute or external inference
+service was required by the training pipeline.
+
+\lead{Resource allocation.}
+The original evaluation used 101.29 user and 8.37 system CPU seconds.
+Statistics and diagnostics used another 14.90 combined CPU seconds.
+The small finite fit and all its controls took 2.61 parent CPU seconds.
+The later two-teacher fits together took 0.073 CPU seconds after the
+filters were designed. These timings depend on the recorded machine and
+exclude proof design. The repository includes the trials, proposal
+counts and raw timing records to distinguish measured costs from
+unmetered research effort.
+
+\newpart{Interpretation and reproducible record}
+
+\lead{What survives falsification.}
+The neural training comparison supports a descriptive feedback signal.
+It rejects the stronger cumulative screen. Dense is better on every seed,
+and a short hand rule is competitive. Repeated search can change the
+ordering. Even an apparent forest repair occurs under shuffled feedback.
+Together these results make it inappropriate to attribute every successful
+program to a newly acquired computational principle.
+
+The teaching results isolate a different mechanism. At a fixed observation
+vocabulary, complementary examples eliminate incompatible strategies.
+The compact fit and its two-test successor solve a whole family regardless
+of graph size. This is more information than perfect performance on the
+75 mixed matrices, which even an uncertified local rule achieved.
+The method also exposes what was supplied. A cycle observation encodes a
+nonlocal fact, the labels require exact optimization, and the last two
+examples were designed after analyzing failures. The policy receives
+neither stored cases nor a target solver at inference.
+
+\lead{Limitations.}
+All results concern positive, acyclic additions with specified shifts
+and unrestricted fan-out. The proof requires full access to current
+choices and, for the graph guarantee, linear intersections, entry
+multiplicity at most two and the cactus restriction. The observations
+and proofs were developed with machine assistance, including independent
+fresh-context model reviews. These are internal checks. There has been
+no outside replication or peer review. Strong frozen baselines here are
+domain-specific, and the autonomous agents share the same grammar.
+No comparison against frontier coding agents or a claim of unrestricted
+algorithm invention follows.
+
+Planning can dominate runtime. On the global mask, release selection
+alone took 523 ms in the reference Python implementation. The changing
+binary stream took 275 versus 251 microseconds per sweep on the CPU.
+Even those favorable medians would need roughly 22,000 sweeps to
+recover selection cost alone. The plan adds 153,600 bytes of live list
+temporaries. Wall times were noisy and sometimes reversed CPU rankings.
+Performance is workload- and machine-dependent.
+
+\lead{Artifact record.}
+The \href{\repo}{public source repository} includes the weights, held-out
+generators, exact counterfactual labels, certificates, programs, training
+logs and figure code. Training design was fixed at
+\rev{772a73019aa125a3a767e846d5d4c047e337aa19}{772a730}, evaluation at
+\rev{484f4ed9072cc0932c3338b0661a4136b4edd4cd}{484f4ed}, and the later
+fits at \rev{cd993cc4d5e014ad5a3e442fe880f046f9cb5465}{cd993cc}.
+A clean checkout of the evaluation lock reproduced all 40 weight files,
+40 derived tables and 15 training histories. Replaying all 281 inputs
+matched every non-timing record, including 6,040 native programs and
+126,992 moves. CPU cutoffs are excluded. An independent standard-library
+implementation checked 5,504 selections and recomputed 10,374 decisions.
+This same-host checkout tests determinism. It cannot estimate external
+reproducibility across architectures.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt plus .4pt minus .4pt}
+\setlength{\parskip}{0pt}
+\bibitem{tensor} A. Fawzi et al. Discovering faster matrix multiplication
+algorithms with reinforcement learning. \emph{Nature} 610, 47--53, 2022.
+\doi{10.1038/s41586-022-05172-4}.
+\bibitem{dev} D. J. Mankowitz et al. Faster sorting algorithms discovered
+using deep reinforcement learning. \emph{Nature} 618, 257--263, 2023.
+\doi{10.1038/s41586-023-06004-9}.
+\bibitem{fun} B. Romera-Paredes et al. Mathematical discoveries from
+program search with large language models. \emph{Nature} 625, 468--475,
+2024. \doi{10.1038/s41586-023-06924-6}.
+\bibitem{evolve} A. Novikov et al. AlphaEvolve: A coding agent for scientific
+and algorithmic discovery. 2025. \alink{2506.13131}.
+\bibitem{mathscale} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner.
+Mathematical exploration and discovery at scale. 2025. \alink{2511.02864}.
+\bibitem{deepcoder} M. Balog et al. DeepCoder: Learning to write programs.
+\emph{ICLR}, 2017. \alink{1611.01989}.
+\bibitem{dream} K. Ellis et al. DreamCoder: Growing generalizable,
+interpretable knowledge with wake-sleep Bayesian program learning.
+2020. \alink{2006.08381}.
+\bibitem{proof} T. Hubert et al. Olympiad-level formal mathematical
+reasoning with reinforcement learning. \emph{Nature} 651, 607--613, 2026.
+\doi{10.1038/s41586-025-09833-y}.
+\bibitem{ttt} M. Yuksekgonul et al. Learning to discover at test time.
+2026. \alink{2601.16175}.
+\bibitem{eft} Y.-J. Lee et al. Evolution fine-tuning: Learning to discover
+across 371 optimization tasks. 2026. \alink{2606.29082}.
+\bibitem{memevo} A. Liu, S. Song and Y. Qi. $\varepsilon$-MemEvo:
+Adaptive cross-task memory transfer for LLM program evolution.
+2026. \alink{2608.12522}.
+\bibitem{agar} H. Li et al. AGAR: A reinforcement learning substrate for
+LLM program evolution. 2026. \alink{2610.09215}.
+\bibitem{harness} Y. Ma et al. HarnessTTT: Learn to optimize harness at
+test-time for scientific discovery. 2026. \alink{2610.17370}.
+\bibitem{algoevo} J. Qiu et al. AlgoEvo: Self-evolving agentic search for
+automated algorithm discovery. 2026. \alink{2609.15820}.
+\bibitem{dgm} J. Zhang et al. Darwin G\"odel Machine: Open-ended evolution
+of self-improving agents. 2025. \alink{2505.22954}.
+\bibitem{hyper} J. Zhang et al. Hyperagents. 2026. \alink{2603.19461}.
+\bibitem{fiege} N. Fiege, T. Cantaloube, M. Lange and C. Solnon.
+Reopening Pandora's box: Complexity results of shift-addition/subtraction
+sequences. 2026. \alink{2612.02080}.
+\bibitem{dai} H. Dai, E. B. Khalil, Y. Zhang, B. Dilkina and L. Song.
+Learning combinatorial optimization algorithms over graphs. 2017.
+\alink{1704.01665}.
+
+\newpage
+\item[]\hspace*{-\leftmargin}\textbf{References, continued}\par
+\bibitem{angelini} M. C. Angelini and F. Ricci-Tersenghi.
+Modern graph neural networks do worse than classical greedy algorithms
+in solving combinatorial optimization problems like maximum independent
+set. 2022. \alink{2206.13211}.
+\bibitem{wu} Y. Wu, H. Zhao and S. Arora. Unrealized expectations:
+Comparing AI methods vs classical algorithms for maximum independent
+set. 2025. \alink{2502.03669}.
+\bibitem{xu} K. Xu, W. Hu, J. Leskovec and S. Jegelka.
+How powerful are graph neural networks? \emph{ICLR}, 2019.
+\alink{1810.00826}.
+\bibitem{qharabagh} M. Fetrat Qharabagh, A. Back de Luca, G. Giapitzakis
+and K. Fountoulakis. Learning to execute graph algorithms exactly with
+graph neural networks. 2026. \alink{2601.23207}.
+\bibitem{wittig} S. Wittig et al. Which algorithms can graph neural networks
+learn? 2026. \alink{2602.13106}.
+\bibitem{salzer} M. S\"alzer and M. Lange. Fundamental limits in formal
+verification of message-passing neural networks. 2022. \alink{2206.05070}.
+\bibitem{degree} M. S\"alzer. Degree-bounded satisfiability of local MPNNs
+with sum aggregation is NEXPTIME-hard. 2026. \alink{2611.32595}.
+\bibitem{goldman} S. A. Goldman and M. J. Kearns. On the complexity of
+teaching. \emph{Journal of Computer and System Sciences} 50, 20--31, 1995.
+\doi{10.1006/jcss.1995.1003}.
+\bibitem{brown} D. S. Brown and S. Niekum. Machine teaching for inverse
+reinforcement learning: Algorithms and applications. \emph{AAAI}, 2019.
+\alink{1805.07687}.
+\bibitem{chi} Y. Chi and J. Cong. Exploiting computation reuse for stencil
+accelerators. \emph{Design Automation Conference}, 2020.
+\doi{10.1109/DAC18072.2020.9218680}.
+\bibitem{jia} Z. Jia et al. Redundancy-free computation graphs for graph
+neural networks. 2019. \alink{1906.03707}.
+\bibitem{gj} M. R. Garey and D. S. Johnson. \emph{Computers and
+Intractability: A Guide to the Theory of NP-Completeness}. Freeman,
+1979. Problem PO9, Ensemble Computation.
+\bibitem{das} K. Das. An optimal algorithm to find maximum independent
+set and maximum 2-independent set on cactus graphs.
+\href{https://camo.ici.ro/journal/vol12/v12b9.pdf}{\emph{Advanced Modeling
+and Optimization}} 12(2), 239--248, 2010.
+\bibitem{circuit} W. K. Zhang et al. CircuitBuilder: From polynomials to
+circuits via reinforcement learning. 2026. \alink{2603.17075}.
+\bibitem{hk} J. E. Hopcroft and R. M. Karp. An $n^{5/2}$ algorithm for
+maximum matchings in bipartite graphs. \emph{SIAM Journal on Computing},
+1973. \doi{10.1137/0202019}.
+\bibitem{uct} L. Kocsis and C. Szepesv\'ari. Bandit based Monte-Carlo
+planning. \emph{ECML}, 2006.
+\href{https://doi.org/10.1007/11871842_29}{doi:\,10.1007/11871842\_29}.
+\bibitem{rosin} C. D. Rosin. Nested rollout policy adaptation for Monte
+Carlo tree search. \href{https://ijcai.org/proceedings/2011/115}{\emph{IJCAI}},
+2011.
+\bibitem{earth} Natural Earth. \href{https://github.com/nvkelso/natural-earth-vector/blob/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_110m_land.geojson}{1:110m physical land polygons},
+revision \texttt{693f114}. Public domain.
+\end{thebibliography}
+\endgroup
+\end{document}

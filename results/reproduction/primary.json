@@ -1,0 +1,50 @@
+{
+  "compared_without": [
+    "choice_cpu_us",
+    "cpu",
+    "cpu_cap_us",
+    "cpu_s",
+    "cpu_us",
+    "exact_with_check_us",
+    "limit_us",
+    "search_us",
+    "times",
+    "wall_s"
+  ],
+  "evaluation": {
+    "digest": "e7136dea12d388430d2c630a8b63594c4afb69b5fa0b312e7e4960ca301ef584",
+    "inputs": 281,
+    "native_moves": 126992,
+    "native_programs": 6040,
+    "records": {
+      "bonds": 64,
+      "bonds-native": 64,
+      "bonds-search": 24,
+      "coast": 9,
+      "failure": 1,
+      "lessons": 32,
+      "pores": 64,
+      "pores-native": 64,
+      "pores-search": 24,
+      "projection": 40,
+      "projection-search": 24,
+      "rules": 1,
+      "shell": 40,
+      "shell-search": 24,
+      "shift": 24,
+      "types": 70,
+      "volume": 40,
+      "volume-search": 24
+    }
+  },
+  "reevaluated_match": true,
+  "retrained_match": true,
+  "training": {
+    "completions": 180870,
+    "histories": 15,
+    "labels": 19107,
+    "seeds": 5,
+    "tables": 40,
+    "weights": 40
+  }
+}

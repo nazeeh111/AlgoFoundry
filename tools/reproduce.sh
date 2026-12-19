@@ -22,6 +22,7 @@ esac
 case "${1:-all}" in
   primary|all)
     "$python_executable" -m algofoundry.experiment --out build/training
+    "$python_executable" -I verification/replicate.py --training build/training
     "$python_executable" -m algofoundry.evaluation --out build/evaluation
     "$python_executable" -m algofoundry.statistics build/evaluation
     "$python_executable" -m algofoundry.diagnostics build/evaluation
