@@ -90,7 +90,10 @@ and all its neighbors from the conflict graph. The quotient by identical
 consumed entry sets is then the same on either representation. This last
 fact does not assert transfer on arbitrary unseen programs. The encoding
 is a constructed example of how structural leakage could arise, and is
-excluded from all training sets and scored generalization data.
+excluded from training and scored generalization data in the original AF3
+experiment. Later, the [bounded](three-filters.md) and [real-valued](two-filters.md)
+priority studies deliberately train separate models on encoded filters.
+The tests there address structural composition under a known reduction.
 
 The matrix cost is also unchanged by allowing free integer shifts between
 matrix operations when every target has zero offset. Substituting constant
