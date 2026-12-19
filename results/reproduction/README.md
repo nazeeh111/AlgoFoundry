@@ -33,3 +33,18 @@ policy selections, and recovered direct 14,184, optimum 10,648, early
 10,658 and final 10,675 with 106 final optima. It gave the same values
 on the fresh logs. This is an internal clean-room implementation check
 on a shared host. It does not provide an independent laboratory replication.
+
+## Independent rebuild of the secondary evidence
+
+A second clean public clone at [1663521](https://github.com/nazeeh111/AlgoFoundry/commit/16635210d738deaa3d0fdbdd8439d7180ce22012)
+ran `tools/reproduce.sh check` and `tools/reproduce.sh discoveries`.
+All 41 Python tests passed along with the incremental frontier audit,
+the standalone certificate checks, model format conversion and JavaScript
+tests. The second command [matched 384 artifacts](secondary.json) across
+seven directories after removing timing values. This includes every
+teacher fit, tree repair, generated observer and the cyclic example.
+It excludes the exploratory subalphabet console transcript. Both commands
+left Git status clean. Including compilation, the check command used
+37.13 user and 7.06 system CPU seconds over 1,269.63 elapsed seconds.
+Rebuilding secondary discoveries used 26.38 user and 5.89 system CPU
+seconds over 1,024.59 elapsed seconds. Machine load was high.
