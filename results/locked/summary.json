@@ -1,0 +1,2327 @@
+{
+  "bonds": {
+    "direct": 7828,
+    "max_savings": 1900,
+    "methods": {
+      "dense": {
+        "cost": 5935.0,
+        "exact_rate": 0.890625,
+        "mean_gap": 0.109375,
+        "per_seed_regret": [
+          0.0029906080106463662,
+          0.0029906080106463662,
+          0.0029906080106463662,
+          0.0029906080106463662,
+          0.0029906080106463662
+        ],
+        "regret": 0.0029906080106463662,
+        "release_exact": 57,
+        "release_gap": 7,
+        "release_total": 5935
+      },
+      "echo": {
+        "cost": 5950.2,
+        "exact_rate": 0.75625,
+        "mean_gap": 0.346875,
+        "per_seed_regret": [
+          0.00810153528669091,
+          0.014918129568510042,
+          0.008703082557646078,
+          0.008423565965937607,
+          0.0082690547798683
+        ],
+        "regret": 0.009683073631730588,
+        "release_exact": 50,
+        "release_gap": 19,
+        "release_total": 5947
+      },
+      "frequency": {
+        "cost": 6147.0,
+        "exact_rate": 0.078125,
+        "mean_gap": 3.421875,
+        "per_seed_regret": [
+          0.1091420337580702,
+          0.1091420337580702,
+          0.1091420337580702,
+          0.1091420337580702,
+          0.1091420337580702
+        ],
+        "regret": 0.10914203375807023,
+        "release_exact": 5,
+        "release_gap": 219,
+        "release_total": 6147
+      },
+      "last": {
+        "cost": 5944.0,
+        "exact_rate": 0.821875,
+        "mean_gap": 0.25,
+        "per_seed_regret": [
+          0.009585913526913216,
+          0.0037024831127653703,
+          0.008423565965937607,
+          0.0082690547798683,
+          0.004850055260029395
+        ],
+        "regret": 0.006966214529102778,
+        "release_exact": 49,
+        "release_gap": 21,
+        "release_total": 5949
+      },
+      "min_degree": {
+        "cost": 5946.0,
+        "exact_rate": 0.71875,
+        "mean_gap": 0.28125,
+        "per_seed_regret": [
+          0.00831189148252251,
+          0.00831189148252251,
+          0.00831189148252251,
+          0.00831189148252251,
+          0.00831189148252251
+        ],
+        "regret": 0.00831189148252251,
+        "release_exact": 46,
+        "release_gap": 18,
+        "release_total": 5946
+      },
+      "neighbor": {
+        "cost": 5934.0,
+        "exact_rate": 0.90625,
+        "mean_gap": 0.09375,
+        "per_seed_regret": [
+          0.0026095104496707566,
+          0.0026095104496707566,
+          0.0026095104496707566,
+          0.0026095104496707566,
+          0.0026095104496707566
+        ],
+        "regret": 0.0026095104496707566,
+        "release_exact": 58,
+        "release_gap": 6,
+        "release_total": 5934
+      },
+      "repeat": {
+        "cost": 5937.6,
+        "exact_rate": 0.875,
+        "mean_gap": 0.15,
+        "per_seed_regret": [
+          0.004158655748816056,
+          0.0026095104496707566,
+          0.00593376395648215,
+          0.004158655748816056,
+          0.0029906080106463662
+        ],
+        "regret": 0.003970238782886278,
+        "release_exact": 56,
+        "release_gap": 10,
+        "release_total": 5938
+      },
+      "restart": {
+        "cost": 5946.8,
+        "exact_rate": 0.790625,
+        "mean_gap": 0.29375,
+        "per_seed_regret": [
+          0.0062933376773041455,
+          0.013361367052058622,
+          0.0065728542690126155,
+          0.006405334775835227,
+          0.0065728542690126155
+        ],
+        "regret": 0.007841149608644645,
+        "release_exact": 53,
+        "release_gap": 15,
+        "release_total": 5943
+      },
+      "shuffled": {
+        "cost": 6156.6,
+        "exact_rate": 0.46875,
+        "mean_gap": 3.571875,
+        "per_seed_regret": [
+          0.0026095104496707566,
+          0.3108691587304282,
+          0.04092530479717804,
+          0.21949137358056314,
+          0.0026095104496707566
+        ],
+        "regret": 0.11530097160150218,
+        "release_exact": 58,
+        "release_gap": 6,
+        "release_total": 5934
+      },
+      "sparse": {
+        "cost": 5949.2,
+        "exact_rate": 0.778125,
+        "mean_gap": 0.33125,
+        "per_seed_regret": [
+          0.0082690547798683,
+          0.012485718136034071,
+          0.006050221139471591,
+          0.006405334775835227,
+          0.011874967313028473
+        ],
+        "regret": 0.009017059228847532,
+        "release_exact": 50,
+        "release_gap": 19,
+        "release_total": 5947
+      },
+      "start": {
+        "cost": 6311.0,
+        "exact_rate": 0.121875,
+        "mean_gap": 5.984375,
+        "per_seed_regret": [
+          0.03921680163308277,
+          0.2098147846285327,
+          0.3163295604588836,
+          0.21949137358056314,
+          0.17991177467818603
+        ],
+        "regret": 0.1929528589958497,
+        "release_exact": 32,
+        "release_gap": 90,
+        "release_total": 6018
+      }
+    },
+    "n": 64,
+    "optimum": 5928
+  },
+  "coast": {
+    "adriatic": {
+      "costs": {
+        "101-dense": 183,
+        "101-echo": 183,
+        "101-sparse": 183,
+        "101-start": 191,
+        "frequency": 198,
+        "min_degree": 186,
+        "neighbor": 183
+      },
+      "direct": 258,
+      "faces": 152,
+      "matches": 74,
+      "optimum": 180
+    },
+    "aegean": {
+      "costs": {
+        "101-dense": 272,
+        "101-echo": 272,
+        "101-sparse": 272,
+        "101-start": 280,
+        "frequency": 290,
+        "min_degree": 270,
+        "neighbor": 272
+      },
+      "direct": 388,
+      "faces": 234,
+      "matches": 116,
+      "optimum": 270
+    },
+    "baltic": {
+      "costs": {
+        "101-dense": 104,
+        "101-echo": 104,
+        "101-sparse": 105,
+        "101-start": 103,
+        "frequency": 106,
+        "min_degree": 102,
+        "neighbor": 104
+      },
+      "direct": 142,
+      "faces": 74,
+      "matches": 34,
+      "optimum": 102
+    },
+    "britain": {
+      "costs": {
+        "101-dense": 319,
+        "101-echo": 320,
+        "101-sparse": 320,
+        "101-start": 327,
+        "frequency": 334,
+        "min_degree": 320,
+        "neighbor": 319
+      },
+      "direct": 456,
+      "faces": 268,
+      "matches": 131,
+      "optimum": 319
+    },
+    "gulf": {
+      "costs": {
+        "101-dense": 383,
+        "101-echo": 385,
+        "101-sparse": 384,
+        "101-start": 388,
+        "frequency": 410,
+        "min_degree": 383,
+        "neighbor": 383
+      },
+      "direct": 557,
+      "faces": 349,
+      "matches": 174,
+      "optimum": 382
+    },
+    "indonesia": {
+      "costs": {
+        "101-dense": 350,
+        "101-echo": 354,
+        "101-sparse": 355,
+        "101-start": 357,
+        "frequency": 366,
+        "min_degree": 351,
+        "neighbor": 350
+      },
+      "direct": 493,
+      "faces": 282,
+      "matches": 139,
+      "optimum": 350
+    },
+    "japan": {
+      "costs": {
+        "101-dense": 401,
+        "101-echo": 401,
+        "101-sparse": 401,
+        "101-start": 411,
+        "frequency": 434,
+        "min_degree": 405,
+        "neighbor": 401
+      },
+      "direct": 581,
+      "faces": 355,
+      "matches": 175,
+      "optimum": 401
+    },
+    "norway": {
+      "costs": {
+        "101-dense": 257,
+        "101-echo": 257,
+        "101-sparse": 261,
+        "101-start": 269,
+        "frequency": 274,
+        "min_degree": 258,
+        "neighbor": 257
+      },
+      "direct": 368,
+      "faces": 219,
+      "matches": 108,
+      "optimum": 257
+    },
+    "world": {
+      "costs": {
+        "101-dense": 10231,
+        "101-echo": 10232,
+        "101-sparse": 10275,
+        "101-start": 10633,
+        "frequency": 11147,
+        "min_degree": 10254,
+        "neighbor": 10231
+      },
+      "direct": 15032,
+      "faces": 9615,
+      "matches": 4797,
+      "optimum": 10214
+    }
+  },
+  "contrasts": {
+    "dense": {
+      "effect": -0.007750417588224312,
+      "hoeffding": [
+        -0.3003849732668362,
+        0.2848841380903876
+      ],
+      "interval95": [
+        -0.010322663759735116,
+        -0.005285460408977728
+      ],
+      "losses": 52,
+      "nominal_adjusted": [
+        -0.011297875007977142,
+        -0.004502427483330901
+      ],
+      "per_seed": [
+        -0.0039908011136558005,
+        -0.01596486019044479,
+        -0.00764364699134366,
+        -0.005537393420638031,
+        -0.005615386225039275
+      ],
+      "ties": 72,
+      "wins": 4
+    },
+    "frequency": {
+      "effect": 0.10307623085763908,
+      "hoeffding": [
+        -0.18955832482097285,
+        0.39571078653625097
+      ],
+      "interval95": [
+        0.09298816030358752,
+        0.11319589432499483
+      ],
+      "losses": 1,
+      "nominal_adjusted": [
+        0.08940337385885454,
+        0.11644407424830416
+      ],
+      "per_seed": [
+        0.1068358473322075,
+        0.09486178825541854,
+        0.10318300145451961,
+        0.10528925502522526,
+        0.10521126222082401
+      ],
+      "ties": 12,
+      "wins": 115
+    },
+    "min_degree": {
+      "effect": -0.0015136877154927591,
+      "hoeffding": [
+        -0.29414824339410467,
+        0.29112086796311915
+      ],
+      "interval95": [
+        -0.005009627421380984,
+        0.002159269885779995
+      ],
+      "losses": 41,
+      "nominal_adjusted": [
+        -0.00623286443082703,
+        0.0033673057635795673
+      ],
+      "per_seed": [
+        0.002245928759075752,
+        -0.009728130317713234,
+        -0.0014069171186121088,
+        0.0006993364520935215,
+        0.0006213436476922777
+      ],
+      "ties": 63,
+      "wins": 24
+    },
+    "repeat": {
+      "effect": -0.0071840576954127905,
+      "hoeffding": [
+        -0.2998186133740247,
+        0.2854504979831991
+      ],
+      "interval95": [
+        -0.009359761317905155,
+        -0.005161203467033818
+      ],
+      "losses": 52,
+      "nominal_adjusted": [
+        -0.010212024036817886,
+        -0.004518979405165556
+      ],
+      "per_seed": [
+        -0.0034429462260524373,
+        -0.016191577952414077,
+        -0.0056808395405234975,
+        -0.004989538533034667,
+        -0.005615386225039275
+      ],
+      "ties": 74,
+      "wins": 2
+    },
+    "shuffled": {
+      "effect": 0.10305546731247384,
+      "hoeffding": [
+        -0.18957908836613807,
+        0.39569002299108574
+      ],
+      "interval95": [
+        0.09757347306939798,
+        0.10843616675590703
+      ],
+      "losses": 0,
+      "nominal_adjusted": [
+        0.09569857804550419,
+        0.10999546386813301
+      ],
+      "per_seed": [
+        -0.004217518875625086,
+        0.28379719363468525,
+        0.03717492930217092,
+        0.20436483648814657,
+        -0.005842103987008561
+      ],
+      "ties": 1,
+      "wins": 127
+    },
+    "start": {
+      "effect": 0.17657395263419817,
+      "hoeffding": [
+        -0.11606060304441373,
+        0.4692085083128101
+      ],
+      "interval95": [
+        0.16735212054230197,
+        0.18545842223990075
+      ],
+      "losses": 0,
+      "nominal_adjusted": [
+        0.1643000616098857,
+        0.18808360802688925
+      ],
+      "per_seed": [
+        0.04041587650793973,
+        0.1724113328472729,
+        0.2969024207764276,
+        0.20436483648814657,
+        0.1687752965512039
+      ],
+      "ties": 1,
+      "wins": 127
+    }
+  },
+  "general": {
+    "projection": {
+      "direct": 5633,
+      "methods": {
+        "101-dense": {
+          "completions": 40,
+          "cpu_us": 135680,
+          "per_direct": 0.6021843403342293,
+          "states": 1041,
+          "total": 3377
+        },
+        "101-echo": {
+          "completions": 40,
+          "cpu_us": 171409,
+          "per_direct": 0.6065820657861869,
+          "states": 1034,
+          "total": 3404
+        },
+        "101-repeat": {
+          "completions": 40,
+          "cpu_us": 140075,
+          "per_direct": 0.6024581614760868,
+          "states": 1030,
+          "total": 3378
+        },
+        "101-shuffled": {
+          "completions": 40,
+          "cpu_us": 141350,
+          "per_direct": 0.6025166235008894,
+          "states": 1031,
+          "total": 3379
+        },
+        "101-sparse": {
+          "completions": 40,
+          "cpu_us": 153692,
+          "per_direct": 0.6007356653502647,
+          "states": 1032,
+          "total": 3368
+        },
+        "101-start": {
+          "completions": 40,
+          "cpu_us": 142314,
+          "per_direct": 0.6063962072911074,
+          "states": 1041,
+          "total": 3398
+        },
+        "211-dense": {
+          "completions": 40,
+          "cpu_us": 139816,
+          "per_direct": 0.6024328366824443,
+          "states": 1022,
+          "total": 3379
+        },
+        "211-echo": {
+          "completions": 40,
+          "cpu_us": 172966,
+          "per_direct": 0.6031655941742603,
+          "states": 1031,
+          "total": 3382
+        },
+        "211-repeat": {
+          "completions": 40,
+          "cpu_us": 157013,
+          "per_direct": 0.6013083727750717,
+          "states": 1047,
+          "total": 3372
+        },
+        "211-shuffled": {
+          "completions": 40,
+          "cpu_us": 135689,
+          "per_direct": 0.6157387847541782,
+          "states": 994,
+          "total": 3455
+        },
+        "211-sparse": {
+          "completions": 40,
+          "cpu_us": 120189,
+          "per_direct": 0.6012814021607878,
+          "states": 1028,
+          "total": 3371
+        },
+        "211-start": {
+          "completions": 40,
+          "cpu_us": 137316,
+          "per_direct": 0.6106488674967057,
+          "states": 1024,
+          "total": 3423
+        },
+        "307-dense": {
+          "completions": 40,
+          "cpu_us": 158492,
+          "per_direct": 0.6021130267409237,
+          "states": 1024,
+          "total": 3377
+        },
+        "307-echo": {
+          "completions": 40,
+          "cpu_us": 178780,
+          "per_direct": 0.6024280374135125,
+          "states": 1045,
+          "total": 3378
+        },
+        "307-repeat": {
+          "completions": 40,
+          "cpu_us": 131452,
+          "per_direct": 0.6017267883314537,
+          "states": 1029,
+          "total": 3374
+        },
+        "307-shuffled": {
+          "completions": 40,
+          "cpu_us": 209220,
+          "per_direct": 0.6558293864977626,
+          "states": 1309,
+          "total": 3675
+        },
+        "307-sparse": {
+          "completions": 40,
+          "cpu_us": 153897,
+          "per_direct": 0.6007326176600507,
+          "states": 1041,
+          "total": 3368
+        },
+        "307-start": {
+          "completions": 40,
+          "cpu_us": 153422,
+          "per_direct": 0.625472595465584,
+          "states": 1088,
+          "total": 3504
+        },
+        "401-dense": {
+          "completions": 40,
+          "cpu_us": 125510,
+          "per_direct": 0.6024328366824443,
+          "states": 1022,
+          "total": 3379
+        },
+        "401-echo": {
+          "completions": 40,
+          "cpu_us": 132837,
+          "per_direct": 0.6009859470121415,
+          "states": 1059,
+          "total": 3369
+        },
+        "401-repeat": {
+          "completions": 40,
+          "cpu_us": 143867,
+          "per_direct": 0.60237042467048,
+          "states": 1034,
+          "total": 3378
+        },
+        "401-shuffled": {
+          "completions": 40,
+          "cpu_us": 188297,
+          "per_direct": 0.6594475143733449,
+          "states": 1277,
+          "total": 3694
+        },
+        "401-sparse": {
+          "completions": 40,
+          "cpu_us": 129564,
+          "per_direct": 0.6010356109149967,
+          "states": 1029,
+          "total": 3370
+        },
+        "401-start": {
+          "completions": 40,
+          "cpu_us": 173313,
+          "per_direct": 0.6587613431027088,
+          "states": 1279,
+          "total": 3691
+        },
+        "503-dense": {
+          "completions": 40,
+          "cpu_us": 131711,
+          "per_direct": 0.602286637852035,
+          "states": 1023,
+          "total": 3378
+        },
+        "503-echo": {
+          "completions": 40,
+          "cpu_us": 170152,
+          "per_direct": 0.6013073234389937,
+          "states": 1048,
+          "total": 3372
+        },
+        "503-repeat": {
+          "completions": 40,
+          "cpu_us": 151931,
+          "per_direct": 0.6009783631414027,
+          "states": 1029,
+          "total": 3370
+        },
+        "503-shuffled": {
+          "completions": 40,
+          "cpu_us": 160962,
+          "per_direct": 0.6025127273397262,
+          "states": 1022,
+          "total": 3379
+        },
+        "503-sparse": {
+          "completions": 40,
+          "cpu_us": 133827,
+          "per_direct": 0.6016419804980334,
+          "states": 1026,
+          "total": 3373
+        },
+        "503-start": {
+          "completions": 40,
+          "cpu_us": 175853,
+          "per_direct": 0.6291137853486533,
+          "states": 1075,
+          "total": 3526
+        },
+        "conflict": {
+          "completions": 40,
+          "cpu_us": 78196,
+          "per_direct": 0.6018774036275284,
+          "states": 1023,
+          "total": 3375
+        },
+        "frequency": {
+          "completions": 40,
+          "cpu_us": 46588,
+          "per_direct": 0.6092608823460389,
+          "states": 1005,
+          "total": 3419
+        },
+        "frozen_local": {
+          "completions": 40,
+          "cpu_us": 64170,
+          "per_direct": 0.6067371051265857,
+          "states": 1043,
+          "total": 3402
+        },
+        "frozen_residual": {
+          "completions": 40,
+          "cpu_us": 481313,
+          "per_direct": 0.6033553451803375,
+          "states": 12116,
+          "total": 3385
+        },
+        "random": {
+          "completions": 40,
+          "cpu_us": 60086,
+          "per_direct": 0.6306960531844762,
+          "states": 1119,
+          "total": 3534
+        },
+        "remaining_mass": {
+          "completions": 40,
+          "cpu_us": 362655,
+          "per_direct": 0.6027697651874347,
+          "states": 11158,
+          "total": 3381
+        },
+        "two_step": {
+          "completions": 40,
+          "cpu_us": 402547,
+          "per_direct": 0.6088381208045737,
+          "states": 10700,
+          "total": 3416
+        }
+      },
+      "n": 40
+    },
+    "shell": {
+      "direct": 3142,
+      "methods": {
+        "101-dense": {
+          "completions": 40,
+          "cpu_us": 160532,
+          "per_direct": 0.3190666553207894,
+          "states": 383,
+          "total": 976
+        },
+        "101-echo": {
+          "completions": 40,
+          "cpu_us": 165619,
+          "per_direct": 0.3231020224797848,
+          "states": 383,
+          "total": 988
+        },
+        "101-repeat": {
+          "completions": 40,
+          "cpu_us": 156387,
+          "per_direct": 0.3146285230370857,
+          "states": 381,
+          "total": 961
+        },
+        "101-shuffled": {
+          "completions": 40,
+          "cpu_us": 159170,
+          "per_direct": 0.32161931687023254,
+          "states": 377,
+          "total": 988
+        },
+        "101-sparse": {
+          "completions": 40,
+          "cpu_us": 163862,
+          "per_direct": 0.3177808297714521,
+          "states": 378,
+          "total": 972
+        },
+        "101-start": {
+          "completions": 40,
+          "cpu_us": 158973,
+          "per_direct": 0.3224614212013915,
+          "states": 391,
+          "total": 987
+        },
+        "211-dense": {
+          "completions": 40,
+          "cpu_us": 173769,
+          "per_direct": 0.3212825900208493,
+          "states": 378,
+          "total": 983
+        },
+        "211-echo": {
+          "completions": 40,
+          "cpu_us": 167070,
+          "per_direct": 0.32019635227933846,
+          "states": 385,
+          "total": 980
+        },
+        "211-repeat": {
+          "completions": 40,
+          "cpu_us": 174723,
+          "per_direct": 0.3184974095484683,
+          "states": 376,
+          "total": 975
+        },
+        "211-shuffled": {
+          "completions": 40,
+          "cpu_us": 165658,
+          "per_direct": 0.32706253226782367,
+          "states": 364,
+          "total": 1004
+        },
+        "211-sparse": {
+          "completions": 40,
+          "cpu_us": 176959,
+          "per_direct": 0.31966596436022404,
+          "states": 374,
+          "total": 980
+        },
+        "211-start": {
+          "completions": 40,
+          "cpu_us": 159147,
+          "per_direct": 0.32366394976402224,
+          "states": 366,
+          "total": 993
+        },
+        "307-dense": {
+          "completions": 40,
+          "cpu_us": 168575,
+          "per_direct": 0.3177680551710516,
+          "states": 378,
+          "total": 972
+        },
+        "307-echo": {
+          "completions": 40,
+          "cpu_us": 159355,
+          "per_direct": 0.31863839538975275,
+          "states": 377,
+          "total": 975
+        },
+        "307-repeat": {
+          "completions": 40,
+          "cpu_us": 161642,
+          "per_direct": 0.3191046158511922,
+          "states": 379,
+          "total": 978
+        },
+        "307-shuffled": {
+          "completions": 40,
+          "cpu_us": 207008,
+          "per_direct": 0.4292102369561306,
+          "states": 575,
+          "total": 1310
+        },
+        "307-sparse": {
+          "completions": 40,
+          "cpu_us": 163964,
+          "per_direct": 0.3174175362590699,
+          "states": 377,
+          "total": 971
+        },
+        "307-start": {
+          "completions": 40,
+          "cpu_us": 164000,
+          "per_direct": 0.33811362344292234,
+          "states": 441,
+          "total": 1035
+        },
+        "401-dense": {
+          "completions": 40,
+          "cpu_us": 155027,
+          "per_direct": 0.3213616628789384,
+          "states": 375,
+          "total": 985
+        },
+        "401-echo": {
+          "completions": 40,
+          "cpu_us": 159263,
+          "per_direct": 0.32061655864370564,
+          "states": 385,
+          "total": 983
+        },
+        "401-repeat": {
+          "completions": 40,
+          "cpu_us": 163760,
+          "per_direct": 0.32272671034112216,
+          "states": 376,
+          "total": 991
+        },
+        "401-shuffled": {
+          "completions": 40,
+          "cpu_us": 193783,
+          "per_direct": 0.42544666696850636,
+          "states": 566,
+          "total": 1303
+        },
+        "401-sparse": {
+          "completions": 40,
+          "cpu_us": 164051,
+          "per_direct": 0.3188128222085972,
+          "states": 384,
+          "total": 976
+        },
+        "401-start": {
+          "completions": 40,
+          "cpu_us": 188058,
+          "per_direct": 0.43235058601131937,
+          "states": 557,
+          "total": 1326
+        },
+        "503-dense": {
+          "completions": 40,
+          "cpu_us": 163432,
+          "per_direct": 0.322477194071367,
+          "states": 379,
+          "total": 989
+        },
+        "503-echo": {
+          "completions": 40,
+          "cpu_us": 160650,
+          "per_direct": 0.3195706197981348,
+          "states": 380,
+          "total": 976
+        },
+        "503-repeat": {
+          "completions": 40,
+          "cpu_us": 152587,
+          "per_direct": 0.3182218578829809,
+          "states": 379,
+          "total": 975
+        },
+        "503-shuffled": {
+          "completions": 40,
+          "cpu_us": 159970,
+          "per_direct": 0.3183875813776772,
+          "states": 376,
+          "total": 973
+        },
+        "503-sparse": {
+          "completions": 40,
+          "cpu_us": 159398,
+          "per_direct": 0.31766900808137344,
+          "states": 380,
+          "total": 972
+        },
+        "503-start": {
+          "completions": 40,
+          "cpu_us": 170220,
+          "per_direct": 0.33828285793734175,
+          "states": 419,
+          "total": 1038
+        },
+        "conflict": {
+          "completions": 40,
+          "cpu_us": 127178,
+          "per_direct": 0.3187547388299068,
+          "states": 382,
+          "total": 975
+        },
+        "frequency": {
+          "completions": 40,
+          "cpu_us": 84443,
+          "per_direct": 0.3228982982917953,
+          "states": 362,
+          "total": 990
+        },
+        "frozen_local": {
+          "completions": 40,
+          "cpu_us": 94354,
+          "per_direct": 0.31628563775220675,
+          "states": 374,
+          "total": 964
+        },
+        "frozen_residual": {
+          "completions": 40,
+          "cpu_us": 487198,
+          "per_direct": 0.28659828607888044,
+          "states": 3973,
+          "total": 866
+        },
+        "random": {
+          "completions": 40,
+          "cpu_us": 84381,
+          "per_direct": 0.3968726533750432,
+          "states": 524,
+          "total": 1201
+        },
+        "remaining_mass": {
+          "completions": 40,
+          "cpu_us": 472699,
+          "per_direct": 0.311103979379399,
+          "states": 4055,
+          "total": 954
+        },
+        "two_step": {
+          "completions": 40,
+          "cpu_us": 433683,
+          "per_direct": 0.29445742472340397,
+          "states": 3321,
+          "total": 894
+        }
+      },
+      "n": 40
+    },
+    "volume": {
+      "direct": 4684,
+      "methods": {
+        "101-dense": {
+          "completions": 40,
+          "cpu_us": 144088,
+          "per_direct": 0.7746054086764038,
+          "states": 1096,
+          "total": 3628
+        },
+        "101-echo": {
+          "completions": 40,
+          "cpu_us": 134541,
+          "per_direct": 0.770589602951565,
+          "states": 1118,
+          "total": 3606
+        },
+        "101-repeat": {
+          "completions": 40,
+          "cpu_us": 135779,
+          "per_direct": 0.7694444911365477,
+          "states": 1125,
+          "total": 3599
+        },
+        "101-shuffled": {
+          "completions": 40,
+          "cpu_us": 133390,
+          "per_direct": 0.7743179299282493,
+          "states": 1097,
+          "total": 3627
+        },
+        "101-sparse": {
+          "completions": 40,
+          "cpu_us": 134138,
+          "per_direct": 0.7718389464542706,
+          "states": 1112,
+          "total": 3612
+        },
+        "101-start": {
+          "completions": 40,
+          "cpu_us": 145944,
+          "per_direct": 0.7781943892682832,
+          "states": 1082,
+          "total": 3642
+        },
+        "211-dense": {
+          "completions": 40,
+          "cpu_us": 143441,
+          "per_direct": 0.7750610135989645,
+          "states": 1095,
+          "total": 3629
+        },
+        "211-echo": {
+          "completions": 40,
+          "cpu_us": 132883,
+          "per_direct": 0.7724148428093873,
+          "states": 1110,
+          "total": 3614
+        },
+        "211-repeat": {
+          "completions": 40,
+          "cpu_us": 136964,
+          "per_direct": 0.7690696353507043,
+          "states": 1126,
+          "total": 3598
+        },
+        "211-shuffled": {
+          "completions": 40,
+          "cpu_us": 89424,
+          "per_direct": 0.8307310574750414,
+          "states": 833,
+          "total": 3891
+        },
+        "211-sparse": {
+          "completions": 40,
+          "cpu_us": 135623,
+          "per_direct": 0.7715711239765796,
+          "states": 1115,
+          "total": 3609
+        },
+        "211-start": {
+          "completions": 40,
+          "cpu_us": 106217,
+          "per_direct": 0.829692799717494,
+          "states": 842,
+          "total": 3882
+        },
+        "307-dense": {
+          "completions": 40,
+          "cpu_us": 131518,
+          "per_direct": 0.7747832358211868,
+          "states": 1096,
+          "total": 3628
+        },
+        "307-echo": {
+          "completions": 40,
+          "cpu_us": 131916,
+          "per_direct": 0.7704658627998693,
+          "states": 1119,
+          "total": 3605
+        },
+        "307-repeat": {
+          "completions": 40,
+          "cpu_us": 103830,
+          "per_direct": 0.7700767542331348,
+          "states": 1121,
+          "total": 3603
+        },
+        "307-shuffled": {
+          "completions": 40,
+          "cpu_us": 102179,
+          "per_direct": 0.7823852451845255,
+          "states": 1065,
+          "total": 3659
+        },
+        "307-sparse": {
+          "completions": 40,
+          "cpu_us": 130024,
+          "per_direct": 0.7712080383574399,
+          "states": 1115,
+          "total": 3609
+        },
+        "307-start": {
+          "completions": 40,
+          "cpu_us": 81463,
+          "per_direct": 0.8328990270590794,
+          "states": 826,
+          "total": 3898
+        },
+        "401-dense": {
+          "completions": 40,
+          "cpu_us": 107474,
+          "per_direct": 0.7756535821359046,
+          "states": 1092,
+          "total": 3632
+        },
+        "401-echo": {
+          "completions": 40,
+          "cpu_us": 133499,
+          "per_direct": 0.7705569348101095,
+          "states": 1117,
+          "total": 3607
+        },
+        "401-repeat": {
+          "completions": 40,
+          "cpu_us": 126382,
+          "per_direct": 0.7720099327168982,
+          "states": 1111,
+          "total": 3613
+        },
+        "401-shuffled": {
+          "completions": 40,
+          "cpu_us": 86620,
+          "per_direct": 0.8230011412544005,
+          "states": 871,
+          "total": 3853
+        },
+        "401-sparse": {
+          "completions": 40,
+          "cpu_us": 130727,
+          "per_direct": 0.7711004311174051,
+          "states": 1117,
+          "total": 3607
+        },
+        "401-start": {
+          "completions": 40,
+          "cpu_us": 69685,
+          "per_direct": 0.8214175850924065,
+          "states": 878,
+          "total": 3846
+        },
+        "503-dense": {
+          "completions": 40,
+          "cpu_us": 129627,
+          "per_direct": 0.7740068014921209,
+          "states": 1098,
+          "total": 3626
+        },
+        "503-echo": {
+          "completions": 40,
+          "cpu_us": 131611,
+          "per_direct": 0.7710688582034496,
+          "states": 1116,
+          "total": 3608
+        },
+        "503-repeat": {
+          "completions": 40,
+          "cpu_us": 135420,
+          "per_direct": 0.7735626435616492,
+          "states": 1100,
+          "total": 3624
+        },
+        "503-shuffled": {
+          "completions": 40,
+          "cpu_us": 132246,
+          "per_direct": 0.7743446393299587,
+          "states": 1097,
+          "total": 3627
+        },
+        "503-sparse": {
+          "completions": 40,
+          "cpu_us": 126728,
+          "per_direct": 0.7712351035527218,
+          "states": 1116,
+          "total": 3608
+        },
+        "503-start": {
+          "completions": 40,
+          "cpu_us": 110517,
+          "per_direct": 0.7935232064474093,
+          "states": 1012,
+          "total": 3712
+        },
+        "conflict": {
+          "completions": 40,
+          "cpu_us": 83321,
+          "per_direct": 0.7773933758147912,
+          "states": 1086,
+          "total": 3638
+        },
+        "frequency": {
+          "completions": 40,
+          "cpu_us": 41887,
+          "per_direct": 0.7923822085677591,
+          "states": 1016,
+          "total": 3708
+        },
+        "frozen_local": {
+          "completions": 40,
+          "cpu_us": 66040,
+          "per_direct": 0.7769147024089642,
+          "states": 1090,
+          "total": 3634
+        },
+        "frozen_residual": {
+          "completions": 40,
+          "cpu_us": 509627,
+          "per_direct": 0.7710881077965587,
+          "states": 12534,
+          "total": 3608
+        },
+        "random": {
+          "completions": 40,
+          "cpu_us": 48873,
+          "per_direct": 0.8035492945279646,
+          "states": 966,
+          "total": 3758
+        },
+        "remaining_mass": {
+          "completions": 40,
+          "cpu_us": 447600,
+          "per_direct": 0.7773933758147912,
+          "states": 12150,
+          "total": 3638
+        },
+        "two_step": {
+          "completions": 40,
+          "cpu_us": 392487,
+          "per_direct": 0.7923822085677591,
+          "states": 10932,
+          "total": 3708
+        }
+      },
+      "n": 40
+    }
+  },
+  "native": {
+    "bonds": {
+      "dense": {
+        "cpu_us": 182028,
+        "total": 5935
+      },
+      "final": {
+        "cpu_us": 177242,
+        "total": 5947
+      },
+      "frequency": {
+        "cpu_us": 54490,
+        "total": 6147
+      },
+      "frozen_local": {
+        "cpu_us": 175974,
+        "total": 5945
+      },
+      "min_degree": {
+        "cpu_us": 98569,
+        "total": 5946
+      }
+    },
+    "pores": {
+      "dense": {
+        "cpu_us": 114321,
+        "total": 4723
+      },
+      "final": {
+        "cpu_us": 113932,
+        "total": 4728
+      },
+      "frequency": {
+        "cpu_us": 37329,
+        "total": 4927
+      },
+      "frozen_local": {
+        "cpu_us": 121200,
+        "total": 4742
+      },
+      "min_degree": {
+        "cpu_us": 65607,
+        "total": 4737
+      }
+    }
+  },
+  "pores": {
+    "direct": 6356,
+    "max_savings": 1636,
+    "methods": {
+      "dense": {
+        "cost": 4723.0,
+        "exact_rate": 0.953125,
+        "mean_gap": 0.046875,
+        "per_seed_regret": [
+          0.0016761739417989418,
+          0.0016761739417989418,
+          0.0016761739417989418,
+          0.0016761739417989418,
+          0.0016761739417989418
+        ],
+        "regret": 0.0016761739417989418,
+        "release_exact": 61,
+        "release_gap": 3,
+        "release_total": 4723
+      },
+      "echo": {
+        "cost": 4740.6,
+        "exact_rate": 0.75625,
+        "mean_gap": 0.321875,
+        "per_seed_regret": [
+          0.004546848893065998,
+          0.021678372764824847,
+          0.011250993377486553,
+          0.007318002827783762,
+          0.007628499622655558
+        ],
+        "regret": 0.010484543497163344,
+        "release_exact": 56,
+        "release_gap": 8,
+        "release_total": 4728
+      },
+      "frequency": {
+        "cost": 4927.0,
+        "exact_rate": 0.109375,
+        "mean_gap": 3.234375,
+        "per_seed_regret": [
+          0.11717804508610188,
+          0.11717804508610188,
+          0.11717804508610188,
+          0.11717804508610188,
+          0.11717804508610188
+        ],
+        "regret": 0.11717804508610188,
+        "release_exact": 7,
+        "release_gap": 207,
+        "release_total": 4927
+      },
+      "last": {
+        "cost": 4731.8,
+        "exact_rate": 0.84375,
+        "mean_gap": 0.184375,
+        "per_seed_regret": [
+          0.010240347752595792,
+          0.0020150201893622943,
+          0.007318002827783762,
+          0.007628499622655558,
+          0.0026660618560289608
+        ],
+        "regret": 0.005973586449685274,
+        "release_exact": 47,
+        "release_gap": 20,
+        "release_total": 4740
+      },
+      "min_degree": {
+        "cost": 4737.0,
+        "exact_rate": 0.796875,
+        "mean_gap": 0.265625,
+        "per_seed_regret": [
+          0.008828350215385902,
+          0.008828350215385902,
+          0.008828350215385902,
+          0.008828350215385902,
+          0.008828350215385902
+        ],
+        "regret": 0.008828350215385902,
+        "release_exact": 51,
+        "release_gap": 17,
+        "release_total": 4737
+      },
+      "neighbor": {
+        "cost": 4723.0,
+        "exact_rate": 0.953125,
+        "mean_gap": 0.046875,
+        "per_seed_regret": [
+          0.0016038359788359787,
+          0.0016038359788359787,
+          0.0016038359788359787,
+          0.0016038359788359787,
+          0.0016038359788359787
+        ],
+        "regret": 0.001603835978835979,
+        "release_exact": 61,
+        "release_gap": 3,
+        "release_total": 4723
+      },
+      "repeat": {
+        "cost": 4723.4,
+        "exact_rate": 0.946875,
+        "mean_gap": 0.053125,
+        "per_seed_regret": [
+          0.0016038359788359787,
+          0.0016038359788359787,
+          0.0026586328976034856,
+          0.0016038359788359787,
+          0.0016761739417989418
+        ],
+        "regret": 0.0018292629551820729,
+        "release_exact": 61,
+        "release_gap": 3,
+        "release_total": 4723
+      },
+      "restart": {
+        "cost": 4732.2,
+        "exact_rate": 0.846875,
+        "mean_gap": 0.190625,
+        "per_seed_regret": [
+          0.005096670918951854,
+          0.011340946705686031,
+          0.00574771258561852,
+          0.0026660618560289608,
+          0.00574771258561852
+        ],
+        "regret": 0.006119820930380777,
+        "release_exact": 56,
+        "release_gap": 11,
+        "release_total": 4731
+      },
+      "shuffled": {
+        "cost": 4917.0,
+        "exact_rate": 0.453125,
+        "mean_gap": 3.078125,
+        "per_seed_regret": [
+          0.0016038359788359787,
+          0.29332173087227714,
+          0.05337862974229645,
+          0.20497986818945135,
+          0.0016038359788359787
+        ],
+        "regret": 0.11097758015233938,
+        "release_exact": 61,
+        "release_gap": 3,
+        "release_total": 4723
+      },
+      "sparse": {
+        "cost": 4737.0,
+        "exact_rate": 0.790625,
+        "mean_gap": 0.265625,
+        "per_seed_regret": [
+          0.007628499622655558,
+          0.01736524906576584,
+          0.0026660618560289608,
+          0.0026660618560289608,
+          0.014944829811107459
+        ],
+        "regret": 0.009054140442317355,
+        "release_exact": 52,
+        "release_gap": 15,
+        "release_total": 4735
+      },
+      "start": {
+        "cost": 5043.2,
+        "exact_rate": 0.084375,
+        "mean_gap": 5.05,
+        "per_seed_regret": [
+          0.054263335562553604,
+          0.17160438339934797,
+          0.2974293570291041,
+          0.20497986818945135,
+          0.17353637282674567
+        ],
+        "regret": 0.18036266340144053,
+        "release_exact": 22,
+        "release_gap": 107,
+        "release_total": 4827
+      }
+    },
+    "n": 64,
+    "optimum": 4720
+  },
+  "primary": {
+    "direct": 14184,
+    "max_savings": 3536,
+    "methods": {
+      "dense": {
+        "cost": 10658.0,
+        "exact_rate": 0.921875,
+        "mean_gap": 0.078125,
+        "per_seed_regret": [
+          0.0023333909762226542,
+          0.0023333909762226542,
+          0.0023333909762226542,
+          0.0023333909762226542,
+          0.0023333909762226542
+        ],
+        "regret": 0.002333390976222654,
+        "release_exact": 118,
+        "release_gap": 10,
+        "release_total": 10658
+      },
+      "echo": {
+        "cost": 10690.8,
+        "exact_rate": 0.75625,
+        "mean_gap": 0.334375,
+        "per_seed_regret": [
+          0.006324192089878455,
+          0.018298251166667445,
+          0.009977037967566315,
+          0.007870784396860684,
+          0.00794877720126193
+        ],
+        "regret": 0.010083808564446966,
+        "release_exact": 106,
+        "release_gap": 27,
+        "release_total": 10675
+      },
+      "frequency": {
+        "cost": 11074.0,
+        "exact_rate": 0.09375,
+        "mean_gap": 3.328125,
+        "per_seed_regret": [
+          0.11316003942208595,
+          0.11316003942208595,
+          0.11316003942208595,
+          0.11316003942208595,
+          0.11316003942208595
+        ],
+        "regret": 0.11316003942208605,
+        "release_exact": 12,
+        "release_gap": 426,
+        "release_total": 11074
+      },
+      "last": {
+        "cost": 10675.8,
+        "exact_rate": 0.8328125,
+        "mean_gap": 0.2171875,
+        "per_seed_regret": [
+          0.009913130639754505,
+          0.0028587516510638327,
+          0.007870784396860684,
+          0.00794877720126193,
+          0.0037580585580291783
+        ],
+        "regret": 0.006469900489394026,
+        "release_exact": 96,
+        "release_gap": 41,
+        "release_total": 10689
+      },
+      "min_degree": {
+        "cost": 10683.0,
+        "exact_rate": 0.7578125,
+        "mean_gap": 0.2734375,
+        "per_seed_regret": [
+          0.008570120848954208,
+          0.008570120848954208,
+          0.008570120848954208,
+          0.008570120848954208,
+          0.008570120848954208
+        ],
+        "regret": 0.008570120848954206,
+        "release_exact": 97,
+        "release_gap": 35,
+        "release_total": 10683
+      },
+      "neighbor": {
+        "cost": 10657.0,
+        "exact_rate": 0.9296875,
+        "mean_gap": 0.0703125,
+        "per_seed_regret": [
+          0.0021066732142533675,
+          0.0021066732142533675,
+          0.0021066732142533675,
+          0.0021066732142533675,
+          0.0021066732142533675
+        ],
+        "regret": 0.0021066732142533675,
+        "release_exact": 119,
+        "release_gap": 9,
+        "release_total": 10657
+      },
+      "repeat": {
+        "cost": 10661.0,
+        "exact_rate": 0.9109375,
+        "mean_gap": 0.1015625,
+        "per_seed_regret": [
+          0.0028812458638260174,
+          0.0021066732142533675,
+          0.004296198427042819,
+          0.0028812458638260174,
+          0.0023333909762226542
+        ],
+        "regret": 0.0028997508690341753,
+        "release_exact": 117,
+        "release_gap": 13,
+        "release_total": 10661
+      },
+      "restart": {
+        "cost": 10679.0,
+        "exact_rate": 0.81875,
+        "mean_gap": 0.2421875,
+        "per_seed_regret": [
+          0.005695004298128001,
+          0.012351156878872328,
+          0.006160283427315568,
+          0.004535698315932093,
+          0.006160283427315568
+        ],
+        "regret": 0.006980485269512712,
+        "release_exact": 109,
+        "release_gap": 26,
+        "release_total": 10674
+      },
+      "shuffled": {
+        "cost": 11073.6,
+        "exact_rate": 0.4609375,
+        "mean_gap": 3.325,
+        "per_seed_regret": [
+          0.0021066732142533675,
+          0.30209544480135275,
+          0.04715196726973722,
+          0.21223562088500728,
+          0.0021066732142533675
+        ],
+        "regret": 0.11313927587692078,
+        "release_exact": 119,
+        "release_gap": 9,
+        "release_total": 10657
+      },
+      "sparse": {
+        "cost": 10686.2,
+        "exact_rate": 0.784375,
+        "mean_gap": 0.2984375,
+        "per_seed_regret": [
+          0.00794877720126193,
+          0.014925483600899956,
+          0.004358141497750276,
+          0.004535698315932093,
+          0.013409898562067965
+        ],
+        "regret": 0.009035599835582444,
+        "release_exact": 102,
+        "release_gap": 34,
+        "release_total": 10682
+      },
+      "start": {
+        "cost": 11354.2,
+        "exact_rate": 0.103125,
+        "mean_gap": 5.5171875,
+        "per_seed_regret": [
+          0.04674006859781818,
+          0.19070958401394025,
+          0.30687945874399386,
+          0.21223562088500728,
+          0.17672407375246577
+        ],
+        "regret": 0.18665776119864513,
+        "release_exact": 54,
+        "release_gap": 197,
+        "release_total": 10845
+      }
+    },
+    "n": 128,
+    "optimum": 10648
+  },
+  "relabel": {
+    "101-dense": {
+      "changed": 14,
+      "original": 3526,
+      "replicates": [
+        3522,
+        3527,
+        3523
+      ]
+    },
+    "101-echo": {
+      "changed": 19,
+      "original": 3509,
+      "replicates": [
+        3509,
+        3504,
+        3509
+      ]
+    },
+    "frequency": {
+      "changed": 125,
+      "original": 3110,
+      "replicates": [
+        3090,
+        3086,
+        3106
+      ]
+    },
+    "min_degree": {
+      "changed": 63,
+      "original": 3501,
+      "replicates": [
+        3485,
+        3490,
+        3488
+      ]
+    },
+    "neighbor": {
+      "changed": 16,
+      "original": 3527,
+      "replicates": [
+        3523,
+        3528,
+        3523
+      ]
+    }
+  },
+  "search": {
+    "bonds": {
+      "adaptive": {
+        "completions": 474,
+        "conditional_hit_steps": 172.46153846153845,
+        "cpu": 2214,
+        "cpu_cap_us": 307651,
+        "hits": 13,
+        "misses": 11,
+        "one": 2226,
+        "search_us": 368951,
+        "states": 12627,
+        "three": 2212
+      },
+      "beam": {
+        "completions": 24,
+        "conditional_hit_steps": 21.666666666666668,
+        "cpu_cap_us": null,
+        "hits": 3,
+        "misses": 21,
+        "one": 2250,
+        "search_us": 461240,
+        "states": 12627,
+        "three": 2250
+      },
+      "dense_starts": {
+        "completions": 478,
+        "conditional_hit_steps": 26.8,
+        "cpu": 2195,
+        "cpu_cap_us": 307651,
+        "hits": 15,
+        "misses": 9,
+        "one": 2195,
+        "search_us": 1058514,
+        "states": 12627,
+        "three": 2195
+      },
+      "final_starts": {
+        "completions": 449,
+        "conditional_hit_steps": 86.89473684210526,
+        "cpu": 2193,
+        "cpu_cap_us": 307651,
+        "hits": 19,
+        "misses": 5,
+        "one": 2193,
+        "search_us": 1070123,
+        "states": 12627,
+        "three": 2189
+      },
+      "frequency_starts": {
+        "completions": 506,
+        "conditional_hit_steps": 105.14285714285714,
+        "cpu": 2224,
+        "cpu_cap_us": 307651,
+        "hits": 7,
+        "misses": 17,
+        "one": 2230,
+        "search_us": 319121,
+        "states": 12627,
+        "three": 2223
+      },
+      "frozen_starts": {
+        "completions": 482,
+        "conditional_hit_steps": 59.81818181818182,
+        "cpu": 2209,
+        "cpu_cap_us": 307651,
+        "hits": 11,
+        "misses": 13,
+        "one": 2210,
+        "search_us": 522263,
+        "states": 12627,
+        "three": 2206
+      },
+      "rollout": {
+        "completions": 486,
+        "conditional_hit_steps": 102.0,
+        "cpu_cap_us": null,
+        "hits": 6,
+        "misses": 18,
+        "one": 2236,
+        "search_us": 304208,
+        "states": 12627,
+        "three": 2227
+      },
+      "uct": {
+        "completions": 503,
+        "conditional_hit_steps": 130.0,
+        "cpu": 2220,
+        "cpu_cap_us": 307651,
+        "hits": 9,
+        "misses": 15,
+        "one": 2228,
+        "search_us": 322013,
+        "states": 12627,
+        "three": 2220
+      }
+    },
+    "pores": {
+      "adaptive": {
+        "completions": 477,
+        "conditional_hit_steps": 147.0,
+        "cpu": 1739,
+        "cpu_cap_us": 222290,
+        "hits": 11,
+        "misses": 13,
+        "one": 1745,
+        "search_us": 292249,
+        "states": 10332,
+        "three": 1735
+      },
+      "beam": {
+        "completions": 24,
+        "conditional_hit_steps": 19.25,
+        "cpu_cap_us": null,
+        "hits": 4,
+        "misses": 20,
+        "one": 1770,
+        "search_us": 338325,
+        "states": 10332,
+        "three": 1770
+      },
+      "dense_starts": {
+        "completions": 473,
+        "conditional_hit_steps": 28.65,
+        "cpu": 1715,
+        "cpu_cap_us": 222290,
+        "hits": 20,
+        "misses": 4,
+        "one": 1715,
+        "search_us": 712260,
+        "states": 10332,
+        "three": 1714
+      },
+      "final_starts": {
+        "completions": 446,
+        "conditional_hit_steps": 60.57142857142857,
+        "cpu": 1718,
+        "cpu_cap_us": 222290,
+        "hits": 21,
+        "misses": 3,
+        "one": 1718,
+        "search_us": 751912,
+        "states": 10332,
+        "three": 1713
+      },
+      "frequency_starts": {
+        "completions": 498,
+        "conditional_hit_steps": 98.36363636363636,
+        "cpu": 1735,
+        "cpu_cap_us": 222290,
+        "hits": 11,
+        "misses": 13,
+        "one": 1746,
+        "search_us": 230735,
+        "states": 10332,
+        "three": 1734
+      },
+      "frozen_starts": {
+        "completions": 481,
+        "conditional_hit_steps": 54.0,
+        "cpu": 1726,
+        "cpu_cap_us": 222290,
+        "hits": 13,
+        "misses": 11,
+        "one": 1726,
+        "search_us": 400003,
+        "states": 10332,
+        "three": 1722
+      },
+      "rollout": {
+        "completions": 490,
+        "conditional_hit_steps": 96.5,
+        "cpu_cap_us": null,
+        "hits": 8,
+        "misses": 16,
+        "one": 1758,
+        "search_us": 213123,
+        "states": 10332,
+        "three": 1745
+      },
+      "uct": {
+        "completions": 493,
+        "conditional_hit_steps": 74.1,
+        "cpu": 1731,
+        "cpu_cap_us": 222290,
+        "hits": 10,
+        "misses": 14,
+        "one": 1743,
+        "search_us": 233054,
+        "states": 10332,
+        "three": 1731
+      }
+    },
+    "projection": {
+      "adaptive": {
+        "completions": 468,
+        "cpu": 2039,
+        "cpu_cap_us": 467010,
+        "one": 2045,
+        "search_us": 547108,
+        "states": 11988,
+        "three": 2039
+      },
+      "beam": {
+        "completions": 24,
+        "cpu_cap_us": null,
+        "one": 2060,
+        "search_us": 743765,
+        "states": 11988,
+        "three": 2060
+      },
+      "dense_starts": {
+        "completions": 465,
+        "cpu": 2024,
+        "cpu_cap_us": 467010,
+        "one": 2024,
+        "search_us": 1602269,
+        "states": 11988,
+        "three": 2021
+      },
+      "final_starts": {
+        "completions": 452,
+        "cpu": 2040,
+        "cpu_cap_us": 467010,
+        "one": 2037,
+        "search_us": 1905369,
+        "states": 11988,
+        "three": 2029
+      },
+      "frequency_starts": {
+        "completions": 474,
+        "cpu": 2029,
+        "cpu_cap_us": 467010,
+        "one": 2035,
+        "search_us": 476646,
+        "states": 11988,
+        "three": 2029
+      },
+      "frozen_starts": {
+        "completions": 445,
+        "cpu": 2036,
+        "cpu_cap_us": 467010,
+        "one": 2040,
+        "search_us": 720050,
+        "states": 11988,
+        "three": 2035
+      },
+      "rollout": {
+        "completions": 489,
+        "cpu_cap_us": null,
+        "one": 2058,
+        "search_us": 497925,
+        "states": 11988,
+        "three": 2051
+      },
+      "uct": {
+        "completions": 471,
+        "cpu": 2030,
+        "cpu_cap_us": 467010,
+        "one": 2039,
+        "search_us": 490765,
+        "states": 11988,
+        "three": 2030
+      }
+    },
+    "shell": {
+      "adaptive": {
+        "completions": 614,
+        "cpu": 529,
+        "cpu_cap_us": 625285,
+        "one": 546,
+        "search_us": 655896,
+        "states": 5748,
+        "three": 529
+      },
+      "beam": {
+        "completions": 24,
+        "cpu_cap_us": null,
+        "one": 580,
+        "search_us": 562444,
+        "states": 5748,
+        "three": 559
+      },
+      "dense_starts": {
+        "completions": 613,
+        "cpu": 551,
+        "cpu_cap_us": 625285,
+        "one": 551,
+        "search_us": 1895750,
+        "states": 5748,
+        "three": 523
+      },
+      "final_starts": {
+        "completions": 591,
+        "cpu": 543,
+        "cpu_cap_us": 625285,
+        "one": 542,
+        "search_us": 1953055,
+        "states": 5748,
+        "three": 525
+      },
+      "frequency_starts": {
+        "completions": 615,
+        "cpu": 529,
+        "cpu_cap_us": 625285,
+        "one": 551,
+        "search_us": 637573,
+        "states": 5748,
+        "three": 529
+      },
+      "frozen_starts": {
+        "completions": 587,
+        "cpu": 538,
+        "cpu_cap_us": 625285,
+        "one": 541,
+        "search_us": 712403,
+        "states": 5748,
+        "three": 537
+      },
+      "rollout": {
+        "completions": 727,
+        "cpu_cap_us": null,
+        "one": 534,
+        "search_us": 406114,
+        "states": 5748,
+        "three": 520
+      },
+      "uct": {
+        "completions": 617,
+        "cpu": 521,
+        "cpu_cap_us": 625285,
+        "one": 537,
+        "search_us": 666734,
+        "states": 5748,
+        "three": 517
+      }
+    },
+    "volume": {
+      "adaptive": {
+        "completions": 459,
+        "cpu": 2119,
+        "cpu_cap_us": 338648,
+        "one": 2132,
+        "search_us": 414459,
+        "states": 10902,
+        "three": 2115
+      },
+      "beam": {
+        "completions": 24,
+        "cpu_cap_us": null,
+        "one": 2147,
+        "search_us": 530752,
+        "states": 10902,
+        "three": 2147
+      },
+      "dense_starts": {
+        "completions": 451,
+        "cpu": 2098,
+        "cpu_cap_us": 338648,
+        "one": 2093,
+        "search_us": 1189093,
+        "states": 10902,
+        "three": 2086
+      },
+      "final_starts": {
+        "completions": 426,
+        "cpu": 2078,
+        "cpu_cap_us": 338648,
+        "one": 2077,
+        "search_us": 1184243,
+        "states": 10902,
+        "three": 2073
+      },
+      "frequency_starts": {
+        "completions": 483,
+        "cpu": 2120,
+        "cpu_cap_us": 338648,
+        "one": 2130,
+        "search_us": 344659,
+        "states": 10902,
+        "three": 2118
+      },
+      "frozen_starts": {
+        "completions": 460,
+        "cpu": 2100,
+        "cpu_cap_us": 338648,
+        "one": 2100,
+        "search_us": 553453,
+        "states": 10902,
+        "three": 2091
+      },
+      "rollout": {
+        "completions": 461,
+        "cpu_cap_us": null,
+        "one": 2132,
+        "search_us": 335758,
+        "states": 10902,
+        "three": 2123
+      },
+      "uct": {
+        "completions": 479,
+        "cpu": 2110,
+        "cpu_cap_us": 338648,
+        "one": 2132,
+        "search_us": 355722,
+        "states": 10902,
+        "three": 2110
+      }
+    }
+  },
+  "shift": {
+    "direct": 14303,
+    "max_savings": 4411,
+    "methods": {
+      "dense": {
+        "cost": 9896.0,
+        "exact_rate": 0.875,
+        "mean_gap": 0.16666666666666666,
+        "per_seed_regret": [
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077
+        ],
+        "regret": 0.0008980929748091079,
+        "release_exact": 21,
+        "release_gap": 4,
+        "release_total": 9896
+      },
+      "echo": {
+        "cost": 9917.0,
+        "exact_rate": 0.5416666666666666,
+        "mean_gap": 1.0416666666666667,
+        "per_seed_regret": [
+          0.0016448462215623543,
+          0.011785865414808505,
+          0.00901838731896122,
+          0.002880412150480433,
+          0.002880412150480433
+        ],
+        "regret": 0.005641984651258588,
+        "release_exact": 19,
+        "release_gap": 7,
+        "release_total": 9899
+      },
+      "frequency": {
+        "cost": 10713.0,
+        "exact_rate": 0.0,
+        "mean_gap": 34.208333333333336,
+        "per_seed_regret": [
+          0.18481855319293053,
+          0.18481855319293053,
+          0.18481855319293053,
+          0.18481855319293053,
+          0.18481855319293053
+        ],
+        "regret": 0.18481855319293056,
+        "release_exact": 0,
+        "release_gap": 821,
+        "release_total": 10713
+      },
+      "last": {
+        "cost": 9902.2,
+        "exact_rate": 0.7,
+        "mean_gap": 0.425,
+        "per_seed_regret": [
+          0.002880412150480433,
+          0.0011686557453718781,
+          0.002880412150480433,
+          0.002880412150480433,
+          0.0016448462215623543
+        ],
+        "regret": 0.0022909476836751063,
+        "release_exact": 15,
+        "release_gap": 13,
+        "release_total": 9905
+      },
+      "min_degree": {
+        "cost": 9954.0,
+        "exact_rate": 0.125,
+        "mean_gap": 2.5833333333333335,
+        "per_seed_regret": [
+          0.014128323901814559,
+          0.014128323901814559,
+          0.014128323901814559,
+          0.014128323901814559,
+          0.014128323901814559
+        ],
+        "regret": 0.01412832390181456,
+        "release_exact": 3,
+        "release_gap": 62,
+        "release_total": 9954
+      },
+      "neighbor": {
+        "cost": 9896.0,
+        "exact_rate": 0.875,
+        "mean_gap": 0.16666666666666666,
+        "per_seed_regret": [
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077,
+          0.0008980929748091077
+        ],
+        "regret": 0.0008980929748091079,
+        "release_exact": 21,
+        "release_gap": 4,
+        "release_total": 9896
+      },
+      "repeat": {
+        "cost": 9896.4,
+        "exact_rate": 0.8666666666666667,
+        "mean_gap": 0.18333333333333332,
+        "per_seed_regret": [
+          0.0013742834509995838,
+          0.0008980929748091077,
+          0.0009639273769708551,
+          0.0008980929748091077,
+          0.0008980929748091077
+        ],
+        "regret": 0.0010064979504795526,
+        "release_exact": 20,
+        "release_gap": 6,
+        "release_total": 9898
+      },
+      "restart": {
+        "cost": 9908.0,
+        "exact_rate": 0.6083333333333333,
+        "mean_gap": 0.6666666666666666,
+        "per_seed_regret": [
+          0.002880412150480433,
+          0.007695957003749289,
+          0.002880412150480433,
+          0.0016448462215623543,
+          0.002880412150480433
+        ],
+        "regret": 0.003596407935350589,
+        "release_exact": 15,
+        "release_gap": 13,
+        "release_total": 9905
+      },
+      "shuffled": {
+        "cost": 10621.4,
+        "exact_rate": 0.35,
+        "mean_gap": 30.391666666666666,
+        "per_seed_regret": [
+          0.0008980929748091077,
+          0.41552914223605814,
+          0.08853040125419392,
+          0.317380826897726,
+          0.0008980929748091077
+        ],
+        "regret": 0.16464731126751928,
+        "release_exact": 21,
+        "release_gap": 4,
+        "release_total": 9896
+      },
+      "sparse": {
+        "cost": 9910.2,
+        "exact_rate": 0.575,
+        "mean_gap": 0.7583333333333333,
+        "per_seed_regret": [
+          0.002880412150480433,
+          0.007614301160135149,
+          0.0016448462215623543,
+          0.0016448462215623543,
+          0.006929214115633352
+        ],
+        "regret": 0.004142723973874728,
+        "release_exact": 15,
+        "release_gap": 13,
+        "release_total": 9905
+      },
+      "start": {
+        "cost": 11086.2,
+        "exact_rate": 0.0,
+        "mean_gap": 49.75833333333333,
+        "per_seed_regret": [
+          0.0913675171153663,
+          0.3242929724715352,
+          0.42609907886416215,
+          0.3170185080571463,
+          0.19080309995197686
+        ],
+        "regret": 0.2699162352920374,
+        "release_exact": 0,
+        "release_gap": 399,
+        "release_total": 10291
+      }
+    },
+    "n": 24,
+    "optimum": 9892
+  }
+}

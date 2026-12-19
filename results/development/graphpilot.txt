@@ -1,0 +1,17 @@
+initial {'jagged': 1037, 'disk': [7, 13, 17, 23, 29], 'states': 472, 'pairs': 93636, 'completions': 85, 'visits': 123490, 'profile': 214456, 'predictions': 12982, 'cpu_us': 40606}
+conflict {'jagged': 774, 'disk': [5, 10, 13, 18, 19], 'states': 367, 'pairs': 93636, 'completions': 85, 'visits': 114030, 'profile': 195656, 'predictions': 0, 'cpu_us': 30518}
+{'states': 15134, 'pairs': 122366, 'completions': 4898, 'visits': 1808566, 'profile': 280602, 'predictions': 32739, 'cpu_us': 265372, 'tasks': 160, 'decisions': 693, 'sha256': '678ef5f1acdf0f3c653e535b817ea1c2e4eeeb69627f5b22211d2629334e82cb', 'inputs': '47909f9fc13e09a644043c0f9a6bad94601def50093361ed8de0eb0699e3a7f2', 'wall_s': 7.337}
+max score error 4.981034269768703e-07
+{'examples': 485, 'steps': 80, 'loss': [2.069478313, 2.047599188, 2.034716368, 2.029314162, 2.026505205, 2.023271378, 2.020680659, 2.018208926, 2.018634408, 2.016768674]} 1.27906
+0 {'jagged': 780, 'disk': [5, 10, 13, 16, 19], 'states': 369, 'pairs': 93636, 'completions': 85, 'visits': 114333, 'profile': 196238, 'predictions': 9105, 'cpu_us': 38923}
+{'states': 9132, 'pairs': 73220, 'completions': 5046, 'visits': 345611, 'profile': 63798, 'predictions': 5280, 'cpu_us': 66316, 'tasks': 400, 'decisions': 713, 'sha256': '1fffaab9810a871c30e61735dad4f02f8a325094b48a0fe1237cd0ec32dfaacd', 'inputs': '509d2829b6fc6b5ad25f13a4a0999db44d7a5edd96460835c11493928c5bd9e9', 'wall_s': 2.373}
+max score error 4.947717133774177e-07
+{'examples': 816, 'steps': 130, 'loss': [2.008460902, 2.00277476, 2.003810451, 2.003625002, 2.000301485, 1.999809582, 1.998295214, 1.999163317, 1.998005366, 1.995557381]} 1.404026
+1 {'jagged': 780, 'disk': [5, 10, 13, 16, 19], 'states': 369, 'pairs': 93636, 'completions': 85, 'visits': 114426, 'profile': 196410, 'predictions': 9116, 'cpu_us': 39926}
+{'states': 24572, 'pairs': 221424, 'completions': 8995, 'visits': 2741233, 'profile': 437916, 'predictions': 39448, 'cpu_us': 363189, 'tasks': 384, 'decisions': 1275, 'sha256': 'dff9f2a20a7fa3458480f3dc34fa8e7a1c290325a6ef0d6cb867a761454d82ad', 'inputs': '605fbbd3e1663494aa0826ef170422034418ee5b65b77519feddbff0bea64e56', 'wall_s': 11.606}
+max score error 4.993407016762319e-07
+{'examples': 1685, 'steps': 270, 'loss': [1.986326945, 1.981189949, 1.981647359, 1.980541864, 1.981615619, 1.981474652, 1.978475841, 1.977927316, 1.978050657, 1.979328093]} 3.029175
+2 {'jagged': 777, 'disk': [5, 10, 13, 16, 19], 'states': 365, 'pairs': 93636, 'completions': 85, 'visits': 114364, 'profile': 196312, 'predictions': 9116, 'cpu_us': 39605}
+0.3 {'jagged': 751, 'disk': [5, 9, 12, 16, 19], 'states': 2351, 'pairs': 93636, 'completions': 680, 'visits': 916389, 'profile': 1572676, 'predictions': 74432, 'cpu_us': 170854}
+0.6 {'jagged': 754, 'disk': [5, 9, 12, 16, 19], 'states': 2491, 'pairs': 93636, 'completions': 680, 'visits': 925801, 'profile': 1592048, 'predictions': 79672, 'cpu_us': 179801}
+1.0 {'jagged': 760, 'disk': [5, 9, 13, 16, 19], 'states': 2560, 'pairs': 93636, 'completions': 680, 'visits': 932026, 'profile': 1603986, 'predictions': 82507, 'cpu_us': 190052}

@@ -1,0 +1,19 @@
+greedy {'width': 12, 'attempts': 1} [[1047, 11907], [1635, 8467], [1224, 11359]]
+conflict {'width': 12, 'attempts': 1} [[1037, 15043], [1612, 10838], [1211, 17566]]
+look {'width': 12, 'attempts': 1} [[1007, 45215], [1619, 21169], [1190, 39238]]
+roll {'width': 12, 'attempts': 1} [[984, 54112], [1600, 31641], [1168, 60395]]
+scarce {'width': 12, 'attempts': 1} [[1025, 13565], [1615, 10140], [1211, 13677]]
+uct {'width': 12, 'attempts': 6} [[1011, 32613], [1604, 18275], [1178, 29912]]
+graph {'weights': PosixPath('build/adapt/start.af'), 'width': 12} [[1262, 23361], [1703, 12794], [1428, 23983]]
+experience 0 {'states': 18129, 'pairs': 69524, 'completions': 7240, 'visits': 1378546, 'profile': 608708, 'predictions': 79293, 'cpu_us': 261952, 'tasks': 220, 'decisions': 747, 'sha256': 'fbb982b1aa18eac0a7cad9a1868271890b3b79496dbeb8530f90f89842ed77e9', 'inputs': '195b9f43faf57871e6976b786eccd51d5be81486b2cce7a5b64dbc0357b36228', 'wall_s': 7.062}
+trained 0 {'examples': 518, 'steps': 48, 'loss': [2.440806959, 2.391394622, 2.331295421, 2.294493618, 2.281470581, 2.278359442, 2.278866921, 2.277380183]} 0.3638229999999999
+graph {'weights': PosixPath('build/adapt/phase0.af'), 'width': 12} [[1031, 19439], [1613, 12512], [1209, 19510]]
+top [(), (4,), (3,), (2,), (1,), (4, 4), (3, 4), (3, 3), (2, 4), (2, 3)]
+experience 1 {'states': 42748, 'pairs': 260252, 'completions': 20372, 'visits': 1714903, 'profile': 1054096, 'predictions': 80006, 'cpu_us': 437557, 'tasks': 840, 'decisions': 2063, 'sha256': '7e082d8d44ff2e3cc039f591db1d83a805c25bfe92aaf18cff5264a9df114ef3', 'inputs': '185b6f692c03b22014d95928616763bd646f95c78f66671f57e2782a75e3f348', 'wall_s': 15.382}
+trained 1 {'examples': 1535, 'steps': 128, 'loss': [2.361695804, 2.352678067, 2.341965984, 2.335556584, 2.332104795, 2.32882828, 2.328056268, 2.325124521]} 0.9654909999999999
+graph {'weights': PosixPath('build/adapt/phase1.af'), 'width': 12} [[1037, 23082], [1608, 17261], [1209, 22484]]
+top [(), (4,), (4, 4), (3,), (3, 4), (4, 4, 4), (2,), (3, 3), (1,), (3, 4, 4)]
+experience 2 {'states': 20333, 'pairs': 119334, 'completions': 8206, 'visits': 1581706, 'profile': 882700, 'predictions': 111214, 'cpu_us': 384114, 'tasks': 340, 'decisions': 876, 'sha256': 'db04255a54e4a5bd684b57ad68852506d1525b3efe8d3d4f6924a404e9d61a4f', 'inputs': 'f938a27e101674eac69f29ca5f8a6c34f3596fdedc697fe2806861d2dc69d32f', 'wall_s': 12.333}
+trained 2 {'examples': 2095, 'steps': 176, 'loss': [2.329167355, 2.326311353, 2.32444076, 2.323390804, 2.322400899, 2.321979255, 2.320618148, 2.319252166]} 1.447571
+graph {'weights': PosixPath('build/adapt/phase2.af'), 'width': 12} [[1038, 18124], [1605, 13658], [1209, 19733]]
+top [(4, 4), (4, 4, 4), (4,), (4, 4, 4, 4), (3, 4), (3, 4, 4), (), (3,), (3, 4, 4, 4), (3, 3)]
