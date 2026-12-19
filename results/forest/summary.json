@@ -1,0 +1,316 @@
+{
+  "101": {
+    "dense": {
+      "order": 0,
+      "safe": true
+    },
+    "echo": {
+      "order": 11,
+      "safe": false
+    },
+    "last": {
+      "order": 9,
+      "safe": false
+    },
+    "repair_feedback": {
+      "orders": [
+        11,
+        15,
+        19,
+        22,
+        25,
+        21,
+        0
+      ],
+      "rounds": 6,
+      "safe": true
+    },
+    "repair_shuffled": {
+      "orders": [
+        11,
+        6,
+        7,
+        13,
+        3,
+        0
+      ],
+      "rounds": 5,
+      "safe": true
+    },
+    "repeat": {
+      "order": 15,
+      "safe": false
+    },
+    "restart": {
+      "order": 13,
+      "safe": false
+    },
+    "shuffled": {
+      "order": 0,
+      "safe": true
+    },
+    "sparse": {
+      "order": 11,
+      "safe": false
+    },
+    "start": {
+      "order": 0,
+      "safe": true
+    }
+  },
+  "211": {
+    "dense": {
+      "order": 0,
+      "safe": true
+    },
+    "echo": {
+      "order": 11,
+      "safe": false
+    },
+    "last": {
+      "order": 13,
+      "safe": false
+    },
+    "repair_feedback": {
+      "orders": [
+        11,
+        15,
+        14,
+        15,
+        12,
+        21,
+        16,
+        0
+      ],
+      "rounds": 7,
+      "safe": true
+    },
+    "repair_shuffled": {
+      "orders": [
+        11,
+        7,
+        3,
+        3,
+        0
+      ],
+      "rounds": 4,
+      "safe": true
+    },
+    "repeat": {
+      "order": 0,
+      "safe": true
+    },
+    "restart": {
+      "order": 11,
+      "safe": false
+    },
+    "shuffled": {
+      "order": 3,
+      "safe": false
+    },
+    "sparse": {
+      "order": 11,
+      "safe": false
+    },
+    "start": {
+      "order": 4,
+      "safe": false
+    }
+  },
+  "307": {
+    "dense": {
+      "order": 0,
+      "safe": true
+    },
+    "echo": {
+      "order": 11,
+      "safe": false
+    },
+    "last": {
+      "order": 11,
+      "safe": false
+    },
+    "repair_feedback": {
+      "orders": [
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        20,
+        15,
+        19,
+        16,
+        21,
+        16,
+        25,
+        20,
+        0
+      ],
+      "rounds": 14,
+      "safe": true
+    },
+    "repair_shuffled": {
+      "orders": [
+        11,
+        9,
+        9,
+        22,
+        4,
+        3,
+        0
+      ],
+      "rounds": 6,
+      "safe": true
+    },
+    "repeat": {
+      "order": 15,
+      "safe": false
+    },
+    "restart": {
+      "order": 13,
+      "safe": false
+    },
+    "shuffled": {
+      "order": 0,
+      "safe": true
+    },
+    "sparse": {
+      "order": 13,
+      "safe": false
+    },
+    "start": {
+      "order": 3,
+      "safe": false
+    }
+  },
+  "401": {
+    "dense": {
+      "order": 0,
+      "safe": true
+    },
+    "echo": {
+      "order": 11,
+      "safe": false
+    },
+    "last": {
+      "order": 11,
+      "safe": false
+    },
+    "repair_feedback": {
+      "orders": [
+        11,
+        11,
+        18,
+        17,
+        17,
+        14,
+        18,
+        18,
+        0
+      ],
+      "rounds": 8,
+      "safe": true
+    },
+    "repair_shuffled": {
+      "orders": [
+        11,
+        7,
+        7,
+        11,
+        3,
+        3,
+        3,
+        0
+      ],
+      "rounds": 7,
+      "safe": true
+    },
+    "repeat": {
+      "order": 15,
+      "safe": false
+    },
+    "restart": {
+      "order": 13,
+      "safe": false
+    },
+    "shuffled": {
+      "order": 3,
+      "safe": false
+    },
+    "sparse": {
+      "order": 13,
+      "safe": false
+    },
+    "start": {
+      "order": 3,
+      "safe": false
+    }
+  },
+  "503": {
+    "dense": {
+      "order": 0,
+      "safe": true
+    },
+    "echo": {
+      "order": 11,
+      "safe": false
+    },
+    "last": {
+      "order": 13,
+      "safe": false
+    },
+    "repair_feedback": {
+      "orders": [
+        11,
+        9,
+        11,
+        13,
+        16,
+        13,
+        18,
+        16,
+        25,
+        16,
+        27,
+        17,
+        0
+      ],
+      "rounds": 12,
+      "safe": true
+    },
+    "repair_shuffled": {
+      "orders": [
+        11,
+        7,
+        0
+      ],
+      "rounds": 2,
+      "safe": true
+    },
+    "repeat": {
+      "order": 0,
+      "safe": true
+    },
+    "restart": {
+      "order": 13,
+      "safe": false
+    },
+    "shuffled": {
+      "order": 0,
+      "safe": true
+    },
+    "sparse": {
+      "order": 11,
+      "safe": false
+    },
+    "start": {
+      "order": 3,
+      "safe": false
+    }
+  },
+  "constant": false,
+  "degree": true,
+  "neighbor": true
+}

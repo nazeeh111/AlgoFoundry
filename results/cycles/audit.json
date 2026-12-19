@@ -1,0 +1,1356 @@
+{
+  "features": [
+    {
+      "deadlock": 37,
+      "feature": [
+        "cycle",
+        [],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "parity",
+        [
+          2,
+          3,
+          4
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 31,
+      "feature": [
+        "count",
+        [
+          2
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 34,
+      "feature": [
+        "count",
+        [
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "count",
+        [
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "deadlock": 34,
+      "feature": [
+        "count",
+        [
+          3
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 36,
+      "feature": [
+        "count",
+        [
+          3
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "count",
+        [
+          3
+        ],
+        2
+      ]
+    },
+    {
+      "deadlock": 34,
+      "feature": [
+        "count",
+        [
+          4
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 36,
+      "feature": [
+        "count",
+        [
+          4
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "count",
+        [
+          4
+        ],
+        2
+      ]
+    },
+    {
+      "deadlock": 31,
+      "feature": [
+        "count",
+        [
+          2,
+          3
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 32,
+      "feature": [
+        "count",
+        [
+          2,
+          3
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "count",
+        [
+          2,
+          3
+        ],
+        2
+      ]
+    },
+    {
+      "deadlock": 31,
+      "feature": [
+        "count",
+        [
+          2,
+          4
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 32,
+      "feature": [
+        "count",
+        [
+          2,
+          4
+        ],
+        1
+      ]
+    },
+    {
+      "deadlock": 37,
+      "feature": [
+        "count",
+        [
+          2,
+          4
+        ],
+        2
+      ]
+    },
+    {
+      "deadlock": 31,
+      "feature": [
+        "count",
+        [
+          3,
+          4
+        ],
+        0
+      ]
+    },
+    {
+      "deadlock": 0,
+      "feature": [
+        "count",
+        [
+          3,
+          4
+        ],
+        1
+      ]
+    }
+  ],
+  "transfer": {
+    "101-dense": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "101-echo": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 12
+    },
+    "101-feedback": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 24
+    },
+    "101-shuffled": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "101-sparse": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 11
+    },
+    "101-start": {
+      "best": 3,
+      "forced": 2,
+      "root": [
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          [
+            [
+              [],
+              []
+            ]
+          ],
+          []
+        ]
+      ],
+      "unsafe_signatures": 4
+    },
+    "211-dense": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "211-echo": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 16
+    },
+    "211-feedback": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 24
+    },
+    "211-shuffled": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 13
+    },
+    "211-sparse": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 16
+    },
+    "211-start": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        1,
+        2,
+        2
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 35
+    },
+    "307-dense": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "307-echo": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 13
+    },
+    "307-feedback": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 25
+    },
+    "307-shuffled": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "307-sparse": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 10
+    },
+    "307-start": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        1,
+        1
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          []
+        ],
+        [
+          []
+        ]
+      ],
+      "unsafe_signatures": 43
+    },
+    "401-dense": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "401-echo": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 8
+    },
+    "401-feedback": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 24
+    },
+    "401-shuffled": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 16
+    },
+    "401-sparse": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 10
+    },
+    "401-start": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        1,
+        1
+      ],
+      "rounds": 3,
+      "tree": [
+        [
+          []
+        ],
+        [
+          []
+        ]
+      ],
+      "unsafe_signatures": 46
+    },
+    "503-dense": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    },
+    "503-echo": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 10
+    },
+    "503-feedback": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rounds": 5,
+      "tree": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "unsafe_signatures": 25
+    },
+    "503-shuffled": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 7
+    },
+    "503-sparse": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 13
+    },
+    "503-start": {
+      "best": 2,
+      "forced": 1,
+      "root": [
+        1,
+        1
+      ],
+      "rounds": 3,
+      "tree": [
+        [
+          []
+        ],
+        [
+          []
+        ]
+      ],
+      "unsafe_signatures": 36
+    },
+    "min_degree": {
+      "best": 3,
+      "forced": 2,
+      "root": [
+        2,
+        2
+      ],
+      "rounds": 4,
+      "tree": [
+        [
+          [],
+          [
+            [
+              [],
+              []
+            ]
+          ],
+          []
+        ]
+      ],
+      "unsafe_signatures": 6
+    },
+    "neighbor": {
+      "best": 5,
+      "forced": 4,
+      "root": [
+        2,
+        3
+      ],
+      "rounds": 6,
+      "tree": [
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [],
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "unsafe_signatures": 5
+    }
+  }
+}
