@@ -22,11 +22,11 @@ class Matrix:
     def __post_init__(self):
         if not re.fullmatch("[A-Za-z0-9_.-]+", self.name):
             raise ValueError("bad name")
-        if not (0 < self.m <= len(self.edges) <= 2048 and 0 < self.n <= len(self.edges)):
+        if not (0 < self.m <= len(self.edges) and 0 < self.n <= len(self.edges)):
             raise ValueError("bad shape")
         if len(set(self.edges)) != len(self.edges):
             raise ValueError("duplicate term")
-        if any(len(e) != 5 or any(type(x) is not int or abs(x) > 100000 for x in e)
+        if any(len(e) != 5 or any(type(x) is not int for x in e)
                for e in self.edges):
             raise ValueError("bad edge")
         if {e[0] for e in self.edges} != set(range(self.m)):
@@ -127,6 +127,10 @@ def native(tasks, policy="greedy", **kwargs):
         args.append("--" + key)
         if value is not True:
             args.append(str(value))
+    tasks = list(tasks)
+    for t in tasks:
+        if len(t.edges) > 2048 or any(abs(v)>100000 for e in t.edges for v in e[2:]):
+            raise ValueError("outside native synthesis limits (2048 entries, shifts up to 100000)")
     data = "".join(t.encode() for t in tasks)
     result = subprocess.run(args, input=data, capture_output=True, text=True)
     if result.returncode:

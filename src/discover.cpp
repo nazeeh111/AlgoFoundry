@@ -1,4 +1,4 @@
-#include "local.hpp"
+#include "graph.hpp"
 #include <ctime>
 #include <iomanip>
 #include <memory>
@@ -9,6 +9,7 @@ struct Config {
     Direction side=BOTH;
     string policy="greedy",teacher="greedy";
     Policy model;
+    GraphPolicy graph;
     int width=8, budget=0, attempts=1, beam=4;
     uint32_t seed=7;
     double temp=.25, sample=1.;
@@ -57,6 +58,17 @@ struct Engine {
     int tail(Node t,const string& how) {
         while(!t.f.moves.empty()) {
             if(how=="greedy") t=expand(t,0);
+            else if(how=="graph"){
+                double high=-1e30;
+                int take=0;
+                Incidence gr(t,w);
+                auto values=cfg.graph.score(gr,w);
+                for(int i:shortlist(t,cfg.width)){
+                    double score=values[gr.alias[i]];
+                    if(score>high){high=score;take=i;}
+                }
+                t=expand(t,take);
+            }
             else if(how=="local"){
                 double high=-1e30;
                 int take=0;
@@ -133,7 +145,40 @@ struct Engine {
                     branch=f->visits>0;
                 } else method="greedy";
             }
-            if(method=="local"||method=="scarce") {
+            if(method=="graph"||method=="conflict") {
+                Incidence gr(q,w);
+                vector<double> values;
+                if(method=="graph") values=cfg.graph.score(gr,w);
+                else {
+                    for(auto& group:gr.groups) {
+                        double score=0;
+                        for(int j:group) score+=gr.degree[j]-1;
+                        values.push_back(group.size()*.5-1.-.99*score/(score+1.));
+                    }
+                }
+                vector<int> costs;
+                double high=-1e30;
+                for(int i=0;i<n;i++){
+                    double score=values[gr.alias[ids[i]]];
+                    if(tries) score+=cfg.temp*noise(rng);
+                    if(score>high){high=score;pos=i;}
+                    if(teach) costs.push_back(tail(expand(q,ids[i]),cfg.teacher));
+                }
+                if(teach){
+                    double u=uniform(rng);
+                    if(u<.20) pos=int(rng()%n);
+                    else if(u<.50) pos=int(min_element(costs.begin(),costs.end())-costs.begin());
+                    cout<<"{\"task\":\""<<q.s.name<<"\",\"step\":"<<path.size()<<",\"take\":"<<pos
+                        <<",\"costs\":[";
+                    for(int i=0;i<n;i++) cout<<(i?",":"")<<costs[i];
+                    cout<<"],\"score\":[";
+                    for(int i=0;i<n;i++) cout<<(i?",":"")<<llround(values[gr.alias[ids[i]]]*1e6);
+                    cout<<"],";
+                    gr.dump(ids);
+                    cout<<"}\n";
+                }
+                note(q,ids[pos]);q=expand(q,ids[pos]);
+            } else if(method=="local"||method=="scarce") {
                 vector<Vector> x;
                 vector<int> costs;
                 double high=-1e30;
@@ -307,11 +352,12 @@ int discover(int argc,char** argv){
             else if(val!="both") throw runtime_error("bad direction");
         } else throw runtime_error("unknown flag "+key);
     }
-    set<string> policies{"local","scarce","net","greedy","look","cap","mass","raw","uct","beam","roll","random"};
+    set<string> policies{"graph","conflict","local","scarce","net","greedy","look","cap","mass","raw","uct","beam","roll","random"};
     if(!policies.count(c.policy)||c.width<1||c.width>128||c.attempts<1||c.attempts>100000||
        c.budget<0||c.budget>10000||c.beam<1||c.beam>256||!(c.temp>=0&&c.temp<1e4)||
        !(c.sample>=0&&c.sample<=1)) throw runtime_error("invalid policy or search limits");
     if(c.policy=="net"||c.teacher=="net"||c.policy=="local"||c.teacher=="local") c.model.load(file);
+    if(c.policy=="graph"||c.teacher=="graph") c.graph.load(file);
     Problem p;
     while(read_matrix(cin,p)) Engine(p,c).solve(p);
     return 0;
