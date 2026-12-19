@@ -32,6 +32,13 @@ class TestCactus(unittest.TestCase):
             check(score,result)
             self.assertEqual(tree_criterion(score),result["safe"])
 
+    def test_isolated_edge_needs_no_leaf_comparison(self):
+        def score(s):
+            return 0 if s==(1,) else 2 if len(s)==1 else 1
+        scores={sig:score(sig) for sig in signatures()}
+        self.assertTrue(tree_criterion(scores))
+        self.assertTrue(certify(scores)["safe"])
+
     def test_deep(self):
         n=1500
         g=[{v for v in (i-1,i+1) if 0<=v<n} for i in range(n)]

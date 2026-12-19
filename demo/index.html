@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgoFoundry · Where can a sum be shared?</title>
+<meta name="description" content="Edit a coastline, run four checkpoints, inspect a certified minimum, and test a 16-choice limit of local learning.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="#coast" class="identity"><img src="mark.svg" width="30" height="30" alt="">AlgoFoundry</a>
+  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a></nav>
+  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to run the frozen network and verify the calculations. The paper and source code are available above.</noscript>
+<p id="error" class="error" role="alert" hidden></p>
+<section id="coast" aria-labelledby="grid-title">
+  <div class="lead">
+    <div><h1 id="grid-title">Where can a sum be shared?</h1>
+      <p>Two outputs can reuse the same diagonal pair. Pick a coastline or edit the grid to test the model.</p></div>
+    <label class="select"><span>Input mask</span><select id="example"></select></label>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar">
+        <div class="tabs" aria-label="Grid view" role="group"><button id="schedule" aria-pressed="true">Model plan</button><button id="optimum" aria-pressed="false">Optimum</button><button id="matching" aria-pressed="false">Proof</button></div>
+        <button class="plain" id="reset">Reset mask</button>
+      </div>
+      <div class="canvas" id="maparea">
+        <svg id="map" tabindex="0" role="application" aria-label="Editable site grid. Use arrow keys and Space to toggle a site." aria-describedby="hint"></svg>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="controls">
+        <button class="black" id="play">Replay</button>
+        <input id="position" type="range" min="0" max="1" value="1" aria-label="Number of decisions shown">
+        <output id="progress" for="position">0 / 0</output>
+        <button id="back" title="Previous decision" aria-label="Previous decision">←</button>
+        <button id="next" title="Next decision" aria-label="Next decision">→</button>
+      </div>
+      <p class="hint" id="hint">Click a site to add or remove it. Use arrows and Space on the focused grid.</p>
+    </div>
+    <aside aria-label="Algorithm comparison">
+      <div class="scoreblock">
+        <div class="scoretitle" id="scoretitle">Trained program</div>
+        <div class="figure"><strong id="cost"></strong><span>additions</span></div>
+        <div id="verdict" role="status"></div>
+      </div>
+      <div class="sideblock">
+        <h2>Compare checkpoints</h2>
+        <p class="sub">Choose a row to change the plan. Fewer additions are better.</p>
+        <div id="scores"></div>
+      </div>
+      <div class="sideblock verified">
+        <div class="verifiedtitle"><span class="seal">✓</span><h2>Exact coefficients</h2></div>
+        <p id="identity"></p>
+        <p id="gap"></p>
+        <button id="download" class="full">Save program and proof ↓</button>
+      </div>
+    </aside>
+  </div>
+  <div class="explain">
+    <article><h2>One addition, two uses</h2>
+      <div class="sketch"><svg viewBox="0 0 116 104" width="104" height="96" role="img" aria-label="Input values 3 and 5 on opposite corners. Both adjacent outputs receive 8.">
+      <path d="M21 17H95V87H21Z" fill="#dfebff" stroke="#a7bbdc" stroke-width="1.5"/>
+      <path d="M21 17L95 87" stroke="#1d5fbf" stroke-width="4"/>
+      <g fill="#1d5fbf"><circle cx="21" cy="17" r="14"/><circle cx="95" cy="87" r="14"/></g>
+      <g fill="white" stroke="#141414" stroke-width="2"><circle cx="95" cy="17" r="13"/><circle cx="21" cy="87" r="13"/></g>
+      <g text-anchor="middle" font-size="15" font-weight="600"><text x="21" y="22" fill="white">3</text><text x="95" y="92" fill="white">5</text><text x="95" y="22">8</text><text x="21" y="92">8</text></g></svg>
+      <p>Each hollow point needs the sum of its adjacent inputs. Both receive 3 + 5. Computing 8 once saves one addition. No selected squares may share a side.</p></div>
+    </article>
+    <article><h2>How the lower bound works</h2><p id="bound"></p><button class="textbutton" id="show-proof">Show the matching →</button></article>
+    <article><h2>What the weights learned</h2><p>The model trained on one-dimensional filters. It sees which choices compete for the same entries. This page runs the 473 weights locally and checks all 70 possible neighborhood scores.</p><a class="textlink" href="#limit">Try a case it cannot distinguish →</a></article>
+  </div>
+</section>
+
+<section id="limit" aria-labelledby="limit-title" hidden>
+  <div class="lead"><div><h1 id="limit-title">One missing bit</h1>
+    <p>These 16 circles are opportunities to save an addition. Linked circles compete. Try choosing one first.</p></div>
+    <button class="black" id="try-bit">Add the cycle bit</button>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Challenge mode"><button id="anonymous" aria-pressed="true">Trained</button><button id="observer" aria-pressed="false">With cycle bit</button></div>
+        <span class="mono">16 choices</span>
+      </div>
+      <div class="canvas graph"><svg id="graph" viewBox="38 -4 604 468" aria-label="Conflict graph of three arms ending in triangles" role="group"></svg></div>
+      <div class="legend"><span><i class="chosen"></i>Selected</span><span><i class="first"></i>First move</span><span><i class="plain-dot"></i>Skipped</span></div>
+      <div class="challenge-caption"><span id="explanation"></span><button id="restore">Restore run</button></div>
+    </div>
+    <aside aria-label="Challenge result">
+      <div class="scoreblock">
+        <div class="scoretitle" id="challenge-label">Trained program</div>
+        <div class="figure"><strong id="challenge-cost"></strong><span>additions</span></div>
+        <div id="challenge-verdict" role="status"></div>
+      </div>
+      <div class="sideblock"><h2>Can this move be optimal?</h2>
+        <p class="sub" id="forced"></p><div class="measures">
+          <div><span>Direct evaluation</span><b>30</b></div><div><span>Trained policy</span><b id="raw-cost"></b></div>
+          <div><span>With cycle bit</span><b id="bit-cost"></b></div><div><span>Proved minimum</span><b id="best-cost"></b></div>
+        </div>
+      </div>
+      <div class="sideblock verified"><div class="verifiedtitle"><span class="seal">✓</span><h2>Exhaustive check</h2></div><p>All 65,536 subsets are checked locally. The selected additions are also expanded back to the 46 input terms.</p><button id="challenge-save" class="full">Save witness ↓</button></div>
+    </aside>
+  </div>
+  <div class="explain">
+    <article><h2>Why local scores tie</h2><p>The center and the three outer junctions each see three neighbors of degree two. The other twelve circles all see degrees two and three. More rounds of the same anonymous messages preserve both ties.</p></article>
+    <article><h2>What the extra bit says</h2><p>For a degree-two circle, is it on a cycle with exactly one junction? The symbolic search found that this observation lets the solver prioritize safe choices. The weights alone cannot compute it from these messages.</p></article>
+    <article><h2>Where the guarantee stops</h2><p>The rule is exact when cycles share no edge and degrees stay at most four. On general masks the coastline lab uses a separate matching proof.</p><a class="textlink" href="#lessons">Learn the rule from three filters →</a></article>
+  </div>
+</section>
+<section id="lessons" aria-labelledby="lessons-title" hidden>
+  <div class="lead">
+    <div><h1 id="lessons-title">Which lessons matter?</h1>
+    <p>Fit a small rule to three filters. Remove one or widen the weight range to see what slips through.</p></div>
+    <label class="select"><span>Integer weight range</span><select id="capacity">
+      <option value="1">−1 to 1</option><option value="2" selected>−2 to 2</option>
+      <option value="3">−3 to 3</option></select></label>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar">
+        <h2>Training examples</h2>
+        <div class="tabs"><button id="all-lessons">Use all</button><button class="plain" id="no-lessons">Clear</button></div>
+      </div>
+      <div id="lesson-rows"></div>
+      <div class="legend"><span><i class="chosen"></i>Can start an optimum</span>
+        <span><i></i>Loses one saving</span><span><i class="match"></i>Competing uses</span>
+      </div>
+      <div class="challenge-caption" id="lesson-caption"></div>
+    </div>
+    <aside aria-label="Learned rules">
+      <div class="scoreblock" aria-live="polite">
+        <div class="scoretitle">Perfect fits</div>
+        <div class="figure"><strong id="fits"></strong><span>settings</span></div>
+        <div id="pass-rate"></div><div id="ratio-bar"><div></div></div>
+      </div>
+      <div class="sideblock"><h2>Does the rule transfer?</h2>
+        <p class="sub">Exactness requires a safe first move on every finite cactus of degree four or less, including every tie.</p>
+        <div class="measures">
+          <div><span>Settings tested</span><b id="tested"></b></div>
+          <div><span>Fit but can fail</span><b id="overfit"></b></div>
+          <div><span>Always exact</span><b id="universal"></b></div>
+        </div>
+      </div>
+      <div class="sideblock verified"><h2>Smallest fitted rule</h2>
+        <div class="rule" id="formula"></div><p id="fit-rule"></p>
+        <button class="full" id="lesson-save">Save model and examples ↓</button>
+      </div>
+    </aside>
+  </div>
+  <div class="explain">
+    <article><h2>What the circles mean</h2><p>Each filter adds samples at distinct offsets. A repeated distance can let two pairs share a single addition. Each circle represents one such reuse, and a line means two reuses need the same sample.</p></article>
+    <article><h2>How a rule learns</h2><p>Each rule scores circles using their degree <i>d</i>, neighboring degree sum <i>s</i> and a binary observation <i>b</i>. It fits if every top-scoring circle is blue. Ties count, including a single unsafe tie.</p></article>
+    <article><h2>What the proof adds</h2><p>These three filters were extracted from 225 after training. For small weights they teach the same guarantee. The observation choices were supplied. A finite test of 191 inequalities certifies the winning rule.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/three-filters.md">Read the proof →</a></article>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>AlgoFoundry · AF3 · seed 101</span><span>Land masks from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
+<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="app.js"></script>
+</body>
+</html>

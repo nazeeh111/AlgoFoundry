@@ -78,15 +78,19 @@ def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,default=Path("build/bench"))
-    dest=parser.parse_args().out
+    parser.add_argument("--extended",action="store_true",help="fused top-8 and longer measurements")
+    args=parser.parse_args()
+    dest=args.out
+    flags=FLAGS+(["-DAF_EXTENDED"] if args.extended else [])
     dest.mkdir(parents=True,exist_ok=True)
     cases=read(Path("results/locked/coast.jsonl.gz"))
-    exe=Path("build/kernel")
-    subprocess.run([CXX,*FLAGS,"bench/kernel.cpp","-o",str(exe)],check=True)
+    exe=Path("build/kernel_ext" if args.extended else "build/kernel")
+    exe.parent.mkdir(parents=True,exist_ok=True)
+    subprocess.run([CXX,*flags,"bench/kernel.cpp","-o",str(exe)],check=True)
     data="".join(encode(case) for case in cases)
     result=subprocess.run([str(exe)],input=data,capture_output=True,text=True,check=True)
     (dest/"samples.csv").write_text(result.stdout)
-    report={"hardware":platform.machine(),"system":platform.system(),"flags":FLAGS,
+    report={"hardware":platform.machine(),"system":platform.system(),"flags":flags,
             "compiler":subprocess.check_output([CXX,"--version"],text=True).splitlines()[0],
             "data":summarize(dest/"samples.csv")}
     (dest/"summary.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")

@@ -1,0 +1,130 @@
+# Can one synthesis experience change another?
+
+Survey and prior-art check, 19 December 2026. This is a targeted account
+of public evidence indexed by the search date. Preprints below are
+identified by their arXiv records. Inclusion does not imply independent
+confirmation of their experimental claims. Searches covered algorithm
+discovery, model fine-tuning from search traces, neural execution,
+machine teaching, arithmetic circuit complexity, graph aggregation,
+stencil reuse, cactus independent sets and restrictions of anonymous
+message passing. The search cannot establish priority or exhaust unindexed
+work.
+
+## The question left open
+
+Search, retrieval and updating weights can all raise the score on a
+future problem. A successful solution alone rarely tells us which
+reusable principle the weights acquired. Even observing positive average
+transfer may admit two compatible policies, one correct at every size and
+one failing at the next structural change. We chose a setting where this
+ambiguity could itself be measured. We can synthesize an adversarial
+problem, compute the exact loss of an irrevocable choice, and ask when
+source outcomes rule out *every* failing priority in a specified class.
+
+The first hypothesis concerned learned aversion to collisions. In a
+translated filter one reuse can destroy others. Could experience with
+which collisions matter allow a network to make better choices across a
+geometry and channel shift with fewer trials? This hypothesis drove the
+locked test. The early success and later loss of a forest guarantee
+motivated the different, narrower teaching question.
+
+## What earlier systems establish
+
+| Mechanism | Relevant work | Consequence for this experiment |
+|---|---|---|
+| Learn an algorithm search policy | [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) turns matrix multiplication into decomposition decisions. [AlphaDev](https://doi.org/10.1038/s41586-023-06004-9) treats instruction sequences as actions. | Define a legal move and charge for it. Measure arithmetic and wall or CPU time separately. |
+| Model-guided program evolution | [FunSearch](https://doi.org/10.1038/s41586-023-06924-6) retains selected code. [AlphaEvolve](https://arxiv.org/abs/2506.13131) combines model edits with execution, and [Georgiev et al.](https://arxiv.org/abs/2511.02864) study it across mathematical problems. | Give the frozen actor one program before permitting a second, resource-matched search panel. Do not infer a change in weights from a better population. |
+| Neural synthesis and abstraction | [DeepCoder](https://arxiv.org/abs/1611.01989) predicts program properties to guide search. [DreamCoder](https://arxiv.org/abs/2006.08381) learns a library and a search policy. | Log the difference between a grammar, a compiled score table, learned parameters and a proposed new observation. |
+| Verification and formal reasoning | [AlphaProof](https://doi.org/10.1038/s41586-025-09833-y) couples reinforcement learning and formal proof search. [CircuitBuilder](https://arxiv.org/abs/2603.17075) studies polynomial circuit construction using reinforcement learning. | Check every coefficient independently and distinguish an equivalent program from a proof that no shorter one is possible. The mathematical proofs here are not Lean formalizations. |
+| Explicit self-modification | [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) and [Hyperagents](https://arxiv.org/abs/2603.19461) investigate changes to agents and their improvement process. | Changes to the discovery engine must be disclosed independently of improvements to a fixed actor. |
+
+The closest large-model precedent is [Evolution Fine-Tuning](https://arxiv.org/abs/2606.29082).
+The authors report learning across 371 tasks from 156,000 trajectories
+with 2B–9B open models, including improvements on 22 held-out tasks.
+That precludes framing cross-task learning from evolution itself as a
+new idea. [Learning to Discover at Test Time](https://arxiv.org/abs/2601.16175)
+uses feedback specific to the target. [HarnessTTT](https://arxiv.org/abs/2610.17370)
+trains the procedure that configures a frozen executor.
+[AGAR](https://arxiv.org/abs/2610.09215) models search control as a
+decision process. [AlgoEvo](https://arxiv.org/abs/2609.15820),
+[MLEvolve](https://arxiv.org/abs/2606.06473) and
+[ε-MemEvo](https://arxiv.org/abs/2608.12522) study agentic search or
+explicit reuse of past experience. [EvoDRL](https://arxiv.org/abs/2612.24603)
+examines a different, contextual-decision task with distillation from
+evolving model portfolios. Their mechanisms are useful alternatives.
+We test a much smaller policy without a program archive at inference,
+and expose exactly which external information the later learner uses.
+
+## Why a graph and a certificate
+
+- [Dai et al.](https://arxiv.org/abs/1704.01665) study graph combinatorial
+  optimization with learned policies. [Angelini and Ricci-Tersenghi](https://arxiv.org/abs/2206.13211)
+  and [Wu, Zhao and Arora](https://arxiv.org/abs/2502.03669) demonstrate
+  the importance of classical controls for independent set. This led
+  us to include a degree rule, its natural tie-break, an exact solver
+  where available, and search budgets charged even for simulated actions.
+- [Xu et al.](https://arxiv.org/abs/1810.00826) characterize graph-network
+  expressivity through neighborhood aggregation. The equitable-partition
+  induction is standard. Our obstruction adds an incompatible optimal
+  first move in **every** class of a realizable sparse operator.
+- [Fetrat Qharabagh et al.](https://proceedings.mlr.press/v306/fetrat-qharabagh26a.html)
+  analyze exact learning from local instructions. [Wittig et al.](https://arxiv.org/abs/2602.13106)
+  give conditions for learned execution on larger inputs. Our labels
+  instead identify possible optimal completions. Many distinct programs
+  and scores may satisfy them.
+- [Sälzer and Lange](https://arxiv.org/abs/2206.05070) and
+  [Sälzer](https://arxiv.org/abs/2611.32595) highlight the difficulty
+  of general verification of message-passing models. This motivates
+  specializing to finite signatures and an explicit input class.
+- [Goldman and Kearns](https://doi.org/10.1006/jcss.1995.1003) study
+  teaching complexity. [Brown and Niekum](https://arxiv.org/abs/1805.07687)
+  turn demonstrations into constraints in inverse reinforcement learning.
+  Our teaching unit is an entire labeling of first commitments on one
+  filter. It is a stronger query than one binary label. Our conclusion
+  characterizes membership in a class of correct policies, with no need
+  to recover a unique reward or policy.
+
+## What is classical, and the specific claims at issue
+
+[Chi and Cong](https://doi.org/10.1109/DAC18072.2020.9218680) already
+optimize stencil reuse using repeated arithmetic patterns. [Jia et
+al.](https://arxiv.org/abs/1906.03707) exploit overlapping graph
+neighborhoods. Garey and Johnson's Ensemble Computation (PO9, 1979)
+establishes the classical matrix difficulty. [Fiege et al.](https://arxiv.org/abs/2612.02080)
+study shift-addition and subtraction for constants, with a different
+notion of shift from translating independent samples on a lattice.
+[Hopcroft and Karp](https://doi.org/10.1137/0202019) supply the matching
+algorithm, and König's theorem supplies the cover duality. [Das](https://camo.ici.ro/journal/vol12/v12b9.pdf)
+gives exact end-block methods on cacti. The safe end-cycle rule recovered
+by symbolic search is a rediscovery. The adaptive and tree-search
+comparators are local implementations inspired by
+[Rosin](https://ijcai.org/proceedings/2011/115) and
+[Kocsis and Szepesvári](https://doi.org/10.1007/11871842_29).
+
+The contributions to check are the cost-preserving scalar embedding,
+the packing characterization under linear intersections, the
+arbitrary-depth anonymous obstruction, an exact and sharp finite test
+for arbitrary priorities with a specified bit, and two complete
+first-move tests that characterize success for four real coefficients
+in the supplied vocabulary. The literature search did not identify
+these particular statements. Equivalent results may exist under different
+terminology. The release makes no claim to have invented independent
+set on cacti, machine teaching, shift reuse or a generally superior
+optimization algorithm.
+
+## Resource choices
+
+The decisive failures were information restrictions that extra parameters
+cannot cure under the same anonymous inputs. A 473-value model allowed
+five runs, four paired controls per run, exhaustive numerical checking of
+local execution order and independent CPU reproduction. This has greater
+diagnostic value for this question than an uncontrolled large-model run.
+We did not establish a parameter scaling law.
+
+We checked free [Google Colab](https://research.google.com/colaboratory/intl/en-GB/faq.html)
+capacity, the [TPU Research Cloud](https://sites.research.google/trc/)
+application route and [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview).
+Free accelerator access is quota-dependent or requires program access.
+The research fits a local CPU and the demo needs only static hosting.
+No application, hosted job, identity registration, granted credit or
+charge was required for the experiments.

@@ -1,0 +1,17 @@
+# Local laboratory
+
+Open index.html directly or serve this directory with any static web
+server. No external request is needed for computation, data, fonts or
+scripts. The coastline lab runs the actual floating-point checkpoint
+parameters, recomputes a matching certificate and exports both programs.
+The second view checks every subset of the 16-choice obstruction.
+The third recovers witnesses from three tap lists, evaluates all forced
+choices and refits every bounded coefficient setting for the selected
+lessons. The unbounded two-filter theorem is in the paper.
+
+Run the numerical tests from the repository root with `node tests/demo.cjs`.
+Regenerate the frozen inputs with `PYTHONPATH=. python3 tools/demo_data.py`.
+The coastline data are from [Natural Earth](../data/README.md). The
+variable Geist and Geist Mono files are from
+[Vercel's Geist repository](https://github.com/vercel/geist-font/tree/d07fbc10040381664adb11ca590ba9402ee1914c).
+See [the included SIL Open Font License](fonts/OFL.txt).

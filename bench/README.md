@@ -29,3 +29,34 @@ integer inputs and addition-only circuits. It does not imply optimality in
 a machine model with overflow or access to comparison, SIMD or multiway
 selection. This experiment isolates the effect of schedules within one
 implementation.
+
+## Falsification run
+
+After seeing the binary-merge result, we added a stronger direct routine
+for rows of three or four sorted lists. Keep the two maxima for two pairs
+and refresh only the winning pair. A missing fourth input contributes zeros,
+which cannot alter the eight largest unsigned values of three full lists.
+This fused tournament is used for the residual rows of every plan.
+For comparability, the sum routine is identical. Each round now repeats
+max(8, floor(640000 / edges)) times, with 11 recorded rounds. The combines
+column still counts equivalent binary operations in the original schedule,
+not comparisons in the tournament.
+
+    python3 -m bench.run --extended --out build/extended
+
+The initial binary run is archived at commit 261eb29. There are no
+timing-based exclusions in either run. Compare within an invocation.
+
+## Changing fields
+
+The stronger comparison reversed the regional result. To test the effect
+of repeating the same field, interleave both kernels and all five plans,
+changing the input every sweep. For each of 11 rounds after warm-up draw
+a fresh stream of sorted lists, using between 4 and 96 fields per stream.
+The same stream goes to every implementation and plan. Each output in
+every measured sweep is checked against the concatenation-and-sort
+reference, outside timing. Compare both kernel pairs and the fastest
+of their median CPU times for each plan. Smaller comparisons use shorter
+timed intervals. This is a diagnostic, with no model changes.
+
+    python3 -m bench.stream --out build/stream

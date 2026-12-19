@@ -1,0 +1,880 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "data": {
+    "adriatic": {
+      "sum32": {
+        "dense": {
+          "combines": 183,
+          "cpu_ns": 1050.4876649454964,
+          "cpu_speedup": 0.7820862916439104,
+          "edges": 367,
+          "scratch_bytes": 9600,
+          "wall_ns": 2236.493402180149,
+          "wall_speedup": 6.668138796082713
+        },
+        "direct": {
+          "combines": 258,
+          "cpu_ns": 821.5720022948939,
+          "cpu_speedup": 1.0,
+          "edges": 367,
+          "scratch_bytes": 0,
+          "wall_ns": 14913.24842226047,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 183,
+          "cpu_ns": 1530.6942053930006,
+          "cpu_speedup": 0.5367316341829086,
+          "edges": 367,
+          "scratch_bytes": 9600,
+          "wall_ns": 18474.182444061964,
+          "wall_speedup": 0.8072480862098415
+        },
+        "exact": {
+          "combines": 180,
+          "cpu_ns": 1337.3493975903614,
+          "cpu_speedup": 0.6143286143286144,
+          "edges": 367,
+          "scratch_bytes": 9984,
+          "wall_ns": 19939.591508892714,
+          "wall_speedup": 0.7479214614607034
+        },
+        "frequency": {
+          "combines": 198,
+          "cpu_ns": 1422.2604704532416,
+          "cpu_speedup": 0.5776522791448164,
+          "edges": 367,
+          "scratch_bytes": 7680,
+          "wall_ns": 30754.15949512335,
+          "wall_speedup": 0.4849180945629565
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 183,
+          "cpu_ns": 1989.099254159495,
+          "cpu_speedup": 0.7453129506778194,
+          "edges": 367,
+          "scratch_bytes": 2400,
+          "wall_ns": 24676.30063109581,
+          "wall_speedup": 1.6189754422564457
+        },
+        "direct": {
+          "combines": 258,
+          "cpu_ns": 1482.5014343086632,
+          "cpu_speedup": 1.0,
+          "edges": 367,
+          "scratch_bytes": 0,
+          "wall_ns": 39950.324727481355,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 183,
+          "cpu_ns": 1916.8100975329892,
+          "cpu_speedup": 0.773421131397785,
+          "edges": 367,
+          "scratch_bytes": 2400,
+          "wall_ns": 19617.422260470452,
+          "wall_speedup": 2.036471672834517
+        },
+        "exact": {
+          "combines": 180,
+          "cpu_ns": 2058.5197934595526,
+          "cpu_speedup": 0.7201783723522853,
+          "edges": 367,
+          "scratch_bytes": 2496,
+          "wall_ns": 20752.844520940907,
+          "wall_speedup": 1.9250529577846063
+        },
+        "frequency": {
+          "combines": 198,
+          "cpu_ns": 1748.709122203098,
+          "cpu_speedup": 0.847769028871391,
+          "edges": 367,
+          "scratch_bytes": 1920,
+          "wall_ns": 58338.520940906485,
+          "wall_speedup": 0.6848018099044489
+        }
+      }
+    },
+    "aegean": {
+      "sum32": {
+        "dense": {
+          "combines": 272,
+          "cpu_ns": 1920.675105485232,
+          "cpu_speedup": 0.8642355008787346,
+          "edges": 540,
+          "scratch_bytes": 14848,
+          "wall_ns": 9866.350210970464,
+          "wall_speedup": 0.5269940662653823
+        },
+        "direct": {
+          "combines": 388,
+          "cpu_ns": 1659.915611814346,
+          "cpu_speedup": 1.0,
+          "edges": 540,
+          "scratch_bytes": 0,
+          "wall_ns": 5199.508016877637,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 272,
+          "cpu_ns": 1853.1645569620252,
+          "cpu_speedup": 0.8957194899817851,
+          "edges": 540,
+          "scratch_bytes": 14848,
+          "wall_ns": 34391.77215189873,
+          "wall_speedup": 0.15118464945373797
+        },
+        "exact": {
+          "combines": 270,
+          "cpu_ns": 2092.8270042194094,
+          "cpu_speedup": 0.7931451612903225,
+          "edges": 540,
+          "scratch_bytes": 15104,
+          "wall_ns": 17553.79746835443,
+          "wall_speedup": 0.29620417042245056
+        },
+        "frequency": {
+          "combines": 290,
+          "cpu_ns": 1954.4303797468353,
+          "cpu_speedup": 0.8493091537132988,
+          "edges": 540,
+          "scratch_bytes": 12544,
+          "wall_ns": 12016.631223628692,
+          "wall_speedup": 0.43269265072008495
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 272,
+          "cpu_ns": 2748.5232067510547,
+          "cpu_speedup": 0.7654283082591342,
+          "edges": 540,
+          "scratch_bytes": 3712,
+          "wall_ns": 5848.347679324895,
+          "wall_speedup": 0.49470022330949404
+        },
+        "direct": {
+          "combines": 388,
+          "cpu_ns": 2103.7974683544303,
+          "cpu_speedup": 1.0,
+          "edges": 540,
+          "scratch_bytes": 0,
+          "wall_ns": 2893.1789029535867,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 272,
+          "cpu_ns": 2990.7172995780593,
+          "cpu_speedup": 0.7034424379232505,
+          "edges": 540,
+          "scratch_bytes": 3712,
+          "wall_ns": 32652.496202531645,
+          "wall_speedup": 0.08860513710830077
+        },
+        "exact": {
+          "combines": 270,
+          "cpu_ns": 3041.350210970464,
+          "cpu_speedup": 0.69173140954495,
+          "edges": 540,
+          "scratch_bytes": 3776,
+          "wall_ns": 15470.675105485232,
+          "wall_speedup": 0.18701051397089907
+        },
+        "frequency": {
+          "combines": 290,
+          "cpu_ns": 2908.0168776371306,
+          "cpu_speedup": 0.7234474753337202,
+          "edges": 540,
+          "scratch_bytes": 3136,
+          "wall_ns": 15520.850632911392,
+          "wall_speedup": 0.18640594973697558
+        }
+      }
+    },
+    "baltic": {
+      "sum32": {
+        "dense": {
+          "combines": 104,
+          "cpu_ns": 903.8329911019849,
+          "cpu_speedup": 0.7099583491101856,
+          "edges": 219,
+          "scratch_bytes": 4864,
+          "wall_ns": 7651.480150581793,
+          "wall_speedup": 0.4706839389246398
+        },
+        "direct": {
+          "combines": 142,
+          "cpu_ns": 641.6837782340863,
+          "cpu_speedup": 1.0,
+          "edges": 219,
+          "scratch_bytes": 0,
+          "wall_ns": 3601.4288158795343,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 104,
+          "cpu_ns": 763.5181382614647,
+          "cpu_speedup": 0.8404303003137606,
+          "edges": 219,
+          "scratch_bytes": 4864,
+          "wall_ns": 5891.013347022587,
+          "wall_speedup": 0.6113428375951234
+        },
+        "exact": {
+          "combines": 102,
+          "cpu_ns": 887.0636550308009,
+          "cpu_speedup": 0.7233796296296297,
+          "edges": 219,
+          "scratch_bytes": 5120,
+          "wall_ns": 5082.063997262149,
+          "wall_speedup": 0.7086547548042932
+        },
+        "frequency": {
+          "combines": 106,
+          "cpu_ns": 945.927446954141,
+          "cpu_speedup": 0.6783646888567294,
+          "edges": 219,
+          "scratch_bytes": 4608,
+          "wall_ns": 2284.807665982204,
+          "wall_speedup": 1.5762503205412413
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 104,
+          "cpu_ns": 1167.008898015058,
+          "cpu_speedup": 0.741642228739003,
+          "edges": 219,
+          "scratch_bytes": 1216,
+          "wall_ns": 24334.174880219027,
+          "wall_speedup": 0.4936903183526085
+        },
+        "direct": {
+          "combines": 142,
+          "cpu_ns": 865.5030800821355,
+          "cpu_speedup": 1.0,
+          "edges": 219,
+          "scratch_bytes": 0,
+          "wall_ns": 12013.54654346338,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 104,
+          "cpu_ns": 1108.4873374401095,
+          "cpu_speedup": 0.7807965421426366,
+          "edges": 219,
+          "scratch_bytes": 1216,
+          "wall_ns": 6102.327173169062,
+          "wall_speedup": 1.9686827996186418
+        },
+        "exact": {
+          "combines": 102,
+          "cpu_ns": 1141.6837782340863,
+          "cpu_speedup": 0.7580935251798561,
+          "edges": 219,
+          "scratch_bytes": 1280,
+          "wall_ns": 3994.35318275154,
+          "wall_speedup": 3.0076325236687658
+        },
+        "frequency": {
+          "combines": 106,
+          "cpu_ns": 1099.9315537303216,
+          "cpu_speedup": 0.7868699439950219,
+          "edges": 219,
+          "scratch_bytes": 1152,
+          "wall_ns": 3674.039014373717,
+          "wall_speedup": 3.269847297882119
+        }
+      }
+    },
+    "britain": {
+      "sum32": {
+        "dense": {
+          "combines": 319,
+          "cpu_ns": 2449.7991967871485,
+          "cpu_speedup": 0.8168032786885246,
+          "edges": 642,
+          "scratch_bytes": 17536,
+          "wall_ns": 3346.343373493976,
+          "wall_speedup": 1.7937642778576868
+        },
+        "direct": {
+          "combines": 456,
+          "cpu_ns": 2001.004016064257,
+          "cpu_speedup": 1.0,
+          "edges": 642,
+          "scratch_bytes": 0,
+          "wall_ns": 6002.551204819277,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 320,
+          "cpu_ns": 2423.6947791164657,
+          "cpu_speedup": 0.8256006628003314,
+          "edges": 642,
+          "scratch_bytes": 17408,
+          "wall_ns": 5493.097389558233,
+          "wall_speedup": 1.0927443624483082
+        },
+        "exact": {
+          "combines": 319,
+          "cpu_ns": 2434.738955823293,
+          "cpu_speedup": 0.8218556701030928,
+          "edges": 642,
+          "scratch_bytes": 17536,
+          "wall_ns": 4448.460843373494,
+          "wall_speedup": 1.3493546231301066
+        },
+        "frequency": {
+          "combines": 334,
+          "cpu_ns": 2480.9236947791164,
+          "cpu_speedup": 0.8065560501821125,
+          "edges": 642,
+          "scratch_bytes": 15616,
+          "wall_ns": 27932.020080321287,
+          "wall_speedup": 0.21489857115805971
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 319,
+          "cpu_ns": 3898.59437751004,
+          "cpu_speedup": 0.7828998197270153,
+          "edges": 642,
+          "scratch_bytes": 4384,
+          "wall_ns": 36709.50502008032,
+          "wall_speedup": 0.4171866893626769
+        },
+        "direct": {
+          "combines": 456,
+          "cpu_ns": 3052.2088353413656,
+          "cpu_speedup": 1.0,
+          "edges": 642,
+          "scratch_bytes": 0,
+          "wall_ns": 15314.716867469879,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 320,
+          "cpu_ns": 3992.971887550201,
+          "cpu_speedup": 0.7643952728187076,
+          "edges": 642,
+          "scratch_bytes": 4352,
+          "wall_ns": 204797.43975903615,
+          "wall_speedup": 0.0747798257902497
+        },
+        "exact": {
+          "combines": 319,
+          "cpu_ns": 3903.614457831325,
+          "cpu_speedup": 0.7818930041152264,
+          "edges": 642,
+          "scratch_bytes": 4384,
+          "wall_ns": 24650.058232931726,
+          "wall_speedup": 0.6212852206170404
+        },
+        "frequency": {
+          "combines": 334,
+          "cpu_ns": 3943.7751004016063,
+          "cpu_speedup": 0.7739307535641549,
+          "edges": 642,
+          "scratch_bytes": 3904,
+          "wall_ns": 262152.8192771084,
+          "wall_speedup": 0.05841904317375077
+        }
+      }
+    },
+    "gulf": {
+      "sum32": {
+        "dense": {
+          "combines": 383,
+          "cpu_ns": 2225.1497005988026,
+          "cpu_speedup": 0.9445640473627555,
+          "edges": 766,
+          "scratch_bytes": 22272,
+          "wall_ns": 78262.47425149701,
+          "wall_speedup": 1.0469969119422273
+        },
+        "direct": {
+          "combines": 557,
+          "cpu_ns": 2101.7964071856286,
+          "cpu_speedup": 1.0,
+          "edges": 766,
+          "scratch_bytes": 0,
+          "wall_ns": 81940.56886227545,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 385,
+          "cpu_ns": 2578.443113772455,
+          "cpu_speedup": 0.8151416627960985,
+          "edges": 766,
+          "scratch_bytes": 22016,
+          "wall_ns": 35162.87425149701,
+          "wall_speedup": 2.330314873471612
+        },
+        "exact": {
+          "combines": 382,
+          "cpu_ns": 2601.197604790419,
+          "cpu_speedup": 0.8080110497237569,
+          "edges": 766,
+          "scratch_bytes": 22400,
+          "wall_ns": 15200.647904191617,
+          "wall_speedup": 5.390597123145003
+        },
+        "frequency": {
+          "combines": 410,
+          "cpu_ns": 2825.1497005988026,
+          "cpu_speedup": 0.7439593047901653,
+          "edges": 766,
+          "scratch_bytes": 18816,
+          "wall_ns": 99584.62994011976,
+          "wall_speedup": 0.8228234508833976
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 383,
+          "cpu_ns": 4131.736526946108,
+          "cpu_speedup": 0.5866666666666666,
+          "edges": 766,
+          "scratch_bytes": 5568,
+          "wall_ns": 28241.766467065867,
+          "wall_speedup": 0.15845682330179428
+        },
+        "direct": {
+          "combines": 557,
+          "cpu_ns": 2423.952095808383,
+          "cpu_speedup": 1.0,
+          "edges": 766,
+          "scratch_bytes": 0,
+          "wall_ns": 4475.100598802395,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 385,
+          "cpu_ns": 3458.682634730539,
+          "cpu_speedup": 0.7008310249307479,
+          "edges": 766,
+          "scratch_bytes": 5504,
+          "wall_ns": 91788.57245508982,
+          "wall_speedup": 0.048754441638058664
+        },
+        "exact": {
+          "combines": 382,
+          "cpu_ns": 3489.820359281437,
+          "cpu_speedup": 0.6945778997940975,
+          "edges": 766,
+          "scratch_bytes": 5600,
+          "wall_ns": 8488.673053892215,
+          "wall_speedup": 0.5271849404955559
+        },
+        "frequency": {
+          "combines": 410,
+          "cpu_ns": 4348.502994011976,
+          "cpu_speedup": 0.557422197741669,
+          "edges": 766,
+          "scratch_bytes": 4704,
+          "wall_ns": 130027.34491017964,
+          "wall_speedup": 0.03441661138196514
+        }
+      }
+    },
+    "indonesia": {
+      "sum32": {
+        "dense": {
+          "combines": 350,
+          "cpu_ns": 3066.9593852908893,
+          "cpu_speedup": 0.7909806728704367,
+          "edges": 702,
+          "scratch_bytes": 18304,
+          "wall_ns": 17164.608122941823,
+          "wall_speedup": 0.5541705746092047
+        },
+        "direct": {
+          "combines": 493,
+          "cpu_ns": 2425.9055982436885,
+          "cpu_speedup": 1.0,
+          "edges": 702,
+          "scratch_bytes": 0,
+          "wall_ns": 9512.120746432493,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 354,
+          "cpu_ns": 2769.484083424808,
+          "cpu_speedup": 0.8759413396749901,
+          "edges": 702,
+          "scratch_bytes": 17792,
+          "wall_ns": 14704.857299670692,
+          "wall_speedup": 0.6468692998908266
+        },
+        "exact": {
+          "combines": 350,
+          "cpu_ns": 2822.173435784852,
+          "cpu_speedup": 0.8595877090626216,
+          "edges": 702,
+          "scratch_bytes": 18304,
+          "wall_ns": 16190.175631174534,
+          "wall_speedup": 0.58752424699561
+        },
+        "frequency": {
+          "combines": 366,
+          "cpu_ns": 3137.211855104281,
+          "cpu_speedup": 0.7732680195941218,
+          "edges": 702,
+          "scratch_bytes": 16256,
+          "wall_ns": 39866.446761800216,
+          "wall_speedup": 0.23859966260015297
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 350,
+          "cpu_ns": 3590.5598243688255,
+          "cpu_speedup": 0.796698257413635,
+          "edges": 702,
+          "scratch_bytes": 4576,
+          "wall_ns": 33424.16684961581,
+          "wall_speedup": 4.752270946674313
+        },
+        "direct": {
+          "combines": 493,
+          "cpu_ns": 2860.5927552140506,
+          "cpu_speedup": 1.0,
+          "edges": 702,
+          "scratch_bytes": 0,
+          "wall_ns": 158840.69703622392,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 354,
+          "cpu_ns": 3979.1437980241494,
+          "cpu_speedup": 0.7188965517241379,
+          "edges": 702,
+          "scratch_bytes": 4448,
+          "wall_ns": 21970.636663007685,
+          "wall_speedup": 7.229681118147412
+        },
+        "exact": {
+          "combines": 350,
+          "cpu_ns": 3889.132821075741,
+          "cpu_speedup": 0.7355348574654248,
+          "edges": 702,
+          "scratch_bytes": 4576,
+          "wall_ns": 138025.88693743138,
+          "wall_speedup": 1.1508036685047938
+        },
+        "frequency": {
+          "combines": 366,
+          "cpu_ns": 3715.69703622393,
+          "cpu_speedup": 0.7698670605612998,
+          "edges": 702,
+          "scratch_bytes": 4064,
+          "wall_ns": 129518.8441273326,
+          "wall_speedup": 1.2263906314672204
+        }
+      }
+    },
+    "japan": {
+      "sum32": {
+        "dense": {
+          "combines": 401,
+          "cpu_ns": 3217.884130982368,
+          "cpu_speedup": 0.7495107632093934,
+          "edges": 806,
+          "scratch_bytes": 23040,
+          "wall_ns": 105987.35264483627,
+          "wall_speedup": 0.17522645815423205
+        },
+        "direct": {
+          "combines": 581,
+          "cpu_ns": 2411.83879093199,
+          "cpu_speedup": 1.0,
+          "edges": 806,
+          "scratch_bytes": 0,
+          "wall_ns": 18571.78841309824,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 401,
+          "cpu_ns": 3222.9219143576825,
+          "cpu_speedup": 0.7483391949980461,
+          "edges": 806,
+          "scratch_bytes": 23040,
+          "wall_ns": 75857.31486146095,
+          "wall_speedup": 0.2448252808185486
+        },
+        "exact": {
+          "combines": 401,
+          "cpu_ns": 2594.4584382871535,
+          "cpu_speedup": 0.9296116504854369,
+          "edges": 806,
+          "scratch_bytes": 23040,
+          "wall_ns": 4120.329974811083,
+          "wall_speedup": 4.5073546358261645
+        },
+        "frequency": {
+          "combines": 434,
+          "cpu_ns": 3324.9370277078087,
+          "cpu_speedup": 0.7253787878787878,
+          "edges": 806,
+          "scratch_bytes": 18816,
+          "wall_ns": 13164.515113350126,
+          "wall_speedup": 1.4107461044474476
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 401,
+          "cpu_ns": 4838.7909319899245,
+          "cpu_speedup": 0.646538261322228,
+          "edges": 806,
+          "scratch_bytes": 5760,
+          "wall_ns": 72675.58816120907,
+          "wall_speedup": 0.670081581449822
+        },
+        "direct": {
+          "combines": 581,
+          "cpu_ns": 3128.463476070529,
+          "cpu_speedup": 1.0,
+          "edges": 806,
+          "scratch_bytes": 0,
+          "wall_ns": 48698.57304785894,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 401,
+          "cpu_ns": 4293.450881612091,
+          "cpu_speedup": 0.7286594309181579,
+          "edges": 806,
+          "scratch_bytes": 5760,
+          "wall_ns": 14388.748110831235,
+          "wall_speedup": 3.384489927320413
+        },
+        "exact": {
+          "combines": 401,
+          "cpu_ns": 4195.2141057934505,
+          "cpu_speedup": 0.7457220054037828,
+          "edges": 806,
+          "scratch_bytes": 5760,
+          "wall_ns": 41461.58690176322,
+          "wall_speedup": 1.174546771768351
+        },
+        "frequency": {
+          "combines": 434,
+          "cpu_ns": 4406.801007556675,
+          "cpu_speedup": 0.7099171191769076,
+          "edges": 806,
+          "scratch_bytes": 4704,
+          "wall_ns": 61899.87405541562,
+          "wall_speedup": 0.786731375321729
+        }
+      }
+    },
+    "norway": {
+      "sum32": {
+        "dense": {
+          "combines": 257,
+          "cpu_ns": 1932.0937752627324,
+          "cpu_speedup": 0.8171548117154812,
+          "edges": 517,
+          "scratch_bytes": 14208,
+          "wall_ns": 37944.624090541634,
+          "wall_speedup": 0.9571540239680426
+        },
+        "direct": {
+          "combines": 368,
+          "cpu_ns": 1578.8197251414713,
+          "cpu_speedup": 1.0,
+          "edges": 517,
+          "scratch_bytes": 0,
+          "wall_ns": 36318.849636216655,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 257,
+          "cpu_ns": 1782.5383993532741,
+          "cpu_speedup": 0.8857142857142857,
+          "edges": 517,
+          "scratch_bytes": 14208,
+          "wall_ns": 79804.76960388036,
+          "wall_speedup": 0.45509622816392065
+        },
+        "exact": {
+          "combines": 257,
+          "cpu_ns": 1573.9692805173809,
+          "cpu_speedup": 1.003081664098613,
+          "edges": 517,
+          "scratch_bytes": 14208,
+          "wall_ns": 2552.883589329022,
+          "wall_speedup": 14.22659841914781
+        },
+        "frequency": {
+          "combines": 274,
+          "cpu_ns": 1446.2409054163297,
+          "cpu_speedup": 1.0916713247624372,
+          "edges": 517,
+          "scratch_bytes": 12032,
+          "wall_ns": 15399.285367825383,
+          "wall_speedup": 2.3584763038484713
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 257,
+          "cpu_ns": 2912.6919967663703,
+          "cpu_speedup": 0.7210657785179018,
+          "edges": 517,
+          "scratch_bytes": 3552,
+          "wall_ns": 30107.922392886016,
+          "wall_speedup": 2.683499563682253
+        },
+        "direct": {
+          "combines": 368,
+          "cpu_ns": 2100.2425222312045,
+          "cpu_speedup": 1.0,
+          "edges": 517,
+          "scratch_bytes": 0,
+          "wall_ns": 80794.59660468876,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 257,
+          "cpu_ns": 3130.962004850445,
+          "cpu_speedup": 0.6707978311386521,
+          "edges": 517,
+          "scratch_bytes": 3552,
+          "wall_ns": 78188.69523039612,
+          "wall_speedup": 1.033328365009979
+        },
+        "exact": {
+          "combines": 257,
+          "cpu_ns": 3135.8124494745352,
+          "cpu_speedup": 0.6697602474864656,
+          "edges": 517,
+          "scratch_bytes": 3552,
+          "wall_ns": 41196.88116410671,
+          "wall_speedup": 1.9611823594811846
+        },
+        "frequency": {
+          "combines": 274,
+          "cpu_ns": 2779.3047696038802,
+          "cpu_speedup": 0.7556719022687609,
+          "edges": 517,
+          "scratch_bytes": 3008,
+          "wall_ns": 106938.05578011318,
+          "wall_speedup": 0.7555270760749495
+        }
+      }
+    },
+    "world": {
+      "sum32": {
+        "dense": {
+          "combines": 10231,
+          "cpu_ns": 176451.61290322582,
+          "cpu_speedup": 0.7961608775137111,
+          "edges": 20426,
+          "scratch_bytes": 614528,
+          "wall_ns": 8861553.774193548,
+          "wall_speedup": 0.11159933952746298
+        },
+        "direct": {
+          "combines": 15032,
+          "cpu_ns": 140483.87096774194,
+          "cpu_speedup": 1.0,
+          "edges": 20426,
+          "scratch_bytes": 0,
+          "wall_ns": 988943.5483870967,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 10232,
+          "cpu_ns": 164161.29032258064,
+          "cpu_speedup": 0.8557673413244253,
+          "edges": 20426,
+          "scratch_bytes": 614400,
+          "wall_ns": 2182397.8387096776,
+          "wall_speedup": 0.453145403118526
+        },
+        "exact": {
+          "combines": 10214,
+          "cpu_ns": 206516.12903225806,
+          "cpu_speedup": 0.6802561699468916,
+          "edges": 20426,
+          "scratch_bytes": 616704,
+          "wall_ns": 7160827.9677419355,
+          "wall_speedup": 0.13810463717912022
+        },
+        "frequency": {
+          "combines": 11147,
+          "cpu_ns": 183064.51612903227,
+          "cpu_speedup": 0.7674008810572687,
+          "edges": 20426,
+          "scratch_bytes": 497280,
+          "wall_ns": 10099745.967741935,
+          "wall_speedup": 0.09791766560720747
+        }
+      },
+      "tournament": {
+        "dense": {
+          "combines": 10231,
+          "cpu_ns": 185709.67741935485,
+          "cpu_speedup": 1.409588327253778,
+          "edges": 20426,
+          "scratch_bytes": 153632,
+          "wall_ns": 8253524.193548387,
+          "wall_speedup": 0.7073713379524094
+        },
+        "direct": {
+          "combines": 15032,
+          "cpu_ns": 261774.1935483871,
+          "cpu_speedup": 1.0,
+          "edges": 20426,
+          "scratch_bytes": 0,
+          "wall_ns": 5838306.451612903,
+          "wall_speedup": 1.0
+        },
+        "echo": {
+          "combines": 10232,
+          "cpu_ns": 186258.06451612903,
+          "cpu_speedup": 1.4054381711118809,
+          "edges": 20426,
+          "scratch_bytes": 153600,
+          "wall_ns": 6078284.9677419355,
+          "wall_speedup": 0.9605187125311461
+        },
+        "exact": {
+          "combines": 10214,
+          "cpu_ns": 171000.0,
+          "cpu_speedup": 1.5308432371250706,
+          "edges": 20426,
+          "scratch_bytes": 154176,
+          "wall_ns": 381787.6451612903,
+          "wall_speedup": 15.292025621065992
+        },
+        "frequency": {
+          "combines": 11147,
+          "cpu_ns": 225709.67741935485,
+          "cpu_speedup": 1.1597827640417322,
+          "edges": 20426,
+          "scratch_bytes": 124320,
+          "wall_ns": 3272849.4516129033,
+          "wall_speedup": 1.7838603754705884
+        }
+      }
+    }
+  },
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-pedantic",
+    "-DAF_EXTENDED"
+  ],
+  "hardware": "arm64",
+  "system": "Darwin"
+}

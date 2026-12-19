@@ -2,40 +2,31 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+
 from .core import ROOT
 from .matrix import Matrix,synthesize,validate
-from .grid import Grid, exact
-from .specialize import load_table,specialize
+from .grid import Grid,exact
+from .specialize import load_table,specialize,verified_table
 from .proof import lower_bound
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    source=parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--taps",type=int,nargs="+",help="distinct integer offsets")
-    source.add_argument("--matrix",type=Path,help="JSON with name, n inputs, m outputs and [row, column, x, y, z] edges")
-    source.add_argument("--mask",type=Path,help="text grid of # active sites and . holes")
-    parser.add_argument("--certified",action="store_true",help="use learned integer ranker on supported cactus conflicts only")
-    parser.add_argument("--seed",type=int,default=101,help="training seed for a released checkpoint")
-    parser.add_argument("--checkpoint",default="echo",choices=["start","dense","sparse","echo","shuffled","repeat","last","restart"])
-    parser.add_argument("--attempts",type=int,default=1)
-    parser.add_argument("--out",type=Path)
-    a=parser.parse_args()
-    if a.certified and (a.mask or a.attempts!=1 or a.seed!=101 or a.checkpoint!="echo"):
-        parser.error("--certified accepts one matrix or filter without AF3 options")
-    if a.attempts<1:
-        parser.error("attempts must be positive")
+def solve(a,tmp):
     base=ROOT/"checkpoints/research"/str(a.seed)
+    file=base/(a.checkpoint+".af")
     result={"checkpoint":a.checkpoint,"seed":a.seed}
+    if a.weights:
+        from .weights import restore
+        file=tmp
+        digest=restore(a.weights,file)
+        result={"checkpoint":a.weights.name,"native_sha256":digest}
     if a.mask:
-        if a.attempts!=1:
-            parser.error("the table is a deterministic, single-program grid policy")
         rows=a.mask.read_text().splitlines()
         if not rows or len(set(map(len,rows)))!=1 or set("".join(rows))-set(".#"):
-            parser.error("expected a rectangle of # and .")
+            raise ValueError("expected a rectangle of # and .")
         grid=Grid.from_pixels((x,y) for y,row in enumerate(rows) for x,c in enumerate(row) if c=="#")
         t=grid.matrix("mask")
-        policy=load_table(base/(a.checkpoint+".table.json"))
+        policy=verified_table(file) if a.weights else load_table(base/(a.checkpoint+".table.json"))
         p,choices=specialize(grid,policy,"mask")
         reference,certificate=exact(grid,"mask")
         result.update(selected=choices,optimal_program=reference,certificate=certificate,
@@ -46,27 +37,62 @@ def main():
         else:
             data=json.loads(a.matrix.read_text())
             t=Matrix(data["name"],data["n"],data["m"],tuple(map(tuple,data["edges"])))
-        if a.certified:
-            from .ranker import synthesize_certified
-            try:
-                p,proof=synthesize_certified(t)
-            except ValueError as e:
-                parser.error(str(e))
-            result=dict(checkpoint="integer",certificate=proof,minimum=len(p["ops"]))
+        if a.certified or a.priority:
+            from .ranker import CONFIG,synthesize_certified
+            path=a.priority or CONFIG
+            p,proof=synthesize_certified(t,path)
+            result=dict(checkpoint=path.name,certificate=proof,minimum=len(p["ops"]))
         else:
-            p,=synthesize([t],"graph",width=12,weights=base/(a.checkpoint+".af"),
-                          attempts=a.attempts,temp=.3)
+            p,=synthesize([t],"graph",width=12,weights=file,attempts=a.attempts,temp=.3)
             if len(t.edges)<=100:
                 result["lower_bound"]=lower_bound(t)
     result.update(program=p,depth=validate(t,p),direct=t.direct,additions=len(p["ops"]),
                   saved=t.direct-len(p["ops"]),problem=vars(t))
-    if a.out:
-        with a.out.open("x") as f:
-            json.dump(result,f,indent=2)
-            f.write("\n")
-        print(f"{t.direct} direct, {len(p['ops'])} synthesized. Coefficients verified.")
-    else:
-        print(json.dumps(result,indent=2))
+    return result
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    source=parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--taps",type=int,nargs="+",help="distinct integer offsets")
+    source.add_argument("--matrix",type=Path,help="JSON with name, n inputs, m outputs and [row, column, x, y, z] edges")
+    source.add_argument("--mask",type=Path,help="text grid of # active sites and . holes")
+    policy=parser.add_mutually_exclusive_group()
+    policy.add_argument("--certified",action="store_true",help="learned integer ranker on cactus conflicts only")
+    policy.add_argument("--priority",type=Path,help="load and certify a fitted priority JSON")
+    policy.add_argument("--weights",type=Path,help="load an AF3 Safetensors file")
+    parser.add_argument("--seed",type=int,choices=[101,211,307,401,503],default=101)
+    parser.add_argument("--checkpoint",default="echo",choices=["start","dense","sparse","echo","shuffled","repeat","last","restart"])
+    parser.add_argument("--attempts",type=int,default=1)
+    parser.add_argument("--out",type=Path)
+    a=parser.parse_args()
+    if (a.certified or a.priority or a.weights) and (a.seed!=101 or a.checkpoint!="echo"):
+        parser.error("select a checkpoint or specify a separate model file")
+    if (a.certified or a.priority) and (a.mask or a.attempts!=1):
+        parser.error("a certified ranker accepts one matrix or filter without restarts")
+    if a.attempts<1 or (a.mask and a.attempts!=1):
+        parser.error("attempts must be positive, and exactly one on a mask")
+    try:
+        if a.weights:
+            (ROOT/"build").mkdir(exist_ok=True)
+            with NamedTemporaryFile(dir=ROOT/"build",prefix="inference-",suffix=".af",
+                                    delete=False) as scratch:
+                path=Path(scratch.name)
+            try:
+                result=solve(a,path)
+            finally:
+                path.unlink(missing_ok=True)
+        else:
+            result=solve(a,None)
+        if a.out:
+            with a.out.open("x") as f:
+                json.dump(result,f,indent=2)
+                f.write("\n")
+            print(f"{result['direct']} direct, {result['additions']} synthesized. Coefficients verified.")
+        else:
+            print(json.dumps(result,indent=2))
+    except (ValueError,KeyError,TypeError,OSError) as err:
+        parser.error(str(err))
 
 
 if __name__=="__main__":

@@ -1,0 +1,16 @@
+{
+  "architecture": "AF3",
+  "description": "Incidence message passing for exact translation-addition programs",
+  "parameters": 473,
+  "hidden_size": 8,
+  "message_passing_rounds": 2,
+  "activation": "tanh",
+  "dtype": "float64",
+  "score_quantum": 0.000001,
+  "seed": 101,
+  "phase": "echo",
+  "shortlist_width": 12,
+  "default_attempts": 1,
+  "input": "Residual matching incidence",
+  "output": "Scalar priority for each distinct matching footprint"
+}

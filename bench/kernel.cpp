@@ -34,6 +34,31 @@ inline Top combine(const Top& a,const Top& b) {
     }
     return z;
 }
+#if defined(AF_EXTENDED) || defined(AF_STREAM)
+// Two two-way streams. Only refresh the pair that supplied the last item.
+// A missing fourth list supplies zero, the minimum possible unsigned item.
+inline Top tournament(const Top& a,const Top& b,const Top& c,const Top& d){
+    Top out;
+    int x=0,y=0,u=0,v=0;
+    bool p=a[0]>=b[0],q=c[0]>=d[0];
+    uint32_t left=p?a[0]:b[0],right=q?c[0]:d[0];
+    for(int i=0;i<7;++i){
+        if(left>=right){
+            out[i]=left;
+            x+=p;y+=!p;
+            p=a[x]>=b[y];
+            left=p?a[x]:b[y];
+        } else {
+            out[i]=right;
+            u+=q;v+=!q;
+            q=c[u]>=d[v];
+            right=q?c[u]:d[v];
+        }
+    }
+    out[7]=max(left,right);
+    return out;
+}
+#endif
 template<typename T>
 __attribute__((noinline)) void kernel(const Plan& plan,int n,vector<T>& fields,vector<T>& out){
     for(auto [a,b]:plan.shared){
@@ -43,6 +68,19 @@ __attribute__((noinline)) void kernel(const Plan& plan,int n,vector<T>& fields,v
         const auto& row=plan.rows[j];
         const auto& u=row.from;
         const T& a=fields[u[0]];
+#ifdef AF_EXTENDED
+        if constexpr (tuple_size<T>::value==8) {
+            static const Top zero{};
+            switch(row.n) {
+                case 1: out[j]=a; break;
+                case 2: out[j]=combine(a,fields[u[1]]);break;
+                case 3: out[j]=tournament(a,fields[u[1]],fields[u[2]],zero);break;
+                case 4: out[j]=tournament(a,fields[u[1]],fields[u[2]],fields[u[3]]);break;
+                default: throw runtime_error("unexpected arity");
+            }
+            continue;
+        }
+#endif
         switch(row.n) {
             case 1: out[j]=a; break;
             case 2: out[j]=combine(a,fields[u[1]]);break;
@@ -86,7 +124,11 @@ template<typename T> void test(string region,string kind,int n,int m,int edges,
         }
     }
     vector<int> jobs(plans.size());iota(jobs.begin(),jobs.end(),0);
+#ifdef AF_EXTENDED
+    int repeats=max(8,640000/edges);
+#else
     int repeats=max(4,40000/edges);
+#endif
     for(int pass=0;pass<12;pass++) {
         shuffle(jobs.begin(),jobs.end(),gen);
         for(auto j:jobs) {
@@ -109,6 +151,7 @@ template<typename T> void test(string region,string kind,int n,int m,int edges,
         }
     }
 }
+#ifndef AF_STREAM
 int main(){
     ios::sync_with_stdio(false);
     cout<<"region,kernel,plan,inputs,outputs,edges,combines,scratch_bytes,trial,repeats,cpu_ns,wall_ns\n";
@@ -134,7 +177,12 @@ int main(){
         }
         if(!plans[0].shared.empty()) return 2;
         test<V32>(region,"sum32",n,m,edges,plans);
+#ifdef AF_EXTENDED
+        test<Top>(region,"tournament",n,m,edges,plans);
+#else
         test<Top>(region,"top8",n,m,edges,plans);
+#endif
     }
     return 0;
 }
+#endif

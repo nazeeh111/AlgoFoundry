@@ -36,6 +36,16 @@ class RankerTest(unittest.TestCase):
             p,proof=synthesize_certified(t,audit=True)
             self.assertEqual(t.direct-len(p["ops"]),row["values"][0])
 
+    def test_cactus_alone_does_not_imply_packing(self):
+        # Three translated pairs give a triangle of overlapping witnesses.
+        # Each intersection uses two taps, violating linearity.
+        t=Matrix("three-pairs",1,1,tuple((0,0,i,0,0) for i in [0,1,10,11,30,31]))
+        p=dict(task=t.name,inputs=1,ops=[[0,0,1,0,0],[1,1,10,0,0],[2,1,30,0,0]],out=[[3,0,0,0]])
+        validate(t,p)
+        self.assertEqual(t.direct-len(p["ops"]),2)
+        with self.assertRaisesRegex(ValueError,"share more than one tap"):
+            synthesize_certified(t)
+
     def test_refusal(self):
         t=Matrix("nonlinear",1,1,tuple((0,0,i,0,0) for i in range(6)))
         with self.assertRaises(ValueError):
