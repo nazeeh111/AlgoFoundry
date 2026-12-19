@@ -59,3 +59,15 @@ class TestFactor(unittest.TestCase):
                 self.assertLessEqual(p["states"], 1+2*len(t.edges))
                 self.assertEqual(p["curve"][-1][1], len(p["ops"]))
                 self.assertLessEqual(validate(t,p), len(p["ops"]))
+
+    def test_interrupted_rollout(self):
+        # A later branch is interrupted while the first has already
+        # reached an optimum certified by the doubling bound.
+        t = Matrix("roll-interrupt",1,1,tuple((0,0,x,0,0) for x in range(16)))
+        for method in ["roll","beam"]:
+            p, = synthesize([t],method,budget=1,width=12,timeline=True)
+            self.assertEqual(len(p["ops"]),4)
+            self.assertEqual(p["curve"][-1],[4,4])
+            self.assertEqual(p["states"],17)
+            self.assertEqual(len(p["times"]),len(p["curve"]))
+            self.assertEqual([m[6] for m in p["trace"]],[8,4,2])

@@ -13,7 +13,7 @@ struct Config {
     int width=8, budget=0, attempts=1, beam=4;
     uint32_t seed=7;
     double temp=.25, sample=1.;
-    bool labels=false, audit=false, rebuild=false;
+    bool labels=false, audit=false, rebuild=false, timeline=false;
 };
 struct Stop {};
 struct Fork {
@@ -35,6 +35,42 @@ struct Engine {
     Problem best;
     clock_t start;
     int tries=0;
+    vector<long long> times{0};
+    vector<vector<array<int,8>>> history;
+    using Key=array<int,6>;
+    struct Option {Key key;double prior;};
+    struct Decision {vector<Option> options; int choice;};
+    vector<Decision> current, elite;
+    map<Key,double> adapted;
+    long long elapsed() const {return llround(1e6*double(clock()-start)/CLOCKS_PER_SEC);}
+    int adapt_pick(const Node& q,const Proposals& ids){
+        Decision d{{},0};
+        double best_score=-1e30;
+        for(int i=0;i<int(ids.size());i++){
+            auto& a=q.f.moves[ids[i]];
+            auto& p=a.pair;
+            Key key={int(a.reverse),p.a,p.b,p.d.x,p.d.y,p.d.z};
+            double prior=4.*log(double(a.size()));
+            d.options.push_back({key,prior});
+            double value=prior+adapted[key]+(tries?noise(rng):0.);
+            if(value>best_score) {best_score=value;d.choice=i;}
+        }
+        current.push_back(std::move(d));
+        return current.back().choice;
+    }
+    void adapt(){
+        // The incumbent history can include newly created identifiers.
+        if(!current.empty()&&path==best_path) elite=current;
+        map<Key,double> delta;
+        for(auto& d:elite){
+            double mx=-1e30,sum=0;
+            for(auto& a:d.options) mx=max(mx,adapted[a.key]+a.prior);
+            for(auto& a:d.options) sum+=exp(adapted[a.key]+a.prior-mx);
+            for(auto& a:d.options) delta[a.key]-=exp(adapted[a.key]+a.prior-mx)/sum;
+            delta[d.options[d.choice].key]+=1.;
+        }
+        for(auto& [key,v]:delta) adapted[key]+=.55*v;
+    }
     explicit Engine(const Problem& s,const Config& c)
         :cfg(c),cap(c.budget>0?1+c.budget*int(s.edges.size()):numeric_limits<int>::max()),
          rng(c.seed),best(s),start(clock()) {
@@ -44,6 +80,10 @@ struct Engine {
         if(p.cost()<best.cost()) {
             best=p; best_path=path;
             curve.emplace_back(int(w.meter.states),p.cost());
+            if(cfg.timeline) {
+                history.push_back(path);
+                times.push_back(elapsed());
+            }
         }
     }
     Node expand(const Node& q,int idx){
@@ -55,9 +95,13 @@ struct Engine {
         auto v=m.pair;
         path.push_back({int(m.reverse),v.a,v.b,v.d.x,v.d.y,v.d.z,m.size(),idx});
     }
-    int tail(Node t,const string& how) {
+    int tail(Node t,const string& how,bool track=false) {
         while(!t.f.moves.empty()) {
-            if(how=="greedy") t=expand(t,0);
+            if(how=="greedy") {
+                if(track) note(t,0);
+                t=expand(t,0);
+                if(track) record(t.s);
+            }
             else if(how=="graph"){
                 double high=-1e30;
                 int take=0;
@@ -127,7 +171,7 @@ struct Engine {
         return pos;
     }
     void attempt(Node q,Fork& root) {
-        path.clear();
+        path.clear();current.clear();
         Fork* f=&root;
         vector<Fork*> lineage{f};
         bool branch=true;
@@ -145,7 +189,10 @@ struct Engine {
                     branch=f->visits>0;
                 } else method="greedy";
             }
-            if(method=="graph"||method=="conflict") {
+            if(method=="adapt"){
+                pos=adapt_pick(q,ids);
+                note(q,ids[pos]);q=expand(q,ids[pos]);
+            } else if(method=="graph"||method=="conflict") {
                 Incidence gr(q,w);
                 vector<double> values;
                 if(method=="graph") values=cfg.graph.score(gr,w);
@@ -225,7 +272,15 @@ struct Engine {
                     const auto& move=q.f.moves[ids[i]];
                     Node b=expand(q,ids[i]);
                     if(teach||method=="net") x.push_back(profile(q,move,b,w));
-                    if(teach||method=="roll") costs.push_back(tail(b,cfg.teacher));
+                    if(method=="roll"&&!cfg.labels){
+                        // A simulated continuation is a legal incumbent even
+                        // when a later simulation exhausts the state budget.
+                        size_t keep=path.size();
+                        note(q,ids[i]);
+                        record(b.s);
+                        costs.push_back(tail(b,cfg.teacher,true));
+                        path.resize(keep);
+                    } else if(teach) costs.push_back(tail(b,cfg.teacher));
                     double score;
                     if(method=="net"){score=cfg.model(x.back()); ++w.meter.predictions;}
                     else if(method=="look") score=move.gain()+(b.f.moves.empty()?0:b.f.moves.front().gain());
@@ -249,11 +304,15 @@ struct Engine {
             }
             record(q.s);
         }
+        if(cfg.policy=="adapt") adapt();
         for(auto p:lineage) p->observe(q.s.cost());
         ++w.meter.completions;
         ++tries;
     }
     void beam(const Node& root) {
+        path.clear();
+        tail(root,"greedy",true);
+        path.clear();
         struct Item {Node node; vector<array<int,8>> history; double key;};
         vector<Item> layer{{root,{},0.}};
         while(!layer.empty()){
@@ -292,8 +351,9 @@ struct Engine {
             } while(tries<cfg.attempts && w.meter.states<cap);
         } catch(Stop&){}
         if(p.cost()-best.cost()>root.f.cap) throw logic_error("component bound violated");
+        auto search_us=elapsed();
         auto prog=compile(best);
-        auto us=llround(1e6*double(clock()-start)/CLOCKS_PER_SEC);
+        auto us=elapsed();
         if(cfg.labels) {
             cerr<<p.name<<' '<<w.meter.states<<' '<<w.meter.pairs<<' '<<w.meter.completions
                 <<' '<<w.visits<<' '<<w.enrich<<' '<<w.meter.predictions<<' '<<us<<'\n';
@@ -319,6 +379,23 @@ struct Engine {
         cout<<"],\"curve\":[";
         first=true;
         for(auto [step,val]:curve){cout<<(first?"[":",[")<<step<<','<<val<<']';first=false;}
+        if(cfg.timeline){
+            cout<<"],\"times\":[";
+            for(size_t i=0;i<times.size();i++) cout<<(i?",":"")<<times[i];
+            cout<<"],\"search_us\":"<<search_us<<",\"history\":[";
+            for(size_t j=0;j<history.size();j++){
+                size_t shared=0;
+                if(j) while(shared<min(history[j-1].size(),history[j].size())&&
+                      history[j-1][shared]==history[j][shared]) ++shared;
+                cout<<(j?",[":"[")<<shared;
+                for(size_t i=shared;i<history[j].size();i++) {
+                    cout<<",[";
+                    for(int k=0;k<8;k++) cout<<(k?",":"")<<history[j][i][k];
+                    cout<<']';
+                }
+                cout<<']';
+            }
+        }
         cout<<"],\"states\":"<<w.meter.states<<",\"pairs\":"<<w.meter.pairs
             <<",\"visits\":"<<w.visits<<",\"profile\":"<<w.enrich
             <<",\"predictions\":"<<w.meter.predictions<<",\"completions\":"<<w.meter.completions
@@ -331,6 +408,7 @@ int discover(int argc,char** argv){
     string file;
     for(int i=1;i<argc;i++) {
         string key=argv[i];
+        if(key=="--timeline"){c.timeline=true;continue;}
         if(key=="--labels") {c.labels=true;continue;}
         if(key=="--audit") {c.audit=true;continue;}
         if(key=="--rebuild") {c.rebuild=true;continue;}
@@ -352,8 +430,9 @@ int discover(int argc,char** argv){
             else if(val!="both") throw runtime_error("bad direction");
         } else throw runtime_error("unknown flag "+key);
     }
-    set<string> policies{"graph","conflict","local","scarce","net","greedy","look","cap","mass","raw","uct","beam","roll","random"};
-    if(!policies.count(c.policy)||c.width<1||c.width>128||c.attempts<1||c.attempts>100000||
+    if(c.policy=="roll"&&c.teacher!="greedy") throw runtime_error("roll uses greedy continuations");
+    set<string> policies{"adapt","graph","conflict","local","scarce","net","greedy","look","cap","mass","raw","uct","beam","roll","random"};
+    if(!policies.count(c.policy)||c.width<1||c.width>((c.policy=="graph"||c.policy=="local"||c.policy=="greedy"||c.policy=="conflict")?4096:128)||c.attempts<1||c.attempts>100000||
        c.budget<0||c.budget>10000||c.beam<1||c.beam>256||!(c.temp>=0&&c.temp<1e4)||
        !(c.sample>=0&&c.sample<=1)) throw runtime_error("invalid policy or search limits");
     if(c.policy=="net"||c.teacher=="net"||c.policy=="local"||c.teacher=="local") c.model.load(file);
