@@ -1,0 +1,326 @@
+{
+  "greedy": {
+    "jagged": 781,
+    "disk": [
+      5,
+      10,
+      13,
+      18,
+      19
+    ],
+    "states": 365,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 113750,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 20100
+  },
+  "cap": {
+    "jagged": 810,
+    "disk": [
+      5,
+      11,
+      13,
+      19,
+      24
+    ],
+    "states": 2598,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 928573,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 60712
+  },
+  "mass": {
+    "jagged": 757,
+    "disk": [
+      5,
+      10,
+      12,
+      16,
+      19
+    ],
+    "states": 2484,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 925833,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 66103
+  },
+  "look": {
+    "jagged": 763,
+    "disk": [
+      5,
+      10,
+      12,
+      17,
+      19
+    ],
+    "states": 1976,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 914131,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 63203
+  },
+  "net": {
+    "jagged": 983,
+    "disk": [
+      7,
+      13,
+      14,
+      24,
+      25
+    ],
+    "states": 2144,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 915835,
+    "profile": 95991,
+    "predictions": 2059,
+    "cpu_us": 69669
+  },
+  "phase0": {
+    "cost": {
+      "states": 20367,
+      "pairs": 195072,
+      "completions": 7153,
+      "visits": 2449425,
+      "profile": 315121,
+      "predictions": 0,
+      "cpu_us": 317321,
+      "tasks": 256,
+      "decisions": 1017,
+      "digest": "bce01a3ee0d8a25b13c4aafd339f8cdf690d17a6d32e1664156c2c73fc105a67",
+      "input_digest": "11d44eb0816d5f43e5528dd84041be05c8556bfe12c9467e0623db049ffb464b"
+    },
+    "training": {
+      "steps": 144,
+      "examples": 687,
+      "losses": [
+        2.06012673,
+        1.9933251,
+        1.94651222,
+        1.91812412,
+        1.90946962,
+        1.90508388,
+        1.9026535,
+        1.90058948,
+        1.90113144,
+        1.90024723,
+        1.89829099,
+        1.89753156,
+        1.89615871,
+        1.89559616,
+        1.89498543,
+        1.89530452,
+        1.89451834,
+        1.89694735
+      ],
+      "cpu_s": 0.0993
+    },
+    "result": {
+      "jagged": 760,
+      "disk": [
+        5,
+        10,
+        14,
+        16,
+        20
+      ],
+      "states": 2892,
+      "pairs": 93636,
+      "completions": 85,
+      "visits": 966637,
+      "profile": 103651,
+      "predictions": 2807,
+      "cpu_us": 79392
+    }
+  },
+  "phase1": {
+    "cost": {
+      "states": 33339,
+      "pairs": 304603,
+      "completions": 12730,
+      "visits": 3576366,
+      "profile": 419252,
+      "predictions": 12218,
+      "cpu_us": 539912,
+      "tasks": 512,
+      "decisions": 1802,
+      "digest": "5f048dea3e0130ea53826d99c42d98b13f4b07ae9764ab1111cf5c15d080d1b2",
+      "input_digest": "173e460505c0052199693378130dc95e6ab778a64037f18f5f07e3fa9c508c6f"
+    },
+    "training": {
+      "steps": 360,
+      "examples": 1882,
+      "losses": [
+        1.84879325,
+        1.84493243,
+        1.8421544,
+        1.84092242,
+        1.84004546,
+        1.83901478,
+        1.83829982,
+        1.83770105,
+        1.83737879,
+        1.83627751,
+        1.83604546,
+        1.83479847,
+        1.83438812,
+        1.83409811,
+        1.83433848,
+        1.83335731,
+        1.8326794,
+        1.83225601
+      ],
+      "cpu_s": 0.34455
+    },
+    "result": {
+      "jagged": 753,
+      "disk": [
+        5,
+        10,
+        13,
+        16,
+        19
+      ],
+      "states": 2490,
+      "pairs": 93636,
+      "completions": 85,
+      "visits": 933724,
+      "profile": 93419,
+      "predictions": 2405,
+      "cpu_us": 70520
+    }
+  },
+  "phase2": {
+    "cost": {
+      "states": 96905,
+      "pairs": 260542,
+      "completions": 8021,
+      "visits": 7964528,
+      "profile": 409725,
+      "predictions": 10972,
+      "cpu_us": 961668,
+      "tasks": 384,
+      "decisions": 1086,
+      "digest": "e2ab684aaaf95a1bb75afba40e2a8bd6637356ba72c2b6f02e17d015c7ba065c",
+      "input_digest": "4f571b904c7c86a77d36e000dfe0420d73cc5140dc358e43e8fc506913d0049e"
+    },
+    "training": {
+      "steps": 504,
+      "examples": 2669,
+      "losses": [
+        1.83524187,
+        1.8348557,
+        1.83417071,
+        1.83340625,
+        1.83319427,
+        1.83269019,
+        1.83229004,
+        1.83198939,
+        1.83249991,
+        1.83139454,
+        1.83150244,
+        1.83060573,
+        1.8303958,
+        1.83059587,
+        1.83006208,
+        1.82967829,
+        1.82913592,
+        1.82946757
+      ],
+      "cpu_s": 0.4662
+    },
+    "result": {
+      "jagged": 755,
+      "disk": [
+        5,
+        10,
+        12,
+        16,
+        19
+      ],
+      "states": 2305,
+      "pairs": 93636,
+      "completions": 85,
+      "visits": 931502,
+      "profile": 91905,
+      "predictions": 2220,
+      "cpu_us": 72685
+    }
+  },
+  "extra_roll": {
+    "jagged": 739,
+    "disk": [
+      5,
+      10,
+      12,
+      15,
+      19
+    ],
+    "states": 5209,
+    "pairs": 93636,
+    "completions": 2093,
+    "visits": 1149860,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 85913
+  },
+  "extra_greedy": {
+    "jagged": 752,
+    "disk": [
+      5,
+      9,
+      12,
+      16,
+      19
+    ],
+    "states": 2411,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 929148,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 70879
+  },
+  "extra_uct": {
+    "jagged": 757,
+    "disk": [
+      5,
+      10,
+      13,
+      17,
+      19
+    ],
+    "states": 2477,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 936602,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 76717
+  },
+  "extra_net": {
+    "jagged": 755,
+    "disk": [
+      5,
+      10,
+      12,
+      16,
+      19
+    ],
+    "states": 4365,
+    "pairs": 93636,
+    "completions": 170,
+    "visits": 1863526,
+    "profile": 185686,
+    "predictions": 4280,
+    "cpu_us": 126988
+  }
+}

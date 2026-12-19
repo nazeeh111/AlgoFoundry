@@ -1,0 +1,308 @@
+{
+  "scarce": {
+    "jagged": 776,
+    "disk": [
+      5,
+      10,
+      13,
+      18,
+      19
+    ],
+    "states": 368,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 113976,
+    "profile": 12747,
+    "predictions": 0,
+    "cpu_us": 20461
+  },
+  "initial": {
+    "jagged": 944,
+    "disk": [
+      7,
+      11,
+      15,
+      25,
+      24
+    ],
+    "states": 430,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 120354,
+    "profile": 14244,
+    "predictions": 2403,
+    "cpu_us": 22919
+  },
+  "stage0": {
+    "jagged": 777,
+    "disk": [
+      5,
+      10,
+      12,
+      16,
+      19
+    ],
+    "states": 384,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 114859,
+    "profile": 13150,
+    "predictions": 2131,
+    "cpu_us": 23870
+  },
+  "stage1": {
+    "jagged": 772,
+    "disk": [
+      5,
+      10,
+      12,
+      17,
+      19
+    ],
+    "states": 380,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 114905,
+    "profile": 13109,
+    "predictions": 2109,
+    "cpu_us": 23626
+  },
+  "stage2": {
+    "jagged": 771,
+    "disk": [
+      5,
+      10,
+      12,
+      17,
+      19
+    ],
+    "states": 374,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 114794,
+    "profile": 12987,
+    "predictions": 2047,
+    "cpu_us": 24828
+  },
+  "sample-0.4-4": {
+    "jagged": 756,
+    "disk": [
+      5,
+      9,
+      12,
+      16,
+      19
+    ],
+    "states": 1258,
+    "pairs": 93636,
+    "completions": 340,
+    "visits": 460602,
+    "profile": 51978,
+    "predictions": 8188,
+    "cpu_us": 51320
+  },
+  "sample-0.4-8": {
+    "jagged": 753,
+    "disk": [
+      5,
+      9,
+      12,
+      16,
+      19
+    ],
+    "states": 2419,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 918498,
+    "profile": 103508,
+    "predictions": 16307,
+    "cpu_us": 92009
+  },
+  "sample-0.9-4": {
+    "jagged": 760,
+    "disk": [
+      5,
+      9,
+      12,
+      17,
+      19
+    ],
+    "states": 1323,
+    "pairs": 93636,
+    "completions": 340,
+    "visits": 465285,
+    "profile": 52987,
+    "predictions": 8552,
+    "cpu_us": 56913
+  },
+  "sample-0.9-8": {
+    "jagged": 755,
+    "disk": [
+      5,
+      9,
+      12,
+      17,
+      19
+    ],
+    "states": 2584,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 930760,
+    "profile": 106239,
+    "predictions": 17260,
+    "cpu_us": 94147
+  },
+  "sample-1.6-4": {
+    "jagged": 762,
+    "disk": [
+      5,
+      9,
+      12,
+      17,
+      19
+    ],
+    "states": 1337,
+    "pairs": 93636,
+    "completions": 340,
+    "visits": 466176,
+    "profile": 53321,
+    "predictions": 8664,
+    "cpu_us": 55676
+  },
+  "sample-1.6-8": {
+    "jagged": 754,
+    "disk": [
+      5,
+      9,
+      12,
+      17,
+      19
+    ],
+    "states": 2644,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 935035,
+    "profile": 107472,
+    "predictions": 17613,
+    "cpu_us": 91632
+  },
+  "greedy-0.1": {
+    "jagged": 752,
+    "disk": [
+      5,
+      9,
+      12,
+      15,
+      19
+    ],
+    "states": 2235,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 916343,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 70754
+  },
+  "greedy-0.25": {
+    "jagged": 752,
+    "disk": [
+      5,
+      9,
+      12,
+      16,
+      19
+    ],
+    "states": 2411,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 929148,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 74240
+  },
+  "greedy-0.5": {
+    "jagged": 760,
+    "disk": [
+      5,
+      9,
+      13,
+      18,
+      19
+    ],
+    "states": 2546,
+    "pairs": 93636,
+    "completions": 680,
+    "visits": 935817,
+    "profile": 0,
+    "predictions": 0,
+    "cpu_us": 69222
+  },
+  "width-4": {
+    "jagged": 770,
+    "disk": [
+      5,
+      10,
+      13,
+      16,
+      19
+    ],
+    "states": 372,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 114377,
+    "profile": 7070,
+    "predictions": 1091,
+    "cpu_us": 22696
+  },
+  "width-8": {
+    "jagged": 771,
+    "disk": [
+      5,
+      10,
+      12,
+      17,
+      19
+    ],
+    "states": 374,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 114794,
+    "profile": 12987,
+    "predictions": 2047,
+    "cpu_us": 22826
+  },
+  "width-16": {
+    "jagged": 771,
+    "disk": [
+      5,
+      10,
+      12,
+      16,
+      19
+    ],
+    "states": 375,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 116031,
+    "profile": 23253,
+    "predictions": 3790,
+    "cpu_us": 24579
+  },
+  "width-32": {
+    "jagged": 771,
+    "disk": [
+      5,
+      10,
+      12,
+      16,
+      19
+    ],
+    "states": 380,
+    "pairs": 93636,
+    "completions": 85,
+    "visits": 116560,
+    "profile": 38108,
+    "predictions": 6533,
+    "cpu_us": 27136
+  }
+}

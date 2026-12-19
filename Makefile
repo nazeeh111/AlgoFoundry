@@ -10,3 +10,17 @@ build/forge: src/forge.cpp src/state.hpp
 
 check: all
 	$(PYTHON) -m unittest discover -s tests -v
+
+all: build/discover
+
+build/discover: src/discover.cpp src/local.hpp src/factor.hpp src/profile.hpp src/state.hpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) src/discover.cpp -o $@
+
+.PHONY: audit
+audit: build/audit
+	build/audit
+
+build/audit: tests/audit.cpp src/factor.hpp src/state.hpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -I src tests/audit.cpp -o $@
