@@ -52,6 +52,13 @@ def main():
     data["growth"]=[dict(k=0,selected=materialize(initial[0]),remaining=len(initial))]
     for step in path[:2]:
         data["growth"].append({k:step[k] for k in ("k","selected","remaining")})
+    records=json.loads((ROOT/"results/twins/examples.json").read_bytes())["instances"]
+    heads=json.loads((ROOT/"results/selector/learn.json").read_bytes())[0]["versions"]
+    data["selector"]=dict(stages=heads,ids=initial,filters=[
+        {name:r[name] for name in ("spec","program","taps")} for r in records])
+    data["fold"]={name:json.loads((ROOT/("model/"+name+".json")).read_bytes())
+                  for name in ("fold","parity-control")}
+    data["fold"]["path"]=json.loads((ROOT/"examples/five.json").read_bytes())
     js="const experiment="+json.dumps(data,separators=(",",":"))+";\n"
     js+='if(typeof module!=="undefined"&&module.exports)module.exports=experiment;\n'
     (out/"data.js").write_text(js)

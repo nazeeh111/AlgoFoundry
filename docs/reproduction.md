@@ -32,14 +32,15 @@ necessary.
 
 ## Rebuild the science
 
-The following are the other four modes of the same script. With no
-argument the script runs all five in order. It uses one worker. Timings
+The following are the other five modes of the same script. With no
+argument the script runs all six in order. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
     tools/reproduce.sh primary
     tools/reproduce.sh discoveries
     tools/reproduce.sh growth
+    tools/reproduce.sh selector
     tools/reproduce.sh benchmarks
 
 The primary mode retrains from initialization, using the earlier published
@@ -133,7 +134,7 @@ It regenerates all four-arm schedules and programs, and constructs the
 two new teaching suites. Both folders are compared file by file before
 independent verification. To review only the archived evidence, run
 
-    python3 -m verification.growth --report results/grow_test
+    python3 -m verification.growth --report results/grow_test --controls results/control-growth.json
     python3 -I verification/four.py
     python3 -I verification/horizon.py
     python3 -m algofoundry --boundary --matrix examples/obstruction.json
@@ -150,3 +151,47 @@ construction uses explicit lifted offsets and several quadratic routines.
 Keep experimental caps modest. Large scheduling tests build the conflict
 graph directly to avoid charging those representation costs to the
 priority rule. Benchmark output destinations must be fresh.
+
+## Weakly supervised selector
+
+The selector mode uses the archived student, reconstructs the training
+filters, refits all checkpoints and controls from the registered seeds,
+and rebuilds the 48 query pools and 128 ordinary trees. It tests the new
+weights, regenerates the reversed and single-lesson fits on the matched
+pair, then searches and tests the broader grammar with unknown final
+operation. It checks all records. JSON numbers representing continuous fits
+are compared at relative tolerance 1e−7 and absolute tolerance 1e−8.
+All discrete decisions and decompressed input matrices must match.
+Every fit's own manifest is also checked exactly. The selector and
+matched-pair runs have no hidden test-time optimization.
+
+The independent checks need only Python. The first reads the raw
+matrices and recomputes the five-seed optimization, the committee,
+the actual conditional labels, the matching criterion and the ordinary
+tree panel. The second checks the post hoc pair and 25 additional fits. The third
+independently checks 58,140 pair comparisons and 35 more fitted models.
+
+    python3 -I verification/queries.py
+    python3 -I verification/twins.py
+    python3 -I verification/aggregate.py
+
+The standalone optimization audit starts from the recorded initial
+logits. Use the selector mode above to regenerate those starts from seeds.
+For a minimal check of the three-bit result before running the larger
+matrix panel, use `python3 -I verification/selector.py`.
+
+## Publishing an authorized release
+
+The optional release client was tested with huggingface_hub 0.34.4.
+Use the official `hf auth login` prompt. Never put credentials in this
+repository. From a Git checkout of the source revision, run
+
+    python3 tools/bundle.py --revision HEAD
+    python3 tools/publish.py
+
+This verifies every package member against Git, entirely offline.
+`python3 tools/publish.py --publish` targets the signed-in user's
+public AlgoFoundry model. It refuses incompatible existing content,
+requires a verified parent revision and checks the model again with
+anonymous downloads. After publication use `python3 tools/publish.py
+--verify OWNER/AlgoFoundry` for a read-only check of that snapshot.

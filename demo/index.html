@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap top">
   <a href="#coast" class="identity"><img src="mark.svg" width="30" height="30" alt="">AlgoFoundry</a>
-  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a></nav>
+  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a><a href="#selector" id="selector-link">Pick a test</a></nav>
   <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
 </div></header>
 <main class="wrap">
@@ -217,11 +217,79 @@
   <div class="explain">
     <article><h2>What changed in training?</h2><p>After 225 filters, the learner chose two more to label. U(5) changed its weights and taught a way to count exits. U(9) changed just one instruction. Keep going until the set stops growing.</p></article>
     <article><h2>What makes a choice unsafe?</h2><p>Each vertex saves one addition and rules out its neighbors. Every optimal plan needs the center. Choosing an odd position along a spoke forces the loss of one saving, even with perfect choices later. A favorable tie can still avoid every unsafe move.</p></article>
-    <article><h2>Did it choose well?</h2><p>In this nine-filter pool, the learner needed two more examples. A random order took five on average. Trying the largest first took only one. The model learned within a supplied language of graph operations.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/boundary.md">Read the experiment →</a></article>
+    <article><h2>Did it choose well?</h2><p>In this nine-filter pool, the learner needed two more examples. A random order took five on average. Trying the largest first took only one. The model learned within a supplied language of graph operations.</p><a class="textlink" href="#selector">Try choosing an experiment →</a></article>
+  </div>
+</section>
+<section id="selector" aria-labelledby="selector-title" hidden>
+  <div class="lead">
+    <div><h1 id="selector-title">Which test teaches more?</h1>
+      <p>Two filters share the same cost and votes. Choose one to test whether the student can make a bad first move.</p></div>
+    <button id="ask-selector" class="black">Let the selector choose</button>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar"><h2>Spend one experiment</h2><button id="try-again" class="plain">Start over</button></div>
+      <div id="twin-pair">
+        <button id="query-0" class="query" aria-pressed="false"><span>Filter 1<small id="summary-0">Test this filter →</small></span><svg id="twin-0" viewBox="0 0 698 293" aria-hidden="true"></svg></button>
+        <button id="query-1" class="query" aria-pressed="false"><span>Filter 2<small id="summary-1">Test this filter →</small></span><svg id="twin-1" viewBox="0 0 698 293" aria-hidden="true"></svg></button>
+      </div>
+      <div class="legend">
+        <span><i class="chosen"></i>Proposed first move</span><span><i class="unsafe"></i>Loses one addition</span><span><i class="solid"></i>Junction</span>
+      </div>
+      <p class="hint">A circle is a possible saving. Linked choices compete. One long branch moves from left to right between the filters.</p>
+    </div>
+    <aside aria-label="Query outcome">
+      <div class="scoreblock" role="status">
+        <div class="scoretitle" id="selector-label">Before the experiment</div>
+        <div class="figure"><strong id="selector-fits">822</strong><span>student settings</span></div>
+        <div id="selector-outcome">Only 90 work under every tie. Which filter will leave just those 90?</div>
+      </div>
+      <div class="sideblock"><h2 id="selector-question">What does the selector predict?</h2>
+        <label class="select" for="selector-stage"><span>Training answers received</span>
+        <select id="selector-stage">
+          <option value="0">None</option>
+          <option value="1">One answer</option>
+          <option value="2">Two answers</option>
+          <option value="3" selected>Three answers</option>
+        </select></label>
+        <p class="sub" id="selector-explanation">It predicts unsafe moves from one bit sent along each link. Its training filters are separate from this pair.</p>
+        <div class="measures" id="selector-measures" hidden>
+          <div><span>Predicted losses in filter 1</span><b id="predicted-0"></b></div>
+          <div><span>Predicted losses in filter 2</span><b id="predicted-1"></b></div>
+        </div>
+        <button id="predict-twins" class="textbutton">Reveal the prediction →</button>
+      </div>
+      <div class="sideblock verified">
+        <div class="verifiedtitle"><span class="seal">✓</span><h2>Same exact cost</h2></div>
+        <p>Both filters add 380 samples in 317 additions. This page expands both programs and checks all 256 ways to select the junctions.</p>
+        <button id="twin-save" class="full">Save both tests and programs ↓</button>
+      </div>
+    </aside>
+  </div>
+  <section class="fold-example" aria-labelledby="fold-heading">
+    <div><h2 id="fold-heading">Can two warnings cancel?</h2>
+      <p>Only moves 0, 2 and 4 can start an optimum on this path. Ask two trained models about moves 1 and 3. Each recognizes both mistakes individually.</p>
+      <div class="fold-path" role="group" aria-label="Include move in the query">
+        <span>0</span><button id="fold-left" aria-pressed="true" aria-label="Include move 1">1</button>
+        <span>2</span><button id="fold-right" aria-pressed="true" aria-label="Include move 3">3</button><span>4</span>
+      </div>
+      <p class="sub">Toggle either blue choice to change the question.</p>
+    </div>
+    <div aria-live="polite">
+      <h2>Does any proposed move lose a saving?</h2>
+      <div class="measures"><div><span>Trained on the 128-choice pair</span><b id="fold-old"></b></div>
+      <div><span>Trained on the 184-choice pair</span><b id="fold-new"></b></div></div>
+      <p id="fold-explain"></p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/fold.md">How the new pair was found →</a>
+    </div>
+  </section>
+  <div class="explain">
+    <article><h2>What counts as learning?</h2><p>The student ranks moves. Each test rules out every rule that gives a losing move the highest score, including ties. Exposing a mistake can be more useful than confirming a good first move.</p></article>
+    <article><h2>Why the votes tie</h2><p>All 822 student settings vote the same way on the two filters after relabeling the choices. Their votes omit the connections between branches. The selector gets to see those links.</p></article>
+    <article><h2>How the selector learned</h2><p>It learned a rule for passing messages from three yes-or-no answers about smaller graphs. This pair was designed later in review. A classical matching algorithm also picks the right test.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/twins.md">See the proof and controls →</a></article>
   </div>
 </section>
 </main>
 <footer class="wrap"><span>AlgoFoundry · Addition circuits</span><span>Land masks from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
-<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="selector.js"></script><script src="app.js"></script>
 </body>
 </html>

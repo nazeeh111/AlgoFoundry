@@ -2,14 +2,54 @@
 
 **Can a model learn which pieces of a computation are worth sharing?**
 AlgoFoundry synthesizes addition circuits, learns from their measured cost
-and tries to disprove its own decision rules. The release includes the
-trained weights, the original negative result and a much smaller model
-whose behavior can be certified on an infinite family of inputs.
+and tries to disprove its own decision rules. The release includes a
+trained neural policy, its negative cumulative result and a second
+learner that selects informative experiments. Its decisions can be
+certified on an infinite family of inputs.
 
 [Run the lab](https://nazeeh111.github.io/research/algofoundry/) ·
 [Paper](paper/paper.pdf) · [LaTeX and checks](paper/source.zip) ·
 [Weights](model/model.safetensors) · [Model card](model/README.md) ·
 [Reproduce](docs/reproduction.md)
+
+## The wrong algorithm can pass every individual test
+
+On the path `0 — 1 — 2 — 3 — 4`, choosing move 1 or move 3 first
+loses one saving. An early selector flags each mistake individually.
+Ask about both and the warnings cancel. It learned XOR.
+
+| Training pair | Errors on 3,136 individual choices | Errors on 128 whole-tree questions |
+|---|---:|---:|
+| Earlier pair, negative first | 0 | 65 |
+| New pair, either order | 0 | 0 |
+
+A search over **58,140 matched pairs** found teaching examples that
+also determine how to combine the warnings. The learner must infer
+both hidden link messages and the final operation. Two yes-or-no
+answers suffice in this language. One cannot. Both orders recovered
+the rule in all five runs. These deliberately designed examples came
+after the original experiment. Reusing its test inputs here is a
+retrospective diagnostic.
+
+[Try both models on the path](https://nazeeh111.github.io/research/algofoundry/#selector) ·
+[Proof and search](docs/fold.md) · [26 trained logits](model/fold.json) ·
+[Counterexample weights](model/parity-control.json)
+
+## Can experience teach a model which experiment to run?
+
+In the earlier [registered study](docs/selector-plan.md), a selector
+trained on three small stars picked the decisive test in all 24
+structured pools. Each pool contained four unseen matrices with the
+same size and identical votes from all 822 student programs, up to
+relabeling. Earlier checkpoints and vote disagreement scored 25%
+in expectation. The selector sees graph connections omitted by the
+votes. Classical matching also scored 100% and used less CPU time.
+A second panel shuffled lengths without requiring a decisive option.
+Random choice scored 84.4%, a simple structural count 97.9% and the
+learned and matching rules 100%.
+
+[Learned rule](docs/selector.md) · [All 192 matrices](results/selector-matrices.json.gz) ·
+[The two connected review tests](docs/twins.md)
 
 ## Two filters can teach a rule for every size
 
@@ -86,6 +126,12 @@ python3 -I verification/primary.py
 python3 -I verification/horizon.py
 python3 -I verification/four.py
 ```
+
+Try the learned selector and the earlier control. Both return two
+individual warnings. Only the first gives the correct group answer.
+
+    python3 -m algofoundry.advise --graph examples/five.json --moves 1 3
+    python3 -m algofoundry.advise --graph examples/five.json --moves 1 3 --weights model/parity-control.json
 
 For interactive exploration open [demo/index.html](demo/index.html).
 It runs without a server. Edit a coastline, compare the weights at four

@@ -40,3 +40,4 @@ The released tests and source are the executable evidence.
 - Manuscript afd268704885b978ef36f9a516e6414a5132f2b6777bec991aedeab0d8fe53fd
 - Teaching a stopping rule 59b9b836413ee898dd21ba7f02c00edf9f345c2a02a71e369c4c9b244b4973b7
 - Program synthesis and acquisition 309300aceb09bb1d3d2b4800de0072c2b584ff61c26dd634f98e7bb1c1e89451
+- Learning experiment selection 2af32bab9f3ac4e49052888c764ad691478e4ece3a5c8fac2ed29c7173ddce5c

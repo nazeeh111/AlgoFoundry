@@ -17,10 +17,13 @@ case "${1:-all}" in
     "$python_executable" -I verification/four.py results/growth results/grow_test results/control-growth.json
     "$python_executable" -m verification.growth --report results/grow_test --controls results/control-growth.json
     "$python_executable" -I verification/replicate.py
+    "$python_executable" -I verification/queries.py
+    "$python_executable" -I verification/twins.py
+    "$python_executable" -I verification/aggregate.py
     node tests/demo.cjs
     ;;
-  primary|discoveries|growth|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|benchmarks|all]" >&2; exit 2 ;;
+  primary|discoveries|growth|selector|benchmarks) ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|benchmarks|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)
@@ -49,6 +52,16 @@ case "${1:-all}" in
     "$python_executable" -I verification/horizon.py build/grow_test/horizon.json
     "$python_executable" -I verification/four.py build/growth build/grow_test build/control-growth.json
     "$python_executable" -m verification.growth --src build/growth --report build/grow_test --controls build/control-growth.json
+    ;;
+esac
+case "${1:-all}" in
+  selector|all)
+    "$python_executable" -m algofoundry.train_selector --out build/selector
+    "$python_executable" -m algofoundry.selector_eval --src build/selector --out build/selector-test
+    "$python_executable" -m algofoundry.selector_export --src build/selector-test --out build/selector-matrices.json.gz
+    "$python_executable" -m algofoundry.twins --out build/twins
+    "$python_executable" -m algofoundry.aggregate --out build/aggregate
+    "$python_executable" -I verification/selector_replay.py build
     ;;
 esac
 case "${1:-all}" in

@@ -113,3 +113,43 @@ for(let k=1;k<=16;k++){
   }
 }
 console.log("All 48 size/checkpoint combinations checked against solver labels or analytical predictions.");
+const sel=require("../demo/selector.js"), pair=data.selector;
+const twin=require("../results/twins/examples.json");
+const ballots=[];
+assert.deepEqual(pair.ids,source.initial_ids);
+assert.deepEqual(pair.stages,require("../results/selector/learn.json")[0].versions);
+for(const [i,spec] of pair.filters.entries()){
+  const g=sel.build(spec.spec), top=sel.top(g.adj,data.growth[0].selected), row=twin.instances[i];
+  assert.equal(g.adj.length,128);assert.equal(top.length,24);
+  assert(sel.check(spec.program,spec.taps));
+  assert.equal(spec.program.ops.length,317);
+  const invalid=JSON.parse(JSON.stringify(spec.program));
+  invalid.ops[0][2]=0;
+  assert(!sel.check(invalid,spec.taps));
+  const votes=sel.votes(g.adj,pair.ids), result=sel.reveal(g,votes);
+  assert.deepEqual(votes[0],top);
+  assert.equal(result.best,row.best);
+  assert.deepEqual([...result.forced].sort(),[...row.forced].sort());
+  assert.equal(result.remaining,row.remaining);
+  assert.equal(pair.ids[result.winner],row.winner);
+  assert.equal(result.errors.length,3*i);
+  const patterns=g.adj.map((_,v)=>votes.map(s=>Number(s.includes(v))).join("")).sort();
+  ballots.push(patterns);
+  for(const [k,model] of pair.stages.entries()){
+    const prediction=sel.infer(g,top,model,data.growth[2].selected);
+    if(k===3)assert.deepEqual(prediction,result.errors);
+    if(k>0&&k<3)assert.equal(prediction.length,0);
+  }
+}
+assert.deepEqual(ballots[0],ballots[1]);
+console.log("Both 380-tap programs, all conditional values and 822 matched ballots for each filter passed.");
+for(const [tag,answer] of [["parity-control",0],["fold",1]]){
+  const raw=data.fold[tag];
+  assert.deepEqual(raw,require("../model/"+tag+".json"));
+  for(const moves of [[1],[2],[3],[1,3],[1,2,3]]){
+    const p=sel.group({adj:data.fold.path},moves,raw,data.growth[2].selected);
+    assert.deepEqual(p.warnings,moves.map(i=>Number(i!==2)));
+    assert.equal(p.answer,moves.length>1?answer:Number(moves[0]!==2));
+  }
+}
+console.log("The five-choice cancellation counterexample agrees with both trained checkpoints.");

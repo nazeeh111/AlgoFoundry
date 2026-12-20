@@ -1,6 +1,6 @@
 # Can one synthesis experience change another?
 
-Survey and prior-art check, 19 December 2026. This is a targeted account
+Survey and prior-art check, updated 20 December 2026. This is a targeted account
 of public evidence indexed by the search date. Preprints below are
 identified by their arXiv records. Inclusion does not imply independent
 confirmation of their experimental claims. Searches covered algorithm
@@ -139,3 +139,29 @@ Free accelerator access is quota-dependent or requires program access.
 The research fits a local CPU and the demo needs only static hosting.
 No application, hosted job, identity registration, granted credit or
 charge was required for the experiments.
+
+## Teaching an experiment selector
+
+[Query by committee](https://doi.org/10.1145/130385.130417) is an
+established active learning principle. Learning which examples to
+acquire is also established. See [Konyushkova, Sznitman and Fua
+on data-driven selection](https://arxiv.org/abs/1703.03365) and
+[transfer of acquisition strategies](https://arxiv.org/abs/1810.04114).
+[Learning tree languages with queries](https://doi.org/10.1016/j.tcs.2007.03.038)
+and [adaptive message passing](https://proceedings.mlr.press/v306/sun26e.html)
+are related approaches. [Augmenting AlphaEvolve with research](https://arxiv.org/abs/2510.06056)
+addresses external evidence available during a search.
+
+The learned two-state recurrence specializes the familiar tree
+dynamic program for independent sets. [Sanghavi, Shah and Willsky](https://doi.org/10.1109/TIT.2009.2030448)
+study message passing for the more general weighted problem.
+The relationship of perfect matchings with vertices common to all
+maximum independent sets is classical. See [Levit and Mandrescu on
+trees](https://arxiv.org/abs/math/0008009) and their [graph-core
+algorithm](https://arxiv.org/abs/1102.1141). The claims to examine here
+are the matched teaching instances, the exact query-value reduction
+for this student and the information bound under permutations of the
+vote columns. The search did not establish priority for these claims.
+The matching alternative has the same accuracy and is faster given
+the link lists. A compiler that already knows the solution could
+skip the acquisition task.

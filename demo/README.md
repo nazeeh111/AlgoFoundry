@@ -19,3 +19,12 @@ The coastline data are from [Natural Earth](../data/README.md). The
 variable Geist and Geist Mono files are from
 [Vercel's Geist repository](https://github.com/vercel/geist-font/tree/d07fbc10040381664adb11ca590ba9402ee1914c).
 See [the included SIL Open Font License](fonts/OFL.txt).
+
+The fifth view compares the two 128-choice filters proposed in review.
+It decodes all 822 student settings, tests their joint vote pattern,
+runs the three-answer selector, and independently optimizes all 256
+junction subsets with their path continuations. Both scalar circuits
+are expanded to input offsets using exact integers. The five-vertex
+challenge uses the actual logit arrays of the positive and negative
+fold models. Reordering the two tests in this interface does not
+retrain any model.

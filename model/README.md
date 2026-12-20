@@ -58,6 +58,39 @@ a hand-designed search language. Trying the largest first used fewer
 labels than the disagreement method. See the
 [paper supplement](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/boundary.md).
 
+## Experiment selectors
+
+These three JSON files are fully trained categorical models. The standalone
+compiler and test commands select them separately from the AF3 network.
+
+| File | Logits | Function |
+|---|---:|---|
+| `model/selector.json` | 20 | Learn the link messages from three global answers with a supplied OR reduction |
+| `model/fold.json` | 26 | Learn the link messages and the reduction from two designed examples |
+| `model/parity-control.json` | 26 | Failed transfer control, exact on the earlier two examples and every individual tree query |
+
+The [training plan](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/selector-plan.md)
+specifies the first study. The last two models are a follow-up after review.
+A message travels in each direction on the remaining tree after removing
+marked vertices of odd terminal cycles. The logits select the discrete
+operations. Exact marginalization on the training set and Adam updates are
+reproducible. At inference, the decoder takes a maximum from each group
+without search. The model sees the proposed moves and the graph structure.
+The student committee by itself has less information. An analytical
+matching baseline performs as well on the registered selection trials.
+
+The fold model predicts whether **some** individually proposed degree-two
+choice is unsafe on an ordinary tree, or a subquartic tree with optional
+odd cycles attached at leaves. It assumes the learned terminal detector
+and correct input validation. The result says nothing about compatibility
+of multiple simultaneous moves. The two filters are purposely constructed.
+The later tests on the original trial inputs are retrospective. See the
+[protocol](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/aggregate-plan.md)
+and [proof and controls](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/fold.md).
+
+    python3 -m algofoundry.advise --graph examples/five.json --moves 1 3
+    python3 -m algofoundry.advise --student --rows examples/query-2.json
+
 ## Run the released weights
 
 From the source checkout or the complete model snapshot, use a Python
