@@ -10,7 +10,7 @@ constructions in that argument are researcher-provided.
 
 A lifted determinant is any list of p representatives, one from
 each residue. A consecutive copy enforces the correct exact maximum
-set. The aim is to synthesize p such lists with all the squared
+set. For $p\ge5$ the aim is to synthesize p such lists with all the squared
 increments $S_t$ identical and no step exceeding $2p-2$. This
 guarantees an equally curved block of smaller order than the
 analytic construction based on independent representatives. It

@@ -200,9 +200,26 @@ $$
 It has order $d+(p-1)t$, admissible gain and width linear in the
 order for fixed p. For $G=J H^b$ the fold is $p^b y$. Apply the
 estimate to the finitely many possible G and restore the factor
-$p^{Nm}$ to prove the claim. More generally, for a product of W lifted
+$p^{Nm}$ to prove the claim. More generally, for a **fixed** product of W lifted
 Vandermonde factors with the same maximizers and a shared strictly
-negative second derivative of its log modulus, use $N=pW$.
+negative second derivative of its log modulus, use $N=pW$. The
+constants may depend on the block.
+
+A counterexample found in [internal review](../reviews/periodic-review.md)
+explains this qualification. At three put $V=(1-z)^3(1+z)$, and
+change the block with m to $V(z)V(z^{12m+1})$. Each block has the
+two required maxima and equal curvature. In
+$(1-z)V(z)^{2m} V(z^{12m+1})^{2m}$ the copies of the first factor
+of degree $8m+1$ are disjoint. The norms multiply. At the two
+nonidentity roots $V^2=-27z$, so the respective folded norms are
+$2\cdot27^m$ and $4\cdot27^m/3$. The ratio to the order-$12m+1$
+lower bound is at least $4/3$ for every m, and width is quadratic.
+
+Equally important, the local moment equations alone do not prove
+where the maximum occurs. At p equal to three the product
+$(1-z)^5(1-z^5)$ has the desired stationary values of modulus 27
+at the two nonidentity roots, but modulus 64 at minus one. The
+determinant proof supplies a global check.
 
 ### A short specialization for binary gain
 
