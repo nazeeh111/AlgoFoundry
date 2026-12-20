@@ -12,7 +12,7 @@ from time import process_time,perf_counter
 import argparse
 import gzip
 import json
-from .interaction import require
+from .interaction import require,encode
 from .train_laws import pack,SEEDS,POLICY_CUTS
 from .learn_interactions import write
 from .score_families import FAMILIES,PROBE_FAMILIES,reference,scalar,choose,probe
@@ -131,7 +131,7 @@ def run_case(task,arms):
         if exact:
             require(edits==[scalar(task,sample,r) for r in tests],"incorrect marked answer")
         answers[name]=dict(valid=exact,at_eight=exact and not first["capped"],capped=first["capped"],
-                           labels=len(rec["asked"]),proof=proof,edits=edits,
+                           labels=len(rec["asked"]),proof=proof,edits=encode(edits),
                            history=detail["history"],predictions=detail["predictions"],
                            tests=detail["tests"],deductions=detail["deductions"],model=m.payload())
     return answers
