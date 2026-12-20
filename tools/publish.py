@@ -66,6 +66,23 @@ def missing(info, repo, files):
     return sorted(files.keys()-remote.keys())
 
 
+def batches(names, files):
+    """Bound each commit and leave the completion manifest for last."""
+    last={"README.md":1,"model.safetensors":2,"SOURCE_REVISION.txt":3,"SHA256SUMS":4}
+    chunk=[]
+    size=0
+    for name in sorted(names, key=lambda k:(last.get(k,0),k)):
+        length=len(files[name])
+        if chunk and (len(chunk)>=96 or size+length>9*1024**2):
+            yield chunk
+            chunk=[]
+            size=0
+        chunk.append(name)
+        size+=length
+    if chunk:
+        yield chunk
+
+
 def release(api, client, files, revision, *, publish=False, public=None, cache=Path("build/hub-cache")):
     if public:
         check(not publish, "Read-only verification cannot upload")
@@ -88,19 +105,27 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
     print("Inspected revision", info.sha, "missing files", len(pending), flush=True)
     if pending:
         check(publish, "Snapshot is incomplete")
-        additions = [client.CommitOperationAdd(path_in_repo=name, path_or_fileobj=files[name])
-                     for name in pending]
-        result = api.create_commit(repo_id=repo, repo_type="model", operations=additions,
-                                   parent_commit=info.sha, num_threads=1,
-                                   commit_message="Release AF3 and reproducible experiments from "+revision[:12])
-        info = inspect()
-        check(result.oid == info.sha, "Remote head differs from the upload response")
+        todo = set(pending)
+        groups = list(batches(pending, files))
+        for j,group in enumerate(groups,1):
+            additions = [client.CommitOperationAdd(path_in_repo=name, path_or_fileobj=files[name])
+                         for name in group]
+            result = api.create_commit(repo_id=repo, repo_type="model", operations=additions,
+                                       parent_commit=info.sha, num_threads=1,
+                                       commit_message=f"Release {revision[:12]} part {j} of {len(groups)}")
+            info = inspect()
+            check(result.oid == info.sha, "Remote head differs from the upload response")
+            todo.difference_update(group)
+            check(set(missing(info,repo,files))==todo, "Remote changed during upload")
+            print("Verified batch",j,"of",len(groups),"files remaining",len(todo),flush=True)
     check(not missing(info, repo, files), "Incomplete metadata readback")
     observed = {}
     for name in ("model.safetensors", "config.json", "README.md", "SOURCE_REVISION.txt",
                  "model/boundary.json", "model/selector.json", "model/fold.json",
                  "model/parity-control.json", "model/contrast.json", "model/second.json",
                  "model/edits.json", "model/second-edits.json", "results/mini/selected.json",
+                 "model/law.json", "model/query-order.json", "model/interaction.json",
+                 "paper/experiments/experiments.pdf", "paper/experiments/source.zip",
                  "SHA256SUMS"):
         if name not in files:
             continue

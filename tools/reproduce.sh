@@ -35,9 +35,26 @@ case "${1:-all}" in
     "${CXX:-c++}" -O2 -std=c++17 -Wall -Wextra -pedantic tests/edits.cpp -o build/test-edits
     build/test-edits
     node tests/demo.cjs
+    node tests/probes.cjs
+    "$python_executable" -I tools/demo_probes.py
+    "$python_executable" -I verification/connections.py
+    "$python_executable" -I verification/effects.py
+    "$python_executable" -I verification/interaction_times.py
+    "$python_executable" -m algofoundry.interaction_compile --out build/interaction_weights.hpp
+    cmp kernels/interaction_weights.hpp build/interaction_weights.hpp
+    "${CXX:-c++}" -O2 -std=c++17 -Wall -Wextra -pedantic tests/interaction.cpp -o build/test-interaction
+    build/test-interaction
+    "$python_executable" -I verification/witnesses.py
+    "$python_executable" -I verification/experiments.py
+    "$python_executable" -I verification/law_weights.py
+    "$python_executable" -I verification/law_results.py
+    "$python_executable" -I verification/law_inputs.py
+    "$python_executable" -I verification/sparsity.py
+    "$python_executable" -I verification/sparsity.py --short --out results/sparse-prefix.json
+    "$python_executable" -m verification.law_intervention
     ;;
-  primary|discoveries|growth|selector|mesh|transfer|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|benchmarks|all]" >&2; exit 2 ;;
+  primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks) ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)
@@ -111,6 +128,31 @@ case "${1:-all}" in
     ;;
 esac
 case "${1:-all}" in
+  interactions|all)
+    "$python_executable" -m algofoundry.learn_interactions --out build/int-fit
+    diff -qr results/interaction build/int-fit
+    "$python_executable" -I verification/connections.py build/int-fit
+    "$python_executable" -m algofoundry.interaction_panel --models build/int-fit --out build/int-small
+    "$python_executable" -m algofoundry.interaction_shift --models build/int-fit --seed 2043a350149558d53da3143016e31686f03a752b --out build/int-large
+    "$python_executable" -I verification/effects.py --records build/int-small --shift build/int-large
+    ;;
+esac
+case "${1:-all}" in
+  experiments|all)
+    "$python_executable" -m algofoundry.radius --limit 18 --out build/radius.json
+    "$python_executable" -m algofoundry.hosts --limit 7 --out build/hosts.json
+    cmp results/radius.json build/radius.json
+    cmp results/hosts.json build/hosts.json
+    "$python_executable" -I verification/witnesses.py --radius build/radius.json --hosts build/hosts.json
+    "$python_executable" -m algofoundry.train_laws --out build/laws
+    diff -qr results/laws build/laws
+    "$python_executable" -I verification/law_weights.py build/laws
+    "$python_executable" -m algofoundry.law_trial --seed 26979764a0ea468c4f9d9dc5596b9538d5e05bca --models build/laws --out build/law-output
+    diff -qr results/law-output build/law-output
+    "$python_executable" -I verification/law_results.py --models build/laws --folder build/law-output
+    ;;
+esac
+case "${1:-all}" in
   benchmarks|all)
     "$python_executable" -m bench.run --out build/timing-binary
     "$python_executable" -m bench.run --extended --out build/timing-tournament
@@ -121,5 +163,7 @@ case "${1:-all}" in
     "$python_executable" -m bench.edits --mode speed --out build/timing-edits
     "$python_executable" -m bench.dispatch --out build/timing-dispatch
     "$python_executable" -m bench.binary --out build/timing-binary-edits
+    "$python_executable" -m bench.interaction --seed 2043a350149558d53da3143016e31686f03a752b
+    "$python_executable" -I verification/interaction_times.py build/interaction-timing
     ;;
 esac

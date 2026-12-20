@@ -21,6 +21,11 @@ DIRECT = {
     "parity-control.json":"model/parity-control.json",
     "paper.pdf":"paper/paper.pdf",
     "paper-source.zip":"paper/source.zip",
+    "experiments.pdf":"paper/experiments/experiments.pdf",
+    "experiments-source.zip":"paper/experiments/source.zip",
+    "interaction.json":"model/interaction.json",
+    "law.json":"model/law.json",
+    "query-order.json":"model/query-order.json",
     "transition.pdf":"paper/transition/transition.pdf",
     "transition-source.zip":"paper/transition/source.zip",
     "edits.json":"model/edits.json",
@@ -92,6 +97,11 @@ def verify(root, commit):
         return entries
     paper = manuscript("paper-source.zip","paper/","paper.tex")
     study = manuscript("transition-source.zip","paper/transition/","transition.tex")
+    trial = manuscript("experiments-source.zip","paper/experiments/","experiments.tex")
+    check(trial["anc/README.txt"]==source["paper/experiments/checks.txt"],"audit instructions differ")
+    for name,record in (("law","laws/selected"),("query-order","laws/order-selected"),
+                        ("interaction","interaction/selected")):
+        check(files[name+".json"]==source["results/"+record+".json"],"fit mismatch "+name)
     def result(name):
         return json.loads(source["results/"+name+".json"])
     learned = {"contrast":result("contrast/learn")[0],"second":result("second/learn")["101"]["hidden"],
@@ -112,6 +122,7 @@ def verify(root, commit):
     check(json.loads(files["parity-control.json"])==control, "control mismatch")
     return dict(commit=commit, assets=len(names),hub_members=len(hub),source_members=len(source),
                 paper_members=len(paper),transition_members=len(study),safetensors_sha256=CHECKPOINT,
+                experiment_members=len(trial),experiments_sha256=digest(files["experiments.pdf"]),
                 pdf_sha256=digest(files["paper.pdf"]),transition_sha256=digest(files["transition.pdf"]))
 
 

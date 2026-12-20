@@ -1,0 +1,1377 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.95in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{22,76,120}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={How many trees identify an algorithm, and how large must they be?},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/experiments/}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\intextsep}{10pt}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\OR}{\mathop{\rm OR}}
+\newcommand{\AND}{\mathop{\rm AND}}
+\newcommand{\XOR}{\mathop{\rm XOR}}
+\newcommand{\op}{\mathbin\star}
+\newcommand{\N}{\mathbb N}
+\newcommand{\src}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\project}{https://github.com/nazeeh111/AlgoFoundry}
+\newcommand{\rev}[2]{\href{\project/commit/#1}{\texttt{#2}}}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-8pt}
+\refstepcounter{figure}\label{fig:#1}\noindent{\small\textbf{Figure \thefigure.} #3\par}\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.} #2\par}\vspace{2pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=8000
+\interlinepenalty=50
+\setlength{\jot}{3.5pt}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Hom}{\operatorname{hom}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cstar}{\mathbin{\ast}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How many trees identify an algorithm,\\[4pt]and how large must they be?\par}
+\end{center}
+\vspace{-3pt}
+\begin{abstract}
+An experiment returns one real value on an unweighted tree.
+For additive forest scores we bound the size of a smallest experiment
+that distinguishes two algorithms, and study how learning can change
+the number of experiments. If the matrix of root gluings with edge
+deletion differences has rank at most $m+2$, the exact worst-case
+distinguishing order is $1+D_m$ for an explicit recurrence with
+$D_m=\Theta(3^{m/3})$. Even homomorphism counts into two connected
+bipartite graphs of maximum degree three on $12k+4$ vertices each
+can require a tree on $10\cdot2^k-7$ vertices.
+At rank four with an additional commutation assumption, eight
+measurements suffice and are necessary. A learner trained on scalar
+examples recovers a classical recurrence that achieves this bound
+on 96 held-out scores. The previous checkpoint needs more labels on
+all 96. An analytic control ties the learner and a retrospective
+sparsity constraint reduces the identification prefix from 76 examples
+to five. Applying the rule without its structural guarantee gives 17
+incorrect programs on 18 stress cases.
+\end{abstract}
+
+\section{Which experiment is missing?}
+
+Consider two graphs with 88 vertices each. They have the same degree
+sequence and can be distinguished by 29 rounds of color refinement.
+Suppose our instrument instead takes a tree and reports how many ways
+its vertices can be mapped into the unknown graph while preserving
+adjacency. Every tree on at most 1,272 vertices gives the same result
+on both graphs. One tree on 1,273 vertices separates them exactly.
+
+An obstacle of a different kind arises if measurements are expensive.
+On some classes a single algebraic relation can substitute for two
+measurements. It might come from prior knowledge, or be learned from
+previous experiments. When does that relation remain valid on a new
+family? To test this, we study a setting in which a fitted program can
+be checked on infinitely many inputs and where its smallest failure can
+itself be synthesized. This lets us distinguish a gain in information
+from a choice to stop testing too soon.
+
+\subsection{Results and scope}
+
+A tree is finite, unrooted, simple and nonempty. Its \emph{order} is
+the number of vertices. A score $F$ takes real values on forests, is
+invariant under isomorphism and sums over components. An ordinary
+measurement returns $F(T)$ for one unweighted tree. For a set $D$ of
+edges define
+\[
+  J(T,D)=\sum_{A\subseteq D}(-1)^{|A|}F(T-A).
+\]
+Deletion retains the endpoint vertices. In particular $J(T,\varnothing)
+=F(T)$. The \emph{marked rank} $R$ is the rank of the matrix whose
+rows and columns range over rooted trees with arbitrary edge marks.
+The entry for a pair is $J$ after identifying the roots, using all
+marks from both arguments. The rank of an infinite matrix is the
+supremum over its finite submatrices. Restricting both index sets to
+unmarked trees gives the ordinary rank $r$.
+
+\newpage
+\begin{theorem}\label{th:order}
+For $m\ge1$ let
+\[
+ L_0=0,\qquad L_m=\max_{1\le j\le m}j(1+L_{m-j}),\qquad
+ D_m=\max_{1\le j\le m}(2j+1)(1+L_{m-j}).
+\]
+Among unequal pairs of scores, each of marked rank at most $m+2$,
+the largest possible minimum order of an ordinary distinguishing tree is
+$1+D_m$. Allowing marked queries of bounded order does not improve this
+threshold. It grows as $\Theta(3^{m/3})$.
+\end{theorem}
+
+The first six orders are $4,7,11,16,26,36$. A nonzero score has
+marked rank at least two, and at rank at most two the sharp order is two.
+This is a statement about distinguishing pairs. It does not say that a
+single tree identifies an arbitrary score.
+
+\begin{theorem}\label{th:graph}
+For every $k\ge1$ there are connected uncolored bipartite simple graphs
+on $12k+4$ vertices each with maximum degree three and identical degree
+sequences whose smallest distinguishing tree by homomorphism counts has
+order $10\cdot 2^k-7$. A subcubic tree of this order gives a difference of
+$2^{\,2^{k+1}-1}$. Uniform color refinement distinguishes the graphs
+in $4k+1$ rounds.
+\end{theorem}
+
+We also obtain exact query counts of five at marked rank at most
+three and eight under the rank-four promise in Section~\ref{sec:law}.
+All bounds count noiseless scalar values. Exact arithmetic, external
+rank information and a restricted family of operations matter.
+\subsection{What is learned}
+
+The learner measures a scalar teacher to synthesize an executable
+algorithm for all trees and deletion sets. Experience with other
+teachers changes the weights of rules for completing a missing
+measurement. A separate policy learns which measurement to try first.
+
+We designed the graph pairs and proofs analytically. A deterministic
+search synthesizes smallest counterexamples. The learned object in
+our main comparison is a rational expression. The coordinates,
+allowed degrees and assignments of probes to inputs were supplied.
+
+\fig{orders}{.94}{The search operates on paired states and receives no
+target order. Each circle records an exact minimum returned by search.
+Panel A shows the number of independent states retained through the
+first discrepancy. Panel B compares pattern size with a different
+experiment, one round of color refinement per step. Both vertical
+scales are logarithmic.}
+
+\lead{How the two problems interact.}
+At rank four, Theorem~\ref{th:order} gives a small independent check
+of a strong claim. A second implementation can enumerate all 25 free
+trees through order seven and test each learned program. On one
+adversarial pair omitting the last order would falsely certify the
+unrestricted generalization. At much higher rank this direct check
+would be impractical. We give a search that keeps only a linear number
+of independent vectors and can return a compressed counterexample.
+
+\section{Observable states}\label{sec:states}
+
+A rooted marked tree is a formal state. Extend evaluation linearly to
+finite real combinations, and identify two combinations precisely when
+their rows agree against all marked contexts. The resulting space has
+dimension $R$. Gluing gives a commutative associative product with
+unit $e$, the one-vertex tree. It descends to the quotient since a
+product with another context is a context. Let $\lambda$ be evaluation
+against $e$. Then $B(x,y)=\lambda(xy)$ is a nondegenerate symmetric
+bilinear form by construction, possibly indefinite.
+
+Write $U$ and $M$ for adding a new root across an ordinary and a marked
+edge respectively. An edge between the two arguments can be attached
+on either side. Thus both operators descend to the quotient and are
+self-adjoint. Initially on formal combinations put $p(t)=1$ for an
+unmarked tree and zero otherwise, extending linearly.
+Deleting the joining edge and using additivity gives
+\[
+ B((U-M)x,y)=p(x)\lambda(y)+\lambda(x)p(y).
+\]
+Indeed after deletion every term from one side cancels if the opposite
+side has a mark. Assume first that $F$ is nonzero. Choose an ordinary
+tree $t$ of nonzero value. The vector
+\[
+ c=\frac{(U-M)t-e}{F(t)}
+\]
+represents $p$, in the sense $B(c,x)=p(x)$. Hence $p$ descends to the
+quotient. Direct substitution and multiplicativity give
+\[
+ p(e)=1,\quad \lambda(c)=1,\quad p(c)=0,\quad
+ xc=p(x)c,\quad c^2=0,\quad Uc=c.
+\]
+For example $B(xc,y)=p(xy)=p(x)p(y)$, and $p(Ux)=p(x)$ proves the
+last equality. In particular
+\begin{equation}\label{eq:marked}
+ Mx=Ux-p(x)e-\lambda(x)c.
+\end{equation}
+The Gram determinant on $e,c$ is $-1$. This proves $R\ge2$.
+
+\begin{proposition}\label{th:rank}
+For finite ordinary rank, $r\le R\le r+2$.
+\end{proposition}
+\begin{proof}
+Ordinary trees and $c$ span a space closed under products, $U$ and
+by \eqref{eq:marked} also $M$. They generate every marked tree.
+Their Gram matrix is the ordinary matrix bordered by a row and column
+of ones with a zero corner. Every finite restriction has rank at most
+$r+2$. Nondegeneracy and spanning give the claim. For the zero score
+both ranks vanish.
+\end{proof}
+
+\subsection{Removing the vertex and edge terms}
+Let $P_i$ be the path of order $i$. Put $a_0=F(P_1)$,
+$b_0=F(P_2)-2a_0$, and let $W=\Span(e,c)^\perp$. Since the plane
+is nondegenerate, so is $W$. Define $h=Ue-e-(a_0+b_0)c$ in $W$.
+For $x,y\in W$, write
+\begin{align*}
+ xy&= B(x,y)c+x\cstar y, & Ux&=B(h,x)c+Xx,\\
+ Ue&=e+(a_0+b_0)c+h,& Uc&=c,\\
+ Me&=b_0c+h, & Mc&=0,\qquad Mx=Ux .
+\end{align*}
+Here $\cstar$ and $X$ are projections onto $W$. The identities follow
+by pairing with $e,c$. As $cW=0$, the product $\cstar$ is commutative
+and associative with invariant pairing $B(x\cstar y,z)=B(x,y\cstar z)$.
+The operator $X$ is self-adjoint. The zero score can use zero offsets
+and $W=0$.
+
+These conditions are also sufficient. Given such data, adjoin the
+unit $e$ and $c$ with $c^2=cW=0$ and take
+$\lambda(e)=a_0,\lambda(c)=1,\lambda(W)=0$. Invariance of the
+pairing gives associativity of the lifted product on $W$. The displayed
+operators are self-adjoint for $\lambda(xy)$, so moving the root across
+any edge preserves the answer. The coefficient of $e$ is multiplicative,
+is preserved by $U$, and vanishes after $M$. Thus \eqref{eq:marked}
+implements deletion by induction on the number of marks. This realizes
+a score with $R\le 2+\dim W$ even when the presentation is redundant.
+
+\lead{Connected coefficients.}
+For a tree with an edge let $C(T)=J(T,E(T))$. For any forest,
+\begin{equation}\label{eq:subset}
+ F(T)=a_0|V(T)|+
+ \sum_{\substack{\varnothing\ne S\subseteq E(T)\\ S\ {\rm connected}}} C(S).
+\end{equation}
+Use the endpoints of $S$ only. Indeed expand the set function of the
+retained edges by subset inversion. The coefficient of a disconnected
+edge set is zero since every component score cancels over a choice
+outside it. For a connected set the coefficient is the stated
+difference. With marks, retain only terms whose edge set contains
+all marks, treating the vertex term as empty. Thus a first ordinary
+discrepancy after the singleton is a first coefficient discrepancy.
+No marked experiment on a smaller tree can expose it.
+\section{A sharp order bound}\label{sec:order}
+\subsection{How much can one new direction cost?}
+A single edge has coefficient $b_0$. At rank at most two there are no
+other nonzero connected coefficients, proving the small-rank assertion.
+For a larger tree evaluate $C$ by rooting at an internal vertex.
+An incoming leaf sends $h$. For a nonleaf branch multiply the child
+messages by $\cstar$, then apply $X$. At the root partition the branches
+into any two nonempty groups and pair their two products by $B$.
+These rules use $M$ on every edge. All discarded $c$ components vanish
+before the last pairing because $cW=c^2=Mc=0$. The result is
+independent of the root and split by construction.
+
+Call a nonempty product of incident branches a \emph{word}. A branch
+is $h$ of weight one or $Xv$ of weight $1+|v|$ for a word $v$.
+Product weights add. These are edge counts. Each pair of words gives
+an observable coefficient at their combined weight. The words span
+$W$ in the quotient, since their span contains $h$, is closed under
+$\cstar$ and $X$, and together with $e,c$ contains all generated
+states.
+
+A word is essential if its vector is outside the span of words of
+strictly smaller weight. Dependence on other words of the same weight
+is allowed. Every subword is essential in an essential word. Otherwise
+substituting a shorter linear combination at that occurrence gives a
+shorter representation of the whole word.
+
+\begin{lemma}\label{lem:short}
+If an essential word has weight $s$ and all words of weight at most $s$
+span $i$ dimensions, then $s\le L_i$.
+\end{lemma}
+\begin{proof}
+Order its $j$ branches with a heaviest one first, of weight $w$.
+The $j$ nonempty prefix products are essential with strictly increasing
+weights at least $w$. Thus the dimension below $w$ is at most $i-j$.
+If $w>1$, the first branch is $Xv$ with $v$ essential of weight $w-1$.
+Induction on $i$ gives $w\le1+L_{i-j}$, also immediate for $w=1$.
+Here $L_i$ is increasing by choosing $j=1$. Now
+$s\le jw\le j(1+L_{i-j})\le L_i$.
+\end{proof}
+
+In particular all residual spaces of dimension at most $m$ are spanned
+by words of weight at most $L_m$. The extra factor in $D_m$ comes from
+using a scalar test to compare two such spaces.
+
+\subsection{The center of a first disagreement}
+Suppose the first discrepancy between two teachers is at $N>D_m$
+edges. Their offsets agree. As $D_m>2L_m$, the Gram matrices on
+words of weight at most $L_m$ coincide. These short words span both
+residual spaces. A linear relation holds exactly when it pairs to zero
+with all spanning words. Hence there is one isometry taking each short
+word to its counterpart. This uses nondegeneracy only.
+
+Every word of weight at most $N/2$ also corresponds under the isometry,
+by pairing against short words at combined weight less than $N$.
+At any internal vertex in the disagreeing tree, take a nonempty subset
+of incident branches with total weight at most $N/2$. Its product is
+essential. A shorter linear representation would hold in both spaces,
+and substitution against the remaining nonempty group would express
+the discrepancy as a combination of smaller discrepancies.
+
+Choose a vertex centroid, so every component away from it has at most
+$(N+1)/2$ vertices. Each incident branch has weight equal to its
+component's order. A weight above $N/2$ can occur only when an edge
+splits the tree into two equal parts. In that case the products $u,v$
+at its endpoints, excluding the edge, each have weight $(N-1)/2$ and
+are nonempty. The coefficient is $B(u,Xv)$. Replace both vectors by
+common combinations of short words. Each evaluation now costs at most
+$2L_m+1\le D_m$, excluding a difference. This deals separately with the
+equal split.
+
+Order the remaining case's branch weights as
+$w=w_1\ge\cdots\ge w_k$ with $w\le N/2$. Let $j$ be maximal such
+that the first $j$ weigh at most $N/2$. These prefixes give $j$
+distinct essential weights at least $w$. As in Lemma~\ref{lem:short},
+$w\le1+L_{m-j}$. If $N\le(2j+1)w$ we are done. Otherwise
+$k\ge2j+2$ and $N<2(j+1)w$.
+
+We find $j+1$ distinct essential weights at least $w$. If the largest
+branch and the $j$ smallest together weigh at most $N/2$, take their
+prefixes starting with the largest. Otherwise the $j$ smallest weigh
+more than $(j-1/2)w$, so each exceeds $w/2$. By averaging, the $j+1$
+smallest together weigh at most $N/2$. Starting with two of them,
+successive products give $j$ essential weights strictly above $w$.
+Include the largest branch alone. In either case $j+1\le m$ and
+$w\le1+L_{m-j-1}$. Thus $N<2(j+1)w\le D_m$, a contradiction.
+
+\subsection{A pair attaining every bound}
+Choose a composition $(q_1,\dots,q_t)$ of $m$ by putting a maximizing
+block of $D_m$ last and recursively filling earlier positions with
+maximizers of $L$ from right to left. Thus
+\[
+ p_1=1,\qquad p_{i+1}=1+q_i p_i,\qquad D_m=(2q_t+1)p_t .
+\]
+Use an orthogonal direct sum of blocks with basis $x_{i,1},\dots,x_{i,q_i}$.
+The Gram matrix in each block is antidiagonal with ones.
+Different blocks multiply to zero. In a block of size $q$ the product
+adds the two indices, replacing $x_{j+k}$ by $\theta x_{j+k-q}$
+when $j+k>q$. Use $\theta=0$ except in the last block, where
+the two teachers use $0$ and $1$.
+
+This is the ideal generated by $z$ in
+$\RR[z]/(z^{q+1}-\theta z)$ with basis $z,\dots,z^q$. Pairing a
+product with a third vector gives $1$ at index sum $q+1$, $\theta$
+at $2q+1$, and zero otherwise. Hence the product is associative and
+the form invariant, also for $q=1$. Set $a_0=b_0=0$ and $h=x_{1,1}$.
+Send each block's last basis vector under $X$ to the sum of the first
+basis vectors of its neighboring blocks on the chain. Send all others
+to zero. The antidiagonal pairing makes $X$ self-adjoint.
+
+Now $C$ counts labelings of internal vertices by block indices.
+To see this, expand every internal edge operator as
+\[
+ Xv=\sum_{|i-j|=1}x_{i,1} B(x_{j,1},v).
+\]
+The incident factors at a vertex must all come from the same block.
+Every internal edge has consecutive labels, and a vertex touching a
+leaf has label one. For label $i$ the contraction of the identical
+first basis elements around the vertex gives one at degree $q_i+1$.
+Only the teacher with $\theta=1$ allows further degrees, precisely
+$1+\ell q_t$ with $\ell\ge2$ in the last block. All accepted terms
+have weight one. This follows directly by powering $z$ and pairing
+with the final factor.
+
+Every branch incident to a vertex of label $i$ has weight at least
+$p_i$. Induct from the leaves. A single edge enters label one.
+If the neighboring label is $j$, there are at least $q_j$ child
+branches of weight at least $p_j$. The weight is at least
+$1+q_jp_j=p_i$ when $j=i-1$, and larger when $j=i+1$ since the
+sequence increases.
+A new labeling needs a final-block vertex of degree at least $2q_t+1$,
+so it needs at least $(2q_t+1)p_t=D_m$ edges. To attain equality
+place that many minimal branches, namely $2q_t+1$ of weight $p_t$,
+at a center of label $t$. Descend one block at a time with $q_i$
+children at label $i$, ending in single leaf edges. This gives the
+first discrepancy by \eqref{eq:subset}.
+
+Finally $L_m$ is the largest sum of suffix products over compositions
+of $m$. Each product is at most $3^{s/3}$ for its suffix sum $s$,
+since $j\le3^{j/3}$ for positive integers $j$. Summing a geometric
+series and using repeated threes for the reverse bound gives
+$L_m=\Theta(3^{m/3})$. Now $2L_m<D_m\le3L_m$. This completes the
+proof of Theorem~\ref{th:order}.
+
+\subsection{Synthesizing a least-order test}\label{sec:search}
+Given two explicit programs with total width $q$, run a minimum-cost
+span search on \emph{pairs} of their vectors. Costs are edge counts.
+Begin with the pair of units in a minimum priority queue, at cost zero.
+On removing a candidate, discard it if its vector is spanned by the
+previously accepted pairs. Otherwise store its vector and its expression
+in terms of earlier pairs. Return the expression if its two scalar
+outputs differ. Enqueue its ordinary extension with cost increased by
+one and its products with all accepted nonunit pairs, including itself
+when nonunit, at the sums of costs. Exhaustion certifies equality.
+
+To prove minimality, after processing cost $s$, every expression of
+cost at most $s$ lies in the span of pairs accepted at no greater cost
+than that expression. Use induction on cost after removing products
+with units. Each operand is spanned by earlier or equally cheap
+representatives. By linearity and bilinearity, the needed images are
+spanned by candidates generated when the last required operand entered
+the basis. Rejection never raises cost. The output difference is
+linear, so a discarded expression cannot hide the first discrepancy.
+
+There are at most $q$ stored nodes and $O(q^2)$ candidates. Dense
+bilinear evaluation and elimination cost at most $O(q^3)$ field
+operations per candidate. This loose $O(q^5)$ arithmetic bound leaves
+bit growth open. A shared expression may expand exponentially. The
+algorithm uses no predictions of the witness order.
+
+\section{A large obstruction in simple graphs}\label{sec:graphs}
+For a tree $T$ and a simple undirected graph $G$, $\Hom(T,G)$ counts
+vertex maps that preserve edges, without requiring injectivity.
+For this section only extend the score to forests by summing the
+counts for the components. The usual disconnected homomorphism count
+would multiply them. We prove Theorem~\ref{th:graph} with the ordinary
+tree interface.
+
+\subsection{The two wirings}
+For each $i=1,\dots,k$ take layers $A_i,B_i,C_i,D_i$ of sizes
+$4,2,2,4$. Put two further vertices at each end, in layers $L$ and
+$E$. Number positions from zero. For $0\le j<4$ put
+$g(j)=\lfloor j/2\rfloor$ and $s(j)=j\bmod 2$. For $0\le t<2$ use
+the edges
+\begin{align*}
+ &L[t]A_1[0],\quad L[t]A_1[2+t],\\
+ &A_i[j]B_i[g(j)],\quad B_i[t]C_i[t],\quad C_i[g(j)]D_i[j],\\
+ &D_i[j]A_{i+1}[g(j)],\quad D_i[j]A_{i+1}[2+s(j)]\qquad(i<k).
+\end{align*}
+The last edges are $D_k[j]E[s(j)]$ in graph zero and
+$D_k[j]E[g(j)]$ in graph one.
+
+\fig{layers}{.97}{The two graphs for $k=2$. Only the final four edges
+change. Filled vertices have degree three. The two terminal wirings
+preserve both degree and the contribution of a constant vector from
+either side of the interface.}
+
+The two initial vertices link both sides of the first module through
+$A_1[0]$. The degree-one position $A_1[1]$ attaches
+through $B_1[0]$. Every later layer attaches to the preceding one.
+Edges are simple and join consecutive layers. Thus both graphs are
+connected and bipartite. The first entrance has degrees $(3,1,2,2)$.
+There is one vertex of degree one, ten of degree two and the rest
+have degree three.
+
+\subsection{The price of variation}
+A rooted tree sends a vector counting maps conditional on the root
+image. A singleton sends all ones. Adding a new root multiplies by the
+adjacency matrix, and gluing two roots takes a coordinatewise product.
+We allow a separate choice of the two graphs on each edge of the
+pattern, on their common vertex set. This is needed to telescope a
+change of wiring.
+
+Let $t_1=1$, $t_{i+1}=2t_i+4$ and $d_i=2t_i+3$. Write $u$ for
+an arbitrary layerwise constant, which can vary with the expression
+and the layer. On a four-element layer put
+$v=(1,-1,0,0)$ and $w=(1,1,-1,-1)$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\tab{layers}{Lower bounds in edges for a rooted pattern to send a
+nonconstant vector to a layer, including mixed graph assignments.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & First possible cost & Additional restriction\\
+\midrule
+$A_i$ & $t_i$ & Below $2t_i$ only $u+\alpha v$ occurs\\
+$B_i$ & $2t_i+1$ & \\
+$C_i$ & $2t_i+2$ & \\
+$D_i$ & $d_i$ & See the within-pair condition below\\
+$E$ & $d_k+1$ & \\
+\bottomrule
+\end{tabular}
+\end{center}\end{minipage}\par\medskip
+
+\lead{Proof of Table~\ref{tab:layers}.}
+Simultaneously require that entries within either consecutive pair at
+$D_i$ agree below $2t_{i+1}+1$ for $i<k$, and below $d_k+2$ at $D_k$.
+Induct on the expression. Coordinatewise products preserve the claims.
+In particular two nonconstant factors at $A_i$ cost at least $2t_i$.
+For adjacency, constants stay constant between layers except from $L$
+to $A_1$, which produces a multiple of $(2,0,1,1)$. An arbitrary
+nonconstant signal on $L$ arrives no earlier than cost two.
+
+The pair sums from $A_i$ to $B_i$ annihilate $v$. Passing through the
+matching and then duplicating adds one step each to reach $C_i,D_i$.
+The reverse contributions have thresholds at least as late. More
+explicitly, from $C_i$ back to $B_i$ the cost is at least $2t_i+3$,
+and from $D_i$ back to $C_i$ it is at least $d_i+1$. The reverse
+contribution from $B_i$ to $A_i$ comes at $2t_i+2$ or later. At $D_i$
+an incoming signal from $A_{i+1}$ costs at least $t_{i+1}+1=d_i+2$.
+At $D_k$ the corresponding bound from $E$ is $d_k+2$.
+Within a pair at $D_i$, the contribution from $C_i$ is always equal.
+For $i<k$ the other neighbors can cause a difference only through
+positions 2 and 3 at $A_{i+1}$. Those are equal below $2t_{i+1}$
+by the inductive restriction on the entrance. At the final incidence
+both wirings send constants to constants in both directions. This
+proves the within-pair condition. Conversely $(p,p,q,q)$ at $D_i$
+sends $(2p,2q,p+q,p+q)$ to the next entrance. This first varies at
+cost at least $d_i+1=t_{i+1}$ and has the required form $u+\alpha v$.
+A departure from the within-pair condition arrives too late to affect
+that restriction. The same induction gives the bound at $E$.
+
+\subsection{Lower and upper certificates on the same tree}
+Put $d=d_k=5\cdot 2^k-5$. Change the host on one edge of the pattern
+at a time. Each change in the total is a bilinear pairing of the two
+rooted piece vectors across the adjacency difference. Only the blocks
+between $D_k$ and $E$ can contribute. The difference has all row and
+column sums zero. A nonzero term requires at least $d$ edges on one
+side and $d+1$ on the other, by Table~\ref{tab:layers}. Including
+the changed edge gives $2d+2$ edges, or $10\cdot2^k-7$ vertices.
+The argument would be incomplete with a bound for just the two
+constant host assignments.
+
+To attain equality start with a single rooted edge. Its coefficient
+on $v$ at $A_1$ is $a_1=1$. At module $i$ square the current vector
+by gluing two copies and apply adjacency four times. At the entrance
+the square of $u+a_i v$ has $w$ coefficient $a_i^2/2$, since
+$v^2=(\mathbf 1+w)/2$ coordinatewise. After one extension the signed
+half-difference at $B_i$ is $a_i^2$. No contribution from $C_i$
+can yet change this difference. Two more steps relay it unchanged to
+$D_i$. Write $b_i=a_i^2$. For $i<k$ the fourth step gives
+$a_{i+1}=2b_i$. All these values occur at the first possible costs.
+Thus $b_k=2^{2^k-2}$.
+
+At cost $d$ the two host vectors still coincide. Any earlier use of
+the changing incidence was on constants, with identical effects.
+The last extension changes only the values on $E$. A constant pair
+becomes the same pair shifted by $\pm2b_k$. Glue two copies at the
+root and sum the resulting squares. The increase is exactly
+$8b_k^2=2^{2^{k+1}-1}$ at cost $2d+2$. Each doubled root had one
+incident edge in each copy and receives at most one parent. Thus the
+tree is subcubic, with a linear-size shared expression.
+
+\subsection{Comparison by color refinement}
+Start with one common color on the disjoint union. Replace each
+vertex's color in parallel by a common code for its old color and the
+multiset of its neighbors' old colors. At $A_1$ the last two positions
+have equal colors in round one. The first two have different degrees.
+Their unordered pairs distinguish the two vertices of $B_1$ in round
+two. The matching and duplication relay this distinction to $C_1$
+and then $D_1$.
+
+More generally, before the forward distinction arrives, vertices in
+each unreached layer remain equal in color. This follows by induction
+from the layerwise constant neighbor counts away from the first
+entrance. When the two colors at $D_i$ arrive, the next entrance
+receives two copies of the first color, two of the second, and two
+mixed pairs. The resulting three colors split $B_{i+1}$ one round
+later. Thus the first split of $D_i$ occurs in round $4i$, and is
+constant within each pair at that round. Until then the last wiring
+has identical effects on both hosts. In round $4k+1$ the terminal
+pair splits only in graph one. All other corresponding vertices still
+have equal colors across the hosts, so the histograms differ.
+This proves Theorem~\ref{th:graph}.
+
+\begin{proposition}
+Over pairs of connected bipartite simple graphs of maximum degree
+three, each of order at most $n$ and distinguishable by trees, the
+worst minimum distinguishing order is $2^{\Theta(n)}$.
+\end{proposition}
+\begin{proof}
+For the lower bound take $k=\lfloor(n-4)/12\rfloor$ for $n\ge16$.
+For any host on at most $n$ vertices the ordinary gluing matrix is a
+Gram matrix of conditional count vectors of length at most $n$.
+Apply Proposition~\ref{th:rank} and Theorem~\ref{th:order} for the
+upper bound $1+D_n$.
+\end{proof}
+
+The two exponential bases need not match. A lower bound for one
+explicit tree pattern is compatible with a polynomial time equivalence
+decision. Color refinement has the same distinguishing power as tree
+homomorphism counts~\cite{dell}. The distinction between these two
+costs matters when the only permitted observation is an individual
+count. The graph examples require no edge weights, vertex colors,
+labels or directed edges.
+\subsection{Computational attempts to break the bounds}
+
+We gave the same paired search explicit programs for both constructions.
+The search saw neither the predicted order nor the proposed test trees.
+A separate checker reads the exported expressions, recomputes their
+sizes and expands every witness. It evaluates the first construction
+by counting labelings and the second by conditional homomorphism
+counts. Each result is checked at every rooting. This covers 10,382
+choices of root for residual dimensions one through eighteen and
+2,491 for graph pairs one through seven.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\tab{hostdata}{Two graphs of order $n$ each. The difference is
+$2^b$. States count accepted paired vectors, including the unit.
+Candidates include rejected linear dependences.}
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $n$ & Minimum order & $b$ & States & Candidates & Rounds\\
+\midrule
+1&16&13&3&18&97&5\\
+2&28&33&7&32&339&9\\
+3&40&73&15&46&720&13\\
+4&52&153&31&60&1,246&17\\
+5&64&313&63&74&1,918&21\\
+6&76&633&127&88&2,733&25\\
+7&88&1,273&255&102&3,687&29\\
+\bottomrule
+\end{tabular}
+\end{center}\end{minipage}\par\medskip
+
+The graph lower certificate uses the actual adjacency lists. Assign
+costs to an orthogonal basis in every layer, including the fourth
+direction $(0,0,1,-1)$ at a four-vertex layer. Check each basis
+product at its summed cost, check that adjacency never raises the
+required cost by more than one, and find the minimum sum of costs
+plus one on which the two adjacencies differ. This independently
+checks the premise of the telescoping proof for both choices on every
+edge. An independent color trace checks the stopping rounds.
+
+We also enumerated 32,508 free trees through order sixteen. For the
+first four extremal pairs and the first graph pair this verified every
+order up to the respective first discrepancy. We checked all 262,143
+compositions with total one through eighteen and 89,968 integer
+partitions in the centroid calculation through 36 edges. These are
+finite checks of separate proof steps. The all-order conclusion uses
+the arguments above. The saved runs for the eighteen algebra cases
+used 0.072 CPU seconds in aggregate. The seven graph cases used 3.70
+CPU seconds including graph construction and ancillary checks.
+
+\section{Learning from ordinary costs}
+\subsection{A class determined by five trees}
+
+Write $S_j$ for the star with $j$ leaves. If $R\le3$, the five
+measurements on $P_1,\dots,P_4,S_3$ suffice. Recover $a_0,b_0$ as
+before and set
+\begin{align*}
+ d&=F(P_3)-2F(P_2)+F(P_1),\\
+ u&=F(P_4)-2F(P_3)+F(P_2),\\
+ v&=F(S_3)-3F(P_3)+3F(P_2)-F(P_1).
+\end{align*}
+These equal $B(h,h), B(h,Xh), B(h,h\cstar h)$ respectively.
+The residual space has dimension at most one. When $d=0$ we have
+$h=0$ and only the offsets contribute. Otherwise
+$Xh=r_0h$ and $h\cstar h=s_0h$ with $r_0=u/d,\ s_0=v/d$.
+For a connected set of $j\ge2$ edges with $\ell$ leaves its
+coefficient is
+\begin{equation}\label{eq:scalar}
+ C=d\, r_0^{\,j-\ell}s_0^{\,\ell-2}.
+\end{equation}
+In the contraction each nonpendant edge contributes $r_0$ and all
+multiplications except the final pairing contribute $s_0$. The
+number of the latter multiplications is $\ell-2$ by the degree sum.
+Use $0^0=1$. This recovers a specialization of the bivariate subtree
+enumerator~\cite{chaudhary,martin}. Conversely all five parameters
+define a valid score by the construction of Section~\ref{sec:states}.
+
+\begin{lemma}\label{lem:count}
+Suppose an open set of $p$ identifiable real parameters gives tree
+scores rational in the parameters with rational coefficients and no
+poles on the set. A deterministic learner that always recovers the
+score from ordinary scalar queries needs at least $p$ in the worst case.
+\end{lemma}
+\begin{proof}
+Take algebraically independent coordinates in the set. For any fixed
+finite list of queries every nonzero rational minor of its Jacobian
+is nonzero there. Thus the rank is maximal for that list and locally
+constant. Apply the constant rank theorem to the actual list asked at
+this point. If it has fewer than $p$ entries, its local fiber has
+positive dimension. Equal answers imply the same next query, hence the
+same transcript and output, contradicting identifiability.
+\end{proof}
+
+Taking $d\ne0$ proves the sharp count of five. The argument permits
+adaptive queries of arbitrary order and imposes no regularity on the
+learner's branching rule.
+
+\subsection{A useful computation from the five observations}
+For maximum matching, the fit gives
+$(a_0,b_0,d,r_0,s_0)=(0,1,-1,-1,-1)$. To see that they work
+globally, an optimum leaves the root free exactly when no child
+offers a free root. Use a residual coordinate with value one for
+a root that cannot be left free. Gluing is logical OR. An extension
+flips the bit and gains one if the old bit was zero. These are precisely
+the maps for the stated parameters.
+
+This also describes a computation on sparse data. Suppose each vertex
+needs the sum of its own input and its neighbors' inputs. Allow one
+shared endpoint sum along an eligible edge. Two such sums cannot
+use the same input in a single output without double counting.
+The maximum number of simultaneous savings is a matching size in the
+eligible forest. Removing eligibility leaves the requested outputs
+unchanged. For two individually harmless restrictions, $J=-1$ if
+together they cost a saving and zero otherwise.
+
+Given arbitrary weights $w_f$, compute all singleton responses and
+\[
+ y_e=\sum_{f\ne e} w_f J(T,\{e,f\})
+\]
+in two tree sweeps. In each rooted message replace $U$ on edge $f$
+by $U+t w_f M$, with $t^2=0$. The linear term sums exactly one
+replacement in its branch. Across edge $e$ pair the two side messages
+by $B(x,My)$. The constant is the singleton response and the linear
+coefficient is $y_e$. Prefix and suffix products of neighbor messages
+give both orientations without division. At fixed width this costs
+linear ring work and space even at unbounded degree.
+
+\lead{Checks on meshes and timing.}
+Two triangulations of each of 284 lake outlines~\cite{ne} yielded
+568 dual forests. On 530,148 pairs the computed counts agreed with
+separate pairwise answers. Of these, 14,959 lost a saving only
+jointly. In 45 signed-vector trials from 128 to 262,144 vertices,
+the compiled projection beat a direct linear matching method on
+14 CPU medians and 22 elapsed medians. The median ratio of direct to
+projected CPU time was 0.881. At the largest size the medians across
+nine families were 4.41 and 3.87 ms respectively, each after eleven
+interleaved measured rounds. The direct linear method is a strong
+control. We find no general speed advantage. The two-sweep construction
+and compiler were supplied, while the numeric maps came from scalar
+fits. A cold fit produced identical maps.
+\subsection{A fourth coordinate}
+The external rank bound is essential. For the sum of all
+within-component distances, the five-label fit gives $41/2$ on
+$P_5$ instead of 20. It remains invariant to rerooting. On a frozen
+diagnostic with 18 forests, three rootings and seven mark choices, it
+gave 189 correct answers in 378 tests. Expanding the basis gave all
+378, using 19 labels in a fresh diagnostic fit. These are repeated
+checks on the same forests. We next give a more economical procedure.
+
+Suppose $R\le4$, and keep $d,u,v$ from the first five measurements.
+Write $y=h\cstar h$ and $z=Xh$. If $d=u=v=0$, then $h=0$.
+Otherwise a nonzero isotropic $h$ in the nondegenerate plane would
+have its own line as orthogonal complement. Both $y$ and $z$ would
+lie on that line, so all words would, contradicting nondegeneracy.
+If $d=0$ but $u$ or $v$ is nonzero, the corresponding vector $z$ or
+$y$ is independent even before measuring its norm.
+
+For $d\ne0$ test either candidate $w=z,y$ by the determinant
+\[
+ d B(w,w)-B(h,w)^2 .
+\]
+The new value is furnished by $P_5$ or $S_4$ respectively.
+A zero determinant implies dependence since the orthogonal complement
+of $h$ has dimension at most one and is nondegenerate. If both tests
+fail the words generate at most a line. If the first fails, it also
+gives $B(z,y)=uv/d$ without measurement.
+
+Use $Y_{ijk}$ for the three arms of lengths $i,j,k$ from a center
+and $D$ for two adjacent centers each with two leaves. The cross term
+$B(z,y)$ is $C(Y_{112})$. To obtain $C(T)$ for a tree with at least
+two edges, sum $(-1)^{|A|}F(T-A)$ over subsets $A$ of its original
+\emph{leaf vertices}, removing the vertices themselves here. Missing
+singleton contributions cancel as there are at least two leaves.
+In \eqref{eq:subset} every proper nonempty connected edge set omits
+a pendant edge, so it cancels too. The proper shapes needed by these
+differences will either have been measured or have been inferred.
+
+For a basis $h,w$ we need its Gram matrix, the three entries of the
+symmetric form $B(\cdot,X\cdot)$ and the four entries of the symmetric
+cubic tensor $B(\cdot\cstar\cdot,\cdot)$. Inverting the Gram matrix
+then recovers both operators. This specifies a full program by
+Section~\ref{sec:states}.
+
+\subsection{Nine to ten measurements in the broader class}
+With $w=z$ the full table consists of $P_1,\ldots,P_6$ and
+$Y_{111},Y_{112},Y_{122},Y_{222}$. For example,
+$B(z,Xz)=C(P_6)$ and $B(z\cstar z,z)=C(Y_{222})$.
+With $w=y$ the table consists of $S_0,\ldots,S_6$ (including
+$P_1,P_2$ as $S_0,S_1$), $P_4,Y_{112},D$.
+In this case $B(y,Xy)=C(D)$. Both tables are closed under
+connected subtrees.
+
+In either orientation write $h\cstar h=\alpha h+\beta w$ and use
+\[
+ B(h\cstar h,w\cstar w)=B(h\cstar w,h\cstar w).
+\]
+If $\beta\ne0$ this determines the last cubic entry
+$B(w\cstar w,w)$. All remaining terms are already known. This always
+saves $S_6$ for $w=y$. If we spent an unsuccessful probe before the
+successful one, the inferred cross term saves $Y_{112}$ in exchange.
+Thus at most ten labels suffice, all of order at most seven. The last
+order is necessary by Theorem~\ref{th:order}.
+
+\begin{proposition}\label{th:nine}
+Over the full marked rank-four class at least nine ordinary
+measurements are necessary in the worst case.
+\end{proposition}
+\begin{proof}
+Take the residual basis $h,k$ with Gram matrix
+$\operatorname{diag}(d,f)$, $df\ne0$. Set
+$Xh=rh+k$ and $Xk=(f/d)h+tk$. Denote the cubic entries on
+$hhh,hhk,hkk,kkk$ by $A,B_1,C_1,E_1$. Choose the first three freely
+with $B_1\ne0$ and solve
+\[
+ AC_1/d+B_1 E_1/f=B_1^2/d+C_1^2/f .
+\]
+This enforces associativity. Pairing the associator with a fourth
+basis vector and using cubic symmetry leaves only the two-versus-two
+split displayed here. The form makes $X$ self-adjoint. The nine free
+parameters are the two offsets, $d,f,r,t,A,B_1,C_1$.
+They are identifiable by word pairings. Indeed $h$ is specified,
+$r=B(h,Xh)/d$ and $k=Xh-rh$, so all pairings in this basis are
+observable. Apply Lemma~\ref{lem:count} to this rational chart.
+\end{proof}
+
+The gap of one measurement is open here. An additional assumption
+on the operator changes the dimension and the answer.
+
+\section{A transferable substitution}\label{sec:law}
+
+We call $X$ a multiplier if, for all $x,y\in W$,
+\begin{equation}\label{eq:promise}
+ X(x\cstar y)=(Xx)\cstar y=x\cstar(Xy).
+\end{equation}
+Under this assumption the coefficient depends on just two counts.
+Let $Zx=h\cstar x$. Both $X,Z$ are self-adjoint and they commute.
+For a tree with $j\ge2$ edges and $\ell$ leaves we have
+\begin{equation}\label{eq:moments}
+ C(T)=B(h,X^{j-\ell} Z^{\ell-2}h).
+\end{equation}
+Move each of the $j-\ell$ nonpendant edge operators through the products
+using \eqref{eq:promise} and across the last pairing by self-adjointness.
+Only $h$ factors remain. Multiplying the $\ell$ leaf signals down to
+two arguments of $B$ gives the remaining $\ell-2$ powers by invariance.
+
+\begin{theorem}\label{th:eight}
+For additive scores of marked rank at most four satisfying
+\eqref{eq:promise}, the least worst-case number of ordinary scalar
+measurements is eight. The least worst-case maximum order is six.
+One deterministic method attains both bounds simultaneously.
+\end{theorem}
+
+\fig{probes}{.98}{Read the top row and then one of the two lower rows.
+The first five ordinary labels are shared. A failed test of $P_5$ or
+$S_4$ supplies $Y_{112}$ by projection, paying for the other test.
+Trees to the right of the vertical line represent coefficients obtained
+without further labels.}
+
+\lead{Proof of sufficiency.}
+Use the first five measurements and the independence tests described
+above. If no second direction exists, the one-dimensional reconstruction
+suffices. Otherwise select $R_0=X$ or $Z$ so that $h,R_0 h$ are a
+basis. Write $a,b,c',d'$ for $B(h,R_0^i h)$ for $i=0,1,2,3$.
+Since this basis spans a nondegenerate plane, $\Delta=ac'-b^2\ne0$
+even when $a=0$.
+
+Pair $R_0^2h=\alpha h+\beta R_0h$ with $h,R_0h$ and solve. For
+any $w$ set $e'=B(w,h)$ and $f=B(w,R_0h)$. We obtain
+\begin{align}
+ \alpha&=\frac{(c')^2-bd'}{\Delta},&
+ \beta&=\frac{ad'-bc'}{\Delta},\nonumber\\
+ B(w,R_0^2h)
+ &=\alpha e'+\beta f
+ =\frac{ad'f-bc'f-bd'e'+(c')^2e'}{ac'-b^2}.
+ \label{eq:law}
+\end{align}
+Thus the same rational function makes each of the following inferences.
+Every tree in the table denotes its connected coefficient.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$R_0$ & $w$ & $a,b,c',d'$ & $e',f$ & Inferred\\
+\midrule
+$X$ & $Zh$ & $P_3,P_4,P_5,P_6$ & $Y_{111},Y_{112}$ & $Y_{122}$\\
+$X$ & $XZh$ & $P_3,P_4,P_5,P_6$ & $Y_{112},Y_{122}$ & $Y_{222}$\\
+$Z$ & $Xh$ & $S_2,S_3,S_4,S_5$ & $P_4,Y_{112}$ & $D$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example $C(D)=B(Zh,XZh)=B(Xh,Z^2h)$. The second row can reuse
+the output of the first. In the star orientation associativity supplies
+$S_6$. In both orientations the five shared measurements and three
+more from Figure~\ref{fig:probes} suffice, even after a failed probe.
+The largest measured tree has six vertices.
+
+\lead{Necessity.}
+Consider moments $w_1 r_1^i s_1^j+w_2 r_2^i s_2^j$ with
+$w_1w_2\ne0$ and $r_1<r_2$. Use $h=(1,1)$, pairing with diagonal
+$w_1,w_2$, diagonal $X$ with entries $r_i$ and coordinatewise product
+with factors $s_i$. These are valid scores. The determinant
+$\Delta=w_1w_2(r_1-r_2)^2$ is nonzero in path order. The first four
+path moments determine the ordered roots of $t^2-\beta t-\alpha$,
+then the weights by a two-by-two solve. The first two mixed moments
+determine $s_1,s_2$ by the same solve and division by the weights.
+Including the two offsets gives eight identifiable real parameters.
+Lemma~\ref{lem:count} applies.
+
+For order, set the offsets and $s_i$ to zero. Compare rates $(-1,1)$
+of weights $(1/2,1/2)$ with rates $(-1/2,2)$ of weights $(4/5,1/5)$.
+Both give moments $1,0,1$, followed by $0$ and $3/2$ respectively.
+Only paths contribute. All labels through order five agree, while
+$P_6$ separates them. This proves Theorem~\ref{th:eight}.
+\section{Can experience remove two measurements?}\label{sec:trial}
+
+\subsection{Learning the equation}
+The learner receives ordinary scalar costs, with a fixed map from
+costs to connected coefficients. We train only the first row of the
+substitution table. The other rows test transfer of one rule.
+The six inputs $x$ are the connected coefficients of
+$P_3,P_4,P_5,P_6,Y_{111},Y_{112}$. The target $g$ is $C(Y_{122})$.
+A training profile contains ten ordinary labels, including $P_1,P_2$
+and an unused $Y_{222}$ for the data audit. No parameters of the
+teacher or recurrence coefficients enter the fit.
+
+Write $x^{[j]}$ for the list of all degree-$j$ monomials, once
+each in nondecreasing index order. The model begins with all 77
+coordinate vectors, 56 for a cubic numerator and 21 for a quadratic
+denominator. On each example form the row
+\[
+ \rho=(x^{[3]},-g x^{[2]}).
+\]
+Given the current integer basis $v_i$, compute residuals
+$r_i=\rho v_i$. If any is nonzero, select the first $k$ minimizing
+$|r_k|$ among nonzero entries. Replace every other affected $v_i$ by
+the primitive vector proportional to $r_k v_i-r_i v_k$ and drop $v_k$.
+The retained span is exactly the intersection with $\ker\rho$. This
+is a sequence of exact weight updates. One example removes at most
+one degree of freedom. When one direction remains, use its ratio of
+polynomials if the denominator is nonzero. Otherwise ask the teacher.
+The rule cannot infer in the absence of uniqueness.
+
+Each of 160 profiles comes from two scalar terms in the proof of
+Theorem~\ref{th:eight}. Draw the offsets in $[-7,7]$ and weight
+magnitudes in $[1,5]$ uniformly over integers. Flip the second sign
+with probability one half. Both rate pairs are drawn separately
+without replacement from $[-5,5]$ on the integers, so both coordinates
+vary. This conditioning refines the description of independent
+parameters in the plan. The data generator explicitly enumerates
+connected edge subsets on each measured shape.
+
+The fit recovers \eqref{eq:law} up to a common scale. No trace,
+operator, eigenvalue, determinant, sparsity constraint or coefficient
+sign was given to the equation fit. The language of rational
+homogeneous functions itself is a strong prior. As the algebra shows,
+the result is a rediscovery of a two-mode extrapolation identity.
+
+\subsection{Study design and contamination controls}
+
+The training plan was committed in \rev{fb28f27609bba67c211e21864e12152426a4c356}{fb28f27}.
+The full identifier seeds the training stream. The trained exports,
+evaluation code and test plan were frozen at
+\rev{26979764a0ea468c4f9d9dc5596b9538d5e05bca}{2697976}, whose full
+identifier seeds the new panel. Eight development scores and 2,000
+formula comparisons were used for debugging. The first evaluation
+stopped after the first task at serialization of a rational marked
+answer. Passing this field through the existing exact encoder in
+\rev{2f192750462fc2b2dfa56df2029bb7c82cd97df4}{2f19275} preserved
+the seed, weights, generator, scoring and all cases, including the
+first. The original manifest is retained.
+
+For the first six regimes use a real algebra with elements $p+q\xi$,
+$\xi^2=\kappa$, and an observation functional $\phi$. Take $h=1$,
+$B(x,y)=\phi(xy)$, $Xx=rx$ and $x\cstar y=sxy$. Require $B$ to be
+nonsingular and at least one of $r,s$ to be nonscalar. Then
+\eqref{eq:moments} takes the form $\phi(r^i s^j)$.
+The rates below are test inputs hidden behind the scalar interface.
+Each regime contains 16 instances.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\tab{classes}{The 96 planned cases satisfying the structural promise.
+The last column gives the number of labels taken by direct path-first
+reconstruction across all 16 instances. The final learner used 128 in
+every row.}
+\begin{center}
+\begin{tabular}{@{}lcl r@{}}
+\toprule
+Regime & $\kappa$ & Mechanism or restriction & Direct\\
+\midrule
+Split & $1$ & Two real modes, shifted coefficients &144\\
+Derivative & $0$ & A repeated root with a nilpotent part &144\\
+Conjugate & $-1$ & Complex rates with real observations &144\\
+Star only & $0$ & Only the branch rate varies &144\\
+Path only & $0$ & Only the path rate varies &160\\
+Reversed & $-1$ & The varying coordinate has large mean &152\\
+\bottomrule
+\end{tabular}
+\end{center}\end{minipage}\par\medskip
+
+Reject repeated numeric presentations and any ten-score profile
+matching a training profile. Across all 114 tasks, including the
+18 stress cases, the final rule made 156 substitutions on 149
+distinct input directions. None of those six-tuples was proportional
+to any training input. This excludes exact retrieval and its simple
+rescaling variant. The task designs, probe shapes and transformations
+remain shared. Public test inputs cannot remain blind for future use.
+
+\subsection{What improved under a fixed cap?}
+The scalar oracle rejects a ninth request before returning a value.
+For each capped run we repeat without the cap, verify the same first
+eight queries and answers and report the extended count. We require
+an exact program, including equality on every ordinary tree, and test
+the consequences for marks. Counts use distinct unrooted trees within
+one run. The cost of a replay is separate from the count for that run.
+
+\fig{progress}{.96}{Fit 75 and Fit 76 use the same final ordering
+weights. In panel A the raw model has two more inputs. Repetition cycles
+over sixteen profiles. Panel B uses only the 96 promised cases.
+The aligned raw model receives the known change of coordinates.}
+
+After 75 profiles the connected fit has two directions left. After
+76 it has one, unchanged through 160, with six nonzero coefficients.
+At 32, 64 and 75 the learner finishes none of the 96 cases within the
+cap. At 76, 80, 96, 128 and 160 it finishes all 96. The first eight
+measurements match exactly between 75 and 76 on each case.
+The earlier method succeeds with 888 labels in extended runs, versus
+768 for the later one. The improvement is 120 labels, or 13.5\%
+relative to the specified direct procedure.
+
+A rule fitted on eight raw inputs needs 155 profiles for one direction
+among 156 and retains 63 nonzero coefficients. It directly substitutes
+only for the first path-oriented target. This works within the cap
+on 48 cases. For the aligned control, create a raw profile from the
+connected inputs with the two offsets set to zero. Apply the raw rule
+and transform its output back. This uses no extra observations and
+ties the final fit at 160 profiles. At 80 the raw rule still abstains.
+
+The supplied two-mode formula, and the learned expression with either
+fixed order, all achieve 96 out of 96. Ordering alone gives zero under
+the cap. The degree-two over degree-one and shuffled-target fits end
+with no nonzero relation. Repeating 16 tasks leaves 61 dimensions.
+All three controls finish zero cases within eight labels.
+\subsection{Falsification by changing the coefficients}\label{sec:ambiguity}
+
+An all-or-nothing jump is expected from a model that abstains until
+only one direction survives. Does the extra direction at 75 actually
+change any prediction? We tested this retrospectively after the frozen
+panel, with an audit plan at \rev{1fd9a203ba59862d78a4dfaf8fbdd6ebe0d1778c}{1fd9a20}.
+
+Let $v$ be the final weight vector and $u$ a nonparallel vector in the
+75-profile space. Choose the first $j\in\{0,\dots,75\}$ such that
+$u+jv$ has nonzero denominator on all 75 profiles. At most one $j$
+is forbidden per profile since $v$ has no pole there. Normalize the
+result to primitive integer coordinates. Both rules fit all 75 targets
+exactly. At the first inference on each of the 114 test tasks the two
+ratios were defined and different.
+
+In a further intervention, substitute this alternative directly for the
+77 deployed coefficients. Leave all metadata, the policy, teacher,
+cap and inference code fixed. On every task the eight measurements and
+first prediction inputs were the same. The first prediction changed on
+all 114. Of the resulting programs, 42 violated associativity and the
+other 72 first disagreed at order six. Restoring the original weights
+restored all 114 original traces, including every error. This tests the
+use of the weights in the actual inference path.
+
+\lead{Can a different prior do better?}
+The two-dimensional space admits seven distinct lines obtained by
+canceling any coordinate. On these lines the support sizes are
+$6,76,76,76,76,76,76$. No coordinate is identically zero, so all other
+directions have full support. A sparsity preference already selects the
+identified rule at 75.
+
+After observing its six nonzero coefficients, we granted a stronger
+prior to a discrete search. Allow at most six terms with coefficients
+in $\{-1,1\}$ up to a global sign. The number of possibilities is
+\[
+ \sum_{i=1}^6 \binom{77}{i}2^{i-1}=7{,}914{,}250{,}729.
+\]
+Split each ordered support after its third index. Index 597,058 signed
+halves of sizes one through three by exact residual vectors. Check the
+short supports separately. For a positive first sign make 292,600
+opposite-sum lookups from triples, accepting only later indices in
+the second half. This represents each setting exactly once.
+
+Every accepted support must have zero residual and a nonzero denominator
+on each observed row. The planned eight-profile search left one valid
+answer and used 0.31 CPU seconds in the executable, excluding compilation
+and input preparation. A subsequent exploratory scan gave the following
+counts for shorter prefixes. Repeated final rows padded keys to length
+eight without imposing additional constraints.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profiles & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Zero residual & 4,069 & 13 & 1 & 1 & 1\\
+No observed pole and zero residual & 45 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+By nesting, five is the exact first prefix for this ordered sample
+and restricted dictionary. The discrete prior was chosen after seeing
+the fit. These numbers disprove any language-independent necessity
+of 76 training profiles.
+
+\subsection{Failure despite a valid presentation}
+In 16 stress cases we used a Euclidean residual plane with $h=(1,0)$,
+a symmetric $X$ mixing the two coordinates and a diagonal product with
+two nonzero factors. This violates \eqref{eq:promise}. The final fit
+and the analytic control gave wrong programs on all 16. Every first
+discrepancy had order six. An inferred program can itself satisfy the
+multiplier identity even when the teacher does not.
+
+In two further cases known before testing, take zero offsets,
+$h=(1,0)$, the Euclidean form and $X$ interchanging coordinates.
+One product is zero. The other is
+$(x_1,x_2)\cstar(y_1,y_2)=(0,x_2y_2)$. Both scores have marked rank
+four. Only the first satisfies the multiplier identity.
+The second can contribute a branching term for the first time when
+three length-two arms meet. Indeed a single pendant factor at the
+junction has zero second coordinate. A three-way junction with no
+incident leaf takes at least seven vertices, and $Y_{222}$ gives a
+difference of one. Equivalently this is the two-block example from
+Section~\ref{sec:order}.
+
+The shortcut returns the first program on both inputs. Altogether
+it is exact on 97 of the 114 tasks and wrong on 17. Direct
+reconstruction succeeds on all 114 with at most ten labels.
+The adversarial pair shows why a consistency check on all trees of
+order six cannot grant the missing promise. The shortcut should be
+used only with independent structural information.
+
+\subsection{Did the probe policy help?}
+A separate logistic policy predicts which sixth measurement will
+reveal an independent direction. On 1,024 additional training tasks
+one rate pair is equal and the other varies, with positive weights.
+Exactly 512 favor each probe. The learner sees functions of the three
+statistics $d,u,v$ from the first five labels. The binary target is one when only
+the path Gram test succeeds. With $\sigma(x)=x/(1+|x|)$, take an
+intercept, the differences of $\sigma(t)$, $\sigma(|t|)$,
+$\sigma(dt)$ and $\sigma(t^2)$ at $t=u,v$, and the two differences
+$|u|-|v|$ and $u-v$ divided by $1+|u|+|v|$.
+For label $y$ and features $x$, update the seven weights at step $t$
+starting at zero-based index $t=0$ by
+\[
+ w\gets w+\frac{0.16}{\sqrt{1+t/192}}
+ \left[\left(y-\frac{1}{1+\exp(-w^\top x)}\right)x-0.002w\right].
+\]
+Five initializations share the data. The first seed, 101, was fixed for
+the substitution comparison.
+
+\fig{policy}{.99}{Correct sixth probes out of 256 in each balanced
+panel. Initial and trained scores are means over the five initializations.
+Each fixed order gets 128. Distinct panels can favor opposite heuristics.}
+
+On the source distribution accuracy rose from 126.6 to 167 correct.
+Picking the smaller absolute statistic reached 166. Summing over
+the finite training distribution and choosing the posterior mode
+reached 237, using the smaller-magnitude fallback outside its support.
+On the 221 rows whose input triples were absent from training the
+trained classifier and posterior achieved 141 and 206. Rows need not
+be distinct. On the reversal panel all five trained actors scored zero.
+Both fixed orders work equally well for final reconstruction in the
+promised panel. Inferring the cross term after a failed test cancels
+its cost. Better prediction of the sixth outcome need not save labels.
+\section{Verification and discovery costs}
+
+\lead{Independent implementations.}
+The acquisition run checks the unit, bilinear pairing, commutativity,
+associativity and self-adjointness of each ordinary presentation, then
+uses paired span closure. A second implementation checks each of the
+2,280 method--task records. It enumerates connected vertex subsets
+instead of edge masks. For the first six regimes it expands powers of
+$p+q\xi$ by the binomial theorem. For the other teachers it independently
+sums internal vertex labelings. Across 194 task-specific distinct
+presentations it checks every free tree through order seven and five
+questions on one eight-vertex tree, four with nonempty mark sets.
+It also verifies the actual scalar answers requested from each teacher.
+
+The finite check is conclusive for ordinary scores because both
+presentations have the stated rank bound. For marks this additionally
+requires \eqref{eq:marked} with the correct detached coordinate.
+An internal review exposed a gap in our first checker. A spurious
+detached vector passed all five further questions but gave 50 instead
+of zero on the fully marked three-site path. The corrected checker
+requires $c^2=0$, $Uc=c$ and $cy=B(c,y)c$ on a basis, along with
+$\lambda(c)=1$ and \eqref{eq:marked}. These imply multiplicativity
+of $p=B(c,\cdot)$, $p(Ux)=p(x)$ and $p(Mx)=0$. It rejects the
+counterexample and accepts all original fits.
+
+\lead{Weights.}
+For each recorded prefix we checked all saved integer basis vectors
+against every constraint in the prefix. Each basis has a diagonal
+minor after selecting private coordinates. Elimination modulo
+1,000,003 gives a lower bound on the integer data rank which matches
+the upper bound from these independent vectors. We also replayed all
+5,120 policy updates. A fresh Git checkout at \texttt{2f19275}
+recreated all 21 training and 117 test files byte for byte.
+
+\lead{Accounting.}
+The expression and policy corpora cost 1,600 and 7,168 scalar
+measurements respectively, reused across methods and seeds.
+The 20 methods used 19,866 labels in full traces plus 9,648 in capped
+prefixes repeated for diagnostics. These exclude generator screens,
+policy testing and verification. Training used 11.92 CPU seconds,
+including controls. Timed test loops used 58.47 CPU seconds including
+equivalence checks and policy scoring. Corresponding elapsed times on
+a shared ARM64 machine were 385 and 1,938 seconds. Development, failed
+runs, later audits and literature work are excluded. The observed
+target savings alone do not repay training.
+
+\section{Relation to prior work}
+
+\lead{Graph algebras and tree algorithms.}
+Connection matrices and graph algebras have a substantial literature
+including Lov\'asz~\cite{lovasz}. Labai and Makowsky~\cite{labai} study
+exact learning of graph parameters for partition functions.
+Multiplicity tree automata support linear minimization and equivalence
+tests~\cite{minimize,jmlr}. Exponentially large distinguishing trees
+and compact representations are already known in that setting.
+Our order calculation uses an unrooted, commutative product, an adjoint
+edge extension and the specific semantics of deletion. The sharp
+recurrence in Theorem~\ref{th:order} concerns this combination.
+Formula~\eqref{eq:scalar} uses familiar subtree statistics
+\cite{chaudhary,martin}. The converse from marked rank and the cost of
+acquiring the coefficients are central here.
+
+\lead{Graph distinguishability.}
+Dell, Grohe and Rattan~\cite{dell} give the equivalence with color
+refinement. Seppelt~\cite{seppelt} studies decisions over classes
+of test graphs. The lower bound of Lichter and Vinall-Smeeth
+\cite[Theorem 1]{lichter} concerns treewidth parameter at least three.
+The uncolored upper-bound statement in the Lax archive~\cite{lax}
+starts at two. Neither cited statement settles the tree case here.
+We give explicit uncolored hosts, degree control and an exact first
+order for this family. A targeted search cannot establish priority.
+
+\lead{Moments and discovery.}
+The recurrence in \eqref{eq:law} is classical in moment reconstruction.
+Multivariate exponential analysis, universal interpolation and moment
+decomposition are treated in \cite{cuyt,sauer,mourrain}. Implicit
+sparse regression also has direct precedents~\cite{sindy}. Our rule
+acts on connected coefficients and can be applied in two orientations.
+The fit by itself does not constitute a new extrapolation method.
+
+Reinforcement learning has been applied to matrix multiplication and
+sorting~\cite{tensor,dev}, and formal mathematical reasoning~\cite{proof}.
+Model-guided search can retain selected programs~\cite{fun,evolve}.
+Program synthesis can learn search guidance or reusable libraries
+\cite{deepcoder,dream}. Evolution fine-tuning explicitly targets
+transfer across problems~\cite{eft}. Recent work also investigates
+evidence from failed trials and review of proposed discoveries
+\cite{fu,xing}. These motivate testing which part of a successful
+pipeline carries the usable information. Our intervention isolates a
+fixed representation and one coefficient vector. It is a much narrower
+test than general code generation.
+
+\section{Interpretation and limits}
+
+There are three distinct quantities. A discrepancy between two
+explicit models may require a very large test. The test itself can
+have a short description. A learner given a strong structural promise
+may need very few actual measurements. Treating any one of these
+quantities as a proxy for another gives misleading conclusions even
+on trees.
+
+\lead{What transfers.}
+The connected model sees only two real modes with distinct rates in
+each coordinate. The same polynomial ratio works for a repeated
+root, a conjugate pair and a change of orientation. The proof explains
+why the transfer survives these shifts. It uses a two-dimensional
+linear relation and commutation, independently of a diagonalization.
+The ordering policy, in contrast, learns a cue about the source
+distribution. A simple reversal destroys its accuracy. The success of
+the larger system does not establish that every learned component
+helps.
+
+\lead{What the evidence cannot show.}
+The teacher classes, rank promise, acquisition design, exact arithmetic
+and hypothesis language are supplied. The 76-profile transition is a
+feature of one representation and stopping rule. A hand calculation
+matches the result and the sparsity control gives a much shorter
+retrospective fit. No comparison here establishes superiority to a
+general coding agent, an advantage in total compute, or a new matching
+algorithm. The tests characterize specified finite panels without a
+population significance claim. Ill-conditioned or noisy measurements
+could change every rank decision. The proofs are mathematical arguments
+with executable finite audits, without machine-checked proofs of the
+general theorems.
+
+\lead{Open questions.}
+Is the worst-case requirement nine or ten measurements without
+commutation at rank four? Can a learner select useful coordinates before
+seeing a successful equation? How large is the optimal exponential
+base for distinguishing tree counts on simple graphs? A general method
+that learns when to seek a counterexample, as well as how to fit a
+rule, would address the most serious failure observed here.
+
+\lead{Reproducibility.}
+The source archive includes vector figures, a directory of independent
+checks and the numerical records they read. The
+\href{\project}{public implementation} includes training, discovery,
+interactive examples and all trial logs. Filenames, seeds, exact
+commands and the status of retrospective checks are given in the
+accompanying guide. No remote model is needed to rerun the study.
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{lovasz} L. Lov\'asz. The rank of connection matrices and the
+dimension of graph algebras. \src{math/0408232}.
+\bibitem{labai} N. Labai and J. A. Makowsky. On the exact learnability
+of graph parameters: The case of partition functions. \src{1606.04056}.
+\bibitem{minimize} S. Kiefer, I. Maru\v{s}i\'c and J. Worrell.
+Minimisation of multiplicity tree automata. \src{1410.5352}.
+\bibitem{jmlr} I. Maru\v{s}i\'c and J. Worrell.
+\href{https://www.jmlr.org/papers/v16/marusic15a.html}{Complexity of
+equivalence and learning for multiplicity tree automata}.
+\emph{JMLR} 16, 2465--2500, 2015.
+\bibitem{chaudhary} S. Chaudhary and G. Gordon. Tutte polynomials for
+trees. \emph{Journal of Graph Theory}, 1991.
+\doi{10.1002/jgt.3190150308}.
+\bibitem{martin} J. L. Martin, M. Morin and J. D. Wagner.
+On distinguishing trees by their chromatic symmetric functions.
+\src{math/0609339}.
+\bibitem{dell} H. Dell, M. Grohe and G. Rattan.
+Lov\'asz meets Weisfeiler and Leman. \src{1802.08876}.
+\bibitem{seppelt} T. Seppelt.
+An algorithmic meta theorem for homomorphism indistinguishability.
+\emph{MFCS}, 2024. \doi{10.4230/LIPIcs.MFCS.2024.82}.
+\bibitem{lichter} M. Lichter and H. Vinall-Smeeth. An almost-tight
+size lower bound for bounded treewidth homomorphism-distinguishability.
+Preprint, 2026. \src{2611.03579}.
+\bibitem{lax} Lax Lean Archive.
+\href{https://laxarchive.org/lax-119563/Lax119563.UncoloredWitnessUpperBound.html}{An
+upper bound on the size of homomorphism witnesses for uncolored graphs}.
+Declaration \texttt{Lax119563.UncoloredWitnessUpperBound}, accessed
+20 December 2026.
+\bibitem{cuyt} A. Cuyt and W.-s. Lee. Multivariate exponential analysis
+from the minimal number of samples. \src{1610.06329}.
+\bibitem{sauer} T. Sauer. Prony's method in several variables:
+Symbolic solutions by universal interpolation. \src{1603.03944}.
+\bibitem{mourrain} B. Mourrain. Polynomial-exponential decomposition
+from moments. \src{1609.05720}.
+\bibitem{sindy} K. Kaheman, J. N. Kutz and S. L. Brunton. SINDy-PI:
+A robust algorithm for parallel implicit sparse identification of
+nonlinear dynamics. \src{2004.02322}.
+
+\bibitem{tensor} A. Fawzi et al. Discovering faster matrix multiplication
+algorithms with reinforcement learning. \emph{Nature} 610, 47--53, 2022.
+\doi{10.1038/s41586-022-05172-4}.
+\bibitem{dev} D. J. Mankowitz et al. Faster sorting algorithms discovered
+using deep reinforcement learning. \emph{Nature} 618, 257--263, 2023.
+\doi{10.1038/s41586-023-06004-9}.
+\bibitem{fun} B. Romera-Paredes et al. Mathematical discoveries from
+program search with large language models. \emph{Nature} 625, 468--475,
+2024. \doi{10.1038/s41586-023-06924-6}.
+\bibitem{evolve} A. Novikov et al. AlphaEvolve: A coding agent for scientific
+and algorithmic discovery. 2025. \src{2506.13131}.
+\bibitem{deepcoder} M. Balog et al. DeepCoder: Learning to write programs.
+\emph{ICLR}, 2017. \src{1611.01989}.
+\bibitem{dream} K. Ellis et al. DreamCoder: Growing generalizable,
+interpretable knowledge with wake-sleep Bayesian program learning.
+2020. \src{2006.08381}.
+\bibitem{proof} T. Hubert et al. Olympiad-level formal mathematical
+reasoning with reinforcement learning. \emph{Nature} 651, 607--613, 2026.
+\doi{10.1038/s41586-025-09833-y}.
+\bibitem{eft} Y.-J. Lee et al. Evolution fine-tuning: Learning to discover
+across 371 optimization tasks. Preprint, 2026. \src{2606.29082}.
+\bibitem{fu} Y. Fu et al. Evidence-driven discovery loops for AI-train-AI:
+From trials to better decisions. Preprint, 2026. \src{2612.26017}.
+\bibitem{xing} S. Xing et al. Agentic group evolution for frontier scientific
+discovery. Preprint, 2026. \src{2612.00750}.
+\bibitem{ne} Natural Earth.
+\href{https://www.naturalearthdata.com/}{Lakes and reservoirs},
+1:110m and 1:50m, public domain.
+\href{https://github.com/nvkelso/natural-earth-vector/tree/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson}{Versioned source data}.
+\end{thebibliography}
+\endgroup
+\end{document}

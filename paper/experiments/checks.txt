@@ -1,0 +1,32 @@
+From the archive root, build with pdfLaTeX twice on experiments.tex.
+All figures are PDFs. No external citation processor or network is needed.
+For the accompanying checks, change directory to anc. Use Python 3.12.
+The two sparse searches additionally require C++17 and a POSIX host.
+
+python3 -I verification/experiments.py
+python3 -I verification/witnesses.py
+python3 -I verification/connections.py
+python3 -I verification/effects.py
+python3 -I verification/interaction_times.py
+python3 -I verification/law_weights.py
+python3 -I verification/law_results.py
+python3 -I verification/law_inputs.py
+python3 -I verification/sparsity.py
+python3 -I verification/sparsity.py --short --out results/sparse-prefix.json
+python3 -m unittest discover -s tests -v
+
+Use the numerical programs without retraining.
+
+python3 -m algofoundry.complete --input examples/measurements.json --multiplier --export example-fit.json
+python3 -m algofoundry.effects --input examples/interactions.json --model example-fit.json
+python3 -m algofoundry.complete --input examples/beyond.json
+
+Only the first example asserts the multiplier assumption. The export
+command requires a fresh filename. The second ordinary profile tests the
+broader class where the shortcut can fail. All examples are retrospective.
+
+The full repository at https://github.com/nazeeh111/AlgoFoundry includes
+the trainers, frozen generation code, the direct weight intervention,
+C++ benchmark sources, full primary study, and all earlier checkpoints.
+The smaller packet here checks the records without importing the trainers.
+See docs/reproduction.md in that repository for the full runs.

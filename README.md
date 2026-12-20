@@ -1,17 +1,94 @@
 # AlgoFoundry
 
-**Can a failed algorithm teach a better one what to try next?**
+**Can learning on one problem remove experiments on another?**
 
-AlgoFoundry learns to share arithmetic in filters, sparse operators and
-mesh calculations. The first neural model improved early, then got
-worse on unseen families. A smaller experiment let us identify exactly
-what transferred, test it on real lake outlines and prove when it works.
+AlgoFoundry is an open-weight research project on discovering algorithms
+from executable tests. Its neural search policy learned useful choices
+early and regressed with further training. A follow-up identified one
+transferable rule exactly, including what makes it fail.
+
+[Run the experiment](https://nazeeh111.github.io/research/algofoundry/probes/#learn) ·
+[Paper](paper/experiments/experiments.pdf) · [LaTeX and offline checks](paper/experiments/source.zip) ·
+[Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
+[Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
+
+## When a large test is unavoidable
+
+Give two graphs the same tree. Count the ways to map each vertex of
+the tree into a graph while keeping adjacent vertices adjacent. How big
+must the tree be before the counts differ?
+
+[![Two connected 28-vertex graphs. The four final edges are paired differently.](docs/tree-wiring.png)](https://nazeeh111.github.io/research/algofoundry/probes/)
+
+These graphs first disagree on **33 vertices**. Extend the construction
+to two 88-vertex graphs and the smallest test has **1,273 vertices**.
+The search finds it in 102 independent states. It receives neither the
+target order nor an example tree. Change the graph size in the
+[interactive lab](https://nazeeh111.github.io/research/algofoundry/probes/)
+and inspect the exact integer counts.
+
+The [proof for simple graphs](docs/hosts.md) and the
+[sharp rank bound](docs/radius.md) are mathematical constructions.
+The [search](algofoundry/distinguish.py) synthesizes a smallest separating
+input. An [independent checker](verification/witnesses.py) tests both
+the lower bound and the witness. The learned component addresses a
+different question.
+
+## Can a model skip a measurement?
+
+The learner sees scalar scores on small trees. A training profile
+eliminates incompatible weight directions from a dictionary of 77
+coefficients. The surviving six terms form a classical two-mode
+recurrence. The same rule handles a change of tree shape, repeated
+roots and complex rates with real observations.
+
+| Method on 96 held-out targets | Exact within eight labels | Labels with cap lifted |
+|---|---:|---:|
+| Checkpoint 75 | 0 | 888 |
+| Checkpoint 76 | 96 | 768 |
+| Final fit, 160 profiles | 96 | 768 |
+| Analytic recurrence | 96 | 768 |
+| Raw-score fit | 48 | 816 |
+| Raw fit with supplied coordinate change | 96 | 768 |
+
+Both checkpoints observed the **same eight values on every target**.
+Swapping in another coefficient vector that fits all 75 profiles
+changes all 114 first predictions, including the stress tests.
+Restoring the released weights recovers every trace.
+
+Three limits matter. The eight-label guarantee needs a structural
+assumption in addition to rank. The shortcut is wrong on **17 of 18**
+stress cases. A hindsight constraint on coefficient signs and support
+identifies the rule in **five** profiles. The trained ordering policy
+scores zero on a reversed panel. Broad cumulative improvement remains
+unproven.
+
+[Weights](model/law.json) · [Training plan](docs/law-plan.md) ·
+[Frozen test](docs/law-freeze.md) · [Results and theorem](docs/laws.md) ·
+[Input traces](results/law-output) · [Weight intervention](results/law-intervention.json)
+
+### Try the fitted rule
+
+From the checkout root with Python 3.12, use a fresh output filename.
+
+```sh
+python3 -m algofoundry.complete --input examples/measurements.json --multiplier --export fitted.json
+python3 -m algofoundry.effects --input examples/interactions.json --model fitted.json
+python3 -m algofoundry.complete --input examples/beyond.json
+```
+
+The first example infers a score of 469 on two adjacent centers with
+two leaves each. The second evaluates a joint change in the fitted
+program. The last example uses all ten measurements to avoid a wrong
+extrapolation. With only part of the data the learner asks for the
+next tree. See the [input guide](paper/experiments/README.md).
+A [separate fitted program](docs/interactions.md) computes the product
+of an entire pair-interaction matrix with a vector in two tree sweeps.
+
+## Can a failed algorithm teach a better one what to try next?
 
 [Try the lake experiment](https://nazeeh111.github.io/research/algofoundry/#edits) ·
-[Read the paper](paper/transition/transition.pdf) · [LaTeX and independent checks](paper/transition/source.zip) ·
-[Model card](model/README.md) · [Reproduce](docs/reproduction.md)
-
-## What the first model overlooked
+[Transfer study](paper/transition/transition.pdf) · [LaTeX and checks](paper/transition/source.zip)
 
 We rewarded the first model for giving different answers on two filters
 of the same size. Without an answer key, it found a shortcut.
@@ -227,5 +304,5 @@ representation. The underlying end-block algorithm is classical. The
 
 Source and weights use the [MIT license](LICENSE). The [land layer](data/README.md)
 is public domain. The demo includes Geist fonts under the
-[SIL Open Font License](demo/fonts/OFL.txt). Both papers are unbranded
+[SIL Open Font License](demo/fonts/OFL.txt). All three papers are unbranded
 research drafts with internal reproducibility checks.

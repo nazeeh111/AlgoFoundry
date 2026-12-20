@@ -10,7 +10,7 @@ checkout root.
 
     git clone https://github.com/nazeeh111/AlgoFoundry.git
     cd AlgoFoundry
-    git checkout v1.0.0
+    git checkout v1.1.0
     python3 -m venv .venv
     . .venv/bin/activate
     python3 -m pip install -r requirements-verify.txt
@@ -32,8 +32,8 @@ necessary.
 
 ## Rebuild the science
 
-The following are the other seven modes of the same script. With no
-argument the script runs all eight in order. It uses one worker. Timings
+The following are the other nine modes of the same script. With no
+argument the script runs all ten in order. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
@@ -43,6 +43,8 @@ for comparison, with new outputs placed under build/.
     tools/reproduce.sh selector
     tools/reproduce.sh mesh
     tools/reproduce.sh transfer
+    tools/reproduce.sh interactions
+    tools/reproduce.sh experiments
     tools/reproduce.sh benchmarks
 
 The primary mode retrains from initialization, using the earlier published
@@ -69,7 +71,53 @@ with a correct implementation. A changed training or evaluation digest is
 a finding to investigate. It is never silently tolerated. Theoretical tests
 use integers and the standalone Python checks are more portable.
 
-## Obtain the central result first
+## Reconstruct the exact measurement study
+
+The [input guide](../paper/experiments/README.md) explains the ordinary
+teacher interface. For the new results without any fitting, run these
+from the full checkout. In the paper archive follow its separate
+[offline instructions](../paper/experiments/checks.txt).
+
+    python3 -I verification/experiments.py
+    python3 -I verification/witnesses.py
+    python3 -I verification/law_weights.py
+    python3 -I verification/law_results.py
+    python3 -I verification/law_inputs.py
+    python3 -I verification/sparsity.py
+    python3 -I verification/sparsity.py --short --out results/sparse-prefix.json
+    python3 -m verification.law_intervention
+
+The first reconciles reported counts against the records. The next
+checks every witness and the filtered graph bases. The weight check
+uses verified hyperplane intersections, integer minors and policy
+replay. A separate implementation enumerates the 25 ordinary tree
+shapes through seven vertices. The last four commands check training
+overlap, the planned retrospective sparse search, shorter exploratory
+prefixes and the direct weight intervention. The intervention uses
+the deployed engine.
+
+Run `tools/reproduce.sh experiments` once in a fresh checkout for a
+full refit and blind-panel replay with the original freeze identifier.
+It regenerates both witness sets, compares them to the released
+expressions and compares the 21 learned files and 117 trial files
+against the originals. The two commands below give the training and
+evaluation phases alone. Use separate fresh output directories.
+
+    python3 -m algofoundry.train_laws --out build/new-fit
+    python3 -m algofoundry.law_trial --seed 26979764a0ea468c4f9d9dc5596b9538d5e05bca --models build/new-fit --out build/new-panel
+    diff -qr results/laws build/new-fit
+    diff -qr results/law-output build/new-panel
+
+If the final panel is interrupted, rerun its command with `--resume`
+only after checking the saved manifest. Resumption uses the same
+program and input digest. Gzip encoding can depend on the runtime.
+Check decompressed content before interpreting a compression mismatch.
+Exact reports exclude hardware times. The separate `interactions` mode
+regenerates the five-label study and its unmarked-to-marked transfer
+panels. Its clocks and benchmark instructions are in the
+[interaction report](interactions.md).
+
+## Reproduce the two-filter result
 
     python3 -m algofoundry.teaching_pair --out build/two
     python3 -m algofoundry.teaching_pair --out build/two --evaluate
@@ -260,9 +308,11 @@ repository. From a Git checkout of the source revision, run
 
 This verifies every package member against Git, entirely offline.
 `python3 tools/publish.py --publish` targets the signed-in user's
-public AlgoFoundry model. It refuses incompatible existing content,
-requires a verified parent revision and checks the model again with
-anonymous downloads. After publication use `python3 tools/publish.py
+public AlgoFoundry model. It refuses incompatible existing content.
+For large file sets it uses bounded commits, inspecting the exact parent
+and every completed batch. After interruption, inspect the remote with
+`--inspect`. A repeat with the same revision resumes only if existing
+files match. The completed upload is checked with anonymous downloads. After publication use `python3 tools/publish.py
 --verify OWNER/AlgoFoundry` for a read-only check of that snapshot.
 
 With the assets downloaded into one directory, the independent local

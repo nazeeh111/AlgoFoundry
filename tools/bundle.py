@@ -121,6 +121,48 @@ def transition(get):
     return archive(out)
 
 
+def experiments(get):
+    """One TeX master, five vector figures, and an offline verification kit."""
+    files=["experiments.tex","orders.pdf","layers.pdf","probes.pdf","progress.pdf","policy.pdf"]
+    out={k:get("paper/experiments/"+k) for k in files}
+    extra=["verification/"+name+".py" for name in (
+        "connections","effects","interaction_times","witnesses","law_results","law_weights",
+        "law_inputs","sparsity","experiments")]
+    extra+=["algofoundry/"+name+".py" for name in (
+        "__init__","interaction_inputs","edit_inputs","complete","distinguish","interaction",
+        "laws","realize","extend","effects","hosts","radius")]
+    extra+=["model/"+name+".json" for name in ("law","query-order","interaction","second-edits")]
+    extra+=["examples/"+name+".json" for name in ("measurements","beyond","interactions")]
+    extra+=["tests/sparsity.cpp","tests/test_law_certificates.py","tests/test_complete.py",
+            "results/interaction-timing/timings.csv","results/interaction-timing/times.json",
+            "results/edit-bench/mesh-edits.json"]
+    for group,keys in {
+        "":["hosts","radius","hosts-cost","radius-cost","law-cost","law-inputs","law-intervention",
+            "law-overlap","sparsity","sparsity-cost","sparse-prefix","sparse-prefix-cost","interaction-report"],
+        "laws/":["summary","profiles","selected","order","order-selected","policies",
+                 "raw","shuffled","repeat","smaller","connected"],
+        "interaction/":["distance","matching","mixture","pairs","reliability","selected","summary"],
+        "interaction-small/":["small","lake"],"interaction-shift/":["shift"],
+        "law-output/":["inputs","summary"],"law-trial/":["inputs"],
+    }.items():
+        extra+=["results/"+group+key+".json" for key in keys]
+    extra+=["results/"+name+".json.gz" for name in (
+        "interaction-small/lake","interaction-small/small","interaction-shift/shift",
+        "laws/raw","laws/connected","laws/smaller","laws/repeat","laws/shuffled",
+        "law-output/policy")]
+    extra+=["results/laws/steps-"+str(seed)+".json.gz" for seed in (101,211,307,401,503)]
+    extra.append("results/law-costs/policy.json")
+    for family in ("split","tangent","rotation","star-only","path-only","reversal","outside","hardest"):
+        for j in range(2 if family=="hardest" else 16):
+            tag=f"{family}-{j:02}"
+            extra.extend(["results/law-output/"+tag+".json.gz","results/law-costs/"+tag+".json"])
+    for name in extra:
+        out["anc/"+name]=get(name)
+    out["anc/LICENSE.txt"]=get("LICENSE")
+    out["anc/README.txt"]=get("paper/experiments/checks.txt")
+    return archive(out)
+
+
 def git(*argv):
     return subprocess.check_output(["git",*argv])
 
@@ -160,6 +202,9 @@ def pack(dest,revision):
     other=transition(base.__getitem__)
     if other!=base["paper/transition/source.zip"]:
         raise ValueError("transition archive differs")
+    third=experiments(base.__getitem__)
+    if third!=base["paper/experiments/source.zip"]:
+        raise ValueError("experiments archive differs")
     weights=base["model/model.safetensors"]
     if digest(weights)!="993097fded4add6f3b799c3bb80a205a2facbb3d32d08e6f4b03a6c2482cb45c":
         raise ValueError("unexpected AF3 model")
@@ -176,6 +221,11 @@ def pack(dest,revision):
              "two-filter-priority.json":base["results/pair/priority.json"],
              "paper.pdf":base["paper/paper.pdf"],
              "paper-source.zip":paper_zip,
+             "experiments.pdf":base["paper/experiments/experiments.pdf"],
+             "experiments-source.zip":third,
+             "interaction.json":base["model/interaction.json"],
+             "law.json":base["model/law.json"],
+             "query-order.json":base["model/query-order.json"],
              "transition.pdf":base["paper/transition/transition.pdf"],
              "transition-source.zip":other,
              "edits.json":base["model/edits.json"],
@@ -193,12 +243,15 @@ if __name__=="__main__":
     arg=argparse.ArgumentParser()
     scope=arg.add_mutually_exclusive_group()
     scope.add_argument("--paper-only",action="store_true")
+    scope.add_argument("--experiments-only",action="store_true")
     scope.add_argument("--transition-only",action="store_true")
     arg.add_argument("--revision",default="HEAD")
     arg.add_argument("--out",type=Path)
     a=arg.parse_args()
     if a.paper_only:
         save(a.out or Path("paper/source.zip"),paper(lambda k:Path(k).read_bytes()))
+    elif a.experiments_only:
+        save(a.out or Path("paper/experiments/source.zip"),experiments(lambda k:Path(k).read_bytes()))
     elif a.transition_only:
         save(a.out or Path("paper/transition/source.zip"),transition(lambda k:Path(k).read_bytes()))
     else:

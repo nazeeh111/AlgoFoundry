@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace as Item
 import unittest
 
-from tools.publish import release, Stop
+from tools.publish import release, Stop, batches
 
 
 def remote(name, data):
@@ -114,3 +114,29 @@ class HubTransfer(unittest.TestCase):
         self.h.bad = False
         self.call(publish=True)
         self.assertEqual(self.h.writes, ["new", "commit"])
+
+    def test_batches_respect_size_and_manifest(self):
+        data={"README.md":b"x","SHA256SUMS":b"y","model.safetensors":b"z"}
+        data.update({f"profiles/{i}":b"test" for i in range(193)})
+        data["a"]=data["b"]=b"x"*(5*1024**2)
+        parts=list(batches(data,data))
+        self.assertEqual(parts[-1][-3:],["README.md","model.safetensors","SHA256SUMS"])
+        self.assertTrue(all(len(part)<=96 and sum(map(lambda k:len(data[k]),part))<=9*1024**2
+                            for part in parts))
+        self.assertCountEqual([x for g in parts for x in g],data)
+
+    def test_resume_after_confirmed_part_and_lost_response(self):
+        self.files.update({f"measurements/{i}":str(i).encode() for i in range(120)})
+        original=self.h.create_commit
+        def interrupted(**kw):
+            original(**kw)
+            raise ConnectionError()
+        self.h.create_commit=interrupted
+        with self.assertRaises(ConnectionError):
+            self.call(publish=True)
+        self.assertEqual(self.h.writes,["new","commit"])
+        self.assertNotIn("README.md",self.h.objects)
+        self.h.create_commit=original
+        self.call(publish=True)
+        self.assertEqual(self.h.writes,["new","commit","commit"])
+        self.assertEqual(self.h.objects,{".gitattributes":b"attributes",**self.files})

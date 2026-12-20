@@ -215,3 +215,43 @@ evaluation. [Dong and Qin](https://arxiv.org/abs/2611.23907) study the
 risk of insensitivity to answer-changing graph edits. Our fidelity
 control requires reproducing errors as well as successes of all
 candidate programs.
+
+## How many experiments, and of what order?
+
+The [measurement study](../paper/experiments/README.md) uses observable
+root-gluing rank. [Lovász](https://arxiv.org/abs/math/0408232) develops
+the connection between such matrices and graph algebras.
+[Labai and Makowsky](https://arxiv.org/abs/1606.04056) study exact
+learning for partition functions. [Kiefer, Marušić and Worrell](https://arxiv.org/abs/1410.5352)
+treat minimization of multiplicity tree automata. [Marušić and Worrell](https://www.jmlr.org/papers/v16/marusic15a.html)
+already discuss exponential counterexamples and compact representations.
+Our sharp recurrence concerns an additive unrooted class with deletion
+differences. Its rank-three form specializes classical subtree statistics
+from [Chaudhary and Gordon](https://doi.org/10.1002/jgt.3190150308) and
+[Martin, Morin and Wagner](https://arxiv.org/abs/math/0609339).
+
+[Dell, Grohe and Rattan](https://arxiv.org/abs/1802.08876) relate
+tree homomorphism counts to color refinement. [Seppelt](https://doi.org/10.4230/LIPIcs.MFCS.2024.82)
+studies decision problems over test families. The recent lower bound of
+[Lichter and Vinall-Smeeth](https://arxiv.org/abs/2611.03579) starts at
+treewidth parameter three. The [uncolored upper-bound statement](https://laxarchive.org/lax-119563/Lax119563.UncoloredWitnessUpperBound.html)
+in the Lax archive starts at two. Our graph pair has an exact first
+tree test and works on connected uncolored hosts of degree at most
+three. We have not established priority or the optimal exponential base.
+
+The fitted expression is a classical moment recurrence. Related work
+on [minimal sampling](https://arxiv.org/abs/1610.06329),
+[universal interpolation](https://arxiv.org/abs/1603.03944),
+[finite-rank Hankel operators](https://arxiv.org/abs/1805.08494) and
+[decomposition from moments](https://arxiv.org/abs/1609.05720) makes
+an analytic competitor essential. [SINDy-PI](https://arxiv.org/abs/2004.02322)
+motivates an explicit sparse control. A six-term hindsight language
+identified the same ratio much sooner than the general learner.
+
+Two December 2026 preprints are relevant to claims about autonomous
+discovery. [Fu et al.](https://arxiv.org/abs/2612.26017) study how
+trial evidence affects later choices under a budget. [Xing et al.](https://arxiv.org/abs/2612.00750)
+use multiple proposals and independent reviews. Our unit of comparison
+is a measured scalar answer. The restricted system allows direct
+counterexamples and weight replacement while holding those answers
+fixed. The experiment includes no matched external frontier agent.
