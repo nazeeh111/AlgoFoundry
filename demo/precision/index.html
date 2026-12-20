@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a forecast, push its measurement errors to the limit and prove the minimum number of fractional bits. Run real checkpoints in the browser.">
+<title>Filter lab · AlgoFoundry</title>
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="../" class="identity"><img src="../mark.svg" alt="" height="28" width="28">AlgoFoundry</a>
+  <nav aria-label="Experiments"><a href="#filter" aria-current="page">Filter lab</a><a href="../probes/">Tree lab</a><a href="../#edits">Lake lab</a></nav>
+  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/section-results.md">Study</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
+</div></header>
+<main class="wrap" id="filter">
+  <noscript>Enable JavaScript to run the filter and its proof checker offline. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/use-filter.md">Read the example</a>.</noscript>
+  <p id="error" hidden role="alert"></p>
+  <div class="lead">
+    <div><h1 id="heading">How far can a forecast drift?</h1>
+      <p id="dek">A small error in each reading can add up. Try the worst possible combination.</p>
+    </div>
+    <label class="pick">Experiment<select id="example" aria-label="Experiment"></select></label>
+  </div>
+  <section class="instrument" aria-label="Live filter">
+    <div class="plot">
+      <div class="plot-title">
+        <h2 id="plot-label">Input readings</h2>
+        <div class="legend"><span class="key clean">Clean</span><span class="key observed">With error</span></div>
+      </div>
+      <div id="chart"></div>
+      <div class="read-strip">
+        <div><button class="square" id="earlier" aria-label="Previous reading">−</button><span id="site"></span><button class="square" id="later" aria-label="Next reading">+</button></div>
+        <div id="sample-math"></div>
+      </div>
+    </div>
+    <aside class="effects" aria-label="Measurement error controls">
+      <h2 id="output-title">Next reading</h2>
+      <div class="result" id="observed" aria-live="polite"></div>
+      <p class="ideal"><span id="ideal"></span><strong id="drift"></strong></p>
+      <div class="gauge"><div class="track"><i></i><b id="needle"></b></div>
+        <div class="ends"><span id="min"></span><span>Allowed range</span><span id="max"></span></div>
+      </div>
+      <fieldset><legend>Error pattern</legend>
+        <div class="seg">
+          <button data-mode="clean" aria-pressed="false">Clean</button>
+          <button data-mode="jitter" aria-pressed="false">Mixed</button>
+          <button data-mode="worst" aria-pressed="true">Worst case</button>
+        </div>
+      </fieldset>
+      <label class="row" for="noise"><span id="noise-label">Error per input</span><output id="amount"></output></label>
+      <input type="range" id="noise" min="0" max="100" step="1" value="100">
+      <div class="row"><button id="reverse" class="link">Reverse signs</button><button id="reset" class="link">Reset</button></div>
+      <p id="explain" class="note"></p>
+    </aside>
+  </section>
+  <div class="proof-overview">
+    <div><span>Least precision</span><strong id="bits"></strong></div>
+    <div><span>Binary denominator</span><strong id="denominator"></strong></div>
+    <div><span>Noise above real optimum</span><strong id="excess"></strong></div>
+    <button id="inspect" class="dark" aria-expanded="false" aria-controls="proof">Try one bit less</button>
+  </div>
+  <section id="proof" class="panel" hidden aria-labelledby="proof-heading">
+    <div class="proof-heading"><h2 id="proof-heading"></h2><span id="proof-mark" class="marker"></span></div>
+    <p id="proof-text"></p>
+    <div class="split">
+      <div>
+        <h3>A complete exclusion</h3>
+        <div id="tree" aria-label="Choose a proof step"></div>
+        <p id="path" class="note"></p>
+        <div class="interval"><code id="fraction"></code><strong id="rounded"></strong></div>
+        <p id="reason"></p>
+      </div>
+      <div>
+        <h3>What the checker proved</h3>
+        <ul id="tests"></ul>
+        <p class="note">Each step uses two signed sums to limit an integer coefficient. Every value left in the interval has its own child. If a smaller denominator worked, we could double the numerator until it reached the excluded depth.</p>
+        <button id="download">Download certificate</button>
+      </div>
+    </div>
+    <details><summary>Inspect the exact formula</summary>
+      <p id="formula" class="formula"></p><p id="data-order" class="note"></p>
+      <p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/verification/noise.py">Independent Python checker</a> · <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/noise-certificates.md">Why these inequalities suffice</a></p>
+    </details>
+  </section>
+  <section id="search" aria-labelledby="compare-heading">
+    <div class="sublead"><div><h2 id="compare-heading">Which choice did training change?</h2>
+      <p>The policy picks a coefficient to fix next. Every solve still has to pass the same exact test.</p></div>
+      <button id="regression">Replay a costly decision</button>
+    </div>
+    <div class="panel split">
+      <div>
+        <div class="row"><h3>Search work</h3><span class="note">Less is better</span></div>
+        <div id="policies" role="group" aria-label="Search policy"></div>
+        <p class="note">Select a policy to rerun the filter. Work counts slices and interpolated points. It excludes setup and model scoring time.</p>
+        <p id="verdict"></p>
+      </div>
+      <div>
+        <div class="row"><h3 id="at-step">Decision</h3><span id="step-context" class="note"></span></div>
+        <div class="stepper">
+          <button id="back" class="square" aria-label="Previous decision">−</button>
+          <input id="decision" type="range" min="1" value="1" max="12" aria-label="Search decision">
+          <button id="next" class="square" aria-label="Next decision">+</button>
+        </div>
+        <div class="choices-head"><span>Coefficient</span><span>Legal integers</span><span id="score-title">Model score</span></div>
+        <div id="decisions" role="group" aria-label="Choose one different decision"></div>
+        <p class="note" id="challenge"></p>
+        <div class="row"><strong id="replay-result" role="status"></strong><button class="link" id="undo" hidden>Undo change</button></div>
+      </div>
+    </div>
+    <p class="scope" id="scope">The 338-weight policy trained on differentiation. On the 60 prediction and sum tests, training helped versus initialization at all five seeds. The final checkpoint lost to a fixed rule on sums and took more CPU time than the fastest fixed rules on both tasks. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/section-results.md">See the full comparison</a>.</p>
+  </section>
+  <footer>
+    <p>All search and verification run on this device. Exactness assumes polynomial data and the specified error limits.</p>
+    <p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/model/section.safetensors">Weights</a> · <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/use-filter.md">Use your own data</a></p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="compute.js"></script>
+<script src="page.js"></script>
+</body></html>

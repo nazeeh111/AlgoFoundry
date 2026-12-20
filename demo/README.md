@@ -63,3 +63,34 @@ derivative tasks, and the last is the known seven-site obstruction.
 Run `python3 -I tools/demo_probes.py` to verify the browser data against
 the experiment histories. Run `node tests/probes.cjs` for all numerical
 controls. The browser requires no network, remote font or installation.
+
+## Filter lab
+
+Open [precision/index.html](precision/index.html) locally. The numerical
+part requires JavaScript with BigInt. The chart shows an exact polynomial
+and measured values perturbed within a specified bound. Turn up the
+noise, reverse its signs and inspect how one reading affects the result.
+The adversarial signs attain the worst-case noise for each current filter.
+The block example adds the next three values. The eighth-derivative
+example uses the polynomial $\binom{i-7}{8}$ with unit eighth derivative.
+
+Choose any of three frozen checkpoints or three fixed coefficient rules.
+The JavaScript implementation constructs integer sections of the supplied
+rational polytope. No final numerator or minimum bit count is passed to
+the search. Floating scores choose the order. BigInt arithmetic decides
+feasibility and checks each resulting certificate against the original
+request. A separate signed-inequality proof rules out one bit less.
+The trained policy did not generate these lower bounds.
+
+Select **Replay a costly decision** and choose v1 at step 23. With every
+subsequent choice left to the final policy, the work falls from 1,076
+to 882. Change another selection to start a new independent intervention.
+This is a post hoc diagnostic on a disclosed adverse case. The four
+examples illustrate outcomes of the [larger study](../docs/section-results.md).
+
+Use `python3 -I tools/demo_precision.py` with the verification requirements
+to compare the browser inputs against the release. Use
+`node tests/precision.cjs` to replay all 24 solves, both forced actions,
+and 216 altered proofs. Check a downloaded certificate with
+`python3 -I verification/noise.py next-6-bits.json`. The demo runs
+offline after loading the local files.
