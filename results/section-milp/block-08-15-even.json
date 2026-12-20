@@ -1,0 +1,1 @@
+{"answer":{"bits":3,"calls":[{"bits":2,"nodes":null,"status":2},{"bits":3,"nodes":1,"status":0}],"numerator":[627,-1810,1624,7,-31,-915,24,710,29,0,-392,11,-1,397,-336,80],"reason":"feasible"},"expected":3,"match":true}
