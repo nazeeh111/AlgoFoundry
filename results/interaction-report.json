@@ -1,0 +1,219 @@
+{
+  "correct": {
+    "distance": {
+      "classical": 27,
+      "early": 168,
+      "fit": 189,
+      "frozen": 33,
+      "repair": 378,
+      "repeat": 189,
+      "swap": 189
+    },
+    "matching": {
+      "classical": 378,
+      "early": 225,
+      "fit": 378,
+      "frozen": 81,
+      "repeat": 378,
+      "swap": 309
+    },
+    "mixture": {
+      "classical": 378,
+      "early": 27,
+      "fit": 378,
+      "frozen": 81,
+      "repeat": 378,
+      "swap": 114
+    },
+    "pairs": {
+      "classical": 378,
+      "early": 168,
+      "fit": 378,
+      "frozen": 81,
+      "repeat": 378,
+      "swap": 237
+    },
+    "reliability": {
+      "classical": 378,
+      "early": 27,
+      "fit": 378,
+      "frozen": 81,
+      "repeat": 378,
+      "swap": 134
+    }
+  },
+  "failures": {
+    "distance/classical": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "4476388152726025390625/1125899906842624",
+      "root": 0
+    },
+    "distance/early": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "30",
+      "root": 0
+    },
+    "distance/fit": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "205877978757305/134217728",
+      "root": 0
+    },
+    "distance/frozen": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "205877978757305/134217728",
+      "root": 0
+    },
+    "distance/repeat": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "205877978757305/134217728",
+      "root": 0
+    },
+    "distance/swap": {
+      "actual": "4960",
+      "group": "path-31",
+      "index": 0,
+      "model": "205877978757305/134217728",
+      "root": 0
+    },
+    "matching/early": {
+      "actual": "15",
+      "group": "path-31",
+      "index": 0,
+      "model": "30",
+      "root": 0
+    },
+    "matching/frozen": {
+      "actual": "0",
+      "group": "path-31",
+      "index": 1,
+      "model": "15",
+      "root": 0
+    },
+    "matching/swap": {
+      "actual": "0",
+      "group": "path-31",
+      "index": 2,
+      "model": "-1/9",
+      "root": 0
+    },
+    "mixture/early": {
+      "actual": "-15713740140199661254883/149011611938476562500",
+      "group": "path-31",
+      "index": 0,
+      "model": "-157/2",
+      "root": 0
+    },
+    "mixture/frozen": {
+      "actual": "9313225746154785157/149011611938476562500",
+      "group": "path-31",
+      "index": 1,
+      "model": "-15713740140199661254883/149011611938476562500",
+      "root": 0
+    },
+    "mixture/swap": {
+      "actual": "9313225746154785157/149011611938476562500",
+      "group": "path-31",
+      "index": 1,
+      "model": "-512227416038513183593/149011611938476562500",
+      "root": 0
+    },
+    "pairs/early": {
+      "actual": "93388494893343456897/1152921504606846976",
+      "group": "path-31",
+      "index": 0,
+      "model": "45/2",
+      "root": 0
+    },
+    "pairs/frozen": {
+      "actual": "3458146840424256981/1152921504606846976",
+      "group": "path-31",
+      "index": 1,
+      "model": "93388494893343456897/1152921504606846976",
+      "root": 0
+    },
+    "pairs/swap": {
+      "actual": "3458146840424256981/1152921504606846976",
+      "group": "path-31",
+      "index": 1,
+      "model": "7493372106548221397/1152921504606846976",
+      "root": 0
+    },
+    "reliability/early": {
+      "actual": "2503635994472240/205891132094649",
+      "group": "path-31",
+      "index": 0,
+      "model": "20",
+      "root": 0
+    },
+    "reliability/frozen": {
+      "actual": "82356023341130/205891132094649",
+      "group": "path-31",
+      "index": 1,
+      "model": "2503635994472240/205891132094649",
+      "root": 0
+    },
+    "reliability/swap": {
+      "actual": "-2832190408960/205891132094649",
+      "group": "path-31",
+      "index": 2,
+      "model": "-210543785872/2541865828329",
+      "root": 0
+    }
+  },
+  "orientation_changes": {
+    "distance": {
+      "classical": 85,
+      "early": 0,
+      "fit": 0,
+      "frozen": 0,
+      "repair": 0,
+      "repeat": 0,
+      "swap": 22
+    },
+    "matching": {
+      "classical": 0,
+      "early": 0,
+      "fit": 0,
+      "frozen": 0,
+      "repeat": 0,
+      "swap": 25
+    },
+    "mixture": {
+      "classical": 0,
+      "early": 0,
+      "fit": 0,
+      "frozen": 0,
+      "repeat": 0,
+      "swap": 54
+    },
+    "pairs": {
+      "classical": 0,
+      "early": 0,
+      "fit": 0,
+      "frozen": 0,
+      "repeat": 0,
+      "swap": 22
+    },
+    "reliability": {
+      "classical": 0,
+      "early": 0,
+      "fit": 0,
+      "frozen": 0,
+      "repeat": 0,
+      "swap": 54
+    }
+  },
+  "other_orientations": 252,
+  "per_method": 378,
+  "predictions": 11718
+}
