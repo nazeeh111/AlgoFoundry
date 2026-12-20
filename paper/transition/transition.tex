@@ -1,0 +1,1003 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.95in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{22,76,120}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Learning an exact tree algorithm from a failed comparison},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/transition/}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\intextsep}{10pt}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\OR}{\mathop{\rm OR}}
+\newcommand{\AND}{\mathop{\rm AND}}
+\newcommand{\XOR}{\mathop{\rm XOR}}
+\newcommand{\op}{\mathbin\star}
+\newcommand{\N}{\mathbb N}
+\newcommand{\src}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\project}{https://github.com/nazeeh111/AlgoFoundry}
+\newcommand{\rev}[2]{\href{\project/commit/#1}{\texttt{#2}}}
+\newcommand{\fig}[3]{\par\smallskip\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-8pt}
+\refstepcounter{figure}\label{fig:#1}\noindent{\small\textbf{Figure \thefigure.} #3\par}\smallskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.} #2\par}\vspace{2pt}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Learning an exact tree algorithm\\[4pt]from a failed comparison\par}
+\end{center}
+\vspace{-4pt}
+\begin{abstract}
+Can the mistakes of one learned program specify training examples that
+force a second program to acquire a reusable algorithm? We study a class
+of 4,608 one-bit programs. A first program learns to distinguish
+equal-size filters but its transition fails on a new counting task.
+A second program compares only inputs with the same histogram of
+internal signals under the first. On the specified trees, \emph{any}
+remaining distinction forces one of two equivalent transitions. A
+single count on three sites then determines the maximum number of
+pairs that can be shared in closed-neighborhood sums on every finite
+forest. We prove the result and check a concrete transfer implication
+in Lean. All five second-round fits transferred, as did simpler controls
+that selected exactly the same maximizers. The recurrence is classical.
+The result identifies when a contrast objective teaches it, which
+information can be removed, and how a richer readout breaks the
+guarantee. A separate compiler reproduces even the incorrect programs
+under simultaneous edge restrictions.
+\end{abstract}
+
+\section{A useful failure}
+Consider two filters with the same number of opportunities to reuse an
+addition. Equal local statistics can conceal a difference in which
+choices can coexist. Suppose a program is rewarded for giving different
+answers on these inputs, without being told what either answer should
+be. It may find an irrelevant difference. Can that program tell us
+\emph{which comparisons to try next}?
+
+We investigate this question in a setting where we can inspect the
+entire learning problem. A failed program groups inputs by what it
+sees internally. A new program searches for differences within groups.
+In the example here the first model is wrong about optimization,
+but its grouping removes a whole class of alternative explanations.
+This is related to multistage contrastive learning~\cite{zhang,wu}.
+Our aim is to characterize \emph{every} transition able to make even
+one new distinction.
+
+The target is an integer optimization problem with checkable upper and
+lower bounds. A three-site measurement cannot, by itself, tell a method
+that works on branches from one that works only on chains. With a
+transition learned on a different task the same measurement fixes an
+exact algorithm. A small example suffices to witness the effect, and
+a counterexample shows why restricting the output language matters.
+
+The language and input family are designed. We knew the tree recurrence
+and developed the second objective after observing the first failure.
+The original neural policy did not improve cumulatively on its primary
+test. We give the chronology, controls and costs in Section~\ref{sec:study}.
+No claim of general creative ability follows from this construction.
+
+\newpage
+\section{A cost question with a certificate}\label{sec:target}
+Let $G=(V,E)$ be a finite simple forest. There is an independent formal
+variable $x_v$ at each vertex. The required outputs are
+\[
+    y_v=x_v+\sum_{u:\{u,v\}\in E}x_u\qquad(v\in V).
+\]
+A circuit may use binary addition and freely reuse any previous value.
+There are no constants, subtractions or cancellations. Blocking an edge
+$\{u,v\}$ forbids sharing $x_u+x_v$ between rows $u$ and $v$. The two
+rows still require all their original terms. For a set $D$ of blocked
+edges we ask how many additions are necessary.
+
+\begin{proposition}\label{prop:matching}
+For a simple graph without triangles or four-cycles the minimum is
+$2|E|-\nu(V,E\setminus D)$, where $\nu$ denotes maximum matching size.
+\end{proposition}
+\begin{proof}
+Expanding all output trees separately costs $2|E|$. No live gate can
+occur twice within one expansion, since a variable would repeat. The
+closed neighborhoods of adjacent vertices intersect exactly in the two
+endpoints. Two nonadjacent vertices have at most one common neighbor.
+Thus only a two-input gate on an edge can be shared. Its only consumers
+are the corresponding endpoint rows. It saves exactly one addition.
+Two such gates sharing a vertex would repeat that variable in its row.
+Hence the savings are a matching of allowed edges. Conversely compute
+the sum for each edge of any such matching once, substitute it in the
+two rows and add the remaining terms directly.
+\end{proof}
+
+\fig{lake}{.96}{An example from a triangulated Natural Earth outline.
+Cell labels are the clipping order. The diagram at right is its dual
+tree. Blue edges give one optimal matching in each case. Crosses mark
+restrictions. The number of filled vertices equals the number of
+matched edges, certifying the displayed cost. The geometry is real
+and the field variables are synthetic.}
+
+With $D=\varnothing$ one can always match a leaf to its neighbor and
+recurse. We study how a model acquires a different description of the
+answer and how that description behaves when several restrictions
+interact. In Figure~\ref{fig:lake} the individual costs predict no
+penalty. Together the restrictions reduce the number of savings by one.
+The same task will also let us test whether an implementation is
+faithful to a learned program when that program is wrong.
+
+\newpage
+\section{What transfers between the tasks?}\label{sec:language}
+A program sends a bit along each directed edge of a tree. Its message
+from $v$ to $w$ is obtained by combining the messages entering $v$ from
+neighbors other than $w$, then applying a unary map $u$. The binary
+operation $\op$ is commutative and associative. In order of increasing
+input sum $0,1,2$, the six truth tables are
+\[
+      000,\quad 001,\quad 010,\quad 011,\quad 101,\quad 111.
+\]
+There are four unary maps. A singleton reduces to itself. An empty fold
+returns the identity, or zero for a constant operation. The transition
+is $(\op,u)$, one of 24 possibilities. A source encoder also supplies a
+constant bit at terminal leaves, giving 48 encoders.
+
+\lead{Source.} Begin with a tree whose vertices have degree one or three.
+Call them terminals and forks. There is at least one fork. Replace each
+link by a path of five or six edges. Each terminal lies on an additional
+odd cycle of length 19. A previously learned detector marks the interior
+of each terminal cycle, leaving its attachment vertex in the tree.
+Only this residual tree is used for message passing. Its terminals send
+the constant bit instead of the ordinary transition. The detector is
+discussed in Section~\ref{sec:study}.
+
+Probe the first interior vertex at either end of each link and the two
+neighbors of each terminal on its cycle. An ordinary probe sees how many
+of its two incoming bits are one. A marked probe sees a fourth symbol.
+Write $H_e$ for the four symbol counts under encoder $e$. A four-bit
+readout maps each symbol to a bit. A final commutative associative
+Boolean operation reduces the answers over all probes. The total number
+of programs is $48\cdot16\cdot6=4{,}608$.
+
+\fig{witness}{.96}{Two placements of the same number of long links.
+Each gray link has five edges, each blue one six. Hollow vertices stand
+for terminals with their cycles suppressed. Rows show actual hidden
+counts and output bits of two fitted programs. The second distinguishes
+an arrangement invisible to the first.}
+
+\lead{Target.} Keep only the transition. Root each component of the
+allowed forest and evaluate one message at every vertex from its children,
+including at leaves and roots. A new table $c:\{0,1\}\to\{0,1\}$ assigns
+a charge to each emitted bit. The forecast is their sum. There are
+$24\cdot4=96$ settings without transfer. The traversal and the fact
+that charges add are supplied in advance.
+
+\newpage
+\section{The comparison that failed}\label{sec:first}
+For a fixed skeleton compare every pair of different length assignments
+with the same number of long links. A program earns one point whenever
+its two answers differ. If an equivalence class of $m$ inputs contains
+$t$ ones, its contribution is $t(m-t)$. The learner receives no source
+optimization labels, including no indication of whether a pair should
+have equal answers. Rewarding variation alone could encourage a shortcut.
+
+Use all shapes on one to five forks, where a chain or a forked tree can
+occur at four and five. The 5,288 length assignments give 753,260 pairs.
+The 32 maximizers all have one of two encoders. At a fork the binary
+operation is constant, the unary map negates, and the terminal sends
+the opposite of the fork's outgoing bit. Neither transition yields
+universal target correctness for any charge table.
+
+\begin{lemma}\label{lem:partition}
+Within each comparison class, equality of $H_e$ for either first-round
+maximizing encoder is equivalent to equality of the number of long links
+between forks.
+\end{lemma}
+\begin{proof}
+Rename bits so the outgoing bit at a fork is zero. Along an interior path
+each unary step flips the bit. The two symbols for a short fork--fork
+link are $1,1$, and for a long one $0,0$. The corresponding pairs for
+a link to a terminal are $0,2$ and $1,1$. Thus the number of twos gives
+the number of short terminal links. The total number of long links is
+fixed. These facts determine the four counts of lengths by role, and
+conversely those counts determine the entire histogram. Complementing
+the encoding merely exchanges symbols zero and two.
+\end{proof}
+
+\fig{dispersion}{.95}{Best fraction of eligible pairs separated, in
+percent, for each displayed inner operation with unary negation.
+The other 20 transitions have score zero. Denominators differ by panel.
+Matching the first answer still permits spurious positive scores.
+Matching all four counts eliminates them.}
+
+The next learner retains only pairs with equal $H_e$ and uses the
+same objective on these 256,912 remaining pairs. It receives the
+partition, but neither the first model's weights nor a list of correct
+answers. We will also test continuing the earlier weights directly.
+
+\newpage
+\section{When any new distinction is sufficient}\label{sec:forcing}
+\begin{theorem}\label{thm:forcing}
+On any source skeleton as in Section~\ref{sec:language}, let two length
+assignments have the same number of long links and the same histogram
+under either encoder of Lemma~\ref{lem:partition}. If a program separates
+them, its inner operation is AND or OR and its unary map is negation.
+\end{theorem}
+\begin{proof}
+A constant unary map gives fixed outgoing bits at all ordinary vertices.
+The identity transmits unchanged along each path, so changing its length
+cannot change a junction's messages or the symbols at the probes.
+Hence only negation can work. For a constant inner reduction the outgoing
+messages at forks and terminals are fixed by type. Link contributions
+depend only on endpoint types and length parity. Their multiplicities
+agree by Lemma~\ref{lem:partition}.
+
+It remains to rule out XOR and its complement. Over the field of two
+elements the message sent by a vertex is then the sum of the other
+incoming messages plus a constant depending only on its type. This
+constant is the terminal bit at a leaf, one at a degree-two site, and
+either one or zero at a fork. Induction on one side of a cut edge shows
+that its outgoing message is the sum of the constants on that side.
+Consequently the XOR of opposite messages on every edge is the same
+global bit $P$. The two length assignments have the same $P$, since
+their numbers of vertices of all three types agree.
+
+At any ordinary probe the two incoming messages have XOR $P\oplus1$.
+If they differ, the symbol is always one. Otherwise they agree. The
+two probes on a link of length $L$ are $L-2$ steps apart. The bit
+flips at each step, so a short link contributes one zero and one two.
+A long link contributes two copies of the same symbol. If any short
+link occurs, both symbols appear and each count has parity equal to the
+number of short links modulo two. If all links are long the assignments
+are identical. Marked counts are unchanged.
+
+In all cases the support, total and count parities agree. After any
+readout, AND and OR depend on support, XOR on parity, and complemented
+XOR also on total parity. Constant reductions cannot separate these
+nonempty inputs. Of the six operations, only AND and OR remain.
+\end{proof}
+
+\lead{Where this breaks.} Number the five links of Figure~\ref{fig:witness}
+from zero, starting with the middle link and then taking the two at
+each fork in turn. An integer mask gives the long positions by its set
+bits. Masks 7 and 11 have equal counts by role. A zero terminal bit,
+negation and XOR give histograms $(6,0,4,8)$ and $(8,0,2,8)$. A general
+count threshold separates them. Restricting the final reduction is
+essential to the all-skeleton claim.
+
+\newpage
+\section{The value of one observation}\label{sec:learn}
+\begin{theorem}\label{thm:count}
+For either transition in Theorem~\ref{thm:forcing}, one observation
+of total savings on a path of three sites, rooted at one end, determines
+a charge table that is optimal on every finite forest. The guarantee
+holds for any rooting and after any set of simultaneous restrictions.
+\end{theorem}
+\begin{proof}
+Take OR followed by negation. An ordinary leaf emits one. Each other
+vertex emits one precisely if all children emit zero. With AND followed
+by negation the bits are complemented, including at an empty fold.
+Write $q_v$ for the bit in the first convention. In either encoding the
+three-site path gives one copy of one state and two of the other.
+The true saving is one. The four charge tables produce $0,1,2,3$ in
+some order, so the charge must be $1-q_v$.
+
+Call a vertex with $q_v=1$ available. Each charged vertex has an
+available child. Match it to any such child. These edges are disjoint
+because children have unique parents and no charged vertex is available.
+Also, every edge touches a charged vertex. Indeed, an available child
+makes its parent charged. The charged vertices therefore give a cover
+of the same size as the matching. A cover must meet every matched edge.
+This proves optimality for every rooted forest. Removing any set of
+edges leaves another forest. Apply Proposition~\ref{prop:matching}.
+\end{proof}
+
+\lead{A minimal concrete implication.} Masks 6 and 10 in
+Figure~\ref{fig:witness} have equal histograms for the first model.
+Precisely 96 of the 4,608 source programs distinguish them. On this
+particular pair even \emph{unequal full histograms} require one of the
+two useful transitions. This stronger fact for the two inputs follows
+by checking 48 encoders. It need not hold on other retained pairs.
+
+\lead{What the proof assistant checks.} The accompanying Lean files
+formalize the five links of this witness, their incoming counts and the
+concrete implication for any fixed readout of the histogram. A forest is
+a first-child, next-sibling tree. The matching relation tracks one
+possible edge to an extra parent. The proof gives attainment and an
+upper bound for every legal matching. It applies the conditional result
+to three decoded programs and proves a competing rule wrong. The
+acceptance script checks the checkpoint fields and the ten copied logits
+separately. The kernel proof uses no admissions or native-evaluation
+axioms. The general skeleton proof, numerical training, circuit
+reduction and implementations are outside this formalization.
+
+\newpage
+\subsection{What can a learner infer from scratch?}
+Six settings fit the three-site endpoint example. In all six the unary
+map is negation. Each has a different binary operation. The leaf has
+charge zero and the charge flips on each singleton reduction. Thus all
+six agree on \emph{every} endpoint-rooted path. Even an infinite collection
+of such observations cannot force correctness on a branch. On the
+three-vertex path rooted at the center, negated XOR with the OR charge
+table forecasts zero savings instead of one.
+
+\begin{proposition}\label{prop:teaching}
+With no transferred transition, two freely rooted paths suffice and
+one cannot. A single unrestricted rooted tree suffices, with minimum
+order seven, in this 96-setting language.
+\end{proposition}
+\begin{proof}
+There is at most one vertex with two children in a rooted path.
+It must be the root. At all other vertices the two settings using
+constant binary operations, negation and the charge table $(1,0)$
+agree with the correct OR setting. At the root one forecasts charge
+zero and the other one. Thus some incorrect setting survives any one
+path. Direct evaluation on paths of orders three and five, each rooted
+at its center, leaves just the two correct settings.
+
+For the one-tree statement enumerate rooted trees as unordered
+multisets of children of total order one less than the tree. An
+independent implementation adds one last leaf in every possible
+position and canonicalizes. The numbers of rooted trees of orders one
+through seven are $1,1,2,4,9,20,48$. For each tree evaluate each setting
+by the definition in Section~\ref{sec:language} and compute the true
+saving by checking all subsets of edges. At each order through six
+more than two settings survive on every tree. The full binary tree of
+height two has optimum two and leaves just the two correct settings.
+The finite check is reproduced by the ancillary code.
+\end{proof}
+
+\lead{An independent all-sizes test.} Keep the set of reachable pairs
+$(q,b)$ of the reference and candidate bits. Start at a leaf. A nonempty
+multiset of child pairs can be reduced using OR on the first coordinate
+and the candidate operation on the second. Close the fold pairs under
+appending reachable child pairs. Apply the two unary maps to obtain new
+reachable pairs and repeat. Both sets have at most four elements.
+Each insertion has a concrete witness. Structural induction shows that
+every finite tree is covered. Equality of the local charges on every
+reachable pair suffices. Conversely, take a smallest witness of a local
+mismatch. All its proper subtrees charge correctly, so its total is
+wrong. In this experiment every refutation has at most five vertices.
+The finite computation and Theorem~\ref{thm:count} agree.
+
+\newpage
+\section{Study design and chronology}\label{sec:study}
+\lead{Earlier negative result.} In the parent study a 473-parameter
+graph policy learned reuse from counterfactual rollouts on translated
+one-dimensional filters. A public lock fixed its weights and the
+generators before the main grid experiment. Across 128 held-out grid
+operators and five seeds, the mean fraction of attainable savings missed
+fell from $18.666\%$ to $0.233\%$ after dense training. Later training
+raised it to $1.008\%$. A degree rule with a neighbor tie-break obtained
+$0.211\%$. In 48 equal-state searches the late model reached 40 optima
+versus 35 early, but at a common CPU cutoff the early model saved one
+more addition overall. This motivated a change of question to
+identification of exact, transferable components.
+
+\lead{Prior representation.} In the source filters each possible
+reused pair is represented by a vertex, and incompatible choices share
+an edge. We used a previously learned rule that expands through
+degree-two vertices and tests whether exactly one distinct vertex lies
+just outside the reached set. This recognizes the interiors of the end
+cycles here. The rule came from 225 filters and two extra queries.
+We supply the graph construction, probe positions, state width,
+traversal, pooling grammar and target summation. These costs and choices
+remain part of the experiment. In the full source enumeration we use
+the equivalent junction description directly. A compact reproduction
+recovers the probes from actual incidence matrices.
+
+\lead{Supervised transfer.} An earlier selector learned from two binary
+answers about whole filters. Its job was to flag the existence of an
+individually unsafe first choice among the proposals. The filters were
+deliberately selected. We transferred its decoded operation and unary
+map and fitted only the charge logits. The question about counting
+under restrictions, an analytical pilot and the test design were made
+public before the fits. A separate commit froze weights and generators
+before new tree inputs were drawn.
+
+\lead{Falsification led to a second study.} Reversing both source labels
+preserved the useful transition. We then specified the first comparison
+objective without source labels. It failed. We specified the conditional
+objective after that failure, using the same designed geometry. These
+follow-ups are investigations of mechanism. They are not fresh tests
+of the parent hypothesis. The 32-input demonstration and the exact
+random-encoder control came later still.
+
+\lead{Training.} Assign independent softmax probabilities to categorical
+fields. With logits $\theta$, a fixed support $U$, and the acceptable
+set $A\subseteq U$, the loss is
+\[
+ \ell(\theta)=\log\sum_{p\in U}\exp\langle\theta,x_p\rangle
+             -\log\sum_{p\in A}\exp\langle\theta,x_p\rangle ,
+\]
+where $x_p$ is the concatenation of one-hot field choices.
+
+\newpage
+The gradient is the difference of the two expected indicator vectors.
+For a source fit $A$ contains the programs with maximum dispersion.
+For the target it contains all settings consistent with the observed
+counts so far. Fixed transitions restrict $U$ and receive no updates.
+We initialize trainable logits independently from a centered normal
+distribution with standard deviation 0.02. Each round takes 96 Adam
+steps with learning rate 0.12, moments 0.9 and 0.999 and offset $10^{-8}$.
+The seeds are 101, 211, 307, 401 and 503. We take the first maximum
+of each field and never project a decoded program to a valid one.
+There are 26 source logits and 14 target logits, of which ten are
+copied for a transfer fit. An inconsistent observation is a failure.
+
+\subsection{Controls that discriminate between explanations}
+\tab{transfer}{After one total on the three-site path, or one selected
+target question where indicated. The last column asks whether
+\emph{every} remaining setting is universally correct.}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Source or comparison & Exact fits & Forced\\
+\midrule
+Initial source weights & 0/5 & No\\
+After one earlier answer & 0/5 & No\\
+After both answers, either order & 5/5 & Yes\\
+Reversed meaning of both answers & 5/5 & Yes\\
+Earlier selector with wrong final XOR & 5/5 & Yes\\
+Transfer with incorrect path count & 0/5 & No\\
+\midrule
+Fresh, same endpoint path & 2/5 & No\\
+Fresh, chooses any rooting of a path & 5/5 & No\\
+Fresh, chooses any tree & 5/5 & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+The input selector chooses a tree maximizing the number of pairs of live
+settings that predict different totals. Ties prefer smaller trees, then
+lexicographic parenthesis strings. The largest available order is nine.
+The labeler enumerates edge subsets only after selection. Scratch
+learners with unrestricted rooting or branching made the right choice
+in each seed after one answer, although a wrong algorithm still fit.
+Their second count forced the correct class. A hand solver needs no
+labels. The sample advantage is strongest under restricted support,
+and these comparisons do not demonstrate lower total compute.
+
+The earlier XOR selector had correctly flagged all 3,136 individual
+choices but failed on 65 of 128 whole-tree questions. Its successful
+transfer here does not vindicate that final operation. Only the hidden
+transition is copied. Either individual supervised answer alone leaves
+all 24 transitions possible. Either polarity of their conjunction leaves
+just the two useful ones.
+
+\newpage
+\subsection{How much is due to a lucky first model?}
+\tab{contrast}{Dispersion scores over the full corpus. Each transfer
+receives the same one new target count. The runner-up row takes the
+second distinct score in the first search.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & Eligible pairs & Separated & Exact fits\\
+\midrule
+First objective & 753,260 & 377,448 & 0/5\\
+Repeat unchanged & 753,260 & 377,448 & 0/5\\
+Same first answer & 375,812 & 149,275 & 5/5\\
+Same hidden histogram & 256,912 & 99,156 & 5/5\\
+Continue first weights & 256,912 & 99,156 & 5/5\\
+Match link roles explicitly & 256,912 & 99,156 & 5/5\\
+Runner-up & 753,260 & 299,055 & 5/5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Dependent controls.} The answer, histogram, role and runner-up
+rows select \emph{exactly the same 32 programs}. They also use the
+same initialization per seed, so their target training records agree
+exactly. They are not independent replications. The unchanged repeat
+reuses its initialization too. A second search is unnecessary if one
+knows to take the next distinct score. The extra property of histogram
+conditioning is Theorem~\ref{thm:forcing}, which needs only a positive
+score, irrespective of where the maximum lies.
+
+\lead{Complete initialization control.} Two of five untrained
+histograms also led to the right counter. Both used the same encoder.
+We enumerated all 48 possible encoders as first models. Only the two
+from Lemma~\ref{lem:partition} induce exclusively transferable
+maximizers on this corpus. Under independent symmetric initialization
+their combined probability is $1/24$. This concerns the resulting
+objective, before any optimizer acts on it.
+
+\lead{A two-pair converse.} The other 46 encoders cannot guarantee that
+every positive score transfers. Consider a distractor with anchor zero,
+constant-zero inner operation, negation, a flag for symbol two only
+and a final XOR. It separates masks 1 and 2, and also masks 15 and 30.
+Within each pair the number of long links agrees. Forty encoders have
+equal histograms on the first pair. Of the remaining eight, six have
+equal histograms on the second. This case split is also checked in Lean.
+
+\lead{Output and representation.} In one second-round run the model
+got all 3,136 individual source judgments wrong, yet the transferred
+counter was exact. Dispersion does not prescribe the polarity of a
+decision. These models should not be used as correctness classifiers.
+
+\newpage
+\subsection{Shift, execution and cost}\label{sec:outcomes}
+We tested on paths, binary trees, combs, brooms, uniform labeled trees
+generated from Pr\"ufer words, and recursive trees. The inputs ranged
+from 31 to 4,096 sites. Three random streams and three rootings per
+family and size yielded 432 oriented cases. The number of disabled
+edges ranged from zero to all edges. Each physical restriction was
+mapped across the rootings. Sibling order was reversed in one orientation.
+There were 2,970 cost questions, with some deterministic shapes repeated.
+We treat these as stress tests, not independent statistical samples.
+
+\tab{survivors}{All six programs compatible with the endpoint example.
+Each applies negation after its child reduction. Charge tables are
+written in state order zero, one. Error is in additions.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Binary operation & Charges & Exact of 2,970 & Largest error\\
+\midrule
+Constant zero & 10 & 1,029 & 2,047\\
+AND & 01 & 2,970 & 0\\
+XOR & 10 & 1,265 & 1,627\\
+OR & 10 & 2,970 & 0\\
+Complemented XOR & 01 & 1,265 & 1,627\\
+Constant one & 10 & 1,753 & 682\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the two certified settings were exact on all questions. We used
+a separate implementation of minimum vertex cover on the allowed
+forest. An independent bit-parallel interpreter recomputed all
+$96\times 2{,}970$ predictions.
+
+\lead{A retrospective application.} We used two triangulations of
+each of 284 simple single-ring polygons in the Natural Earth lakes
+layers~\cite{ne}. The dual graph of an ear triangulation is a tree.
+Of 530,148 pairs of restrictions, 14,959 lost a saving though neither
+alone did. In 13,367 more, the two individual losses summed to two
+but the joint loss was one. Without restrictions the order in which
+ears were clipped gives a leaf elimination order and a trivial exact
+baseline. Solving these unrestricted cases is weak evidence of learning.
+Fewer additions did not consistently make the numerical kernel faster.
+Reordering exact sums can also change floating-point results.
+
+\lead{Measured effort.} Enumerating and fitting the first comparison
+used 0.70 CPU seconds, and the second study including controls used
+1.89. Including downstream scoring the totals were 4.52 and 6.25.
+The 975 count fits and controls took 4.57 CPU seconds. Scoring every
+count setting took 28.51 CPU seconds. The smaller 32-filter version
+took 0.404 CPU seconds. These are separate measurements and exclude
+prior representation development, compilation, independent auditing
+and human research. Timings are specific to one shared ARM64 machine.
+
+\newpage
+\section{Compiling wrong programs faithfully}\label{sec:index}
+There is a risk in evaluating a learned matching rule with a specialized
+compiler. If the compiler only accepts correct transitions, it might
+supply the solution itself. To test this, we required a second compiler
+to preserve the output of every candidate, including erroneous ones.
+
+\begin{theorem}\label{thm:binary}
+Fix a rooted forest on $n$ vertices. Each vertex has a bit
+$b_v=F_v(d_v,h_v)$, where $d_v$ is its number of children and $h_v$
+the number sending one. Let $c_v(b_v)$ be an integer charge. Assume
+constant-time evaluation of these functions and that intermediate
+sums fit in a word. With linear preprocessing and space, the total
+charge after $k$ simultaneous edge deletions can be returned in
+$O(k+1)$ time and auxiliary space given the cut children in DFS preorder.
+For arbitrary order, comparison sorting adds $O(k\log(k+1))$ time.
+Each request is relative to the static input.
+\end{theorem}
+
+\lead{Precomputation.} Join the roots to an uncharged sentinel.
+Store $d_v,h_v,b_v$ and the total original charge. A vertex that changes
+has a unique new value, namely $1-b_v$. Define
+\[
+   w_v=c_v(1-b_v)-c_v(b_v),\qquad
+   W_v=\sum_{x\text{ on the path from the sentinel to }v} w_x,
+\]
+with zero at the sentinel. Define $s(v)$ as the first strict ancestor
+unaffected by a single toggle at $v$, or the sentinel if none occurs.
+For a real parent $p$, compute $F_p(d_p,h_p+1-2b_v)$. If this agrees
+with $b_p$, store $s(v)=p$. Otherwise store $s(v)=s(p)$. A postorder
+and a preorder traversal suffice. This construction makes no assumptions
+about monotonicity or the meaning of a bit.
+
+\lead{Ancestor and child access.} Record the DFS Euler walk with a
+parent repeated on returning from each child. Lowest common ancestors
+are depth minima between first visits. Use the rightmost minimum.
+For a strict ancestor $a$ of $z$, the step immediately after this
+minimum on the interval from $a$ to $z$ enters the desired child
+subtree of $a$. Taking the leftmost occurrence need not do so.
+
+Consecutive depths differ by one. The standard range-minimum index
+of Bender and Farach-Colton~\cite{lca} gives constant-time queries.
+For clarity, block the walk in pieces of half its base-two log length,
+rounded down with minimum one. There are $O(\sqrt n)$ possible sign
+patterns with $O(\log^2 n)$ local minima per pattern. A sparse table
+on the $O(n/\log n)$ block minima also needs only linear work and space.
+
+\newpage
+\subsection{Combining several restrictions}
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Use the virtual tree~\cite{virtual} on the cut children and the sentinel.
+The lowest common ancestors of consecutive marked vertices in DFS order
+include every branch point of the paths to the root. Indeed, descendants
+of a child form an interval. At a boundary between two occupied child
+intervals the common ancestor is that branch point. A stack maintains
+the active path. Close completed subtrees on visiting the next mark,
+inserting its common ancestor with the previous mark as necessary.
+Each frame is pushed and popped once. The stack has $O(k+1)$ total
+insertions even though the union of paths can have order $n$.
+
+At a virtual vertex keep changes to arity and incoming one-count.
+When closing a vertex $x$ under its virtual parent $a$, evaluate its
+new state on the updated counts and add $w_x$ if it changed. A cut at
+$x$ prevents any transmission of its new value. There are three cases.
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item If the edge above $x$ is cut and its actual parent is $a$,
+decrement $d_a$, subtract the \emph{old} bit $b_x$ from $h_a$, and stop.
+\item If that edge is cut and its parent $p$ lies strictly below $a$,
+compute $F_p(d_p-1,h_p-b_x)$. No other change reaches $p$ from below.
+If $p$ keeps its value, stop. Otherwise add $w_p$ and set $z=p$.
+\item If the edge is intact, stop unless $x$ toggled. Set $z=x$.
+\end{enumerate}
+
+A remaining effect is a toggle at $z$. Let $t$ be the deeper of $s(z)$
+and $a$. Add $W_{\mathrm{parent}(z)}-W_t$ for the open segment.
+If $s(z)$ is strictly below $a$ the effect has stopped. Otherwise a
+real destination $a$ receives a toggle from its child $y$ on the path
+to $z$. Increment $h_a$ by $1-2b_y$. Equality $s(z)=a$ must transmit
+the change. An individually ineffective toggle can matter when a second
+input changes.
+
+Before a frame closes, its accumulators hold exactly the changes at its
+immediate inputs. This holds at a leaf and is preserved by the three
+cases, since there is at most one changing input along each open segment.
+Distinct segments have disjoint interiors. All charge changes are thus
+counted exactly once. Each frame uses constant work after preprocessing.
+\end{proof}
+
+\lead{Limit of the argument.} A changed three-state vertex could have
+two different destinations. The precomputed toggle charge would then
+be undefined. This proof concerns a sum of per-state charges and a
+static batch, not arbitrary local objectives or persistent updates.
+
+\newpage
+\subsection{Input order and fidelity}
+\begin{proposition}
+Even on a path, a deterministic query procedure given only the order
+comparisons and parities of $k$ distinct opaque cut keys requires
+$\Omega(k\log k)$ comparisons in the worst case to compute the matching
+size after deletion.
+\end{proposition}
+\begin{proof}
+Number the cut positions $1,\ldots,n-1$ along a path on $n$ vertices.
+Include boundary positions 0 and $n$. The matching size is $(n-r)/2$,
+where $r$ is the number of odd gaps between consecutive sorted positions.
+An odd gap is a parity change.
+
+Use $\lceil k/2\rceil$ labeled odd keys and $\lfloor k/2\rfloor$ labeled
+even keys. Choose $n=2k+3$ for even $k$ and $2k+2$ otherwise. Any
+order is realizable by increments of one or two. There are
+$\lceil k/2\rceil!\lfloor k/2\rfloor!$ fully alternating orders with
+$r=k+1$. Swapping any adjacent pair of keys in one of these orders
+removes two parity changes, changing the answer. The decision transcript
+must compare each adjacent pair in that order. All other pairwise
+comparisons are unchanged by that swap. The adjacent comparisons
+determine the total order, so the indicated alternating orders must
+reach distinct leaves. Taking the logarithm proves the bound.
+\end{proof}
+The model allows preprocessing independent of the keys. It excludes
+direct integer addressing and comparisons to arbitrary positions.
+This is not a lower bound for the word RAM or radix-based methods.
+
+\lead{Fidelity experiment.} For each of the 96 settings on each of
+432 oriented trees, we built an index using only that setting's
+transition and charge functions. We took the $2{,}970$ previously
+recorded requests and evaluated both interfaces, including one that
+receives ordered edits. Each reproduced all 285,120 predictions,
+including all 255,100 errors against the optimum. A procedure simply
+returning a matching number cannot pass this control. We also tested
+9,600 cases with nonlinear local rules and signed costs, and independently
+checked the Euler successor on 3,254 samples by climbing parents.
+
+\lead{Scope of the construction.} We developed this compiler by analyzing
+the trained rule. It uses a standard virtual tree and range queries.
+The specific observation is that the contribution of a changed bit is
+known in advance, so a prefix difference and its first stopping ancestor
+can replace a long composition of updates. The proof does not attribute
+this observation or its implementation to the trained model. Matching
+is only one example of a suitable Boolean program.
+
+\newpage
+\section{Practical measurements}
+We first implemented a specialized index that recognizes the learned
+matching transition and uses cancellation of alternating changes.
+It sorts both endpoints of edits, inserts their common ancestors and
+sorts again. On 65,536-vertex paths with eight cuts the median query
+took 6.67 CPU microseconds versus 115.44 for a scan. Ordinary incremental
+propagation took only 0.47 on binary trees and beat the index there.
+A subsequent bounded attempt at propagation before a restart limited
+the damage from long branches. It still lost to a control that jumps
+through single-child runs on paths and brooms.
+
+\fig{cost}{.97}{Fresh comparison at four query sizes, with a logarithmic
+time axis. Two sorts is the specialized index. One sort includes the
+general method's ordering time. Ordered receives prearranged inputs.
+Series has an unbroken spine but no unary spine vertices. A binary tree
+often stops propagation so early that compression is unnecessary.}
+
+The comparison in Figure~\ref{fig:cost} used 65,536 vertices except on
+Series and Mixed, which used 65,535. Each spine site has two more
+vertices, attached in series in the first case and with equal probability
+in series or as two leaves in the second. An attached path of two sites
+offers no available child to its spine site. A change can thus travel
+far through branching vertices. A control limited to jumping unary
+chains cannot exploit this.
+
+Each measured batch contained 64 sets of distinct random cuts.
+Methods received the same sets in 11 interleaved rounds after warm-up.
+The metric is median one-thread process time per query. Every answer
+was checked outside the timed region. The order-supplied option
+excludes sorting. With sorting included, the general method had a lower
+median than the specialized one in all 24 cells across six families
+and four query sizes. The median time ratio was 1.78. Ordinary
+propagation won 13 cells outright, unary jumps two and the general
+interfaces eight. Propagation and unary jumps tied at 78.125\,ns on
+the two-cut Pr\"ufer case.
+
+\newpage
+\tab{time}{Microseconds per eight-edit query in the fresh comparison.
+The last two columns retain the strong neighborhood baselines.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tree & Two sorts & One sort & Ordered & Propagate & Unary jumps\\
+\midrule
+Path & 12.844 & 6.562 & 1.766 & 421.172 & 2.172\\
+Binary & 3.453 & 0.797 & 0.681 & 0.203 & 0.315\\
+Pr\"ufer & 2.750 & 0.703 & 0.662 & 0.828 & 1.328\\
+Recursive & 1.516 & 0.719 & 0.457 & 0.375 & 0.391\\
+Series & 7.562 & 3.281 & 3.445 & 145.281 & 166.953\\
+Mixed & 3.547 & 0.781 & 0.888 & 0.828 & 1.203\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We include all cells, including those in which the ordered method
+measured slower. Across all 24 conditions, ordering in advance reduced
+the observed median in 16. At 65,536 sites the general method uses
+3,940,544 bytes of fixed numerical storage versus 3,088,536 for the
+specialized one. Per query the two reserve $2k+1$ frames and at most
+$4k+1$ keys plus as many frames, respectively. The unsorted general
+method copies $k$ keys. Both propagation methods retain scratch for up
+to $k$ pending and $n$ touched vertices. Median construction
+took 2.75 to 5.01 CPU milliseconds for the general index. At the measured
+path rates it would take roughly 71 eight-edit requests to recover the
+extra setup time relative to the two-sort index. Unary jumps are a
+better comparison on that particular shape.
+
+\lead{Counterevidence on speed.} A heavily shared machine makes elapsed
+time especially noisy. On Series at eight edits the one-sort method
+took 3.28 CPU microseconds and 4.00 elapsed, while ordinary propagation
+took 145.28 and 4,628.40 respectively. A separate numerical experiment
+using two direct plans with identical row order and separate allocations
+found a median CPU ratio as high as 1.636. Interleaving does not
+eliminate all variation. None of these timings supports a service
+latency guarantee. The controlled complexity result concerns a static
+data structure. The measurements compare implementations and do not
+establish a general lead over dynamic matching methods.
+
+\lead{What learning bought.} The counter has a compact, verifiable
+description and can be transferred after restricted observations.
+An exact enumerator can also recover the discrete maximizers without
+learning any logits. Moreover, hand implementation of tree matching
+requires no measured examples at all. The value of this construction is
+that one can separately test the information in an earlier learned
+representation, the behavior of optimization and the fidelity of an
+accelerated implementation. It supplies no evidence that training a
+larger model would improve discovery on arbitrary scientific problems.
+
+\newpage
+\section{Relation to earlier work}
+\lead{Learning to discover.} Evolutionary coding agents and automated
+synthesis combine proposal, execution and feedback~\cite{evolve,dream}.
+Recent evolution fine-tuning studies transfer between many optimization
+tasks~\cite{eft}. Our experiment is complementary in scale and intent.
+It identifies the entire set of correct candidate programs and the
+observations that enforce that set. The task family and transition
+grammar are engineered. There is no comparison with frontier language
+models or claim to outperform them.
+
+\lead{Why reuse the failed model?} Graph contrastive
+pretraining~\cite{gcc}, conditional negative sampling~\cite{wu} and
+especially multistage training with earlier representations~\cite{zhang}
+are close precedents. We do not introduce the idea of choosing harder
+comparisons from a prior embedding. Here the partition can be described
+exactly. A pair with equal counts is sufficient to force a transferable
+transition if the new program separates it. Even this property requires
+a specific constraint on the final aggregation. Machine teaching
+studies the number of examples needed to identify targets~\cite{teach}.
+Our count experiment asks for correctness on all sizes up to an
+equivalence of internal states.
+
+\lead{Graph algorithms.} Exact execution and learnability of graph
+algorithms have been studied under other architectures and assumptions
+\cite{learn,which}. The elementary matching recurrence is part of
+classical tree combinatorics~\cite{coulomb}. Prior work on sharing
+intermediate aggregations in neural networks~\cite{jia,porter} motivates
+separating arithmetic optima from implementation effects. We retain
+strong simple controls given the sensitivity of empirical graph
+optimization results to baselines~\cite{angelini}.
+
+\lead{Static queries.} Our independent batches differ from dynamic
+changes maintained over time, as in top trees~\cite{top}, parallel
+batch updates~\cite{batch} and dynamic membership under relabeling
+\cite{member}. Recent work on sensitivity oracles handles much broader
+graph and update classes~\cite{oracle}. We use elementary properties of
+Boolean propagation on a fixed tree. We do not assert priority for the
+individual data-structure components.
+
+\section{Conclusion}
+A failed comparison program can identify useful training examples
+through the distinctions it omits. In this language, the resulting
+ambiguity is small enough for one scalar to resolve it. Increasing
+output expressivity can destroy the implication, and removing
+restrictions on the scratch learner can erase the observed advantage.
+These two limits make the difference between an identified transfer
+mechanism and a claim about general ingenuity.
+
+\newpage
+\section*{Reproduction and protocol record}
+The \href{\project/tree/v1.0.0}{versioned repository} contains the
+models, histories, input generators, independent implementations, raw
+timings and full protocol. The accompanying source archive supports
+a smaller standalone reproduction. No internet access is required
+by the experiments themselves.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Public revision & Effect\\
+\midrule
+\rev{484f4ed9072cc0932c3338b0661a4136b4edd4cd}{484f4ed} & Parent study frozen before main scoring\\
+\rev{454c05eee4da1a0f5c6b41fbf9bd9bcdbef08586}{454c05e} & Mesh inputs and controls\\
+\rev{ecde9b84539269f8a3a5dc0cc374845570e8be0d}{ecde9b8} & Target training and controls specified\\
+\rev{8648bb4804098517771f9643c18083a27ce68a1f}{8648bb4} & Charge weights and new test generator\\
+\rev{911093281ce83e53ddaf9cf8bf3600915596501a}{9110932} & Source dispersion without labels specified\\
+\rev{faa3a5856b911369be04813382029a6b2a026752}{faa3a58} & Failure recorded and second objective specified\\
+\rev{0d51c85f8d5ed340ffdb748df4a2de3d09dad634}{0d51c85} & Transfer results and dispatch comparison plan\\
+\rev{e173b47967e83979462b1283d25550f80ac7d0ef}{e173b47} & Compact version and general compiler plan\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a compact regeneration use Python 3.12 and NumPy 2.5.5 from the
+repository root. The first command constructs the 32 filters and fits
+both models and a counter from initialization. The second reimplements
+the relevant computations using only the standard library.
+\begin{verbatim}
+python3 -m algofoundry.mini --out build/mini
+python3 -I verification/mini.py build/mini
+python3 -m algofoundry.restrict --weights build/mini/selected.json \
+    --index 21 --disable 0-1 1-2
+\end{verbatim}
+For this explanatory reduction there are two forks, five links and
+32 assignments. There are 110 equal-size pairs, 54 retained pairs,
+and 96 programs attaining the second-round maximum of eight distinctions.
+All five fits recovered the transition. The final command gives seven
+additions. Either restriction alone gives six.
+
+The full verification checks histories for 975 target fits and the
+two-stage comparison controls. In an independent optimizer replay, 76
+coordinates exceeded the original numerical tolerance. They were in
+rows admitting every value conditional on every allowed setting of
+the other fields. Their analytic gradient is zero. We verified this
+independence before checking the change separately. The largest
+difference was below $8.5\cdot10^{-8}$ in these rows and
+$2.3\cdot10^{-11}$ elsewhere. No decoded decision changed.
+
+The formal check uses Lean 4.19.0 and the standard library. Reported
+axioms are limited to \texttt{propext} and \texttt{Quot.sound}. A false
+fork equality must fail to elaborate. A separate module equates
+the compiled terms with the decoded fields. Flipping the anchor bit
+still permits an optimality proof but fails this correspondence test.
+All replications and reviews were internal.
+
+\newpage
+\begin{thebibliography}{20}
+\small\raggedright
+\setlength{\itemsep}{6pt plus 1pt minus 1pt}
+\bibitem{batch} U.~A. Acar, D. Anderson, G.~E. Blelloch, L. Dhulipala
+and S. Westrick.
+Parallel batch-dynamic trees via change propagation.
+\emph{ESA}, 2020. \doi{10.4230/LIPIcs.ESA.2020.2}.
+
+\bibitem{top} S. Alstrup, J. Holm, K. de Lichtenberg and M. Thorup.
+Maintaining information in fully-dynamic trees with top trees.
+2003. \src{cs/0310065}.
+
+\bibitem{member} A. Amarilli, C. Barloy, L. Jachiet and C. Paperman.
+Dynamic membership for regular tree languages.
+\emph{MFCS}, 2025. \doi{10.4230/LIPIcs.MFCS.2025.8}.
+
+\bibitem{angelini} M.~C. Angelini and F. Ricci-Tersenghi.
+Modern graph neural networks do worse than classical greedy algorithms
+in solving combinatorial optimization problems like maximum independent
+set. 2022. \src{2206.13211}.
+
+\bibitem{lca} M.~A. Bender and M. Farach-Colton.
+The LCA problem revisited. \emph{LATIN}, pp.~88--94, 2000.
+\doi{10.1007/10719839\_9}.
+
+\bibitem{oracle} K. Choudhary, A. Kumar and L. Saggi.
+Sensitivity oracles for matroid packing, matroid covering, and matching
+problems with applications. 2026. \src{2609.01283}.
+
+\bibitem{coulomb} S. Coulomb and M. Bauer.
+On vertex covers, matchings and random trees. 2004.
+\src{math/0407456}.
+
+\bibitem{dream} K. Ellis et al.
+DreamCoder: Growing generalizable, interpretable knowledge with
+wake-sleep Bayesian program learning. 2020. \src{2006.08381}.
+
+\bibitem{learn} M. Fetrat Qharabagh, A. Back De Luca, G. Giapitzakis
+and K. Fountoulakis.
+Learning to execute graph algorithms exactly with graph neural networks.
+\href{https://proceedings.mlr.press/v306/fetrat-qharabagh26a.html}{\emph{ICML}, PMLR 306}, 2026.
+
+\bibitem{teach} S.~A. Goldman and M.~J. Kearns.
+On the complexity of teaching. \emph{Journal of Computer and System
+Sciences}, 1995. \doi{10.1006/jcss.1995.1003}.
+
+\bibitem{jia} Z. Jia, S. Lin, R. Ying, J. You, J. Leskovec and A. Aiken.
+Redundancy-free computation graphs for graph neural networks.
+2019. \src{1906.03707}.
+
+\bibitem{eft} Y.-J. Lee et al.
+Evolution fine-tuning: Learning to discover across 371 optimization tasks.
+2026. \src{2606.29082}.
+
+\bibitem{ne} Natural Earth.
+\href{https://www.naturalearthdata.com/}{Lakes and reservoirs},
+1:110m and 1:50m, public domain. The
+\href{https://github.com/nvkelso/natural-earth-vector/tree/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson}{source revision}
+and data digests accompany the programs.
+
+\bibitem{evolve} A. Novikov et al.
+AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+2025. \src{2506.13131}.
+
+\bibitem{porter} A. Porter and M. Wootters.
+On greedy approaches to hierarchical aggregation.
+2021. \src{2102.01730}.
+
+\bibitem{gcc} J. Qiu et al.
+GCC: Graph contrastive coding for graph neural network pre-training.
+2020. \src{2006.09963}.
+
+\bibitem{virtual} USACO Guide.
+\href{https://usaco.guide/plat/VT}{Virtual tree}.
+Online reference, accessed 20 December 2026.
+
+\bibitem{which} S. Wittig et al.
+Which algorithms can graph neural networks learn?
+\href{https://proceedings.mlr.press/v306/wittig26a.html}{\emph{ICML}, PMLR 306}, 2026.
+
+\bibitem{wu} M. Wu, M. Mosse, C. Zhuang, D. Yamins and N. Goodman.
+Conditional negative sampling for contrastive learning of visual
+representations. 2020. \src{2010.02037}.
+
+\bibitem{zhang} J. Zhang, X. Lan, X. Qu, Y. Cheng, M. Feng and B. Hooi.
+Learning the unlearned: Mitigating feature suppression in contrastive
+learning. 2024. \src{2402.11816}.
+\end{thebibliography}
+\end{document}

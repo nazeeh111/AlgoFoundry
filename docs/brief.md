@@ -44,3 +44,4 @@ The released tests and source are the executable evidence.
 - Learning the last operation 314b6235d1f6c7e375e76eb83100af566260bb5374b2434febdc96d26f98bbc8
 - Mesh transfer 249dac939b6a183b81bcb6af7f2eedf8a34d6b90e65fa4b73121dfab653ce2e9
 - Comparison and charge transfer 274e13356a71c66f919b7517d830746038cb8b45c9ec5578f8943c4580cc2122
+- Boolean compiler and Lean verification b851ab9bd0a568c439ed1099e0490e3ae3a07bf799044f303b863313ae9e5c6f

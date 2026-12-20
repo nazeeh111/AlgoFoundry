@@ -221,6 +221,7 @@ commands each require an unused output directory.
 
     python3 -m bench.edits --mode speed --out build/restriction-speed
     python3 -m bench.dispatch --out build/dispatch-speed
+    python3 -m bench.binary --out build/compiled-speed
     python3 -I verification/edit_measurements.py
 
 The last command checks the published answer and timing tables. New
@@ -231,6 +232,22 @@ array of adjacency arrays to the `--forest` option. Input positions are
 zero-based, and `--disable` takes unordered edges such as `1-3`. A
 restriction forbids the reuse of one pair while preserving the arithmetic
 operator itself.
+
+## Transfer paper and compiled proofs
+
+The [new manuscript](../paper/transition/README.md) includes a smaller
+archive for independent checking. In the full checkout use
+
+    python3 -I verification/transition.py
+    python3 -I verification/binary.py --out build/binary.json
+    cmp results/binary.json build/binary.json
+    python3 -I verification/lean.py --lean /path/to/lean
+
+The first checks four tables, the second compiles every counter, including
+incorrect ones. Both run during `tools/reproduce.sh check`. The last is
+a separate optional check requiring Lean 4.19.0. It uses only the standard
+library. It also requires two deliberately incorrect checks to fail.
+The [proof inventory](../formal/README.md) states what is covered.
 
 ## Publishing an authorized release
 

@@ -21,6 +21,13 @@ DIRECT = {
     "parity-control.json":"model/parity-control.json",
     "paper.pdf":"paper/paper.pdf",
     "paper-source.zip":"paper/source.zip",
+    "transition.pdf":"paper/transition/transition.pdf",
+    "transition-source.zip":"paper/transition/source.zip",
+    "edits.json":"model/edits.json",
+    "contrast.json":"model/contrast.json",
+    "second.json":"model/second.json",
+    "second-edits.json":"model/second-edits.json",
+    "compact-edits.json":"results/mini/selected.json",
 }
 
 
@@ -74,18 +81,38 @@ def verify(root, commit):
         check(hub["PROJECT.md" if k=="README.md" else k]==source[k],"Hub mirror differs at "+k)
     for name,k in DIRECT.items():
         check(source[k]==files[name],"direct download differs at "+name)
-    paper = members(files["paper-source.zip"])
-    for name,data in paper.items():
-        if name=="anc/README.txt":
-            continue
-        key = name[4:] if name.startswith("anc/") else "paper/"+name
-        check(source["LICENSE" if name=="anc/LICENSE.txt" else key]==data, "paper mismatch at "+name)
+    def manuscript(archive,folder,main):
+        entries = members(files[archive])
+        check({main,"anc/README.txt","anc/LICENSE.txt"}<=entries.keys(), "incomplete manuscript")
+        for name,data in entries.items():
+            if name=="anc/README.txt":
+                continue
+            key = name[4:] if name.startswith("anc/") else folder+name
+            check(source["LICENSE" if name=="anc/LICENSE.txt" else key]==data, "paper mismatch at "+name)
+        return entries
+    paper = manuscript("paper-source.zip","paper/","paper.tex")
+    study = manuscript("transition-source.zip","paper/transition/","transition.tex")
+    def result(name):
+        return json.loads(source["results/"+name+".json"])
+    learned = {"contrast":result("contrast/learn")[0],"second":result("second/learn")["101"]["hidden"],
+               "edits":result("edits/chain")["released"][0],
+               "second-edits":result("second/charges")["101"]["hidden"]["run"],
+               "compact-edits":result("mini/charges")["101"]["charge"]}
+    for key,run in learned.items():
+        fit = json.loads(files[key+".json"])
+        check(fit==run["versions"][-1], "training history mismatch "+key)
+        check(fit["code"]==[r.index(max(r)) for r in fit["logits"]], "decoding mismatch "+key)
+    for name in ("fold","second"):
+        target = "edits" if name=="fold" else "second-edits"
+        check(json.loads(files[name+".json"])["logits"][1:3]==json.loads(files[target+".json"])["logits"][:2],
+              "saved transition changed")
     for model,run in [("fold","aggregate"),("selector","selector"),("boundary","growth")]:
         check(files[model+".json"]==source["results/"+run+"/selected.json"],"fit mismatch")
     control = json.loads(source["results/aggregate/3-joint.json"])[0]["versions"][-1]
     check(json.loads(files["parity-control.json"])==control, "control mismatch")
     return dict(commit=commit, assets=len(names),hub_members=len(hub),source_members=len(source),
-                paper_members=len(paper),safetensors_sha256=CHECKPOINT,pdf_sha256=digest(files["paper.pdf"]))
+                paper_members=len(paper),transition_members=len(study),safetensors_sha256=CHECKPOINT,
+                pdf_sha256=digest(files["paper.pdf"]),transition_sha256=digest(files["transition.pdf"]))
 
 
 if __name__=="__main__":

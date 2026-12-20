@@ -45,7 +45,8 @@ class Ancestors {
     int w=1;
 
     int shallower(int i,int j) const {
-        return level[tour[i]]<=level[tour[j]] ? i : j;
+        int x=level[tour[i]],y=level[tour[j]];
+        return x==y?std::max(i,j):(x<y?i:j);
     }
     int loc(int l,int r) const {
         int b=l/w;
@@ -99,7 +100,7 @@ public:
                 int height=0,low=0,best=l;
                 for(int r=l;r<w;++r) {
                     if(r!=l) height+=(code&(1<<(r-1)))?1:-1;
-                    if(height<low) {low=height;best=r;}
+                    if(height<=low) {low=height;best=r;}
                     inner[(code*w+l)*w+r]=Byte(best);
                 }
             }
@@ -115,17 +116,24 @@ public:
     bool before(int a,int b) const {return first[a]<first[b];}
     bool ancestor(int a,int b) const {return first[a]<=first[b] && first[b]<=last[a];}
     int depth(int u) const {return level[u];}
-    int join(int a,int b) const {
+    int rightmost(int a,int b) const {
         int i=first[a],j=first[b];
         if(i>j) std::swap(i,j);
         int x=i/w,y=j/w;
-        if(x==y) return tour[loc(i,j)];
+        if(x==y) return loc(i,j);
         int best=shallower(loc(i,(x+1)*w-1),loc(y*w,j));
         if(y-x>1) {
             int k=logs[y-x-1];
             best=shallower(best,shallower(outer[k][x+1],outer[k][y-(1<<k)]));
         }
-        return tour[best];
+        return best;
+    }
+    int join(int a,int b) const {return tour[rightmost(a,b)];}
+    int towards(int u,int v) const {
+        require(u!=v && ancestor(u,v),"strict ancestor required");
+        // The tour step after the last visit to u before v enters the
+        // unique child subtree of u which contains v.
+        return tour[rightmost(u,v)+1];
     }
     std::size_t payload() const {
         std::size_t t=first.size()+last.size()+level.size()+tour.size()+type.size()+logs.size();

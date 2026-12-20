@@ -1,16 +1,48 @@
 # AlgoFoundry
 
-**Can a model learn which pieces of a computation are worth sharing?**
-AlgoFoundry synthesizes addition circuits, learns from their measured cost
-and tries to disprove its own decision rules. The release includes a
-trained neural policy, its negative cumulative result and a second
-learner that selects informative experiments. Its decisions can be
-certified on an infinite family of inputs.
+**Can a failed algorithm teach a better one what to try next?**
 
-[Run the lab](https://nazeeh111.github.io/research/algofoundry/) ·
-[Paper](paper/paper.pdf) · [LaTeX and checks](paper/source.zip) ·
-[Weights](model/model.safetensors) · [Model card](model/README.md) ·
-[Reproduce](docs/reproduction.md)
+AlgoFoundry learns to share arithmetic in filters, sparse operators and
+mesh calculations. The first neural model improved early, then got
+worse on unseen families. A smaller experiment let us identify exactly
+what transferred, test it on real lake outlines and prove when it works.
+
+[Try the lake experiment](https://nazeeh111.github.io/research/algofoundry/#edits) ·
+[Read the paper](paper/transition/transition.pdf) · [LaTeX and independent checks](paper/transition/source.zip) ·
+[Model card](model/README.md) · [Reproduce](docs/reproduction.md)
+
+## What the first model overlooked
+
+We rewarded the first model for giving different answers on two filters
+of the same size. Without an answer key, it found a shortcut.
+Its internal rule failed the new counting task in all five runs.
+
+We trained a fresh model on pairs the first model could not distinguish
+internally. In this program class, **even one new distinction** forces
+one of two equivalent rules. Transfer the rule, give it the cost of a
+three-site path, and the result counts optimal savings in any finite
+forest. The two-junction example has a [Lean proof](formal/README.md).
+
+On Lake Athabasca, blocking either of two sums still costs six additions.
+Block both and the cost rises to seven. You can [change the restrictions
+and download a checked circuit](https://nazeeh111.github.io/research/algofoundry/#edits).
+
+| Prior experience | Exact fits after one new count |
+|---|---:|
+| First comparison | 0 of 5 |
+| Unresolved pairs from the first model | 5 of 5 |
+| No transfer, same three-site path | 2 of 5 |
+| No transfer, free choice of branching examples | 5 of 5 |
+
+The task language and second objective were designed after observing
+failures. Classical matching already solves the target. Simpler controls
+also found the same winners. The result identifies what information can
+force the rule in a restricted setting. The original test of cumulative
+neural discovery was negative.
+
+[First weights](model/contrast.json) · [Second weights](model/second.json) ·
+[Transferred counter](model/second-edits.json) · [Training and controls](docs/edits.md) ·
+[Compiler for all 96 counters](docs/binary.md)
 
 ## The wrong algorithm can pass every individual test
 
@@ -133,12 +165,23 @@ individual warnings. Only the first gives the correct group answer.
     python3 -m algofoundry.advise --graph examples/five.json --moves 1 3
     python3 -m algofoundry.advise --graph examples/five.json --moves 1 3 --weights model/parity-control.json
 
+Train the compact version from scratch and apply its saved weights to a
+lake. The middle command reconstructs all 32 inputs and checks the
+optimizer using only the standard library.
+
+    python3 -m algofoundry.mini --out build/mini
+    python3 -I verification/mini.py build/mini
+    python3 -m algofoundry.restrict --weights build/mini/selected.json --index 21 --disable 0-1 1-2
+
 For interactive exploration open [demo/index.html](demo/index.html).
 It runs without a server. Edit a coastline, compare the weights at four
 training stages, inspect a matching proof or challenge a learned first
 move by choosing another.
 
 ## What happened to the neural model?
+
+[AF3 weights](model/model.safetensors) · [Original study](paper/paper.pdf) ·
+[Source and standalone checks](paper/source.zip)
 
 AF3 has **473 learned parameters**. Its two message-passing rounds score
 which matching to contract. It learns from counterfactual rollouts on
@@ -184,5 +227,5 @@ representation. The underlying end-block algorithm is classical. The
 
 Source and weights use the [MIT license](LICENSE). The [land layer](data/README.md)
 is public domain. The demo includes Geist fonts under the
-[SIL Open Font License](demo/fonts/OFL.txt). The paper is an unbranded
-research draft with internal reproducibility checks.
+[SIL Open Font License](demo/fonts/OFL.txt). Both papers are unbranded
+research drafts with internal reproducibility checks.

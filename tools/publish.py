@@ -99,7 +99,9 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
     observed = {}
     for name in ("model.safetensors", "config.json", "README.md", "SOURCE_REVISION.txt",
                  "model/boundary.json", "model/selector.json", "model/fold.json",
-                 "model/parity-control.json", "SHA256SUMS"):
+                 "model/parity-control.json", "model/contrast.json", "model/second.json",
+                 "model/edits.json", "model/second-edits.json", "results/mini/selected.json",
+                 "SHA256SUMS"):
         if name not in files:
             continue
         filename = client.hf_hub_download(repo_id=repo, filename=name, revision=info.sha,

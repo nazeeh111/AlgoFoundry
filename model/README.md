@@ -19,7 +19,8 @@ expands the program to input coefficients.
 
 [Source and training records](https://github.com/nazeeh111/AlgoFoundry) ·
 [Run the interactive experiments](https://nazeeh111.github.io/research/algofoundry/) ·
-[Read the paper](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf)
+[Transfer paper](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/transition/transition.pdf) ·
+[AF3 study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf)
 
 ## Files and scope
 
@@ -106,6 +107,14 @@ also succeeded in all five. The matching recurrence is classical.
 | `model/contrast.json` | 26 | First comparison model, a failed transfer control |
 | `model/second.json` | 26 | Fresh model trained on pairs with the same first-stage hidden histogram |
 | `model/second-edits.json` | 14 | Second transition adapted to count savings from one scalar observation |
+
+The compact fit `results/mini/selected.json` is a further 14-logit
+counter. Run `python3 -m algofoundry.mini --out build/mini` to regenerate
+the full two-stage trajectory on 32 inputs. A separate
+[Lean check](https://github.com/nazeeh111/AlgoFoundry/blob/main/formal/README.md)
+tests the decoded fields and the exact implication for two junctions.
+The general [Boolean compiler](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/binary.md)
+replays incorrect candidates too. It is human-designed.
 
 The two contrast stages use no source optimization labels. The graph
 construction, finite program class and prior structural detector are

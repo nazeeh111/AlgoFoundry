@@ -72,6 +72,14 @@ in new directories, with one compiler and one worker, use
     python3 -m bench.layout
     python3 -m bench.edits
     python3 -m bench.dispatch
+    python3 -m bench.binary
+
+The [Boolean program benchmark](../docs/binary.md) runs a general
+compiler alongside the earlier specialized index and two propagation
+baselines. Its ordered interface accepts lists sorted by depth-first
+entry. The unsorted interface includes copying and sorting the lists.
+See the [workspace bounds](../docs/binary.md#query-workspace) for
+temporary buffers and capacity retained between queries.
 
 Each measured query has an independent answer check. The time unit in
 the raw CSV files is nanoseconds per timed block. Divide by the number

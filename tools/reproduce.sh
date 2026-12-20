@@ -29,6 +29,9 @@ case "${1:-all}" in
     "$python_executable" -I verification/initializations.py
     "$python_executable" -I verification/edit_panel.py
     "$python_executable" -I verification/edit_measurements.py
+    "$python_executable" -I verification/binary.py --out build/binary.json
+    cmp results/binary.json build/binary.json
+    "$python_executable" -I verification/transition.py
     "${CXX:-c++}" -O2 -std=c++17 -Wall -Wextra -pedantic tests/edits.cpp -o build/test-edits
     build/test-edits
     node tests/demo.cjs
@@ -117,5 +120,6 @@ case "${1:-all}" in
     "$python_executable" -m bench.layout --out build/timing-layout
     "$python_executable" -m bench.edits --mode speed --out build/timing-edits
     "$python_executable" -m bench.dispatch --out build/timing-dispatch
+    "$python_executable" -m bench.binary --out build/timing-binary-edits
     ;;
 esac

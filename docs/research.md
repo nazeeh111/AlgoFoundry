@@ -35,7 +35,7 @@ motivated the different, narrower teaching question.
 | Learn an algorithm search policy | [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) turns matrix multiplication into decomposition decisions. [AlphaDev](https://doi.org/10.1038/s41586-023-06004-9) treats instruction sequences as actions. | Define a legal move and charge for it. Measure arithmetic and wall or CPU time separately. |
 | Model-guided program evolution | [FunSearch](https://doi.org/10.1038/s41586-023-06924-6) retains selected code. [AlphaEvolve](https://arxiv.org/abs/2506.13131) combines model edits with execution, and [Georgiev et al.](https://arxiv.org/abs/2511.02864) study it across mathematical problems. | Give the frozen actor one program before permitting a second, resource-matched search panel. Do not infer a change in weights from a better population. |
 | Neural synthesis and abstraction | [DeepCoder](https://arxiv.org/abs/1611.01989) predicts program properties to guide search. [DreamCoder](https://arxiv.org/abs/2006.08381) learns a library and a search policy. | Log the difference between a grammar, a compiled score table, learned parameters and a proposed new observation. |
-| Verification and formal reasoning | [AlphaProof](https://doi.org/10.1038/s41586-025-09833-y) couples reinforcement learning and formal proof search. [CircuitBuilder](https://arxiv.org/abs/2603.17075) studies polynomial circuit construction using reinforcement learning. | Check every coefficient independently and distinguish an equivalent program from a proof that no shorter one is possible. The mathematical proofs here are not Lean formalizations. |
+| Verification and formal reasoning | [AlphaProof](https://doi.org/10.1038/s41586-025-09833-y) couples reinforcement learning and formal proof search. [CircuitBuilder](https://arxiv.org/abs/2603.17075) studies polynomial circuit construction using reinforcement learning. | Check every coefficient independently and distinguish an equivalent program from a proof that no shorter one is possible. The later [Lean formalization](../formal/README.md) covers the two-junction transfer implication. Other mathematical arguments are given in writing. |
 | Explicit self-modification | [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) and [Hyperagents](https://arxiv.org/abs/2603.19461) investigate changes to agents and their improvement process. | Changes to the discovery engine must be disclosed independently of improvements to a fixed actor. |
 
 The closest large-model precedent is [Evolution Fine-Tuning](https://arxiv.org/abs/2606.29082).
@@ -197,3 +197,21 @@ to examine is the cancellation of signed changes on a precomputed run,
 including across multi-child junctions, and its connection to the learned
 state table. Our tests are confined to static tree queries. We have not
 established priority or a performance lead over other sensitivity oracles.
+
+## Static changes to a Boolean-state program
+
+The [general index](binary.md) concerns a static base forest, independent
+batches of removals and a sum of vertex contributions. [Acar et al.](https://doi.org/10.4230/LIPIcs.ESA.2020.2)
+study change propagation for parallel batch-dynamic trees. [Amarilli et
+al.](https://doi.org/10.4230/LIPIcs.MFCS.2025.8) study regular tree
+language membership under relabeling. These are different interfaces.
+The elementary observation we exploit is that a changed Boolean has
+a unique alternative value. This permits an additive prefix table even
+at vertices of unbounded degree, provided a local state depends on
+arity and one-count and the state and cost functions take constant time.
+The sorted-input construction is a specialization of virtual trees.
+We have not established a new best bound in general dynamic tree
+evaluation. [Dong and Qin](https://arxiv.org/abs/2611.23907) study the
+risk of insensitivity to answer-changing graph edits. Our fidelity
+control requires reproducing errors as well as successes of all
+candidate programs.

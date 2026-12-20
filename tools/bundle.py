@@ -82,6 +82,45 @@ def paper(get):
     return archive(out)
 
 
+def transition(get):
+    items=["transition.tex","witness.pdf","dispersion.pdf","lake.pdf","cost.pdf"]
+    out={key:get("paper/transition/"+key) for key in items}
+    extra=["verification/"+stem+".py" for stem in (
+        "pair","selector","queries","aggregate","edits","contrast","mini","initializations",
+        "transition","lean")]
+    extra+=["formal/"+name for name in ("Forest.lean","Contrast.lean","Accept.lean","lean-toolchain")]
+    extra+=["model/"+name+".json" for name in (
+        "edits","second-edits","fold","parity-control","contrast","second")]
+    extra+=["results/selector-matrices.json.gz","results/binary-time/binary.csv"]
+    for group,names in {
+        "":["initializations","binary","edits-cost","edit-eval-cost","contrast-cost","second-cost","mini-cost"],
+        "mini/":["inputs","rounds","charges","selected"],
+        "edits/":["branch","certificates","chain","decisions","given","incorrect","paths","report","selected"],
+        "aggregate/":["pair-3","pair-5","3-joint","5-joint","5-reverse","5-flip"],
+        "contrast/":["learn","dispersion","test"],
+        "second/":["learn","scores","charges","reuse"],
+        "selector-test/":["random-chain","random-double","random-fork","structured-chain",
+                          "structured-double","structured-fork","trees","summary"],
+        "binary-time/":["times"],"edit-test/":["accuracy"],"edit-bench/":["mesh-edits"],
+    }.items():
+        extra.extend("results/"+group+name+".json" for name in names)
+    for name in extra:
+        out["anc/"+name]=get(name)
+    out["anc/LICENSE.txt"]=get("LICENSE")
+    out["anc/README.txt"]=(
+        "Use Python 3.12 from anc. These checks require only its standard library.\n"
+        "The first reconstructs the small example from raw filters and sparse matrices.\n"
+        "The full repository includes the separate training and native benchmarking code.\n\n"
+        "python3 -I verification/mini.py\n"
+        "python3 -I verification/transition.py ../transition.tex\n"
+        "python3 -I verification/edits.py\n"
+        "python3 -I verification/contrast.py\n"
+        "python3 -I verification/initializations.py\n\n"
+        "For the two-junction proof, install Lean 4.19.0 and run\n"
+        "python3 -I verification/lean.py --lean /path/to/lean\n").encode()
+    return archive(out)
+
+
 def git(*argv):
     return subprocess.check_output(["git",*argv])
 
@@ -118,6 +157,9 @@ def pack(dest,revision):
     paper_zip=paper(base.__getitem__)
     if paper_zip!=base["paper/source.zip"]:
         raise ValueError("committed source bundle differs")
+    other=transition(base.__getitem__)
+    if other!=base["paper/transition/source.zip"]:
+        raise ValueError("transition archive differs")
     weights=base["model/model.safetensors"]
     if digest(weights)!="993097fded4add6f3b799c3bb80a205a2facbb3d32d08e6f4b03a6c2482cb45c":
         raise ValueError("unexpected AF3 model")
@@ -134,6 +176,13 @@ def pack(dest,revision):
              "two-filter-priority.json":base["results/pair/priority.json"],
              "paper.pdf":base["paper/paper.pdf"],
              "paper-source.zip":paper_zip,
+             "transition.pdf":base["paper/transition/transition.pdf"],
+             "transition-source.zip":other,
+             "edits.json":base["model/edits.json"],
+             "contrast.json":base["model/contrast.json"],
+             "second.json":base["model/second.json"],
+             "second-edits.json":base["model/second-edits.json"],
+             "compact-edits.json":base["results/mini/selected.json"],
              "SOURCE_REVISION.txt":(commit+"\n").encode()}
     release["SHA256SUMS"]=checksums(release)
     for k,v in release.items():
@@ -142,11 +191,15 @@ def pack(dest,revision):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("--paper-only",action="store_true")
+    scope=arg.add_mutually_exclusive_group()
+    scope.add_argument("--paper-only",action="store_true")
+    scope.add_argument("--transition-only",action="store_true")
     arg.add_argument("--revision",default="HEAD")
     arg.add_argument("--out",type=Path)
     a=arg.parse_args()
     if a.paper_only:
         save(a.out or Path("paper/source.zip"),paper(lambda k:Path(k).read_bytes()))
+    elif a.transition_only:
+        save(a.out or Path("paper/transition/source.zip"),transition(lambda k:Path(k).read_bytes()))
     else:
         pack(a.out or Path("dist/release"),a.revision)

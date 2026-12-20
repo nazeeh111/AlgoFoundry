@@ -17,6 +17,7 @@ import sys
 R=Path("results")
 INPUTS=runpy.run_path("algofoundry/edit_inputs.py")
 ORIGINAL="8648bb4804098517771f9643c18083a27ce68a1f"
+BINARY="e173b47967e83979462b1283d25550f80ac7d0ef"
 EXTENDED="0d51c85f8d5ed340ffdb748df4a2de3d09dad634"
 
 
@@ -140,9 +141,10 @@ def mesh():
     print("Confirmed",dict(hist),flush=True)
 
 
-def extra():
-    for family in INPUTS["FAMILIES"]+("series","mixed"):
-        gen=INPUTS["generator"](EXTENDED,"dispatch/"+family)
+def extra(binary=False):
+    families=("path","binary","cayley","recursive") if binary else INPUTS["FAMILIES"]
+    for family in families+("series","mixed"):
+        gen=INPUTS["generator"](BINARY if binary else EXTENDED,("binary/" if binary else "dispatch/")+family)
         if family in INPUTS["FAMILIES"]:
             n=65536
             edges=INPUTS["tree"](family,n,gen)
@@ -154,18 +156,19 @@ def extra():
                 chain=family=="series" or gen.randrange(2)==1
                 edges.extend(((v,v+m),(v+int(chain)*m,v+2*m)))
         p,_=INPUTS["orient"](edges,0)
-        yield family,p,[(k,[gen.sample(range(1,n),k) for _ in range(8 if k>32 else 64)])
-                        for k in (1,2,8,32,n//4)]
+        counts=(2,8,32,128) if binary else (1,2,8,32,n//4)
+        yield family,p,[(k,[gen.sample(range(1,n),k) for _ in range(8 if k>128 else 64)])
+                        for k in counts]
 
 
-def timing(extended):
-    folder=R/("dispatch" if extended else "edit-bench")
+def timing(extended,binary=False):
+    folder=R/("binary-time" if binary else "dispatch" if extended else "edit-bench")
     data=get(folder/"times.json")
-    check(data["seed"]==(EXTENDED if extended else ORIGINAL),"benchmark seed")
+    check(data["seed"]==(BINARY if binary else EXTENDED if extended else ORIGINAL),"benchmark seed")
     answers={}
     routes={}
     table=defaultdict(dict)
-    with (folder/("dispatch.csv" if extended else "edits.csv")).open() as io:
+    with (folder/("binary.csv" if binary else "dispatch.csv" if extended else "edits.csv")).open() as io:
         for row in csv.DictReader(io):
             key=(row["tag"],int(row["k"]))
             count=int(row["cases"])
@@ -196,7 +199,7 @@ def timing(extended):
     dig=initialize()
     quantity=0
     replay={}
-    for tag,p,batches in (extra() if extended else INPUTS["benchmark"](ORIGINAL)):
+    for tag,p,batches in (extra(binary) if extended or binary else INPUTS["benchmark"](ORIGINAL)):
         append(dig,[tag,len(p),*p])
         append(dig,[len(batches)])
         out=dict(build={},query={})
@@ -219,6 +222,8 @@ def timing(extended):
             methods=["scan","incremental","index"]+(["lookup"] if k<=1 else [])
             if extended:
                 methods+=["unary","hybrid"]
+            if binary:
+                methods=["specialized","generic","incremental","unary"]+(["ordered"] if k else [])
             for method in methods:
                 rounds=table.pop((tag,k,method))
                 check(sorted(rounds)==list(range(11 if k else 9)),"round count")
@@ -233,11 +238,14 @@ def timing(extended):
 
 if __name__=="__main__":
     mode=sys.argv[1] if len(sys.argv)>1 else "all"
-    if mode not in ("all","mesh","original","dispatch"):
-        raise SystemExit("choose mesh, original, dispatch or all")
+    if mode not in ("all","mesh","original","dispatch","binary"):
+        raise SystemExit("choose mesh, original, dispatch, binary or all")
     if mode in ("mesh","all"):
         mesh()
     if mode in ("original","all"):
         timing(False)
     if mode in ("dispatch","all"):
         timing(True)
+
+    if mode in ("binary","all"):
+        timing(False,True)

@@ -215,3 +215,11 @@ The [test](../tests/edits.cpp) compares every restriction set on 5,913
 small topologically numbered forests, 64,000 common-ancestor queries,
 20,000 mixed changes and 5,000 sets on a 200,001-node path. See
 [verification commands](reproduction.md#reproduce-transfer-from-the-failed-comparison).
+
+## Removing the matching-specific guard
+
+The [Boolean program compiler](binary.md) generalizes the index to
+all 96 candidates. For DFS-ordered inputs it answers k simultaneous
+restrictions in O(k+1) time after linear preprocessing, including for
+rules that compute the wrong function. It includes separate measurements
+for its internal sorter so a caller need not supply the order for free.
