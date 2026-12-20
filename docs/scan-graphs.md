@@ -91,10 +91,14 @@ image. Use all ones at a leaf, multiplication by the adjacency matrix
 along an edge, and coordinatewise multiplication for gluing roots.
 Permit either graph on each edge of the same input. Balanced wiring
 implies all values on $L$ agree, and throughout each nonterminal
-$B_i$ they agree within each sign. Each middle layer is constant at
-each type. This follows inductively even for a mixture of terminal
-wirings, since a middle vertex sees the entire output group of its
-sign.
+$B_i$ they agree within each sign. Within a middle layer, vertices with
+the same **sign and type** have equal values. This follows inductively
+even for a mixture of terminal wirings, since a middle vertex sees the
+entire output group of its sign. Padding can place both signs at one
+index. They can differ there once the outgoing relay splits. The
+stronger assertion below holds across signs only at the stated costs.
+An [independent review](../reviews/scan-disposition.md) gives a
+counterexample to the stronger unrestricted assertion.
 
 Below cost $b_i$ in edges the vector on $B_i$ is constant over both
 signs. Below $kt_i$ on $A_i$ it is a polynomial in the type $j$ of
