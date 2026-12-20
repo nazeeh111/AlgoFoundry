@@ -204,7 +204,7 @@
   function tabs() {
     const isLearn=location.hash==="#learn";
     for(const [id,on] of [["net",!isLearn],["learn",isLearn]]) {
-      get(id+"-panel").hidden=!on;
+      get(id==="learn"?"learn":"networks").hidden=!on;
       if(on) get(id+"-tab").setAttribute("aria-current","page");
       else get(id+"-tab").removeAttribute("aria-current");
     }
