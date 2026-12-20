@@ -47,14 +47,14 @@ def deduce_last(obs,contexts,log):
     log.append(dict(reason="associativity",tree=shape(key),value=encode(last)))
 
 
-def fit4(oracle,policy="path"):
+def fit4(oracle,policy="path",*,evaluator=Observations):
     """Identify the complete program from at most ten ordinary measurements.
 
     policy can be an order or a callable receiving normalized prefix data
     (a,b,d,u,v). Once an independent fourth context is found the model
     is filled in by the same exact linear solve as the three-state model.
     """
-    obs=Observations(oracle)
+    obs=evaluator(oracle)
     stats=prefix(obs)
     _,_,d,u,v=stats
     log=dict(weights=[],tests=[],deductions=[],statistics=encode(stats))
@@ -97,5 +97,6 @@ def fit4(oracle,policy="path"):
             model=save(basis,"expanded")
             break
     log["history"]=obs.history
+    log["predictions"]=getattr(obs,"predictions",[])
     require(len(obs.history)<=10 and max(len(r["tree"]) for r in obs.history)<=14,"acquisition bound")
     return model,log
