@@ -4,8 +4,8 @@ Expressions are stored as a dependency DAG. There is no bound on the order
 of the expanded expression. The rank and cost tests use rational arithmetic.
 """
 from dataclasses import dataclass
-from fractions import Fraction as Q
 from heapq import heappush,heappop
+from math import gcd,lcm
 import argparse
 import json
 from pathlib import Path
@@ -18,16 +18,58 @@ class Span:
         self.reducers=[]
 
     def add(self,vector):
-        v=list(vector)
-        for pivot,row in self.reducers:
-            if v[pivot]:
-                a=v[pivot]
-                v=[x-a*y for x,y in zip(v,row,strict=True)]
+        """Fraction-free elimination. Scale only the rank test, never the state."""
+        if all(type(x) is int for x in vector):
+            v=list(vector)
+        else:
+            d=lcm(*(x.denominator for x in vector))
+            v=[int(x*d) for x in vector]
+        for pivot,scale,row in self.reducers:
+            a=v[pivot]
+            if not a:
+                continue
+            if scale!=1:
+                g=gcd(a,scale)
+                if g!=scale:
+                    v=[x*(scale//g) for x in v]
+                a//=g
+            for i,x in row:
+                v[i]-=a*x
         for j,x in enumerate(v):
             if x:
-                self.reducers.append((j,[Q(z,x) if z else 0 for z in v]))
+                z=gcd(*v)*(1 if x>0 else -1)
+                self.reducers.append((j,x//z,[(i,s//z) for i,s in enumerate(v) if s]))
                 return True
         return False
+
+
+def audit(model):
+    """Search assumes a commutative unital algebra, with a root-invariant lift.
+
+    The marked extension is not used by ordinary distinguishing search.
+    Some negative-control models are evaluable numerically but need not
+    describe a statistic of unrooted trees. Reject them here.
+    """
+    n=model.width
+    e=model.unit
+    basis=[tuple(int(i==j) for j in range(n)) for i in range(n)]
+    # Multiplication matrices for basis elements, stored as columns.
+    cols=[[tuple(m[i][j] for m in model.product) for j in range(n)] for i in range(n)]
+    for i,x in enumerate(basis):
+        require(model.forward(e,x)==x==model.forward(x,e),"invalid algebra unit")
+        for j,y in enumerate(basis):
+            require(cols[i][j]==cols[j][i],"noncommutative gluing")
+            require(dot(model.read,cols[i][j])==model.gram[i][j],"incorrect scalar pairing")
+            require(dot(model.gram[i],mv(model.up,y))==dot(model.gram[j],mv(model.up,x)),
+                    "root-dependent ordinary extension")
+            # Associativity equals commutation of all multiplication
+            # matrices when the product is already commutative.
+            if i>=j:
+                continue
+            for k in range(n):
+                for r in range(n):
+                    require(dot(model.product[r][i],cols[j][k])==dot(model.product[r][j],cols[i][k]),
+                            "nonassociative gluing")
 
 
 @dataclass(frozen=True)
@@ -39,6 +81,7 @@ class Program:
 
     @classmethod
     def of(cls,model):
+        audit(model)
         return cls(model.unit,lambda x:mv(model.up,x),model.forward,lambda x:dot(model.read,x))
 
 
