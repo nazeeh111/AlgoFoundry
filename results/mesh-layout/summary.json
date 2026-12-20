@@ -1,0 +1,3008 @@
+{
+  "blocked": {
+    "110m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 513.3333333333334,
+          "cpu_ns_ratio": 1.4383116883116882,
+          "elapsed_ns": 797.8466666666667,
+          "elapsed_ns_ratio": 0.9490816948954268,
+          "pairs": 185,
+          "references": 780
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 506.6666666666667,
+          "cpu_ns_ratio": 1.4572368421052633,
+          "elapsed_ns": 508.8883333333333,
+          "elapsed_ns_ratio": 1.4879917991176848,
+          "pairs": 185,
+          "references": 780
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 738.3333333333334,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 757.2216666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 771.6666666666666,
+          "cpu_ns_ratio": 0.9568034557235422,
+          "elapsed_ns": 887.015,
+          "elapsed_ns_ratio": 0.853674026557236,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 503.3333333333333,
+          "cpu_ns_ratio": 1.466887417218543,
+          "elapsed_ns": 504.86,
+          "elapsed_ns_ratio": 1.4998646489455822,
+          "pairs": 185,
+          "references": 780
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 501.6666666666667,
+          "cpu_ns_ratio": 1.4717607973421927,
+          "elapsed_ns": 502.9166666666667,
+          "elapsed_ns_ratio": 1.5056603148301575,
+          "pairs": 185,
+          "references": 780
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5815.789473684211,
+          "cpu_ns_ratio": 1.3846153846153846,
+          "elapsed_ns": 5996.710526315789,
+          "elapsed_ns_ratio": 2.5651826659352714,
+          "pairs": 185,
+          "references": 12480
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5868.421052631579,
+          "cpu_ns_ratio": 1.3721973094170403,
+          "elapsed_ns": 6350.868421052632,
+          "elapsed_ns_ratio": 2.4221345609593383,
+          "pairs": 185,
+          "references": 12480
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 8052.631578947368,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 15382.657894736842,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7763.1578947368425,
+          "cpu_ns_ratio": 1.0372881355932202,
+          "elapsed_ns": 12439.684210526315,
+          "elapsed_ns_ratio": 1.2365794528546163,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5447.368421052632,
+          "cpu_ns_ratio": 1.4782608695652173,
+          "elapsed_ns": 6081.131578947368,
+          "elapsed_ns_ratio": 2.529571625779482,
+          "pairs": 185,
+          "references": 12480
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 6000.0,
+          "cpu_ns_ratio": 1.3421052631578947,
+          "elapsed_ns": 8054.815789473684,
+          "elapsed_ns_ratio": 1.9097467026917534,
+          "pairs": 185,
+          "references": 12480
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 81000.0,
+          "cpu_ns_ratio": 0.7860082304526749,
+          "elapsed_ns": 99847.33333333333,
+          "elapsed_ns_ratio": 0.8211135667118468,
+          "pairs": 185,
+          "references": 199680
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 64666.666666666664,
+          "cpu_ns_ratio": 0.9845360824742267,
+          "elapsed_ns": 115486.0,
+          "elapsed_ns_ratio": 0.7099215489323382,
+          "pairs": 185,
+          "references": 199680
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 63666.666666666664,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 81986.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 75333.33333333333,
+          "cpu_ns_ratio": 0.8451327433628318,
+          "elapsed_ns": 84083.33333333333,
+          "elapsed_ns_ratio": 0.9750564915758178,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 87333.33333333333,
+          "cpu_ns_ratio": 0.7290076335877863,
+          "elapsed_ns": 104000.0,
+          "elapsed_ns_ratio": 0.7883269230769231,
+          "pairs": 185,
+          "references": 199680
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 135666.66666666666,
+          "cpu_ns_ratio": 0.4692874692874693,
+          "elapsed_ns": 1438847.3333333333,
+          "elapsed_ns_ratio": 0.0569803328683006,
+          "pairs": 185,
+          "references": 199680
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 10800.0,
+          "cpu_ns_ratio": 1.0833333333333333,
+          "elapsed_ns": 10850.0,
+          "elapsed_ns_ratio": 1.0914009216589862,
+          "pairs": 185,
+          "references": 49920
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 9800.0,
+          "cpu_ns_ratio": 1.1938775510204083,
+          "elapsed_ns": 9808.3,
+          "elapsed_ns_ratio": 1.2073142134722634,
+          "pairs": 185,
+          "references": 49920
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 11700.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 11841.7,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 11000.0,
+          "cpu_ns_ratio": 1.0636363636363637,
+          "elapsed_ns": 11054.1,
+          "elapsed_ns_ratio": 1.0712495816032062,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 11000.0,
+          "cpu_ns_ratio": 1.0636363636363637,
+          "elapsed_ns": 11512.5,
+          "elapsed_ns_ratio": 1.0285950054288817,
+          "pairs": 185,
+          "references": 49920
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 11800.0,
+          "cpu_ns_ratio": 0.9915254237288136,
+          "elapsed_ns": 11879.2,
+          "elapsed_ns_ratio": 0.9968432217657754,
+          "pairs": 185,
+          "references": 49920
+        }
+      }
+    },
+    "110m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 528.3333333333334,
+          "cpu_ns_ratio": 1.3217665615141956,
+          "elapsed_ns": 530.2766666666666,
+          "elapsed_ns_ratio": 1.415405794459496,
+          "pairs": 181,
+          "references": 788
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 508.3333333333333,
+          "cpu_ns_ratio": 1.3737704918032787,
+          "elapsed_ns": 567.8483333333334,
+          "elapsed_ns_ratio": 1.321755515704017,
+          "pairs": 181,
+          "references": 788
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 698.3333333333334,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 750.5566666666666,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 723.3333333333334,
+          "cpu_ns_ratio": 0.9654377880184332,
+          "elapsed_ns": 1172.9166666666667,
+          "elapsed_ns_ratio": 0.6399062166962699,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 508.3333333333333,
+          "cpu_ns_ratio": 1.3737704918032787,
+          "elapsed_ns": 557.9166666666666,
+          "elapsed_ns_ratio": 1.3452845407020164,
+          "pairs": 181,
+          "references": 788
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 540.0,
+          "cpu_ns_ratio": 1.2932098765432098,
+          "elapsed_ns": 633.265,
+          "elapsed_ns_ratio": 1.1852173523985483,
+          "pairs": 181,
+          "references": 788
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5578.9473684210525,
+          "cpu_ns_ratio": 1.4245283018867925,
+          "elapsed_ns": 9803.71052631579,
+          "elapsed_ns_ratio": 1.2560147742127712,
+          "pairs": 181,
+          "references": 12608
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5578.9473684210525,
+          "cpu_ns_ratio": 1.4245283018867925,
+          "elapsed_ns": 5895.815789473684,
+          "elapsed_ns_ratio": 2.088532902459818,
+          "pairs": 181,
+          "references": 12608
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7947.368421052632,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 12313.605263157895,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7368.421052631579,
+          "cpu_ns_ratio": 1.0785714285714285,
+          "elapsed_ns": 17745.605263157893,
+          "elapsed_ns_ratio": 0.6938960424597344,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 6263.1578947368425,
+          "cpu_ns_ratio": 1.26890756302521,
+          "elapsed_ns": 10742.315789473685,
+          "elapsed_ns_ratio": 1.1462710186963507,
+          "pairs": 181,
+          "references": 12608
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 6552.631578947368,
+          "cpu_ns_ratio": 1.21285140562249,
+          "elapsed_ns": 22308.105263157893,
+          "elapsed_ns_ratio": 0.5519789833291653,
+          "pairs": 181,
+          "references": 12608
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 103333.33333333333,
+          "cpu_ns_ratio": 0.6193548387096774,
+          "elapsed_ns": 110861.33333333333,
+          "elapsed_ns_ratio": 0.7179900416135473,
+          "pairs": 181,
+          "references": 201728
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 68333.33333333333,
+          "cpu_ns_ratio": 0.9365853658536586,
+          "elapsed_ns": 86708.33333333333,
+          "elapsed_ns_ratio": 0.9179894281595387,
+          "pairs": 181,
+          "references": 201728
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 64000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 79597.33333333333,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 81666.66666666667,
+          "cpu_ns_ratio": 0.7836734693877551,
+          "elapsed_ns": 120208.33333333333,
+          "elapsed_ns_ratio": 0.6621615251299826,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 95666.66666666667,
+          "cpu_ns_ratio": 0.6689895470383275,
+          "elapsed_ns": 106958.33333333333,
+          "elapsed_ns_ratio": 0.7441901051811453,
+          "pairs": 181,
+          "references": 201728
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 103666.66666666667,
+          "cpu_ns_ratio": 0.6173633440514469,
+          "elapsed_ns": 108027.66666666667,
+          "elapsed_ns_ratio": 0.7368235914873658,
+          "pairs": 181,
+          "references": 201728
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9100.0,
+          "cpu_ns_ratio": 1.1318681318681318,
+          "elapsed_ns": 9358.4,
+          "elapsed_ns_ratio": 1.1206509659770902,
+          "pairs": 181,
+          "references": 50432
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9000.0,
+          "cpu_ns_ratio": 1.1444444444444444,
+          "elapsed_ns": 9183.4,
+          "elapsed_ns_ratio": 1.1420062286299193,
+          "pairs": 181,
+          "references": 50432
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 10300.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 10487.5,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 10000.0,
+          "cpu_ns_ratio": 1.03,
+          "elapsed_ns": 11104.2,
+          "elapsed_ns_ratio": 0.9444624556474126,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9300.0,
+          "cpu_ns_ratio": 1.10752688172043,
+          "elapsed_ns": 9741.7,
+          "elapsed_ns_ratio": 1.0765574797006683,
+          "pairs": 181,
+          "references": 50432
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 11200.0,
+          "cpu_ns_ratio": 0.9196428571428571,
+          "elapsed_ns": 11604.1,
+          "elapsed_ns_ratio": 0.9037753897329391,
+          "pairs": 181,
+          "references": 50432
+        }
+      }
+    },
+    "50m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 11645.161290322581,
+          "cpu_ns_ratio": 1.673130193905817,
+          "elapsed_ns": 15905.90322580645,
+          "elapsed_ns_ratio": 1.3319258623801673,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 13580.645161290322,
+          "cpu_ns_ratio": 1.4346793349168647,
+          "elapsed_ns": 15447.58064516129,
+          "elapsed_ns_ratio": 1.3714434873401202,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 19483.870967741936,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 21185.483870967742,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 18322.58064516129,
+          "cpu_ns_ratio": 1.0633802816901408,
+          "elapsed_ns": 22452.935483870966,
+          "elapsed_ns_ratio": 0.9435507391087595,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 14870.967741935483,
+          "cpu_ns_ratio": 1.3101952277657267,
+          "elapsed_ns": 17116.935483870966,
+          "elapsed_ns_ratio": 1.237691401648999,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 16290.322580645161,
+          "cpu_ns_ratio": 1.196039603960396,
+          "elapsed_ns": 19958.354838709678,
+          "elapsed_ns_ratio": 1.0614844781634016,
+          "pairs": 3829,
+          "references": 15779
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 143666.66666666666,
+          "cpu_ns_ratio": 1.2668213457076567,
+          "elapsed_ns": 176944.33333333334,
+          "elapsed_ns_ratio": 1.1119316244468598,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 132333.33333333334,
+          "cpu_ns_ratio": 1.3753148614609572,
+          "elapsed_ns": 227791.66666666666,
+          "elapsed_ns_ratio": 0.8637278214743004,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 182000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 196750.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 189666.66666666666,
+          "cpu_ns_ratio": 0.9595782073813709,
+          "elapsed_ns": 1136986.3333333333,
+          "elapsed_ns_ratio": 0.17304517585816775,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 205333.33333333334,
+          "cpu_ns_ratio": 0.8863636363636364,
+          "elapsed_ns": 214680.66666666666,
+          "elapsed_ns_ratio": 0.9164774968092143,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 468000.0,
+          "cpu_ns_ratio": 0.3888888888888889,
+          "elapsed_ns": 1198028.0,
+          "elapsed_ns_ratio": 0.1642282150333715,
+          "pairs": 3829,
+          "references": 252464
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 2459333.3333333335,
+          "cpu_ns_ratio": 0.6973434535104364,
+          "elapsed_ns": 129519333.33333333,
+          "elapsed_ns_ratio": 0.13736827449183905,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 1981666.6666666667,
+          "cpu_ns_ratio": 0.8654331370899916,
+          "elapsed_ns": 109879930.66666667,
+          "elapsed_ns_ratio": 0.1619208096090535,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1715000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 17791847.333333332,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 2073000.0,
+          "cpu_ns_ratio": 0.8273034249879402,
+          "elapsed_ns": 108565680.66666667,
+          "elapsed_ns_ratio": 0.16388095412914433,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 1980666.6666666667,
+          "cpu_ns_ratio": 0.8658700774150118,
+          "elapsed_ns": 9814555.666666666,
+          "elapsed_ns_ratio": 1.8128021214205419,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 4545333.333333333,
+          "cpu_ns_ratio": 0.3773100616016427,
+          "elapsed_ns": 167337541.66666666,
+          "elapsed_ns_ratio": 0.10632310691389485,
+          "pairs": 3829,
+          "references": 4039424
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 469000.0,
+          "cpu_ns_ratio": 0.9317697228144989,
+          "elapsed_ns": 16445139.0,
+          "elapsed_ns_ratio": 0.03120476310152603,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 478666.6666666667,
+          "cpu_ns_ratio": 0.9129526462395543,
+          "elapsed_ns": 14383833.333333334,
+          "elapsed_ns_ratio": 0.03567662769544512,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 437000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 513166.6666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 520333.3333333333,
+          "cpu_ns_ratio": 0.8398462524023063,
+          "elapsed_ns": 3142958.3333333335,
+          "elapsed_ns_ratio": 0.1632750460685925,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 600000.0,
+          "cpu_ns_ratio": 0.7283333333333334,
+          "elapsed_ns": 16784458.333333332,
+          "elapsed_ns_ratio": 0.03057391882867832,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 1041333.3333333334,
+          "cpu_ns_ratio": 0.41965428937259924,
+          "elapsed_ns": 7840819.333333333,
+          "elapsed_ns_ratio": 0.0654480922019289,
+          "pairs": 3829,
+          "references": 1009856
+        }
+      }
+    },
+    "50m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 19451.612903225807,
+          "cpu_ns_ratio": 1.3250414593698177,
+          "elapsed_ns": 157533.5806451613,
+          "elapsed_ns_ratio": 0.4235826012313606,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 18645.16129032258,
+          "cpu_ns_ratio": 1.3823529411764708,
+          "elapsed_ns": 47350.8064516129,
+          "elapsed_ns_ratio": 1.4092364813080134,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 25774.1935483871,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 66728.48387096774,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 26709.677419354837,
+          "cpu_ns_ratio": 0.9649758454106281,
+          "elapsed_ns": 212559.16129032258,
+          "elapsed_ns_ratio": 0.3139289949485031,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 18677.41935483871,
+          "cpu_ns_ratio": 1.379965457685665,
+          "elapsed_ns": 31173.387096774193,
+          "elapsed_ns_ratio": 2.1405593066873627,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 19161.290322580644,
+          "cpu_ns_ratio": 1.3451178451178454,
+          "elapsed_ns": 30639.774193548386,
+          "elapsed_ns_ratio": 2.177838630580323,
+          "pairs": 3744,
+          "references": 15949
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 196333.33333333334,
+          "cpu_ns_ratio": 1.032258064516129,
+          "elapsed_ns": 355666.6666666667,
+          "elapsed_ns_ratio": 0.6633477038425492,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 165666.66666666666,
+          "cpu_ns_ratio": 1.2233400402414487,
+          "elapsed_ns": 2560902.6666666665,
+          "elapsed_ns_ratio": 0.09212793197398626,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 202666.66666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 235930.66666666666,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 218000.0,
+          "cpu_ns_ratio": 0.929663608562691,
+          "elapsed_ns": 12346902.666666666,
+          "elapsed_ns_ratio": 0.019108490042900907,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 234666.66666666666,
+          "cpu_ns_ratio": 0.8636363636363636,
+          "elapsed_ns": 447847.0,
+          "elapsed_ns_ratio": 0.5268108676996087,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 568000.0,
+          "cpu_ns_ratio": 0.3568075117370892,
+          "elapsed_ns": 1257680.6666666667,
+          "elapsed_ns_ratio": 0.1875918688421703,
+          "pairs": 3744,
+          "references": 255184
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2700000.0,
+          "cpu_ns_ratio": 0.6187654320987654,
+          "elapsed_ns": 156478583.33333334,
+          "elapsed_ns_ratio": 0.12354406327170438,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2060333.3333333333,
+          "cpu_ns_ratio": 0.810872027180068,
+          "elapsed_ns": 118088680.33333333,
+          "elapsed_ns_ratio": 0.1637074776805943,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1670666.6666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 19332000.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 2152333.3333333335,
+          "cpu_ns_ratio": 0.7762118630943162,
+          "elapsed_ns": 60603291.666666664,
+          "elapsed_ns_ratio": 0.3189925739732234,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 1963333.3333333333,
+          "cpu_ns_ratio": 0.8509337860780986,
+          "elapsed_ns": 7069569.666666667,
+          "elapsed_ns_ratio": 2.7345370243893674,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 4444000.0,
+          "cpu_ns_ratio": 0.37593759375937597,
+          "elapsed_ns": 191071750.0,
+          "elapsed_ns_ratio": 0.10117665222619251,
+          "pairs": 3744,
+          "references": 4082944
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 558666.6666666666,
+          "cpu_ns_ratio": 0.8681384248210025,
+          "elapsed_ns": 2004527.6666666667,
+          "elapsed_ns_ratio": 2.5913349828213894,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 492333.3333333333,
+          "cpu_ns_ratio": 0.9851049424509141,
+          "elapsed_ns": 9990125.0,
+          "elapsed_ns_ratio": 0.5199537209661207,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 485000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 5194402.666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 520000.0,
+          "cpu_ns_ratio": 0.9326923076923077,
+          "elapsed_ns": 20471069.333333332,
+          "elapsed_ns_ratio": 0.2537435920950425,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 525000.0,
+          "cpu_ns_ratio": 0.9238095238095239,
+          "elapsed_ns": 14498666.666666666,
+          "elapsed_ns_ratio": 0.3582676108147876,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 1151666.6666666667,
+          "cpu_ns_ratio": 0.42112879884225757,
+          "elapsed_ns": 66474375.0,
+          "elapsed_ns_ratio": 0.07814142918480492,
+          "pairs": 3744,
+          "references": 1020736
+        }
+      }
+    }
+  },
+  "original": {
+    "110m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 565.0,
+          "cpu_ns_ratio": 1.4277286135693215,
+          "elapsed_ns": 1564.7916666666667,
+          "elapsed_ns_ratio": 0.8047748635334843,
+          "pairs": 185,
+          "references": 780
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 606.6666666666666,
+          "cpu_ns_ratio": 1.3296703296703296,
+          "elapsed_ns": 963.4033333333333,
+          "elapsed_ns_ratio": 1.3071420415817536,
+          "pairs": 185,
+          "references": 780
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 806.6666666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 1259.305,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 766.6666666666666,
+          "cpu_ns_ratio": 1.0521739130434782,
+          "elapsed_ns": 5118.888333333333,
+          "elapsed_ns_ratio": 0.2460114224019343,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 560.0,
+          "cpu_ns_ratio": 1.4404761904761905,
+          "elapsed_ns": 734.5833333333334,
+          "elapsed_ns_ratio": 1.7143119682359613,
+          "pairs": 185,
+          "references": 780
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 573.3333333333334,
+          "cpu_ns_ratio": 1.4069767441860463,
+          "elapsed_ns": 1846.32,
+          "elapsed_ns_ratio": 0.6820621560726202,
+          "pairs": 185,
+          "references": 780
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5736.8421052631575,
+          "cpu_ns_ratio": 1.3532110091743121,
+          "elapsed_ns": 5823.4473684210525,
+          "elapsed_ns_ratio": 1.4970830264222221,
+          "pairs": 185,
+          "references": 12480
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5842.105263157895,
+          "cpu_ns_ratio": 1.3288288288288288,
+          "elapsed_ns": 8461.631578947368,
+          "elapsed_ns_ratio": 1.0303195227995097,
+          "pairs": 185,
+          "references": 12480
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7763.1578947368425,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 8718.184210526315,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7710.526315789473,
+          "cpu_ns_ratio": 1.006825938566553,
+          "elapsed_ns": 19916.657894736843,
+          "elapsed_ns_ratio": 0.43773329122805155,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5684.210526315789,
+          "cpu_ns_ratio": 1.365740740740741,
+          "elapsed_ns": 5946.263157894737,
+          "elapsed_ns_ratio": 1.4661618530877418,
+          "pairs": 185,
+          "references": 12480
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 6157.894736842105,
+          "cpu_ns_ratio": 1.2606837606837609,
+          "elapsed_ns": 6911.184210526316,
+          "elapsed_ns_ratio": 1.2614602570204663,
+          "pairs": 185,
+          "references": 12480
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 69666.66666666667,
+          "cpu_ns_ratio": 0.9856459330143541,
+          "elapsed_ns": 112861.0,
+          "elapsed_ns_ratio": 0.6098947673096404,
+          "pairs": 185,
+          "references": 199680
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 60333.333333333336,
+          "cpu_ns_ratio": 1.138121546961326,
+          "elapsed_ns": 98250.0,
+          "elapsed_ns_ratio": 0.7005937234944868,
+          "pairs": 185,
+          "references": 199680
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 68666.66666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 68833.33333333333,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 77666.66666666667,
+          "cpu_ns_ratio": 0.8841201716738197,
+          "elapsed_ns": 97236.0,
+          "elapsed_ns_ratio": 0.7078996805024201,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 56000.0,
+          "cpu_ns_ratio": 1.2261904761904763,
+          "elapsed_ns": 68139.0,
+          "elapsed_ns_ratio": 1.0101899548471995,
+          "pairs": 185,
+          "references": 199680
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 114666.66666666667,
+          "cpu_ns_ratio": 0.5988372093023256,
+          "elapsed_ns": 115083.33333333333,
+          "elapsed_ns_ratio": 0.5981173062997828,
+          "pairs": 185,
+          "references": 199680
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 8600.0,
+          "cpu_ns_ratio": 1.0813953488372092,
+          "elapsed_ns": 8766.7,
+          "elapsed_ns_ratio": 1.072239269052209,
+          "pairs": 185,
+          "references": 49920
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 8900.0,
+          "cpu_ns_ratio": 1.0449438202247192,
+          "elapsed_ns": 8895.8,
+          "elapsed_ns_ratio": 1.0566784325187168,
+          "pairs": 185,
+          "references": 49920
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 9300.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 9400.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 10600.0,
+          "cpu_ns_ratio": 0.8773584905660378,
+          "elapsed_ns": 11254.2,
+          "elapsed_ns_ratio": 0.8352437312292299,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 9000.0,
+          "cpu_ns_ratio": 1.0333333333333334,
+          "elapsed_ns": 13487.5,
+          "elapsed_ns_ratio": 0.6969416126042632,
+          "pairs": 185,
+          "references": 49920
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 11700.0,
+          "cpu_ns_ratio": 0.7948717948717948,
+          "elapsed_ns": 12304.1,
+          "elapsed_ns_ratio": 0.7639729846148845,
+          "pairs": 185,
+          "references": 49920
+        }
+      }
+    },
+    "110m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 518.3333333333334,
+          "cpu_ns_ratio": 1.3922829581993568,
+          "elapsed_ns": 519.86,
+          "elapsed_ns_ratio": 1.3901980020261866,
+          "pairs": 181,
+          "references": 788
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 513.3333333333334,
+          "cpu_ns_ratio": 1.4058441558441557,
+          "elapsed_ns": 513.4716666666667,
+          "elapsed_ns_ratio": 1.4074940843863504,
+          "pairs": 181,
+          "references": 788
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 721.6666666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 722.7083333333334,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 738.3333333333334,
+          "cpu_ns_ratio": 0.9774266365688487,
+          "elapsed_ns": 740.14,
+          "elapsed_ns_ratio": 0.9764481494492033,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 515.0,
+          "cpu_ns_ratio": 1.401294498381877,
+          "elapsed_ns": 517.0833333333334,
+          "elapsed_ns_ratio": 1.3976631748589847,
+          "pairs": 181,
+          "references": 788
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 508.3333333333333,
+          "cpu_ns_ratio": 1.4196721311475409,
+          "elapsed_ns": 509.305,
+          "elapsed_ns_ratio": 1.4190089108360087,
+          "pairs": 181,
+          "references": 788
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5973.684210526316,
+          "cpu_ns_ratio": 1.2863436123348018,
+          "elapsed_ns": 16337.71052631579,
+          "elapsed_ns_ratio": 0.47919488815832917,
+          "pairs": 181,
+          "references": 12608
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5894.736842105263,
+          "cpu_ns_ratio": 1.3035714285714284,
+          "elapsed_ns": 6070.184210526316,
+          "elapsed_ns_ratio": 1.2897380206097968,
+          "pairs": 181,
+          "references": 12608
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7684.210526315789,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 7828.9473684210525,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7815.789473684211,
+          "cpu_ns_ratio": 0.9831649831649831,
+          "elapsed_ns": 8054.815789473684,
+          "elapsed_ns_ratio": 0.9719585863965002,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5921.0526315789475,
+          "cpu_ns_ratio": 1.2977777777777777,
+          "elapsed_ns": 5953.9473684210525,
+          "elapsed_ns_ratio": 1.3149171270718232,
+          "pairs": 181,
+          "references": 12608
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 6342.105263157895,
+          "cpu_ns_ratio": 1.2116182572614107,
+          "elapsed_ns": 6368.421052631579,
+          "elapsed_ns_ratio": 1.2293388429752066,
+          "pairs": 181,
+          "references": 12608
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 116000.0,
+          "cpu_ns_ratio": 0.6695402298850575,
+          "elapsed_ns": 756555.3333333334,
+          "elapsed_ns_ratio": 0.12602779439794223,
+          "pairs": 181,
+          "references": 201728
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 62666.666666666664,
+          "cpu_ns_ratio": 1.2393617021276597,
+          "elapsed_ns": 85805.66666666667,
+          "elapsed_ns_ratio": 1.1111970071906672,
+          "pairs": 181,
+          "references": 201728
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 77666.66666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 95347.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 75666.66666666667,
+          "cpu_ns_ratio": 1.026431718061674,
+          "elapsed_ns": 86722.33333333333,
+          "elapsed_ns_ratio": 1.0994515061479742,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 66666.66666666667,
+          "cpu_ns_ratio": 1.165,
+          "elapsed_ns": 153028.0,
+          "elapsed_ns_ratio": 0.6230689808401076,
+          "pairs": 181,
+          "references": 201728
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 88333.33333333333,
+          "cpu_ns_ratio": 0.8792452830188681,
+          "elapsed_ns": 311097.3333333333,
+          "elapsed_ns_ratio": 0.30648607295465946,
+          "pairs": 181,
+          "references": 201728
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9100.0,
+          "cpu_ns_ratio": 1.021978021978022,
+          "elapsed_ns": 10870.8,
+          "elapsed_ns_ratio": 0.8677742208485116,
+          "pairs": 181,
+          "references": 50432
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9200.0,
+          "cpu_ns_ratio": 1.0108695652173914,
+          "elapsed_ns": 9325.0,
+          "elapsed_ns_ratio": 1.0116246648793565,
+          "pairs": 181,
+          "references": 50432
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 9300.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 9433.4,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 11000.0,
+          "cpu_ns_ratio": 0.8454545454545455,
+          "elapsed_ns": 11033.4,
+          "elapsed_ns_ratio": 0.8549857704787283,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 9200.0,
+          "cpu_ns_ratio": 1.0108695652173914,
+          "elapsed_ns": 9262.5,
+          "elapsed_ns_ratio": 1.0184507422402158,
+          "pairs": 181,
+          "references": 50432
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 10400.0,
+          "cpu_ns_ratio": 0.8942307692307693,
+          "elapsed_ns": 11037.5,
+          "elapsed_ns_ratio": 0.8546681766704416,
+          "pairs": 181,
+          "references": 50432
+        }
+      }
+    },
+    "50m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 15258.064516129032,
+          "cpu_ns_ratio": 1.522198731501057,
+          "elapsed_ns": 15642.451612903225,
+          "elapsed_ns_ratio": 2.9673531085796303,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 15612.90322580645,
+          "cpu_ns_ratio": 1.487603305785124,
+          "elapsed_ns": 16537.645161290322,
+          "elapsed_ns_ratio": 2.8067283441298154,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 23225.8064516129,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 46416.67741935484,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 22774.1935483871,
+          "cpu_ns_ratio": 1.0198300283286117,
+          "elapsed_ns": 40930.096774193546,
+          "elapsed_ns_ratio": 1.1340475854584489,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 15967.741935483871,
+          "cpu_ns_ratio": 1.4545454545454544,
+          "elapsed_ns": 28840.064516129034,
+          "elapsed_ns_ratio": 1.609451233834652,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 17645.16129032258,
+          "cpu_ns_ratio": 1.3162705667276051,
+          "elapsed_ns": 20641.129032258064,
+          "elapsed_ns_ratio": 2.24874702090252,
+          "pairs": 3829,
+          "references": 15779
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 160666.66666666666,
+          "cpu_ns_ratio": 1.0352697095435686,
+          "elapsed_ns": 190458.33333333334,
+          "elapsed_ns_ratio": 1.248668562677751,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 183666.66666666666,
+          "cpu_ns_ratio": 0.9056261343012705,
+          "elapsed_ns": 470805.3333333333,
+          "elapsed_ns_ratio": 0.5051330486202366,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 166333.33333333334,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 237819.33333333334,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 227000.0,
+          "cpu_ns_ratio": 0.7327459618208517,
+          "elapsed_ns": 283569.3333333333,
+          "elapsed_ns_ratio": 0.8386637953328288,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 153333.33333333334,
+          "cpu_ns_ratio": 1.0847826086956522,
+          "elapsed_ns": 299291.6666666667,
+          "elapsed_ns_ratio": 0.7946072671585688,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 389000.0,
+          "cpu_ns_ratio": 0.427592116538132,
+          "elapsed_ns": 6280569.333333333,
+          "elapsed_ns_ratio": 0.03786588774223654,
+          "pairs": 3829,
+          "references": 252464
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 2518666.6666666665,
+          "cpu_ns_ratio": 0.5202488088935945,
+          "elapsed_ns": 88776125.0,
+          "elapsed_ns_ratio": 0.05570222474417155,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 2440000.0,
+          "cpu_ns_ratio": 0.5370218579234972,
+          "elapsed_ns": 136322902.66666666,
+          "elapsed_ns_ratio": 0.03627437187688209,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1310333.3333333333,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 4945027.666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 2006333.3333333333,
+          "cpu_ns_ratio": 0.6530985213490613,
+          "elapsed_ns": 61385847.333333336,
+          "elapsed_ns_ratio": 0.08055647810503466,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 1853333.3333333333,
+          "cpu_ns_ratio": 0.7070143884892086,
+          "elapsed_ns": 18167722.333333332,
+          "elapsed_ns_ratio": 0.27218754095518893,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 4327666.666666667,
+          "cpu_ns_ratio": 0.3027805591927905,
+          "elapsed_ns": 188040666.66666666,
+          "elapsed_ns_ratio": 0.026297650153690164,
+          "pairs": 3829,
+          "references": 4039424
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 548000.0,
+          "cpu_ns_ratio": 0.5565693430656934,
+          "elapsed_ns": 3450208.3333333335,
+          "elapsed_ns_ratio": 0.2574401062737757,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 481000.0,
+          "cpu_ns_ratio": 0.6340956340956341,
+          "elapsed_ns": 1026527.6666666666,
+          "elapsed_ns_ratio": 0.8652684470592285,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 305000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 888222.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 424000.0,
+          "cpu_ns_ratio": 0.7193396226415094,
+          "elapsed_ns": 2335764.0,
+          "elapsed_ns_ratio": 0.3802704382805797,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 329333.3333333333,
+          "cpu_ns_ratio": 0.9261133603238867,
+          "elapsed_ns": 605958.3333333334,
+          "elapsed_ns_ratio": 1.465813656054459,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 980333.3333333334,
+          "cpu_ns_ratio": 0.31111866712002717,
+          "elapsed_ns": 54120652.666666664,
+          "elapsed_ns_ratio": 0.016411886336083727,
+          "pairs": 3829,
+          "references": 1009856
+        }
+      }
+    },
+    "50m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 16709.677419354837,
+          "cpu_ns_ratio": 1.5791505791505793,
+          "elapsed_ns": 16838.709677419356,
+          "elapsed_ns_ratio": 2.32295785440613,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 17677.41935483871,
+          "cpu_ns_ratio": 1.4927007299270074,
+          "elapsed_ns": 30557.774193548386,
+          "elapsed_ns_ratio": 1.2800543866668215,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 26387.09677419355,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 39115.6129032258,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 22903.225806451614,
+          "cpu_ns_ratio": 1.152112676056338,
+          "elapsed_ns": 30922.064516129034,
+          "elapsed_ns_ratio": 1.264974170234429,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 18193.548387096773,
+          "cpu_ns_ratio": 1.4503546099290783,
+          "elapsed_ns": 21427.41935483871,
+          "elapsed_ns_ratio": 1.8254934136243883,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 28096.774193548386,
+          "cpu_ns_ratio": 0.9391504018369691,
+          "elapsed_ns": 114592.74193548386,
+          "elapsed_ns_ratio": 0.34134459340582,
+          "pairs": 3744,
+          "references": 15949
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 235000.0,
+          "cpu_ns_ratio": 0.8127659574468085,
+          "elapsed_ns": 288555.6666666667,
+          "elapsed_ns_ratio": 0.7684825689323954,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 204666.66666666666,
+          "cpu_ns_ratio": 0.9332247557003258,
+          "elapsed_ns": 282430.6666666667,
+          "elapsed_ns_ratio": 0.7851484494129533,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 191000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 221750.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 221666.66666666666,
+          "cpu_ns_ratio": 0.8616541353383459,
+          "elapsed_ns": 393111.3333333333,
+          "elapsed_ns_ratio": 0.5640895624140405,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 188666.66666666666,
+          "cpu_ns_ratio": 1.0123674911660778,
+          "elapsed_ns": 325208.3333333333,
+          "elapsed_ns_ratio": 0.6818705957719411,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 472666.6666666667,
+          "cpu_ns_ratio": 0.40409026798307474,
+          "elapsed_ns": 642791.6666666666,
+          "elapsed_ns_ratio": 0.34497958125364625,
+          "pairs": 3744,
+          "references": 255184
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2682000.0,
+          "cpu_ns_ratio": 0.71712652249565,
+          "elapsed_ns": 117974138.66666667,
+          "elapsed_ns_ratio": 0.15615451720921797,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2291666.6666666665,
+          "cpu_ns_ratio": 0.8392727272727273,
+          "elapsed_ns": 138517763.66666666,
+          "elapsed_ns_ratio": 0.13299517822853676,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1923333.3333333333,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 18422194.666666668,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 2627666.6666666665,
+          "cpu_ns_ratio": 0.7319548395280985,
+          "elapsed_ns": 119253166.66666667,
+          "elapsed_ns_ratio": 0.1544797105317958,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2174666.6666666665,
+          "cpu_ns_ratio": 0.884426732066217,
+          "elapsed_ns": 93135277.66666667,
+          "elapsed_ns_ratio": 0.19780039452504916,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 4413000.0,
+          "cpu_ns_ratio": 0.4358335221693481,
+          "elapsed_ns": 202636444.33333334,
+          "elapsed_ns_ratio": 0.0909125440257059,
+          "pairs": 3744,
+          "references": 4082944
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 500666.6666666667,
+          "cpu_ns_ratio": 0.7802929427430093,
+          "elapsed_ns": 819013.6666666666,
+          "elapsed_ns_ratio": 0.8900270691453664,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 527000.0,
+          "cpu_ns_ratio": 0.7413029728020241,
+          "elapsed_ns": 894014.0,
+          "elapsed_ns_ratio": 0.8153612061257803,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 390666.6666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 728944.3333333334,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 517000.0,
+          "cpu_ns_ratio": 0.7556415215989685,
+          "elapsed_ns": 731653.0,
+          "elapsed_ns_ratio": 0.9962978807349021,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 531666.6666666666,
+          "cpu_ns_ratio": 0.7347962382445142,
+          "elapsed_ns": 817291.6666666666,
+          "elapsed_ns_ratio": 0.8919023196533267,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 1130333.3333333333,
+          "cpu_ns_ratio": 0.3456207608375111,
+          "elapsed_ns": 3443597.3333333335,
+          "elapsed_ns_ratio": 0.21168105988388886,
+          "pairs": 3744,
+          "references": 1020736
+        }
+      }
+    }
+  },
+  "packed": {
+    "110m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 480.0,
+          "cpu_ns_ratio": 1.440972222222222,
+          "elapsed_ns": 525.2083333333334,
+          "elapsed_ns_ratio": 1.4100214200714,
+          "pairs": 185,
+          "references": 780
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 526.6666666666666,
+          "cpu_ns_ratio": 1.3132911392405064,
+          "elapsed_ns": 734.6533333333333,
+          "elapsed_ns_ratio": 1.0080332673914227,
+          "pairs": 185,
+          "references": 780
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 691.6666666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 740.555,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 703.3333333333334,
+          "cpu_ns_ratio": 0.9834123222748814,
+          "elapsed_ns": 884.8616666666667,
+          "elapsed_ns_ratio": 0.8369161281330226,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 546.6666666666666,
+          "cpu_ns_ratio": 1.2652439024390245,
+          "elapsed_ns": 829.375,
+          "elapsed_ns_ratio": 0.8929073097211755,
+          "pairs": 185,
+          "references": 780
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 541.6666666666666,
+          "cpu_ns_ratio": 1.276923076923077,
+          "elapsed_ns": 751.4583333333334,
+          "elapsed_ns_ratio": 0.9854904352647629,
+          "pairs": 185,
+          "references": 780
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5157.894736842105,
+          "cpu_ns_ratio": 1.3010204081632653,
+          "elapsed_ns": 5190.789473684211,
+          "elapsed_ns_ratio": 1.3018605830164764,
+          "pairs": 185,
+          "references": 12480
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5000.0,
+          "cpu_ns_ratio": 1.3421052631578947,
+          "elapsed_ns": 5047.1578947368425,
+          "elapsed_ns_ratio": 1.338908817886043,
+          "pairs": 185,
+          "references": 12480
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 6710.526315789473,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 6757.684210526316,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 6684.210526315789,
+          "cpu_ns_ratio": 1.0039370078740157,
+          "elapsed_ns": 8017.5526315789475,
+          "elapsed_ns_ratio": 0.842861222252492,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5236.8421052631575,
+          "cpu_ns_ratio": 1.2814070351758795,
+          "elapsed_ns": 5539.473684210527,
+          "elapsed_ns_ratio": 1.2199144893111638,
+          "pairs": 185,
+          "references": 12480
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 5578.9473684210525,
+          "cpu_ns_ratio": 1.2028301886792452,
+          "elapsed_ns": 5743.421052631579,
+          "elapsed_ns_ratio": 1.1765956471935852,
+          "pairs": 185,
+          "references": 12480
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 91333.33333333333,
+          "cpu_ns_ratio": 0.7043795620437957,
+          "elapsed_ns": 96888.66666666667,
+          "elapsed_ns_ratio": 0.7061369406810566,
+          "pairs": 185,
+          "references": 199680
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 53666.666666666664,
+          "cpu_ns_ratio": 1.1987577639751554,
+          "elapsed_ns": 65347.333333333336,
+          "elapsed_ns_ratio": 1.0469695269381052,
+          "pairs": 185,
+          "references": 199680
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 64333.333333333336,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 68416.66666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 63000.0,
+          "cpu_ns_ratio": 1.0211640211640212,
+          "elapsed_ns": 75972.0,
+          "elapsed_ns_ratio": 0.9005510802225382,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 56666.666666666664,
+          "cpu_ns_ratio": 1.135294117647059,
+          "elapsed_ns": 64250.0,
+          "elapsed_ns_ratio": 1.0648508430609598,
+          "pairs": 185,
+          "references": 199680
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 86666.66666666667,
+          "cpu_ns_ratio": 0.7423076923076923,
+          "elapsed_ns": 86833.33333333333,
+          "elapsed_ns_ratio": 0.7879078694817659,
+          "pairs": 185,
+          "references": 199680
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 7900.0,
+          "cpu_ns_ratio": 1.2278481012658229,
+          "elapsed_ns": 8025.0,
+          "elapsed_ns_ratio": 1.2211838006230529,
+          "pairs": 185,
+          "references": 49920
+        },
+        "compiled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 8000.0,
+          "cpu_ns_ratio": 1.2125,
+          "elapsed_ns": 8087.5,
+          "elapsed_ns_ratio": 1.2117465224111283,
+          "pairs": 185,
+          "references": 49920
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 9700.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 9800.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 9400.0,
+          "cpu_ns_ratio": 1.0319148936170213,
+          "elapsed_ns": 9483.3,
+          "elapsed_ns_ratio": 1.0333955479632617,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 8100.0,
+          "cpu_ns_ratio": 1.1975308641975309,
+          "elapsed_ns": 8175.0,
+          "elapsed_ns_ratio": 1.198776758409786,
+          "pairs": 185,
+          "references": 49920
+        },
+        "shuffled": {
+          "bytes": 6520,
+          "cells": 400,
+          "cpu_ns": 10700.0,
+          "cpu_ns_ratio": 0.9065420560747663,
+          "elapsed_ns": 11370.8,
+          "elapsed_ns_ratio": 0.8618566855454323,
+          "pairs": 185,
+          "references": 49920
+        }
+      }
+    },
+    "110m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 603.3333333333334,
+          "cpu_ns_ratio": 1.320441988950276,
+          "elapsed_ns": 775.07,
+          "elapsed_ns_ratio": 1.2801703932117958,
+          "pairs": 181,
+          "references": 788
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 525.0,
+          "cpu_ns_ratio": 1.5174603174603174,
+          "elapsed_ns": 525.8333333333334,
+          "elapsed_ns_ratio": 1.8869508716323296,
+          "pairs": 181,
+          "references": 788
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 796.6666666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 992.2216666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1150
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 766.6666666666666,
+          "cpu_ns_ratio": 1.0391304347826087,
+          "elapsed_ns": 843.0566666666666,
+          "elapsed_ns_ratio": 1.1769335394615625,
+          "pairs": 0,
+          "references": 1150
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 590.0,
+          "cpu_ns_ratio": 1.350282485875706,
+          "elapsed_ns": 1200.9016666666666,
+          "elapsed_ns_ratio": 0.8262305684201177,
+          "pairs": 181,
+          "references": 788
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 643.3333333333334,
+          "cpu_ns_ratio": 1.238341968911917,
+          "elapsed_ns": 1054.0966666666666,
+          "elapsed_ns_ratio": 0.9413004499903552,
+          "pairs": 181,
+          "references": 788
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5921.0526315789475,
+          "cpu_ns_ratio": 1.3066666666666666,
+          "elapsed_ns": 6111.8421052631575,
+          "elapsed_ns_ratio": 2.077860064585576,
+          "pairs": 181,
+          "references": 12608
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 5763.1578947368425,
+          "cpu_ns_ratio": 1.3424657534246573,
+          "elapsed_ns": 6143.6578947368425,
+          "elapsed_ns_ratio": 2.067099576371011,
+          "pairs": 181,
+          "references": 12608
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7736.8421052631575,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 12699.552631578947,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 18400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 7894.736842105263,
+          "cpu_ns_ratio": 0.9799999999999999,
+          "elapsed_ns": 7975.868421052632,
+          "elapsed_ns_ratio": 1.592247008245266,
+          "pairs": 0,
+          "references": 18400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 6026.315789473684,
+          "cpu_ns_ratio": 1.2838427947598252,
+          "elapsed_ns": 9700.657894736842,
+          "elapsed_ns_ratio": 1.309143438453713,
+          "pairs": 181,
+          "references": 12608
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 6552.631578947368,
+          "cpu_ns_ratio": 1.180722891566265,
+          "elapsed_ns": 7155.710526315789,
+          "elapsed_ns_ratio": 1.774743763722018,
+          "pairs": 181,
+          "references": 12608
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 98000.0,
+          "cpu_ns_ratio": 0.7040816326530612,
+          "elapsed_ns": 109014.0,
+          "elapsed_ns_ratio": 0.8050678506124596,
+          "pairs": 181,
+          "references": 201728
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 75000.0,
+          "cpu_ns_ratio": 0.92,
+          "elapsed_ns": 75458.33333333333,
+          "elapsed_ns_ratio": 1.16307454445058,
+          "pairs": 181,
+          "references": 201728
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 69000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 87763.66666666667,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 294400
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 74000.0,
+          "cpu_ns_ratio": 0.9324324324324325,
+          "elapsed_ns": 94111.0,
+          "elapsed_ns_ratio": 0.9325548200174971,
+          "pairs": 0,
+          "references": 294400
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 83666.66666666667,
+          "cpu_ns_ratio": 0.8247011952191234,
+          "elapsed_ns": 104180.66666666667,
+          "elapsed_ns_ratio": 0.8424179790236193,
+          "pairs": 181,
+          "references": 201728
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 97000.0,
+          "cpu_ns_ratio": 0.711340206185567,
+          "elapsed_ns": 103777.66666666667,
+          "elapsed_ns_ratio": 0.8456893422798097,
+          "pairs": 181,
+          "references": 201728
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 8700.0,
+          "cpu_ns_ratio": 1.206896551724138,
+          "elapsed_ns": 8775.0,
+          "elapsed_ns_ratio": 1.2806267806267806,
+          "pairs": 181,
+          "references": 50432
+        },
+        "compiled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 8800.0,
+          "cpu_ns_ratio": 1.1931818181818181,
+          "elapsed_ns": 8879.1,
+          "elapsed_ns_ratio": 1.2656125057719814,
+          "pairs": 181,
+          "references": 50432
+        },
+        "direct": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 10500.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 11237.5,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 73600
+        },
+        "direct-order": {
+          "bytes": 8000,
+          "cells": 400,
+          "cpu_ns": 11000.0,
+          "cpu_ns_ratio": 0.9545454545454546,
+          "elapsed_ns": 14516.6,
+          "elapsed_ns_ratio": 0.7741137731975807,
+          "pairs": 0,
+          "references": 73600
+        },
+        "minimum": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 10000.0,
+          "cpu_ns_ratio": 1.05,
+          "elapsed_ns": 10183.3,
+          "elapsed_ns_ratio": 1.103522433788654,
+          "pairs": 181,
+          "references": 50432
+        },
+        "shuffled": {
+          "bytes": 6552,
+          "cells": 400,
+          "cpu_ns": 11700.0,
+          "cpu_ns_ratio": 0.8974358974358975,
+          "elapsed_ns": 12191.6,
+          "elapsed_ns_ratio": 0.9217411988582302,
+          "pairs": 181,
+          "references": 50432
+        }
+      }
+    },
+    "50m-long": {
+      "1": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 14838.709677419354,
+          "cpu_ns_ratio": 1.4543478260869565,
+          "elapsed_ns": 17032.25806451613,
+          "elapsed_ns_ratio": 4.35921590909091,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 14774.193548387097,
+          "cpu_ns_ratio": 1.460698689956332,
+          "elapsed_ns": 15733.870967741936,
+          "elapsed_ns_ratio": 4.718946181445413,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 21580.645161290322,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 74247.29032258065,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 21258.064516129034,
+          "cpu_ns_ratio": 1.015174506828528,
+          "elapsed_ns": 25807.8064516129,
+          "elapsed_ns_ratio": 2.876931461098293,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 16612.90322580645,
+          "cpu_ns_ratio": 1.2990291262135922,
+          "elapsed_ns": 17802.41935483871,
+          "elapsed_ns_ratio": 4.170629218573047,
+          "pairs": 3829,
+          "references": 15779
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 18612.90322580645,
+          "cpu_ns_ratio": 1.1594454072790294,
+          "elapsed_ns": 62565.87096774193,
+          "elapsed_ns_ratio": 1.1867059336688766,
+          "pairs": 3829,
+          "references": 15779
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 152333.33333333334,
+          "cpu_ns_ratio": 1.3566739606126914,
+          "elapsed_ns": 240319.33333333334,
+          "elapsed_ns_ratio": 0.9259665611589024,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 146666.66666666666,
+          "cpu_ns_ratio": 1.4090909090909092,
+          "elapsed_ns": 164597.33333333334,
+          "elapsed_ns_ratio": 1.3519518339705785,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 206666.66666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 222527.66666666666,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 185333.33333333334,
+          "cpu_ns_ratio": 1.1151079136690647,
+          "elapsed_ns": 243652.66666666666,
+          "elapsed_ns_ratio": 0.9132987121011057,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 187333.33333333334,
+          "cpu_ns_ratio": 1.103202846975089,
+          "elapsed_ns": 231847.0,
+          "elapsed_ns_ratio": 0.9598039511689461,
+          "pairs": 3829,
+          "references": 252464
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 548000.0,
+          "cpu_ns_ratio": 0.3771289537712895,
+          "elapsed_ns": 1675028.0,
+          "elapsed_ns_ratio": 0.13285011753037362,
+          "pairs": 3829,
+          "references": 252464
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 2464000.0,
+          "cpu_ns_ratio": 0.7633928571428571,
+          "elapsed_ns": 49106902.666666664,
+          "elapsed_ns_ratio": 1.3985929798816878,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 1625666.6666666667,
+          "cpu_ns_ratio": 1.1570637687102727,
+          "elapsed_ns": 29862513.666666668,
+          "elapsed_ns_ratio": 2.2998924370521565,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1881000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 68680569.33333333,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1889333.3333333333,
+          "cpu_ns_ratio": 0.9955892731122089,
+          "elapsed_ns": 31757000.0,
+          "elapsed_ns_ratio": 2.1626907243547353,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 2122333.3333333335,
+          "cpu_ns_ratio": 0.8862886759855504,
+          "elapsed_ns": 124470819.33333333,
+          "elapsed_ns_ratio": 0.5517804871952076,
+          "pairs": 3829,
+          "references": 4039424
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 3909666.6666666665,
+          "cpu_ns_ratio": 0.4811151845852161,
+          "elapsed_ns": 105323541.66666667,
+          "elapsed_ns_ratio": 0.6520913391869892,
+          "pairs": 3829,
+          "references": 4039424
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 471000.0,
+          "cpu_ns_ratio": 0.9122434536447276,
+          "elapsed_ns": 610708.3333333334,
+          "elapsed_ns_ratio": 2.000136453571672,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "compiled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 388666.6666666667,
+          "cpu_ns_ratio": 1.1054888507718696,
+          "elapsed_ns": 510000.0,
+          "elapsed_ns_ratio": 2.395098039215686,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 429666.6666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 1221500.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 262666.6666666667,
+          "cpu_ns_ratio": 1.635786802030457,
+          "elapsed_ns": 1128041.6666666667,
+          "elapsed_ns_ratio": 1.0828500720274812,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 524000.0,
+          "cpu_ns_ratio": 0.8199745547073791,
+          "elapsed_ns": 813666.6666666666,
+          "elapsed_ns_ratio": 1.5012290045063499,
+          "pairs": 3829,
+          "references": 1009856
+        },
+        "shuffled": {
+          "bytes": 129068,
+          "cells": 7985,
+          "cpu_ns": 859000.0,
+          "cpu_ns_ratio": 0.5001940240589834,
+          "elapsed_ns": 985541.6666666666,
+          "elapsed_ns_ratio": 1.2394199467298017,
+          "pairs": 3829,
+          "references": 1009856
+        }
+      }
+    },
+    "50m-short": {
+      "1": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 17387.09677419355,
+          "cpu_ns_ratio": 1.3487940630797772,
+          "elapsed_ns": 18412.645161290322,
+          "elapsed_ns_ratio": 1.5267523020644997,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 17483.870967741936,
+          "cpu_ns_ratio": 1.3413284132841328,
+          "elapsed_ns": 68747.29032258065,
+          "elapsed_ns_ratio": 0.40891136589078464,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 23451.612903225807,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 28111.548387096773,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 23437
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 23806.451612903227,
+          "cpu_ns_ratio": 0.9850948509485095,
+          "elapsed_ns": 702650.5483870967,
+          "elapsed_ns_ratio": 0.0400078651495051,
+          "pairs": 0,
+          "references": 23437
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 20483.870967741936,
+          "cpu_ns_ratio": 1.1448818897637796,
+          "elapsed_ns": 785493.2580645161,
+          "elapsed_ns_ratio": 0.035788401871665515,
+          "pairs": 3744,
+          "references": 15949
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 19612.90322580645,
+          "cpu_ns_ratio": 1.1957236842105263,
+          "elapsed_ns": 21501.354838709678,
+          "elapsed_ns_ratio": 1.3074314896885717,
+          "pairs": 3744,
+          "references": 15949
+        }
+      },
+      "16": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 177333.33333333334,
+          "cpu_ns_ratio": 1.1541353383458646,
+          "elapsed_ns": 182889.0,
+          "elapsed_ns_ratio": 9.118919125808551,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 178333.33333333334,
+          "cpu_ns_ratio": 1.1476635514018692,
+          "elapsed_ns": 218916.66666666666,
+          "elapsed_ns_ratio": 7.618195660449182,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 204666.66666666666,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 1667750.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 374992
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 217333.33333333334,
+          "cpu_ns_ratio": 0.9417177914110428,
+          "elapsed_ns": 4305833.333333333,
+          "elapsed_ns_ratio": 0.38732339849042,
+          "pairs": 0,
+          "references": 374992
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 202666.66666666666,
+          "cpu_ns_ratio": 1.0098684210526316,
+          "elapsed_ns": 359208.3333333333,
+          "elapsed_ns_ratio": 4.642848857441132,
+          "pairs": 3744,
+          "references": 255184
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 559333.3333333334,
+          "cpu_ns_ratio": 0.3659117997616209,
+          "elapsed_ns": 28923944.333333332,
+          "elapsed_ns_ratio": 0.057659839916024365,
+          "pairs": 3744,
+          "references": 255184
+        }
+      },
+      "256": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2646000.0,
+          "cpu_ns_ratio": 0.7872260015117158,
+          "elapsed_ns": 81686777.66666667,
+          "elapsed_ns_ratio": 1.092312132784052,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 1491000.0,
+          "cpu_ns_ratio": 1.3970489604292422,
+          "elapsed_ns": 40555833.333333336,
+          "elapsed_ns_ratio": 2.200114040314792,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 2083000.0,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 89227458.33333333,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 1693333.3333333333,
+          "cpu_ns_ratio": 1.2301181102362204,
+          "elapsed_ns": 12450250.0,
+          "elapsed_ns_ratio": 7.166720213114863,
+          "pairs": 0,
+          "references": 5999872
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 2155333.3333333335,
+          "cpu_ns_ratio": 0.966439839158676,
+          "elapsed_ns": 79316166.66666667,
+          "elapsed_ns_ratio": 1.1249592874088299,
+          "pairs": 3744,
+          "references": 4082944
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 4076666.6666666665,
+          "cpu_ns_ratio": 0.5109566639411284,
+          "elapsed_ns": 189369916.66666666,
+          "elapsed_ns_ratio": 0.4711807445656407,
+          "pairs": 3744,
+          "references": 4082944
+        }
+      },
+      "64": {
+        "backwards": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 494333.3333333333,
+          "cpu_ns_ratio": 0.859069453809845,
+          "elapsed_ns": 1737666.6666666667,
+          "elapsed_ns_ratio": 0.6874080184154997,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "compiled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 430333.3333333333,
+          "cpu_ns_ratio": 0.9868319132455462,
+          "elapsed_ns": 1263652.6666666667,
+          "elapsed_ns_ratio": 0.9452644951487196,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "direct": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 424666.6666666667,
+          "cpu_ns_ratio": 1.0,
+          "elapsed_ns": 1194486.0,
+          "elapsed_ns_ratio": 1.0,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "direct-order": {
+          "bytes": 159700,
+          "cells": 7985,
+          "cpu_ns": 441333.3333333333,
+          "cpu_ns_ratio": 0.9622356495468278,
+          "elapsed_ns": 1043694.3333333334,
+          "elapsed_ns_ratio": 1.1444787634182805,
+          "pairs": 0,
+          "references": 1499968
+        },
+        "minimum": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 504333.3333333333,
+          "cpu_ns_ratio": 0.8420356906807668,
+          "elapsed_ns": 898055.6666666666,
+          "elapsed_ns_ratio": 1.3300801323748677,
+          "pairs": 3744,
+          "references": 1020736
+        },
+        "shuffled": {
+          "bytes": 129748,
+          "cells": 7985,
+          "cpu_ns": 976666.6666666666,
+          "cpu_ns_ratio": 0.43481228668941985,
+          "elapsed_ns": 85216000.0,
+          "elapsed_ns_ratio": 0.01401715640255351,
+          "pairs": 3744,
+          "references": 1020736
+        }
+      }
+    }
+  }
+}

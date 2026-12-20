@@ -21,10 +21,12 @@ case "${1:-all}" in
     "$python_executable" -I verification/twins.py
     "$python_executable" -I verification/aggregate.py
     "$python_executable" -I verification/sharing.py
+    "$python_executable" -I verification/mesh.py
+    "$python_executable" -I verification/mesh_timing.py
     node tests/demo.cjs
     ;;
-  primary|discoveries|growth|selector|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|benchmarks|all]" >&2; exit 2 ;;
+  primary|discoveries|growth|selector|mesh|benchmarks) ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|benchmarks|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)
@@ -68,10 +70,19 @@ case "${1:-all}" in
     ;;
 esac
 case "${1:-all}" in
+  mesh|all)
+    "$python_executable" -m algofoundry.mesh_trial --out build/mesh --timings build/mesh-cost.json
+    cmp results/mesh/summary.json build/mesh/summary.json
+    "$python_executable" -I verification/mesh.py build/mesh
+    ;;
+esac
+case "${1:-all}" in
   benchmarks|all)
     "$python_executable" -m bench.run --out build/timing-binary
     "$python_executable" -m bench.run --extended --out build/timing-tournament
     "$python_executable" -m bench.stream --out build/timing-stream
     "$python_executable" -m bench.boundary --out build/timing-boundary.json
+    "$python_executable" -m bench.mesh --out build/timing-mesh
+    "$python_executable" -m bench.layout --out build/timing-layout
     ;;
 esac

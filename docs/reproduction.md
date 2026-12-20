@@ -32,8 +32,8 @@ necessary.
 
 ## Rebuild the science
 
-The following are the other five modes of the same script. With no
-argument the script runs all six in order. It uses one worker. Timings
+The following are the other six modes of the same script. With no
+argument the script runs all seven in order. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
@@ -41,6 +41,7 @@ for comparison, with new outputs placed under build/.
     tools/reproduce.sh discoveries
     tools/reproduce.sh growth
     tools/reproduce.sh selector
+    tools/reproduce.sh mesh
     tools/reproduce.sh benchmarks
 
 The primary mode retrains from initialization, using the earlier published
@@ -180,6 +181,21 @@ The standalone optimization audit starts from the recorded initial
 logits. Use the selector mode above to regenerate those starts from seeds.
 For a minimal check of the three-bit result before running the larger
 matrix panel, use `python3 -I verification/selector.py`.
+
+## Post-manuscript mesh study
+
+The [mesh experiment](mesh.md) uses the two local lakes files. The `mesh`
+mode synthesizes every program anew. It checks the summary and the hashes
+of the uncompressed records, then verifies all triangulations, arithmetic
+circuits and combinatorial certificates independently. The separate timing
+command compiles a C++17 program and compares four plans with two direct
+traversals on changing signed data. Use a new output directory for a rerun.
+
+    python3 -m algofoundry.mesh --scale 110m --index 0 --out build/lake.json
+    python3 -I verification/mesh.py
+    python3 -I verification/mesh_timing.py
+    python3 -m bench.mesh --out build/lake-kernel
+    python3 -m bench.layout --out build/lake-layout
 
 ## Publishing an authorized release
 
