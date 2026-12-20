@@ -109,8 +109,10 @@ The [training plan](law-plan.md) and [frozen evaluation](law-freeze.md)
 precede the corresponding experiments. The [run record](law-replay.md)
 documents a serialization fix. A training example is a whole profile
 of ten ordinary values, of which the first nine are used for the rule.
-The learner sees no roots of a recurrence or operator entries. The choice
-of shape coordinates and homogeneous degrees is human supplied.
+The learner sees no roots of a recurrence or operator entries. The generator sampled two different path rates without
+replacement and separately two different branch rates without replacement.
+Both modes vary. This qualifies the plan's description of independent
+draws. The choice of shape coordinates and homogeneous degrees is human supplied.
 
 The [equation learner](../algofoundry/laws.py) starts with the 77 unit
 vectors for 56 cubic and 21 quadratic monomials. A new example $(x,y)$
@@ -167,8 +169,8 @@ The ordering policy averaged 126.6 correct sixth probes before training
 and 167 after, out of 256 on the source distribution. A smaller-magnitude
 rule reached 166 and the exact training posterior 237. The trained
 policy scored zero on 256 reversed cases. The [prefix overlap audit](../results/law-overlap.json)
-separates repeats. On the 221 new source-distribution triples the final
-policy reached 141 and the posterior 206. No independence assumption
+separates repeats. On the 221 source-distribution rows with triples absent from training the final
+policy reached 141 and the posterior 206. Rows can repeat. No independence assumption
 about repeated tests or checkpoints enters these counts.
 
 [Training](../results/law-cost.json) took 11.92 CPU seconds including
@@ -181,6 +183,13 @@ measurements for the expressions and 7,168 for the policy, reused across
 methods and seeds. The saving of 120 target labels alone cannot amortize
 these costs.
 
+The [bounded review](../reviews/law-review.md) identified a gap in
+the verification of the detached coordinate. We reproduced a spurious
+program that passed all five edit examples and gave 50 instead of zero
+on a fully marked three-vertex path. The [regression test](../tests/test_law_certificates.py)
+and stronger algebra checks reject it. The strengthened validation still
+passes all 194 task-specific distinct programs in the original experiment.
+
 ## Could the jump be an artifact?
 
 The [retrospective audit](sparsity-plan.md) constructed two distinct
@@ -189,6 +198,16 @@ values at the first prediction on each of the 114 targets. However
 among seven lines obtained by cancelling nonzero coordinates, one has
 support six and all others support 76. Every remaining direction has
 full support. Favoring sparsity already suffices at 75.
+
+In a [second retrospective test](../verification/law_intervention.py)
+we put the alternative directly in the deployed learner, holding the
+teacher, policy and all metadata fixed, then put the released weights
+back. The eight measurements and first prediction inputs agreed on every
+task. All 114 first predictions changed. No alternative program was
+exact. The algebra check rejected 42 before equivalence testing. Restoring
+the weights [recovered all 114 traces](../results/law-intervention.json),
+including 97 exact answers across the full panel. This identifies an
+effect of specific coefficients, conditional on the supplied machinery.
 
 We then gave a discrete search the benefit of hindsight. Allow at most
 six nonzero coefficients in the same dictionary, each plus or minus one.

@@ -118,6 +118,9 @@ def run_algebra(payload):
     check(e==basis[0] and read[1]==1,"presentation")
     for i,x in enumerate(basis):
         check(combine(e,x)==x,"unit law")
+        c=basis[1]
+        check(gram[1][1]==0 and tuple(row[1] for row in up)==c,"detached unit extension")
+        check(combine(c,x)==tuple(gram[1][i]*a for a in c),"detached unit product")
         for j,y in enumerate(basis):
             check(combine(x,y)==combine(y,x) and dot(read,combine(x,y))==gram[i][j],"bilinear form")
             check(sum(gram[i][k]*up[k][j] for k in range(n))==
