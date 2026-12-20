@@ -42,3 +42,24 @@ comparison study. It reconstructs the skeleton inputs, propagates bits
 through all 32 subdivisions, recomputes all 9,216 program scores across
 two rounds, and checks that the two exported seed-101 models reach the
 top score in their rounds. Optimization remains in the Python pipeline.
+
+## Two experiments with tree measurements
+
+[Separate two networks](probes/index.html) counts homomorphisms using
+JavaScript integers. The search result is a shared expression. The page
+checks it against expanded trees, including negative path and star controls.
+The saved JSON gives both host graphs, the selected tree, exact decimal
+counts and the compressed witness. See the [size proof](../docs/hosts.md).
+
+[Learn a formula](probes/index.html#learn) starts at 75 observations.
+Train on one more. The browser solves 76 equations by fraction-free
+elimination, checks the surviving relation on all 160 source profiles
+and compares the primitive coefficients to the model weights. Later
+examples confirm the same rule. Before the fit becomes unique, the
+dimension is taken from the proven independent prefixes. Travel distance
+is the earlier count experiment. Two examples are the first split and
+derivative tasks, and the last is the known seven-site obstruction.
+
+Run `python3 -I tools/demo_probes.py` to verify the browser data against
+the experiment histories. Run `node tests/probes.cjs` for all numerical
+controls. The browser requires no network, remote font or installation.

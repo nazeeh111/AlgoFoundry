@@ -1,0 +1,42 @@
+{
+  "split-00": {
+    "branch": [
+      2,
+      -9
+    ],
+    "kind": "split",
+    "offsets": [
+      8,
+      10
+    ],
+    "path": [
+      2,
+      -4
+    ],
+    "square": 1,
+    "weights": [
+      2,
+      7
+    ]
+  },
+  "tangent-00": {
+    "branch": [
+      2,
+      -4
+    ],
+    "kind": "tangent",
+    "offsets": [
+      1,
+      9
+    ],
+    "path": [
+      2,
+      7
+    ],
+    "square": 0,
+    "weights": [
+      9,
+      1
+    ]
+  }
+}

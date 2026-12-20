@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Discover the smallest tree separating two networks, then train a rule to replace two measurements. Exact arithmetic runs in your browser.">
+<title>Tree experiments · AlgoFoundry</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <div class="frame bar">
+    <a class="identity" href="../"><img width="30" height="30" src="../mark.svg" alt="">AlgoFoundry</a>
+    <nav aria-label="Tree experiments">
+      <a id="net-tab" href="#networks" aria-current="page">Separate two networks</a>
+      <a id="learn-tab" href="#learn">Learn a formula</a>
+    </nav>
+    <a class="repo" href="https://github.com/nazeeh111/AlgoFoundry">Code and data ↗</a>
+  </div>
+</header>
+<main class="frame">
+  <p id="error" role="alert" hidden></p>
+  <noscript><p>Enable JavaScript to run the experiments offline. In the first example, two 40-vertex graphs need a test of 73 vertices. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/hosts.md">Read the argument.</a></p></noscript>
+  <section id="net-panel" aria-labelledby="net-heading">
+    <div class="lead">
+      <div><h1 id="net-heading">How big a test can tell them apart?</h1>
+      <p>Count ways to place a tree on each network. Every link must land on a link. Vertices can share a spot.</p></div>
+      <label class="select">Vertices in each network<select id="size"></select></label>
+    </div>
+    <div class="layout">
+      <div class="surface">
+        <div class="section-title"><h2>Two wires change at the far right</h2><span id="module-count"></span></div>
+        <div class="networks">
+          <div class="network"><strong>A</strong><div id="network-a" class="svg"></div></div>
+          <div class="network"><strong>B</strong><div id="network-b" class="svg"></div></div>
+        </div>
+        <div class="pattern">
+          <div class="section-title">
+            <h2 id="tree-name">Test tree</h2>
+            <div class="tabs" role="group" aria-label="Test shape">
+              <button id="branch" data-mode="witness" aria-pressed="true">Branch</button>
+              <button id="path" data-mode="path" aria-pressed="false">Path</button>
+              <button id="star" data-mode="star" aria-pressed="false">Star</button>
+            </div>
+          </div>
+          <div id="tree" class="svg"></div>
+          <p id="pattern-note" class="note"></p>
+          <div class="stepper">
+            <button id="back" title="Previous construction step" aria-label="Previous construction step">−</button>
+            <input id="step" type="range" min="0" value="0" max="16" aria-label="Construction step">
+            <button id="ahead" title="Next construction step" aria-label="Next construction step">+</button>
+          </div>
+          <div class="scale"><span>One edge</span><output id="step-label" for="step"></output><span>Full test</span></div>
+        </div>
+      </div>
+      <aside class="surface">
+        <div class="score" aria-live="polite">
+          <div class="eyebrow" id="status">Comparing the two counts</div>
+          <strong id="gap" class="number">—</strong>
+          <div id="excess" class="score-note"></div>
+        </div>
+        <div class="side"><h2>Exact mapping counts</h2>
+          <div id="readouts" class="readouts"></div>
+          <p class="note" id="number-note"></p>
+          <details><summary>Show every digit</summary><div id="complete-counts"></div></details>
+        </div>
+        <div class="side"><h2>Try to shrink the test</h2>
+          <p id="lower"></p>
+          <button id="before" class="full">Try the previous step</button>
+          <button id="solve" class="full dark">Show the smallest test</button>
+        </div>
+        <div class="side"><h2>Check your result</h2>
+          <p id="certificate"></p>
+          <button id="save" class="link-button">Save the test and counts ↓</button>
+        </div>
+      </aside>
+    </div>
+    <div class="notes">
+      <article><h2>Why branching matters</h2><p>Joining two copies at the root squares the number of placements at each spot. That exposes a difference the next layer can carry. A path can keep getting longer without making that move.</p></article>
+      <article><h2>Size and search cost</h2><p id="compression"></p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/hosts.md">Proof for every length ↗</a></article>
+      <article><h2>What the system did</h2><p>We designed the two networks. The search takes their adjacency lists and finds a smallest test using linear independence. This page checks the saved search against the expanded tree.</p><a href="#learn">Run the weight-learning experiment →</a></article>
+    </div>
+  </section>
+  <section id="learn-panel" aria-labelledby="learn-heading" hidden>
+    <div class="lead">
+      <div><h1 id="learn-heading">Can eight measurements predict two more?</h1>
+        <p>Fit a rule on earlier experiments, then try it on two unseen trees from a new task.</p>
+      </div>
+      <label class="select">Test task<select id="case"></select></label>
+    </div>
+    <div class="layout">
+      <div class="surface learn-space">
+        <div class="section-title"><h2>Eight measured scores</h2><span id="family"></span></div>
+        <p class="task-description" id="task-description"></p>
+        <div class="examples" id="observed"></div>
+        <div class="section-title"><h2>Two hidden scores</h2><button class="secondary" id="reveal">Reveal answers</button></div>
+        <div id="targets"></div>
+        <div class="lesson">
+          <div class="section-title">
+            <label for="experience">Training examples</label>
+            <output id="sample-count" for="experience"></output>
+          </div>
+          <input type="range" id="experience" min="0" max="160" value="75">
+          <div class="scale"><span>0</span><span>80</span><span>160</span></div>
+          <div class="actions">
+            <button id="untrained">Reset</button>
+            <button id="almost">Try 75</button>
+            <button id="add-one" class="dark">Train on one more</button>
+          </div>
+        </div>
+      </div>
+      <aside class="surface">
+        <div class="score" aria-live="polite">
+          <div class="eyebrow">Free weight directions</div>
+          <strong id="degrees" class="number">2</strong>
+          <p id="explain-fit" class="score-note"></p>
+        </div>
+        <div class="side">
+          <h2>What survives the fit?</h2>
+          <div id="weight-grid" aria-hidden="true"></div>
+          <p id="learned-relation"></p>
+          <p class="note" id="fit-check"></p>
+        </div>
+        <div class="side">
+          <h2>Does it work?</h2>
+          <p id="answer-note" role="status"></p>
+          <button id="counterexample" class="full">Try the hidden interaction</button>
+        </div>
+        <div class="side">
+          <h2>What the model knows</h2>
+          <p>It gets a language of fractions and six input values calculated from the measured trees. It learns the coefficients. A classical recurrence gives the same formula.</p>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/model/law.json">Inspect the weights ↗</a>
+        </div>
+      </aside>
+    </div>
+    <div class="notes">
+      <article><h2>Where the inputs come from</h2><p>All eight scores belong to the new task. Subtracting contributions from smaller trees isolates one coefficient per shape. The model uses those coefficients to predict a longer branch.</p></article>
+      <article><h2>Why one direction is enough</h2><p>Scaling every weight by the same nonzero number leaves a fraction unchanged. When only one direction survives, all the remaining weights define the same rule where its denominator is nonzero.</p></article>
+      <article><h2>When the rule breaks</h2><p>The shortcut requires a relationship between the effects of extending a path and adding a branch. A hidden interaction violates it. Directly measuring the last two scores still works.</p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/law-plan.md">Read the experiment design ↗</a></article>
+    </div>
+  </section>
+</main>
+<footer class="frame"><a href="../#edits">← Block a shared sum</a><span>Exact integer calculations · Runs locally</span></footer>
+<script src="data.js"></script>
+<script src="compute.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
