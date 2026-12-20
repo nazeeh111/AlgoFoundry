@@ -43,3 +43,4 @@ The released tests and source are the executable evidence.
 - Learning experiment selection 2af32bab9f3ac4e49052888c764ad691478e4ece3a5c8fac2ed29c7173ddce5c
 - Learning the last operation 314b6235d1f6c7e375e76eb83100af566260bb5374b2434febdc96d26f98bbc8
 - Mesh transfer 249dac939b6a183b81bcb6af7f2eedf8a34d6b90e65fa4b73121dfab653ce2e9
+- Comparison and charge transfer 274e13356a71c66f919b7517d830746038cb8b45c9ec5578f8943c4580cc2122

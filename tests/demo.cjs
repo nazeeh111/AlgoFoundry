@@ -153,3 +153,58 @@ for(const [tag,answer] of [["parity-control",0],["fold",1]]){
   }
 }
 console.log("The five-choice cancellation counterexample agrees with both trained checkpoints.");
+
+const edit=require("../demo/edits.js");
+const [guided,blind]=data.edits.weights;
+assert.deepEqual(guided,require("../model/edits.json"));
+assert.deepEqual(blind,require("../model/second-edits.json"));
+const table=[[6,6,6,7],[4,5,5,5],[5,5,5,5],[12,12,12,13]];
+let deletions=0;
+for (const [j,lake] of data.edits.lakes.entries()){
+  const graph=edit.graph(lake);
+  const ids=graph.flatMap((row,u)=>row.filter(v=>v>u).map(v=>[u,v]));
+  const keys=ids.map(e=>edit.edge(...e));
+  const maskCount=1<<keys.length;
+  const tests=[];
+  for(let set=0;set<maskCount;set++){
+    const ends=ids.filter((_,i)=>set&(1<<i)).flat();
+    if(new Set(ends).size===ends.length)tests.push([set,ends.length/2]);
+  }
+  for(let cut=0;cut<maskCount;cut++){
+    const removed=keys.filter((_,i)=>cut&(1<<i));
+    const a=edit.solve(lake,removed,guided);
+    const b=edit.solve(lake,removed,blind);
+    assert.equal(a.minimum,ids.length*2-Math.max(...tests.filter(([m])=>!(m&cut)).map(t=>t[1])));
+    assert.deepEqual(a.program,b.program);
+    assert.deepEqual(a.bits.map(x=>1-x),b.bits);
+    assert.deepEqual(a.cover,b.cover);
+    assert.equal(a.forbidden.length,removed.length);
+    assert.ok(a.matched.every(e=>!removed.includes(edit.edge(...e))));
+    deletions++;
+  }
+  for(let state=0;state<4;state++){
+    const removed=lake.examples.filter((_,i)=>state&(1<<i)).map(e=>edit.edge(...e));
+    const result=edit.solve(lake,removed,blind);
+    assert.equal(result.minimum,table[j][state]);
+    if(j<2){
+      const py=require("../results/edit-examples/"+lake.id+".json").outputs[state];
+      assert.deepEqual(result.program,py.program);
+      assert.deepEqual(result.matched,py.matching);
+      assert.deepEqual(result.cover,py.cover);
+    }
+  }
+}
+assert.throws(()=>edit.solve(data.edits.lakes[0],["0-3"],guided));
+assert.throws(()=>edit.solve(data.edits.lakes[0],[],{...guided,code:[0,0,0,0]}));
+console.log("Both charge models checked against every matching for all",deletions,"restriction sets on four lakes.");
+
+const comparison=require("../demo/comparison.js");
+const stored=require("../results/mini/rounds.json");
+const round=comparison.run(data.comparison,data.growth[2].selected.program);
+assert.deepEqual(round[0].values,stored.scores);
+assert.deepEqual(round[1].values,stored.runs["101"].scores);
+assert.deepEqual(round[1].active,stored.runs["101"].eligible);
+assert.deepEqual(round.map(r=>[r.active.length,r.best,r.winners,r.transitions.length]),[[110,56,32,4],[54,8,96,2]]);
+assert.equal(round[0].test[6].answer,round[0].test[10].answer);
+assert.notEqual(round[1].test[6].answer,round[1].test[10].answer);
+console.log("All 9,216 comparison scores, both fitted winners and the 54 retained pairs verified.");

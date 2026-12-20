@@ -32,8 +32,8 @@ necessary.
 
 ## Rebuild the science
 
-The following are the other six modes of the same script. With no
-argument the script runs all seven in order. It uses one worker. Timings
+The following are the other seven modes of the same script. With no
+argument the script runs all eight in order. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
@@ -42,6 +42,7 @@ for comparison, with new outputs placed under build/.
     tools/reproduce.sh growth
     tools/reproduce.sh selector
     tools/reproduce.sh mesh
+    tools/reproduce.sh transfer
     tools/reproduce.sh benchmarks
 
 The primary mode retrains from initialization, using the earlier published
@@ -196,6 +197,40 @@ traversals on changing signed data. Use a new output directory for a rerun.
     python3 -I verification/mesh_timing.py
     python3 -m bench.mesh --out build/lake-kernel
     python3 -m bench.layout --out build/lake-layout
+
+## Reproduce transfer from the failed comparison
+
+For a fast complete run from generated filters to a new calibrated
+counter, execute the following at the repository root.
+
+    python3 -m algofoundry.mini --out build/mini
+    python3 -I verification/mini.py build/mini
+    python3 -m algofoundry.restrict --weights build/mini/selected.json --disable 0-1 1-2
+
+The last command reads the Lake Athabasca mesh. Expect seven additions.
+Remove either restriction for a cost of six. The compact training panel
+contains 32 filters and reproduces the two different stages of learning.
+It is an explanatory reduction. The complete [experiment](edits.md)
+uses 5,288 filters represented by graph templates. To rerun both, use
+
+    tools/reproduce.sh transfer
+
+This mode also checks every numerical decision against the stored traces
+and replays all 530,148 pairs of mesh restrictions. The separate timing
+commands each require an unused output directory.
+
+    python3 -m bench.edits --mode speed --out build/restriction-speed
+    python3 -m bench.dispatch --out build/dispatch-speed
+    python3 -I verification/edit_measurements.py
+
+The last command checks the published answer and timing tables. New
+timings need not be equal. The native benchmarks independently verify
+each answer during every measured round. Read the [index analysis](index.md)
+before selecting a method. For deployment on custom inputs, pass a JSON
+array of adjacency arrays to the `--forest` option. Input positions are
+zero-based, and `--disable` takes unordered edges such as `1-3`. A
+restriction forbids the reuse of one pair while preserving the arithmetic
+operator itself.
 
 ## Publishing an authorized release
 

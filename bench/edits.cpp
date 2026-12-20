@@ -1,5 +1,6 @@
 // Compare independent query algorithms. Every change set starts at the same tree.
-#include "../kernels/edits.hpp"
+#include "../kernels/dispatch.hpp"
+#include <memory>
 #include <chrono>
 #include <ctime>
 #include <iostream>
@@ -151,8 +152,10 @@ class Methods {
     Incremental direct;
     Index index;
     Ints lookup;
+    std::unique_ptr<Propagation<true>> unary;
+    std::unique_ptr<Dispatcher> hybrid;
 public:
-    Methods(const Ints &p,const Program &model,Stopwatch &watch,vector<Timing> &build):
+    Methods(const Ints &p,const Program &model,Stopwatch &watch,vector<Timing> &build,bool extended=false):
         scan(p),direct((build.push_back(watch.stop()),watch=Stopwatch{},p)),
         index((build.push_back(watch.stop()),watch=Stopwatch{},p),model) {
         build.push_back(watch.stop());
@@ -160,23 +163,36 @@ public:
         lookup.resize(p.size());
         for(int i=1;i<int(p.size());++i) lookup[i]=index.single(i);
         build.push_back(watch.stop());
+        if(extended) {
+            watch=Stopwatch{};
+            unary=std::make_unique<Propagation<true>>(p);
+            build.push_back(watch.stop());
+            watch=Stopwatch{};
+            hybrid=std::make_unique<Dispatcher>(p,model);
+            build.push_back(watch.stop());
+        }
     }
+    Answer route(const Ints &cuts) {return hybrid->query(cuts);}
     std::size_t size(int k) const {
         if(k==0) return scan.payload();
         if(k==1) return direct.payload();
         if(k==2) return index.payload();
+        if(k==4) return unary->payload();
+        if(k==5) return hybrid->payload();
         return lookup.size()*sizeof(int);
     }
     __attribute__((noinline)) int query(int k,const Ints &cuts) {
         if(k==0) return scan.query(cuts);
         if(k==1) return direct.query(cuts);
         if(k==2) return index.query(cuts);
+        if(k==4) return unary->query(cuts).savings;
+        if(k==5) return hybrid->query(cuts).savings;
         require(cuts.size()==1,"lookup is single-edit only");
         return lookup[cuts[0]];
     }
 };
 
-const string names[]={"scan","incremental","index","lookup"};
+const string names[]={"scan","incremental","index","lookup","unary","hybrid"};
 void validate_all(Methods &a,const Ints &cuts,int expected) {
     for(int k=0;k<(cuts.size()==1?4:3);++k)
         require(a.query(k,cuts)==expected,"disagreement with leaf checker");
@@ -204,20 +220,20 @@ void mesh(const string &tag,const Ints &p,const Program &model) {
     std::cout<<tag<<' '<<start<<' '<<results<<'\n';
 }
 
-void speed(const string &tag,const Ints &p,const Program &model,std::mt19937 &rng) {
+void speed(const string &tag,const Ints &p,const Program &model,std::mt19937 &rng,bool extended) {
     // Separate timed construction, median of nine repeats after one warm-up.
     vector<Timing> warm;
     Stopwatch w;
-    Methods a(p,model,w,warm);
+    Methods a(p,model,w,warm,extended);
     Leaf reference(p);
     validate_all(a,{},reference.solve({}));
     int n=int(p.size());
     for(int i=0;i<9;++i) {
         vector<Timing> times;
-        times.reserve(4);
+        times.reserve(6);
         Stopwatch sw;
-        Methods b(p,model,sw,times);
-        for(int k=0;k<4;++k)
+        Methods b(p,model,sw,times,extended);
+        for(int k=0;k<int(times.size());++k)
             std::cout<<tag<<",build,"<<names[k]<<','<<n<<",0,"<<i<<",1,1,"<<times[k].cpu
                      <<','<<times[k].wall<<','<<b.size(k)<<"\n";
         require(b.query(2,{1})==b.query(3,{1}),"invalid lookup");
@@ -240,7 +256,19 @@ void speed(const string &tag,const Ints &p,const Program &model,std::mt19937 &rn
         std::cout<<"\n";
         Ints order{0,1,2};
         if(edits==1) order.push_back(3);
-        Ints repeats(4);
+        if(extended) {
+            order.push_back(4);
+            order.push_back(5);
+            std::cout<<tag<<",routes,hybrid,"<<n<<','<<edits<<",0,"<<count<<",1,0,0,";
+            for(int i=0;i<count;++i) {
+                Answer ans=a.route(changes[i]);
+                require(ans.savings==correct[i] && ans.visits<=4*changes[i].size(),"dispatch bound");
+                require(a.query(4,changes[i])==correct[i],"unary propagation");
+                std::cout<<(i?" ":"")<<int(ans.route)<<'/'<<ans.visits;
+            }
+            std::cout<<'\n';
+        }
+        Ints repeats(6);
         Ints answers(count);
         for(int k:order) {
             Stopwatch start;
@@ -271,8 +299,9 @@ void speed(const string &tag,const Ints &p,const Program &model,std::mt19937 &rn
 int main(int argc,char **argv) {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    require(argc==2,"choose mesh or speed");
-    const bool timed=string(argv[1])=="speed";
+    require(argc==2,"choose mesh, speed or dispatch");
+    const bool extended=string(argv[1])=="dispatch";
+    const bool timed=extended||string(argv[1])=="speed";
     require(timed||string(argv[1])=="mesh","unknown mode");
     Program model;
     for(int &x:model.op) require(bool(std::cin>>x),"missing fold");
@@ -289,7 +318,7 @@ int main(int argc,char **argv) {
         for(int &x:parent) require(bool(std::cin>>x),"parent");
         validate(parent);
         require(parent[0]==-1 && std::count(parent.begin(),parent.end(),-1)==1,"connected tree only");
-        if(timed) speed(tag,parent,model,rng); else mesh(tag,parent,model);
+        if(timed) speed(tag,parent,model,rng,extended); else mesh(tag,parent,model);
     }
     require(std::cin.eof(),"truncated input");
 }

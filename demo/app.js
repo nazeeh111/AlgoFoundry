@@ -412,8 +412,8 @@
   }
   function route(){
     stop();
-    const active=["#limit","#lessons","#growth","#selector"].includes(location.hash)?location.hash.slice(1):"coast";
-    for(const id of ["coast","limit","lessons","growth","selector"]){
+    const active=["#limit","#lessons","#growth","#selector","#edits"].includes(location.hash)?location.hash.slice(1):"coast";
+    for(const id of ["coast","limit","lessons","growth","selector","edits"]){
       byId(id).hidden=id!==active;
       if(id===active)byId(id+"-link").setAttribute("aria-current","page");
       else byId(id+"-link").removeAttribute("aria-current");
@@ -469,6 +469,7 @@
     };
     listen("graph","click",pick);listen("graph","keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick(e)}});
     click("challenge-save",()=>save("one-missing-bit.json",challengeDownload));
-    setupLessons();setupGrowth();setupSelector();reset();graph();route();window.addEventListener("hashchange",route);
+    setupLessons();setupGrowth();setupSelector();setupLakes(experiment.edits,save,fail);
+    setupComparison(experiment.comparison,experiment.growth[2].selected.program,fail);reset();graph();route();window.addEventListener("hashchange",route);
   }catch(e){fail(e)}
 })();

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AlgoFoundry · Where can a sum be shared?</title>
-<meta name="description" content="Edit a coastline, run four checkpoints, inspect a certified minimum, and test when a learned search should stop.">
+<meta name="description" content="Edit a coastline, run four checkpoints, inspect a certified minimum, and test when a learned search should stop. Block sums on a real lake mesh.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap top">
   <a href="#coast" class="identity"><img src="mark.svg" width="30" height="30" alt="">AlgoFoundry</a>
-  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a><a href="#selector" id="selector-link">Pick a test</a></nav>
+  <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a><a href="#selector" id="selector-link">Pick a test</a><a id="edits-link" href="#edits">Block a sum</a></nav>
   <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
 </div></header>
 <main class="wrap">
@@ -288,8 +288,85 @@
     <article><h2>How the selector learned</h2><p>It learned a rule for passing messages from three yes-or-no answers about smaller graphs. This pair was designed later in review. A classical matching algorithm also picks the right test.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/twins.md">See the proof and controls →</a></article>
   </div>
 </section>
+<section id="edits" aria-labelledby="edits-title" hidden>
+  <div class="lead">
+    <div><h1 id="edits-title">Which sums can you give up?</h1>
+      <p>Block a shared sum, then try two. Every triangle must still receive the same total.</p></div>
+    <label class="select"><span>Lake outline</span><select id="edit-lake"></select></label>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="toolbar"><span id="edit-n" class="mono"></span><span class="sub">Natural Earth · 110m</span><button class="plain" id="edit-reset">Reset</button></div>
+      <div class="lake-view">
+        <svg id="edit-shape" viewBox="0 0 600 224" role="img"></svg>
+        <div class="lake-divider">Same cells, connected by shared sides</div>
+        <svg id="edit-graph" viewBox="0 0 600 148" role="img"></svg>
+      </div>
+      <div class="legend"><span><i class="solid"></i>Cover cell</span><span><i class="used-link"></i>Shared</span><span><i class="off-link"></i>Blocked</span></div>
+      <div class="edit-controls">
+        <div><h2>Block a sum</h2><span class="mono" id="edit-blocks"></span></div>
+        <div id="edit-keys" role="group" aria-label="Sums to block"></div>
+        <p class="sub">Each number is a triangle. A blocked pair can still be added separately in each total.</p>
+      </div>
+    </div>
+    <aside aria-label="Restricted optimum">
+      <div class="scoreblock" role="status">
+        <div class="scoretitle">Certified minimum</div>
+        <div class="figure"><strong id="edit-cost"></strong><span>additions</span></div>
+        <p id="edit-saving"></p>
+      </div>
+      <div class="sideblock">
+        <h2>Compare the two blocks</h2>
+        <p class="sub">Select a row to try that combination.</p>
+        <div id="edit-cases"></div>
+        <p id="edit-finding"></p>
+      </div>
+      <div class="sideblock verified">
+        <div class="verifiedtitle"><span class="seal">✓</span><h2 id="edit-bound"></h2></div>
+        <p id="edit-used"></p><p id="edit-proof"></p>
+        <button class="full" id="edit-save">Save circuit and proof ↓</button>
+      </div>
+    </aside>
+  </div>
+  <div class="fold-example">
+    <article><h2>What if we hide the training answers?</h2>
+      <p>Both models saw one cost on a three-cell chain and use the same structural detector during training. Only one saw which training filter exposed a mistake. Switch models to run their weights on this lake.</p>
+      <div class="tabs" role="group" aria-label="Earlier training">
+        <button id="edit-supervised" aria-pressed="false">Two answers</button>
+        <button id="edit-unlabeled" aria-pressed="true">No answers</button>
+      </div>
+    </article>
+    <article aria-live="polite">
+      <h2>One bit from each cell</h2>
+      <p id="edit-states"></p>
+      <div class="bits-row"><b id="edit-bits"></b><span id="edit-model-cost"></span></div>
+      <p>Bits are shown in cell number order. Inverting their names preserves the algorithm.</p>
+    </article>
+  </div>
+  <details id="pair-study">
+    <summary>Replay the 32-filter experiment</summary>
+    <p>The browser compares 4,608 programs. A point means the program gives different answers on two filters of equal size. This stage uses no answer key.</p>
+    <div class="pair-head">
+      <div class="tabs" role="group" aria-label="Comparison round"><button id="pair-first" aria-pressed="true">First round</button><button id="pair-next" aria-pressed="false">Second round</button></div>
+      <div class="pair-nav"><button id="pair-prev" aria-label="Previous retained pair">←</button><span id="pair-step" class="mono"></span><button id="pair-more" aria-label="Next retained pair">→</button></div>
+    </div>
+    <div class="pair-comparison">
+      <div><div id="pair-shape-0"></div><span>Counts <b id="pair-profile-0"></b></span><span>Answer <b id="pair-value-0"></b></span></div>
+      <div><div id="pair-shape-1"></div><span>Counts <b id="pair-profile-1"></b></span><span>Answer <b id="pair-value-1"></b></span></div>
+    </div>
+    <p class="sub">Blue links have six steps, gray links five. A white circle represents an end cycle. The four counts group proposals by zero, one or two incoming signals, or membership in an end cycle.</p>
+    <div class="pair-data" aria-live="polite"><span><b id="pair-total"></b> pairs scored</span><span><b id="pair-best"></b> pairs separated</span><span><b id="pair-rules"></b> transitions score above zero</span></div>
+    <p id="pair-verdict"></p>
+    <p>Each displayed pair survived the first round. In round two, only two ways of passing a bit can make any distinction. Either one can learn to count savings from a single three-cell example.</p>
+  </details>
+  <div class="explain">
+    <article><h2>What the cells compute</h2><p>Each triangle adds its own value to the values of its neighbors. The polygons come from real lake outlines. These sums illustrate a graph operation on synthetic fields.</p></article>
+    <article><h2>What changed with experience</h2><p>The first model distinguished graphs by a shortcut. The second trained on graph pairs with identical internal counts under the first. It learned a rule that transfers to these sums.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/edits.md">Read the transfer experiment →</a></article>
+    <article><h2>Where the result stops</h2><p>The proof covers exact binary addition on trees. A classical matching algorithm also finds the minimum. Fewer additions do not guarantee faster execution.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/mesh.md">Inspect the timing controls →</a></article>
+  </div>
+</section>
 </main>
-<footer class="wrap"><span>AlgoFoundry · Addition circuits</span><span>Land masks from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
-<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="selector.js"></script><script src="app.js"></script>
+<footer class="wrap"><span>AlgoFoundry · Addition circuits</span><span>Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
+<script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="selector.js"></script><script src="edits.js"></script><script src="comparison.js"></script><script src="lakes.js"></script><script src="app.js"></script>
 </body>
 </html>

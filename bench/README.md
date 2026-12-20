@@ -60,3 +60,24 @@ of their median CPU times for each plan. Smaller comparisons use shorter
 timed intervals. This is a diagnostic, with no model changes.
 
     python3 -m bench.stream --out build/stream
+
+## Later measurements
+
+The [lake study](../docs/mesh.md) checks real outline triangulations,
+including a same-order timing control. The [restriction study](../docs/index.md)
+tests repeated cost queries on a static tree. To run just those measurements
+in new directories, with one compiler and one worker, use
+
+    python3 -m bench.mesh
+    python3 -m bench.layout
+    python3 -m bench.edits
+    python3 -m bench.dispatch
+
+Each measured query has an independent answer check. The time unit in
+the raw CSV files is nanoseconds per timed block. Divide by the number
+of repetitions, and for the restriction files by the number of cases
+per batch as well. The summary files already apply these divisors.
+Build-time medians exclude destruction and can be zero when the batch
+is too short for the CPU clock. Payload counts are sizes of the static
+arrays. They omit allocation capacity, runtime metadata, temporary
+buffers, compiler memory and data kept by the measurement harness.

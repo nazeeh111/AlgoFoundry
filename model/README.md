@@ -91,6 +91,38 @@ and [proof and controls](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs
     python3 -m algofoundry.advise --graph examples/five.json --moves 1 3
     python3 -m algofoundry.advise --student --rows examples/query-2.json
 
+## Learning the cost of simultaneous changes
+
+A follow-up studies exact addition counts under simultaneous restrictions
+on reusable sums. The target operator sums closed neighborhoods in a
+forest. All five transferred fits learned an exact procedure after a
+single cost observation on three sites. A scratch fit on the same path
+succeeded in two seeds. Allowing scratch to query branching inputs
+also succeeded in all five. The matching recurrence is classical.
+
+| File | Logits | Purpose |
+|---|---:|---|
+| `model/edits.json` | 14 | Ten logits from the two-answer model and four new charge logits |
+| `model/contrast.json` | 26 | First comparison model, a failed transfer control |
+| `model/second.json` | 26 | Fresh model trained on pairs with the same first-stage hidden histogram |
+| `model/second-edits.json` | 14 | Second transition adapted to count savings from one scalar observation |
+
+The two contrast stages use no source optimization labels. The graph
+construction, finite program class and prior structural detector are
+supplied. Conditional training is a repair after observing failure on
+this corpus. Transferring the second recurrence can succeed even if its
+original output labels are wrong. Selecting the second distinct score
+in the original scan also worked. Use the charge models for counting,
+not the intermediate comparison classifiers.
+
+    python3 -m algofoundry.restrict --disable 0-1 1-2
+    python3 -m algofoundry.restrict --weights model/second-edits.json --disable 0-1 1-2
+    python3 -m algofoundry.mini --out build/mini
+    python3 -I verification/mini.py build/mini
+
+[Proof, actual outputs and controls](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/edits.md) ·
+[Interactive example](https://nazeeh111.github.io/research/algofoundry/#edits)
+
 ## Run the released weights
 
 From the source checkout or the complete model snapshot, use a Python
@@ -141,8 +173,7 @@ shuffled control beat the release for two of five seeds. Simultaneous
 bounded-mean intervals include zero. A causal population advantage
 and progressive cross-family gains have not been established.
 
-A universal guarantee is available only to the separate certified ranker
-in its declared domain. All trained neural checkpoints have an explicit
+The separate certified ranker and tree counters have proofs on their respective input classes. All trained neural checkpoints have an explicit
 cyclic counterexample. The demonstration lets users test the obstruction,
 change labels through input edits, and see the teaching calculation.
 

@@ -1,5 +1,6 @@
 """Export small real inputs, frozen weights and the cyclic counterexample."""
 import json
+import gzip
 from pathlib import Path
 from algofoundry.evaluation import read,PRIMARY
 from algofoundry.splits import WINDOWS
@@ -59,6 +60,17 @@ def main():
     data["fold"]={name:json.loads((ROOT/("model/"+name+".json")).read_bytes())
                   for name in ("fold","parity-control")}
     data["fold"]["path"]=json.loads((ROOT/"examples/five.json").read_bytes())
+    small=json.loads((ROOT/"results/mini/rounds.json").read_bytes())["runs"]["101"]
+    data["comparison"]=[small[part]["versions"][-1] for part in ("first","second")]
+    lakes=json.loads(gzip.decompress((ROOT/"results/mesh/110m-short.json.gz").read_bytes()))
+    data["edits"]=dict(weights=[json.loads((ROOT/f"model/{k}.json").read_bytes())
+                                for k in ("edits","second-edits")],lakes=[])
+    for index,examples in [(21,[[0,1],[1,2]]),(14,[[0,2],[1,3]]),(15,[[0,3],[1,3]]),
+                           (1,[[0,1],[1,2]])]:
+        record=lakes[index]
+        assert record["id"]==index
+        data["edits"]["lakes"].append(dict(examples=examples,**{k:record[k] for k in
+                                         ("id","name","places","vertices","faces","adjacency")}))
     js="const experiment="+json.dumps(data,separators=(",",":"))+";\n"
     js+='if(typeof module!=="undefined"&&module.exports)module.exports=experiment;\n'
     (out/"data.js").write_text(js)

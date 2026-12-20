@@ -1,5 +1,5 @@
 // Independent subset search and direct LCA walk. No production matching solver.
-#include "../kernels/edits.hpp"
+#include "../kernels/dispatch.hpp"
 #include <cstdint>
 #include <iostream>
 #include <random>
@@ -22,6 +22,9 @@ int brute(const Ints &p,const Ints &cuts,int at=0,int used=0) {
 void check(const Ints &p) {
     ++trees;
     Index a(p,normal),b(p,inverted);
+    Dispatcher adaptive(p,normal);
+    Propagation<true> unary(p);
+    Propagation<false> early(p);
     Ints edges;
     for(int j=0;j<int(p.size());++j) if(p[j]>=0) edges.push_back(j);
     for(int mask=0;mask<(1<<edges.size());++mask) {
@@ -29,10 +32,13 @@ void check(const Ints &p) {
         for(int k=int(edges.size())-1;k>=0;--k) if(mask&(1<<k)) blocked.push_back(edges[k]);
         int answer=brute(p,blocked);
         require(a.query(blocked)==answer && b.query(blocked)==answer,"exhaustive deletion");
+        require(adaptive.query(blocked).savings==answer && unary.query(blocked).savings==answer
+                && early.query(blocked).savings==answer,"propagation controls");
         if(!blocked.empty()) {
             int first=blocked[0];
             blocked.push_back(first);
-            require(b.query(blocked)==answer,"duplicate deletion");
+            require(b.query(blocked)==answer && unary.query(blocked).savings==answer
+                    && adaptive.query(blocked).savings==answer,"duplicate deletion");
         }
         ++total;
     }
@@ -82,6 +88,38 @@ int main(){
         score+=(int(p.size())-prev)/2;
         require(deep.query(cuts)==score,"chain lengths");
     }
+    // Stress restart cleanup and mixed sensitivity with branch and chain cuts.
+    int restarted=0,fast=0;
+    for(int t=0;t<4;++t) {
+        Ints q(1500,-1);
+        for(int j=1;j<500;++j) q[j]=(t==3 && rnd()%7==0)?int(rnd()%j):j-1;
+        for(int j=0;j<500;++j) {
+            q[500+j]=j;
+            q[1000+j]=t==0 || (t==1 && rnd()%8==0)?j:500+j;
+        }
+        Dispatcher adaptive(q,inverted);
+        Propagation<true> unary(q);
+        Propagation<false> early(q);
+        for(int j=0;j<5000;++j) {
+            Ints cuts;
+            for(int i=int(rnd()%23);i>=0;--i) cuts.push_back(1+int(rnd()%1499));
+            Ints seen(q.size());
+            for(int x:cuts) seen[x]=1;
+            int charge=0;
+            Ints busy(q.size());
+            for(int i=1499;i>0;--i) if(!seen[i] && !busy[i] && !busy[q[i]]) {
+                busy[q[i]]=1;
+                ++charge;
+            }
+            auto result=adaptive.query(cuts);
+            restarted+=result.route==Route::Restart;
+            fast+=result.route==Route::Propagate;
+            require(result.visits<=4*cuts.size() && result.savings==charge &&
+                    unary.query(cuts).savings==charge && early.query(cuts).savings==charge,"mixed batch");
+        }
+    }
+    require(restarted && fast,"missing route");
+    std::cout<<restarted<<" restart and "<<fast<<" early returns verified among 20000 mixed queries\n";
     auto rejects=[](auto op) {
         bool ok=false;
         try{op();}catch(const std::invalid_argument&){ok=true;}

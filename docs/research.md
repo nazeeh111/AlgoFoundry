@@ -165,3 +165,35 @@ vote columns. The search did not establish priority for these claims.
 The matching alternative has the same accuracy and is faster given
 the link lists. A compiler that already knows the solution could
 skip the acquisition task.
+
+## Transfer through a failed comparison
+
+The second paper's [transfer study](edits.md) has close methodological
+precedents. [Wu et al.](https://arxiv.org/abs/2010.02037) use conditional
+negative sampling. [Zhang et al.](https://arxiv.org/abs/2402.11816)
+use earlier representations to constrain later negatives in multi-stage
+contrastive learning. [Qiu et al.](https://arxiv.org/abs/2006.09963)
+study graph contrastive pretraining. We do not claim to introduce
+these strategies. Here the earlier internal histogram induces a
+specific equivalence relation. We can prove which of 24 transitions
+can make **any** new distinction and show the implication for all finite
+forests. The proof depends on the final reduction being associative,
+commutative and Boolean. Even a modest extension to reading the count
+itself breaks the implication. Selecting the second distinct score
+also works in the recorded experiment.
+
+The new [index](index.md) uses known static and dynamic components.
+[Tassa](https://arxiv.org/abs/1107.4711) studies the related question
+of membership in some maximum matching of a bipartite graph.
+[Jia et al.](https://arxiv.org/abs/1906.03707) and
+[Porter and Wootters](https://arxiv.org/abs/2102.01730) study sharing
+across graph computations. [Alstrup et al.](https://arxiv.org/abs/cs/0310065)
+provide a general dynamic-tree framework. [Choudhary, Kumar and Saggi](https://arxiv.org/abs/2609.01283)
+study arbitrary batches of changes in more general sensitivity problems.
+[Bender and Farach-Colton](https://www3.cs.stonybrook.edu/~bender/newpub/BenderFa00-lca.pdf)
+supply the range-minimum construction and [the USACO Guide](https://usaco.guide/plat/VT)
+describes the standard virtual-tree compression. The specialized contribution
+to examine is the cancellation of signed changes on a precomputed run,
+including across multi-child junctions, and its connection to the learned
+state table. Our tests are confined to static tree queries. We have not
+established priority or a performance lead over other sensitivity oracles.

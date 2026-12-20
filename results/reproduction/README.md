@@ -48,3 +48,32 @@ left Git status clean. Including compilation, the check command used
 37.13 user and 7.06 system CPU seconds over 1,269.63 elapsed seconds.
 Rebuilding secondary discoveries used 26.38 user and 5.89 system CPU
 seconds over 1,024.59 elapsed seconds. Machine load was high.
+
+## Experiments learned from earlier failures
+
+A third clean GitHub checkout at
+[ac33cf3](https://github.com/nazeeh111/AlgoFoundry/commit/ac33cf3f918e3990615a10f35dbbbfab3f7f01c8)
+passed all 61 tests then present, the native transition audit, the
+proof checks and the demo tests. It retrained the stopping and selector
+studies. The 34 JSON artifacts for the selector, paired filters and
+unknown aggregation study matched byte for byte.
+
+That same clean checkout advanced by fast-forward only to the following
+pinned public revisions. We compared fresh output with tracked records
+before each update.
+
+* [8648bb4](https://github.com/nazeeh111/AlgoFoundry/commit/8648bb4804098517771f9643c18083a27ce68a1f)
+  reproduced all 975 charge fits, their generated inputs and the export.
+  It independently recovered 2,508 identifying pairs under the shared
+  operation constraint.
+* [f8ec2f5](https://github.com/nazeeh111/AlgoFoundry/commit/f8ec2f5c8379be6569613dcd5cb074b9dc409879)
+  generated the same uncompressed mesh records, then checked all 568
+  triangulations and all 10,792 programs independently. Mesh replay used
+  28.48 user and 3.57 system CPU seconds over 1,160.55 seconds elapsed.
+* [0d51c85](https://github.com/nazeeh111/AlgoFoundry/commit/0d51c85f8d5ed340ffdb748df4a2de3d09dad634)
+  reproduced both dispersion training runs and their controls. It agreed
+  on all 285,120 individual charge forecasts as well as every single
+  and double restriction on the meshes.
+
+Repository status remained clean at each stage. The replays used the
+same machine. These checks test reproduction, not external peer review.

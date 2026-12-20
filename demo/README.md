@@ -28,3 +28,17 @@ are expanded to input offsets using exact integers. The five-vertex
 challenge uses the actual logit arrays of the positive and negative
 fold models. Reordering the two tests in this interface does not
 retrain any model.
+
+The sixth view uses four [lake meshes](../docs/mesh.md). It decodes
+two 14-logit models, infers the cost under joint restrictions and emits
+a matching, a vertex cover and an addition circuit. The JavaScript tests
+try every subset of blocked edges on all four meshes and independently
+enumerate matchings, checking 288 scenarios per model. The browser uses
+a full postorder traversal on each change. Its small inputs do not need
+the C++ index. See [what transferred](../docs/edits.md).
+
+Open “Replay the 32-filter experiment” on the lake tab for the compact
+comparison study. It reconstructs the skeleton inputs, propagates bits
+through all 32 subdivisions, recomputes all 9,216 program scores across
+two rounds, and checks that the two exported seed-101 models reach the
+top score in their rounds. Optimization remains in the Python pipeline.
