@@ -1,35 +1,48 @@
 # When do learned reuse decisions transfer?
 
-[Read the paper](paper.pdf) · [Download LaTeX with ancillary checks](source.zip)
+[Paper](paper.pdf) · [LaTeX, figures and standalone checks](source.zip)
 
+The subtitle is “How two tests identify a transferable experiment selector.”
 The manuscript is an unbranded research draft. No author list has been
 assigned and no preprint submission has been made. The source archive
-contains one main TeX file, five vector PDF figures and an ancillary
-directory for independently checking the finite basis and two-filter theorem.
+contains one main TeX file, eight vector PDF figures and an ancillary
+directory containing data, proof witnesses and independent verifiers.
 
-Compile twice from this directory, or from an unpacked source archive.
+Compile twice from this directory or from an unpacked source archive.
 
     pdflatex -halt-on-error paper.tex
     pdflatex -halt-on-error paper.tex
 
 The bibliography is inline. No bibliography processor, shell escape,
-network, external document class or experiment rerun is needed. For the
-two independent checks inside the extracted archive use
+network, external document class or experiment rerun is needed. Run the
+following from an extracted archive to check the main teaching results
+using only Python 3.12 and its standard library.
 
     cd anc
     python3 -I verification/basis.py
     python3 -I verification/pair.py
+    python3 -I verification/horizon.py
+    python3 -I verification/four.py results/growth results/grow_test results/control-growth.json
+    python3 -I verification/queries.py
+    python3 -I verification/twins.py
+    python3 -I verification/aggregate.py
+    python3 -I verification/sharing.py
 
-The full source repository keeps the original result files in results/
-and the corresponding scripts in verification/. To refresh figures from
-the project root use Matplotlib 3.11.2 in addition to the main requirements.
+The later checks replay individual optimizer steps from the archived
+initial logits. The full repository also reconstructs the training starts
+and original neural experiments. See the
+[reproduction guide](../docs/reproduction.md).
+
+To regenerate the plots from the project root use Matplotlib 3.11.2
+in addition to the main requirements.
 
     PYTHONPATH=. python3 tools/report.py
     PYTHONPATH=. python3 paper/figures.py
+    PYTHONPATH=. python3 paper/discovery_figures.py
     python3 tools/bundle.py --paper-only --out build/check-source.zip
 
-The last command packages a new archive without overwriting the distributed
+The last command writes a new archive without overwriting the distributed
 one. Archive verification compares member contents. Matplotlib and LaTeX
-versions can affect figure bytes and typography. The layout follows the
+versions can affect figure bytes and typography. The package follows the
 [TeX submission guidance](https://info.arxiv.org/help/submit_tex.html) and
 [ancillary file convention](https://info.arxiv.org/help/ancillary_files.html).

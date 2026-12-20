@@ -42,15 +42,42 @@ def archive(files):
 
 
 def paper(get):
-    papers=["paper.tex","search.pdf","pair.pdf","coast.pdf","transfer.pdf","limit.pdf"]
+    papers=["paper.tex","search.pdf","pair.pdf","coast.pdf","transfer.pdf","limit.pdf",
+            "horizon.pdf","queries.pdf","acquisition.pdf"]
     out={k:get("paper/"+k) for k in papers}
     for k in ["verification/basis.py","verification/pair.py","results/basis/cases.json",
               "results/pair/labels.json","results/pair/circuits.json","results/pair/fits.json"]:
         out["anc/"+k]=get(k)
+    additions=[
+        "verification/horizon.py","verification/four.py","verification/queries.py",
+        "verification/selector.py","verification/twins.py","verification/aggregate.py",
+        "verification/sharing.py","results/sharing.json",
+        "model/fold.json","model/parity-control.json","results/selector-matrices.json.gz",
+        "results/grow_test/horizon.json","results/grow_test/four.json","results/control-growth.json",
+        "results/growth/source.json","results/growth/active.json","model/selector.json",
+        "model/boundary.json"]
+    for group,items in {
+        "selector":["inputs","learn","pilot","repeat","selected","shuffle","freeze"],
+        "selector-test":["summary","trees","structured-chain","structured-fork",
+                         "structured-double","random-chain","random-fork","random-double"],
+        "aggregate":["3-joint","3-reverse","5-flip","5-joint","5-negative","5-positive",
+                     "5-reverse","pair-3","pair-5","reuse","search","selected"],
+        "twins":["examples","programs","negative","positive","joint","reverse","flip"],
+    }.items():
+        additions.extend("results/"+group+"/"+k+".json" for k in items)
+    for name in additions:
+        out["anc/"+name]=get(name)
     out["anc/README.txt"]=(
-        "From this anc directory run python3 -I verification/basis.py and "
-        "python3 -I verification/pair.py. Both require only the standard "
-        "library. The main manuscript builds separately with pdflatex.\n").encode()
+        "From the anc directory run the following with Python 3.12.\n"
+        "Only the standard library is used. The manuscript builds separately.\n\n"
+        "python3 -I verification/basis.py\n"
+        "python3 -I verification/pair.py\n"
+        "python3 -I verification/horizon.py\n"
+        "python3 -I verification/four.py results/growth results/grow_test results/control-growth.json\n"
+        "python3 -I verification/queries.py\n"
+        "python3 -I verification/twins.py\n"
+        "python3 -I verification/aggregate.py\n"
+        "python3 -I verification/sharing.py\n").encode()
     out["anc/LICENSE.txt"]=get("LICENSE")
     return archive(out)
 
@@ -75,6 +102,16 @@ def checksums(files):
     return "".join(digest(data)+"  "+name+"\n" for name,data in sorted(files.items())).encode()
 
 
+def hub_files(commit,base):
+    weights=base["model/model.safetensors"]
+    hub={k:v for k,v in base.items() if k not in (".gitignore",".gitattributes")}
+    hub.update({"PROJECT.md":base["README.md"],"README.md":base["model/README.md"],
+                "config.json":base["model/config.json"],"model.safetensors":weights,
+                "SOURCE_REVISION.txt":(commit+"\n").encode()})
+    hub["SHA256SUMS"]=checksums(hub)
+    return hub
+
+
 def pack(dest,revision):
     commit=git("rev-parse","--verify",revision+"^{commit}").decode().strip()
     base=at_revision(commit)
@@ -84,16 +121,16 @@ def pack(dest,revision):
     weights=base["model/model.safetensors"]
     if digest(weights)!="993097fded4add6f3b799c3bb80a205a2facbb3d32d08e6f4b03a6c2482cb45c":
         raise ValueError("unexpected AF3 model")
-    hub={k:v for k,v in base.items() if k not in (".gitignore",".gitattributes")}
-    hub.update({"PROJECT.md":base["README.md"],"README.md":base["model/README.md"],
-                "config.json":base["model/config.json"],"model.safetensors":weights,
-                "SOURCE_REVISION.txt":(commit+"\n").encode()})
-    hub["SHA256SUMS"]=checksums(hub)
+    hub=hub_files(commit,base)
     release={"AlgoFoundry-AF3-Hub.zip":archive(hub),
              "AlgoFoundry-source.zip":archive(base),
              "model.safetensors":weights,
              "echo.af":base["checkpoints/research/101/echo.af"],
              "priority.json":base["model/priority.json"],
+             "fold.json":base["model/fold.json"],
+             "parity-control.json":base["model/parity-control.json"],
+             "selector.json":base["model/selector.json"],
+             "boundary.json":base["model/boundary.json"],
              "two-filter-priority.json":base["results/pair/priority.json"],
              "paper.pdf":base["paper/paper.pdf"],
              "paper-source.zip":paper_zip,

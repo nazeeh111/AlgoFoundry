@@ -88,13 +88,34 @@ pairs leaving only the correct two relabelings among all 6,144 settings.
 
 Trees of maximum degree three on at most five internal junctions
 have exactly these shapes. The five-junction fork is a three-arm star
-with one edge subdivided. The smallest feasible junction count is
-therefore five **within this search space**. The counts include
+with one edge subdivided. The minimum is five for the 6,144-setting class and four for the
+shared 4,608-setting class, both **within this search space**. The counts include
 different placements of equivalent options. They are not counts up
 to graph isomorphism. The [search](../algofoundry/aggregate.py) ranks
 qualifying pairs first by m, then chain before fork, then number
 of long links, then the two placement masks. It recovers the pilot's
 five-junction pair as the first one.
+
+### A smaller pair if the inner rule is shared
+
+A post hoc [repeat of the search](../algofoundry/sharing.py) for
+the shared class found 2,508 identifying pairs. There were none with
+three or fewer internal junctions, 48 on a four-junction chain and none
+on its fork. The two five-junction shapes yielded 1,186 and 1,274.
+The [independent count](../verification/sharing.py) exploits a
+simplification. For a fixed skeleton only a negating unary map can
+distinguish these placements. Its branch table must then complement
+one of the six associative tables. This excludes 001 and 011.
+
+For a four-junction chain A–B–C–D the first shared example pair has
+masks 25 and 44. Order internal links left to right, then the terminal
+links by attachment point, starting with the least significant bit.
+Lengthen A–B and both terminal links of A for the first input. In the
+second lengthen C–D, one terminal link of A and the terminal link
+of B. Both optima are 76. The second has six unsafe proposals and
+the first has none. The pair leaves two shared settings but twelve
+unrestricted settings. The [post hoc census](../results/sharing.json)
+is separate from training, which still uses the five-junction pair.
 
 ## The two witnesses
 
@@ -155,7 +176,7 @@ after p−2 negations. Traverse the chain in both directions.
 
 | Branch | Negative counts | Positive counts |
 |---|---|---|
-| 000 | 4,10,0 | 4,10,0 |
+| 000 | 4,18,0 | 4,18,0 |
 | 001 | 5,16,1 | 5,16,1 |
 | 010 | 0,22,0 | 0,22,0 |
 | 011 | 9,4,9 | 1,20,1 |

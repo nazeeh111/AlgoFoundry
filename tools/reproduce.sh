@@ -20,6 +20,7 @@ case "${1:-all}" in
     "$python_executable" -I verification/queries.py
     "$python_executable" -I verification/twins.py
     "$python_executable" -I verification/aggregate.py
+    "$python_executable" -I verification/sharing.py
     node tests/demo.cjs
     ;;
   primary|discoveries|growth|selector|benchmarks) ;;
@@ -61,6 +62,8 @@ case "${1:-all}" in
     "$python_executable" -m algofoundry.selector_export --src build/selector-test --out build/selector-matrices.json.gz
     "$python_executable" -m algofoundry.twins --out build/twins
     "$python_executable" -m algofoundry.aggregate --out build/aggregate
+    "$python_executable" -m algofoundry.sharing --out build/sharing.json
+    cmp results/sharing.json build/sharing.json
     "$python_executable" -I verification/selector_replay.py build
     ;;
 esac

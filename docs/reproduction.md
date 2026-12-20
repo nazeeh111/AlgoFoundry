@@ -174,6 +174,7 @@ independently checks 58,140 pair comparisons and 35 more fitted models.
     python3 -I verification/queries.py
     python3 -I verification/twins.py
     python3 -I verification/aggregate.py
+    python3 -I verification/sharing.py
 
 The standalone optimization audit starts from the recorded initial
 logits. Use the selector mode above to regenerate those starts from seeds.
@@ -195,3 +196,14 @@ public AlgoFoundry model. It refuses incompatible existing content,
 requires a verified parent revision and checks the model again with
 anonymous downloads. After publication use `python3 tools/publish.py
 --verify OWNER/AlgoFoundry` for a read-only check of that snapshot.
+
+With the assets downloaded into one directory, the independent local
+cross-check is
+
+    python3 -I tools/check_release.py dist/release --commit "$(git rev-parse HEAD)"
+
+Use the source revision referenced by the release. The check compares
+the complete Hub mirror to the source archive, program checkpoints to
+training records, direct downloads to both archives and all ancillary
+proof files to the source. Treat checksums as integrity checks. Verify
+the expected revision independently against the published tag.

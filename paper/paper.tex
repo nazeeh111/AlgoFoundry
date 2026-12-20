@@ -8,7 +8,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
 \definecolor{link}{RGB}{24,76,118}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
- pdftitle={When do learned reuse decisions transfer? Two filters certify a family of exact addition algorithms},
+ pdftitle={When do learned reuse decisions transfer? How two tests identify a transferable experiment selector},
  pdfauthor={}]{hyperref}
 \graphicspath{{./}{paper/}}
 \setlength{\parindent}{1.2em}
@@ -51,27 +51,28 @@
 \begin{center}
 {\LARGE\bfseries When do learned reuse decisions transfer?\par}
 \vspace{5pt}
-{\large Two filters certify a family of exact addition algorithms\par}
+{\large How two tests identify a transferable experiment selector\par}
 \end{center}
 \begin{abstract}
-Can solving one synthesis problem change which algorithms a model finds
-elsewhere? We study translation-invariant sums, where a proposed reuse
-can be tested algebraically. A neural policy trained on scalar filters
-recovers most available savings on 128 held-out grid operators. Its mean
-normalized regret falls from 18.67\% at initialization to 0.23\% after
-one phase, then rises to 1.01\% after three. A hand rule reaches 0.21\%.
-The deterioration coincides with loss of a provable guarantee on forests.
-We construct a family on which anonymous multiset messages at any depth
-cannot ensure a safe first commitment. A symbolic search selects a
-nonlocal observation that restores exactness on cactus conflicts. For a
-four-coefficient priority with nine observation choices, we give two
-explicit scalar filters such that passing their first-move tests is
-equivalent to exactness on this entire graph class, for all real weights.
-One test cannot suffice. Both training orders recover a certified policy.
-A separate, more general table test has a sharp cutoff of 27 choices.
-The positive results depend on a supplied hypothesis class and exact
-counterfactual labels. They give a restricted form of compositional
-learning and an explicit failure of the broader cumulative hypothesis.
+Can experience teach a model which algorithm to try, or which
+experiment would change its mind? A neural policy trained on scalar
+filters transfers to 128 held-out grid operators. Mean normalized
+regret falls from 18.67\% to 0.23\%, then rises to 1.01\% with more
+training. A hand rule reaches 0.21\%. We explain a structural
+limitation of anonymous scores and synthesize a terminating
+observation for exact reuse on cactus conflicts. A separate
+two-state teacher learns from three binary answers to select one
+experiment for an earlier student. On 24 designed groups of four
+unseen matrices it always selects the informative test. The complete
+student vote tables agree up to relabeling, giving 25\% under uniform
+ties. Classical matching also solves the task. Removing a supplied
+reduction reveals a model that is correct on all 3,136 individual
+tree moves but fails on 65 of 128 group queries. A search finds
+two equal-cost filters whose binary answers force both the hidden
+messages and the final reduction in a specified program class.
+One example cannot suffice. The evidence concerns constrained
+learning and diagnostic information. Broader cumulative improvement
+remains unestablished.
 \end{abstract}
 
 \section{From better programs to better decisions}
@@ -92,21 +93,20 @@ and evaluation before scoring. The later checkpoints failed a prespecified
 comparison with the earliest trained policy. We retained the unfavorable
 release checkpoint and investigated that failure.
 
-The resulting question is more precise. Can a finite collection of solved
-problems force every compatible ranker to synthesize an optimal program
-on infinitely many other inputs? We answer it for a restricted but
-executable circuit language. Our teaching examples label attainable savings,
-never a unique target action. Multiple correct strategies can survive.
-The strongest theorem concerns the information in those labels, and does
-not require the learner to reproduce the optimizer that generated them.
+This failure suggests a more precise question. Can solved problems
+force every compatible program in a class to behave correctly on
+infinitely many other inputs? We address it twice. First we teach
+reuse decisions using the cost of each first commitment. Then we teach
+a selector to recognize which experiment will change an earlier rule.
 
 \lead{Reading the results.}
-Sections~\ref{sec:learning}--\ref{sec:results} concern one frozen neural
-inference pass. Section~\ref{sec:search} changes the search budget.
-Theorem~\ref{th:anon} explains why changing only the weights cannot
-repair every failure. Theorem~\ref{th:pair} gives a separate teaching
-result after an explicit change of representation. Its two filters carry
-66 labels, and their design uses knowledge gained from the earlier work.
+Sections~\ref{sec:learning}--\ref{sec:results} concern the frozen
+neural policy. Theorem~\ref{th:anon} explains a failure shared by
+anonymous policies. Theorem~\ref{th:pair} uses two filters carrying
+66 conditional labels. Sections~\ref{sec:growth}--\ref{sec:fold}
+develop the later studies. Theorem~\ref{th:weak} uses two different
+filters carrying just one answer each. Their design reflects
+knowledge gained from all the preceding experiments.
 
 \newpart{Where transferable knowledge can reside}
 
@@ -1120,6 +1120,717 @@ two expressions. The class admits many distinct correct weight vectors.
 The output certificate establishes sufficiency without requiring a
 particular numerical solution.
 
+\newpart{Learning when to stop looking}\label{sec:growth}
+
+Could a learner assemble the observation itself? The experiment below
+followed the preceding results. We knew the end-block solution when
+we designed the language. We recorded the
+\rev{eb679344fbd0beeaf45f71d294d5d8873065582f}{plan} and published
+the trajectories at \rev{53510404f49bdcf0e0f595b33efd1dd02258e8cd}{5351040}
+before the new scores. The learner read only the offsets and attainable
+savings on the 225 scalar filters, rebuilding the conflicts from
+differences.
+
+\lead{Programs.}
+At roots of degree $g\in\{1,2,3,4\}$ start with the root and expand
+through vertices of that same degree. Stop after $0,1,2,4,8$ rounds or
+at closure. Compare two entries of the tuple
+$(1,g,\#\text{crossing edges},\#\text{distinct outside neighbors})$
+by $<$, $=$ or $>$. Return zero off the gate. With a zero program,
+this gives $433$ syntactic choices. Use the same score
+$Ad+Bs+b(Cd+Ds)$ with coefficients in $[-2,2]\cap\Z$.
+
+We accumulated mistakes over all 270,625 settings, counting even one
+unsafe maximizer as failure on that example. Prefer lower loss, shallower
+programs, smaller coefficient $\ell_1$ norm, then fixed order.
+For additional queries we stored errors only on initially perfect fits.
+With at least one perfect fit throughout, a replay of the planned full
+loss updates recovered all nine choices and counts.
+
+\tcap{growth}{The first two acquisitions. The last column uses the
+universal test after training. Settings include equivalent encodings.}
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Evidence & Perfect & First priority & Certified\\\midrule
+225 filters & 822 & $-2d+s+s\ind[d=1]$ &90\\
+Add $U(5)$ &174 & $-d+bs$, eight rounds &90\\
+Add $U(9)$ &90 & $-d+bs$, until stable &90\\\bottomrule
+\end{tabular}
+\end{center}
+Both new programs use $g=2$ and test for one outside neighbor.
+Apart from pure cycles, a maximal degree-two run is a path with two
+outgoing edges. They meet the same outside vertex precisely on a
+terminal cycle, meaning a cycle with one junction. Thus the last program
+recovers the sufficient bit of Section~\ref{sec:feature}. It prioritizes
+the junction's neighbors, then uses minimum degree in the absence of
+marks. Each finite radius $r$ fails on $U(r+1)$, where no degree-two
+expansion can cover a whole path. Stable gates other than two fail
+on $U(1)$. Remaining scores reduce to the 191 comparisons. Pure cycles
+are harmless. We saved a margin or a concrete refutation for every
+one of the 822 survivors.
+
+\clearpage\subsection{An acquisition gain that fails a stronger comparison}
+\label{sec:acquisition}
+
+Each additional input is the scalar lift of $U(k)$ for $1\leq k\leq9$.
+Choose the unused example on which the most pairs of perfect settings
+disagree about the full set of maximizing vertices \cite{committee}.
+Break ties by smaller size. The collector reveals the exact conditional
+savings only after the query. The 822 settings produce only 14 distinct
+prediction profiles across the pool, at a cost of 473,472 candidate
+scores. We collected all nine queries. The first time the preferred
+program is universally correct is an evaluation statistic, unavailable
+as a stopping signal.
+
+\tcap{orders}{First certified selection after 225 examples and 2,863
+conditional labels. Each new example reveals $4+12k$ values.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Acquisition & Extra examples & Extra labels \\\midrule
+Pair disagreement & 2 & 176\\
+One vote per distinct profile & 3 & 216\\
+Uniform, exact mean over $9!$ orders & 5 & 344\\
+Ascending size & 9 & 576\\
+Descending size & 1 & 112\\
+Repeat smallest nine times & No hit &144 spent\\\bottomrule
+\end{tabular}
+\end{center}
+All 512 subset fits give the same condition for a certified winner.
+The subset must contain $U(9)$. Under uniform order every other input
+precedes it with probability $1/2$, giving $112+(576-112)/2=344$ labels.
+The largest-first heuristic wins. Collection, fitting and controls took
+1.43 parent CPU seconds excluding the source archive and certification.
+
+\lead{Removing earlier experience.}
+Without the 225 source examples, $U(9)$ alone leaves 1,212 fits and
+the entire pool leaves 1,146. Both select $bs$ at closure. On a
+three-vertex path that rule scores every vertex zero, admitting the
+losing center. The sources alone also fail. Their joint effect depends
+on the preference order but requires no stored examples at inference.
+
+\lead{Changing ties.}
+Test the three priorities on four-arm variants with $10\leq k\leq16$.
+The center now has degree four, absent from training. The argument of
+Theorem~\ref{th:anon} gives $8k+1$ savings. With first-index ties the
+final rule achieves all seven optima, 247 to 391 additions. Both earlier
+rules miss by one on every input. Reversing the index order post hoc
+erases the deficit of the eight-round fit on \emph{every} input.
+It allows all $16k$ degree-two vertices at the first step, including
+$4k$ forbidden positions, whereas the last fit permits only eight safe
+choices. The distinction is robustness under arbitrary ties.
+
+\newpart{The size of a test for a stopping rule}\label{sec:horizon}
+
+How large must a test be to distinguish a terminating expansion from
+a shortcut that fits at small sizes? Keep the growth language and allow
+every integer radius from zero through $R$, plus closure. A complete
+suite forces universal correctness from safe first moves alone.
+
+\begin{theorem}[Size and precision]\label{th:horizon}
+Let $L=4\lceil(R+3)/4\rceil$. At least two tests are necessary. With
+at most the indicated number of tests, the minimum possible maximum
+order satisfies the following bounds.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}\toprule
+Weights & Tests & Lower & Upper\\\midrule
+Real & Two & $4(R+3)$ & $33+4L$\\
+Real & Three or more & $2R+5$ & $\max(49,9+2L)$\\
+Integers in $[-2,2]$ & Two or more & $2R+5$ & $\max(31,9+2L)$\\\bottomrule
+\end{tabular}
+\end{center}
+The leading constants also hold for total labels. Without a cap on
+finite radii, no finite suite suffices.
+\end{theorem}
+
+\lead{Lower bounds.}
+As in Theorem~\ref{th:pair}, $-d$ passes in the presence of a leaf or
+isolate and $bs$ with the correct bit passes in their absence or in the
+presence of any terminal cycle. Neither is universal. Thus for two
+tests one has a leaf or isolate but no terminal cycle, and the other,
+$G$, has a terminal cycle but no leaf or isolate.
+
+Consider the radius-$R$ one-outside rule scoring $-d+b(s-2d)$.
+On a degree-two path a proper expansion has two distinct exits.
+Only a terminal neighbor of a junction can improve outside pure
+cycles. It must see all the way around, so the cycle has length at
+most $R+2$. Its score then rises to $-1$ or zero. Thus any short
+terminal cycle, leaf or isolate protects the rule. It still fails on
+$U(R+1)$. Some failing component must contain two terminal cycles
+of length at least $R+3$, sharing at most one vertex. This gives
+$2R+5$. For even $R$, equality would give two odd cycles sharing one
+junction, with every nonjunction safe. Then $2R+6$ is a lower bound.
+
+For two tests it is $G$ that must reject this rule. We next show that
+$G$ requires at least four long, vertex-disjoint terminal cycles.
+The argument uses real coefficients outside the trained box.
+Finally any finite suite, including every induced residual, is fooled
+by copying the exact closure rule at a radius above its largest order.
+This copy still fails at a sufficiently large $U(k)$.
+
+\clearpage\subsection{Why two real-weight tests require four long cycles}
+
+Write $O(s)$ for the ordinary degree-two score and $T(s)$ for the
+terminal degree-two score at closure. Consider two further programs.
+Both pass the first test, since dangerous nonleaves lose to any
+nontrivial leaf, and without such leaves or terminal cycles there are
+only harmless components. Both fail on $H$ below.
+\begin{itemize}
+\item Use the stable one-outside bit with $(-7,1,3/2,0)$.
+Then $O(8)=T(5)=-6$, $T(6)=-5$, $T(4)=-7$. Every degree-three
+or degree-four score is at most $-9$. A terminal junction of degree four
+would give a safe winning $T(6)$ in $G$. Hence all terminal junctions
+there have degree three.
+\item Use the stable two-outside bit with $(-7,1,-4,0)$.
+Then $O(s)\leq-14$, $T(5)=-9$, $T(4)=-10$. Degree four gives at
+most $-12$. Failure requires a degree-three vertex of sum twelve, tied
+with $T(5)$.
+\end{itemize}
+At this last vertex every neighbor has degree four. Each incident
+bridge leads to three remaining slots and at least two outward blocks,
+hence two terminal cycles. There are either three such bridges or
+one bridge and two edges on one cycle. In the latter case the two
+cycle neighbors each lead to another outward block. This gives at
+least four terminal cycles in separate branches. Degree-three
+terminal junctions exclude shared vertices, proving $4(R+3)$.
+
+\pfig{horizon}{1}{The constructed tests $H$ and $K$.
+Each blue circle depicts a terminal cycle of length $L$. Other
+vertices and link subdivisions are explicit. The forest $F$ remains
+the one used in Theorem~\ref{th:pair}.}
+
+\lead{Construction.}
+In $H$ start with the square $xvzy$ and edge $yh$. Join each of
+$(x,p),(z,q),(h,w)$ by two internally disjoint links of length three.
+Add a square with $p,u$ adjacent. At $u,q,h,w$ attach terminal cycles
+by links of lengths $3,4,3,4$. In $K$ give adjacent square vertices
+$x,z$ links of lengths three and four to two terminal cycles.
+The orders are $33+4L$ and $9+2L$. All are realized by scalar lifts.
+
+\clearpage\subsection{Checking the teaching constructions}
+
+The independence number of $H$ is $17+2L$. The initial square with
+its pendant vertex supplies at most three, requiring $x,z,h$.
+The six pairs of link interiors supply at most six. The square at
+$p,u$ supplies at most two. The two length-four attachments, counting
+$q,w$ but excluding terminal junctions, supply at most four together.
+The two remaining attachment interiors supply at most two.
+Each terminal cycle contributes at most $L/2$.
+
+Equality holds simultaneously. With $x,z,h$ present, the link bounds
+force $p,q,w$ absent. Take $u$ and its opposite. The length-four
+attachments force positions one and three and the length-three
+attachments force position two. All terminal junctions are forbidden.
+For $K$, the square, interiors and terminal cycles give $2+3+L$,
+attained by taking $x$ and its opposite. The length-four attachment
+forces $z$ absent. Again both terminal junctions are forbidden.
+
+\tcap{extremes}{Unsafe score representatives. Each listed range has
+unsafe representatives at both endpoints. $T(5)$ is safe in both
+tests. The middle of a four-edge attachment gives $O(4)$.}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}\toprule
+Test & Ordinary $s$ & Terminal $s$ & Degree three $s$ & Degree four $s$\\\midrule
+$H$ & $4,8$ at middle and $v$ & 4 & $6,12$ at tip and $y$ & 9 at $p$\\
+$K$ & $4,5$ at middle and near $x$ & 4 & $6,7$ at tip and $z$ & absent\\\bottomrule
+\end{tabular}
+\end{center}
+
+Gates other than two give a constant bit within each degree in $H$.
+In $K$ the adjacent degree-three vertices see equal probes, with an
+unsafe representative both there and at the terminal junctions.
+Affineness in $s$ rules out a safe maximum for such gates.
+For any finite radius, terminal endpoints cannot reach one another,
+since $L-2>R$. Any completed degree-two expansion returning to one
+junction is interior, of sum four. If any such position exists, the
+opposite vertex also completes and is unsafe. Indeed exclusion of
+the junction forces the alternating solution at odd distances,
+whereas $L/2$ is even. The ordinary extremes retain distinct exits.
+Again every possible winning group has an unsafe maximizer.
+This also rules out a stable probe that treats ordinary and terminal
+paths identically. The only remaining possibilities use closure at
+degree two with different bits on the two types of paths.
+
+\clearpage\subsection{Completing the proof and compiling the selected program}
+
+Use $F,H$ for two real-weight tests, or $F,K$ together with $H$ built
+at $R=0$ for three. In the latter suite $K$ forces closure, so the
+small $H$ gives the same comparisons. In both cases $F$ enforces
+\[
+ A+2B>\max\{O(2),O(8),4A+8B\}.
+\]
+In $H$, $T(5)$ must strictly beat $T(4)$ and every ordinary extreme
+in Table~\ref{tab:extremes}. If the bit marks terminal vertices,
+the required inequalities of Theorem~\ref{th:pair} follow. For the
+complementary bit, $T(5)>T(4)$ implies $B>0$. Beating $(3,12)$
+requires $A<-7B$. All degree-three and degree-four scores then lie
+below both $T(5)$ and $A+2B$. Every ordinary degree-two vertex loses
+to every nontrivial leaf, and those with no leaf neighbor also lose
+to $T(5)$. Since $T(6)>T(5)>T(4)$, the guard argument proves exactness.
+
+For the integer box take just $F,K$. Complementary marking would give
+$B\geq1$ and $A<-2B$ from $(3,7)$, impossible. In the other case $F$
+gives $A<0$, $A+6B<0$, hence $B\leq0$ and $O(4)\geq O(8)$.
+Beating $O(4)$ in $K$ now suffices. Only one test in each construction
+grows with $R$, proving also the total-label assertion in
+Theorem~\ref{th:horizon}. At $R=8$, independent enumeration of 450,625
+settings, including every integer radius and closure, checks all three
+suites. Each leaves exactly 90 guaranteed settings. In particular $K$
+has only 33 vertices and lifts to a 97-tap filter with a certified
+79-addition program.
+
+\lead{Incremental execution.}
+We can compile the selected expansion without sending cycle labels
+to its scorer. Insert each vertex when it enters degree two, joining
+neighbors whose degree-two lifetimes overlap. Mark a historical
+component damaged if a member leaves degree two or is deleted.
+A live returning path cannot be in a damaged component. Its vertices
+retain both incident edges since entry and the only outside junction
+still has degree at least three, so no past union could cross its
+boundary. Track at most two outgoing edges per undamaged component.
+On a return, enqueue the endpoints, checking their junction degree
+lazily. They beat all marked interiors. Otherwise use minimum degree.
+Bounded degree gives linear queue events and $O(n\alpha(n))$ amortized
+time with disjoint sets, excluding validation and circuit I/O.
+At 65,541 vertices the median was 374 ms of CPU time. Known linear
+methods suffice. We make no speed claim.
+
+\newpart{Learning which experiment to run}\label{sec:teacher}
+
+The largest-first heuristic beats disagreement in Section~\ref{sec:acquisition}.
+Can two inputs of the same size elicit the very same votes while
+differing in what the student will learn? We study a teacher with
+access to graph structure. It may select one experiment to improve a
+fresh copy of the student. Learning a selection strategy is an
+established idea \cite{learnactive,transferactive}. Here both the
+effect of an experiment and the information lost by the committee
+can be characterized exactly.
+
+\lead{Roles and costs.}
+The student starts with 822 possible programs and the source priority
+of Table~\ref{tab:growth}. It receives the full conditional savings
+on one chosen problem, then selects the first surviving program.
+Success means its selection is universally exact. The teacher sees
+the proposed first moves and the graph, including access to the earlier
+learned boundary observation. It must choose before any target outcomes
+are available. Sharing the known exact solution directly would cost
+zero experiments. The one-query restriction isolates a scientific
+question about experimental design.
+
+\lead{Weak supervision.}
+Start with any subquartic tree, optionally attaching an odd cycle to
+each of some leaves. Remove marked vertices using the earlier
+observation. Call each original leaf touching a removed cycle an
+\emph{anchor}. Given any nonempty set of degree-two proposals, predict
+whether at least one is unsafe. This concerns individual commitments.
+The proposals need not be simultaneously compatible.
+
+Send one bit each way along the remaining tree. An anchor sends a
+learned constant. Other senders combine all incoming bits except
+that from the recipient, then apply a unary table. Allow all six
+associative commutative binary operations on bits. Singleton reduction
+returns the bit, and empty reduction uses the identity or zero for
+a constant operation. At an ordinary proposal, read a bit from the
+count of incoming ones. At a removed proposal, use a fourth readout
+bit. Combine proposal warnings by a supplied OR.
+
+The anchor bit, operation, unary map and four readout bits give
+$2\cdot6\cdot4\cdot2^4=768$ settings. The traversal and two-state
+alphabet are supplied. There is no parity or matching primitive.
+The learned program receives no demonstration of a message. A
+negative answer nonetheless implies safety of every proposal in that
+example. This information is much stronger than the same answer
+about one move.
+
+\clearpage\subsection{Three answers determine a message algorithm}
+
+The inputs are scalar lifts of three-spoke stars with a terminal cycle
+of length seven at each tip. Let $j$ spokes have length five and the
+others length six. The source student proposes the twelve degree-two
+neighbors of junctions. An analytical pilot tried all subsets of
+$j=0,1,2,3$. We then trained on $j=1,2,3$ in that order.
+The three binary answers $0,0,1$ leave 150, 136 and 2 settings
+respectively. No pair \emph{in this pilot pool} determines the rule.
+
+\begin{theorem}[Message identification]\label{th:messages}
+The two settings consistent with these three answers are equivalent
+by interchanging the names of the two states. Both classify every
+degree-two proposal correctly on every permitted tree with optional
+odd terminal cycles.
+\end{theorem}
+
+\begin{proof}
+Here is a finite recipe to check the first statement. Enumerate the
+six binary tables $000,001,010,011,101,111$ in order of input sum,
+the two anchor bits and the four unary tables. On a length-$p$ spoke
+apply the unary table $p-1$ times to the anchor bit before it reaches
+the center. For the return, combine the two other arrivals at the
+center and apply the unary table. The two ordinary proposed positions
+each receive the near-end bit and the far-end bit after $p-2$ unary
+applications. Include the removed type. Test all sixteen readouts
+against the three answers. With anchor zero the sole survivor uses
+OR followed by NOT and readout $0010$ in order $0,1,2,\text{removed}$.
+With anchor one it uses AND followed by NOT and readout $1000$.
+
+For correctness, cut an edge. On the sender side compare the best
+contribution when the sender is free with that when it is forbidden.
+The difference is zero or one. It is zero at an anchor since its cycle
+attains full size avoiding the junction. At any other vertex, the gain from
+requiring inclusion over exclusion is one minus the sum of the
+other incoming differences. Its positive part is precisely NOT of OR.
+This includes an ordinary leaf, which sends one. Requiring an ordinary
+degree-two move loses a saving exactly when both messages are one.
+Every removed vertex belongs to a maximum set avoiding its junction,
+since deleting the junction leaves an even-order path, covered by its
+two alternating maxima. This proves both the readout and induction.
+\end{proof}
+
+The inferred rule is a two-state form of tree dynamic programming
+for independent sets \cite{treebp}. Its identification from global
+feedback is the point at issue. The statement concerning removed
+vertices need not hold on even cycles.
+
+\clearpage\subsection{Why detecting one danger can be enough}
+\label{sec:student}
+
+For the next result build a skeleton from a tree of internal junctions.
+Fill unused ports with terminal links so every internal junction has
+degree three. Each new terminal junction carries an odd cycle of length
+at least nineteen. Replace each ordinary link by a path of at least
+five edges. The three types of ordinary actions have $(d,s)$ equal to
+$(3,6),(2,4),(2,5)$. The terminal runs contribute two marked types,
+with $d=2$ and $s=4,5$. The source priority proposes all vertices of
+type $(2,5)$, regardless of the mark.
+
+\begin{theorem}[Query value]\label{th:query}
+A query on this family gives a universally exact selected program
+if and only if a proposed move is unsafe. In that case precisely
+the 90 certified settings survive.
+\end{theorem}
+
+\begin{proof}
+Call a junction mandatory if it belongs to every maximum independent
+set. Its neighbors are unsafe. Conversely, if the junction can be
+absent in an optimum, fix the far end of any incident link in that
+optimum. One can attain the same internal count by choosing the first
+vertex of the remaining path. A terminal junction can always be absent.
+Thus danger is equivalent to a mandatory internal junction.
+
+Along a link leaving such a junction the first position is forbidden
+and the second mandatory, alternating to the next junction. To see
+this, use the first message encoding of Theorem~\ref{th:messages}.
+The mandatory junction receives zeros and sends one. The first
+position sends zero back, so its other incoming bit is one. The
+second vertex consequently sends one to the first while receiving
+zero from it. All its other incoming bits are zero, which makes it
+mandatory. This propagates until a junction is reached. An even
+link reaches a mandatory junction, which cannot be terminal. Some
+link therefore leaves the set of mandatory junctions with odd length.
+Positions one and three on that link are forbidden. The far junction
+receives a one and sends zero back. It has another incoming one,
+or is an anchor with no gain from inclusion. Either way it is forbidden.
+
+Hence every unmarked type has an unsafe representative. Both marked
+types are safe. Each finite expansion reaches at most seventeen
+consecutive degree-two vertices, too few to cover a terminal run.
+At closure the marks separate exactly as on $U(9)$. Each degree-three
+probe sees a singleton. The 822 settings thus have exactly the same
+winning types and losses as on $U(9)$. The earlier calculation applies.
+Without danger the nonuniversal initial program survives and stays
+first.
+\end{proof}
+
+\clearpage\subsection{A structural test and an information limit}
+
+\begin{proposition}[Matching criterion]\label{th:match}
+Contract every even-length link of the skeleton. Discard components
+containing a terminal junction. The resulting forest lacks a perfect
+matching exactly when the query is useful.
+\end{proposition}
+
+\begin{proof}
+Avoid all terminal junctions, which never reduces the objective.
+For fixed selected internal junctions $S$, a link of length $2m$
+contributes $m$ interiors less one if either end is chosen. At length
+$2m+1$ the penalty applies only if both are chosen. Up to a constant
+the objective is therefore
+\[
+ |S|-\#\{\text{even links meeting }S\}
+     -\#\{\text{odd links within }S\}.
+\]
+Each connected piece of $S$ along even links contributes one minus
+its outgoing even links before odd penalties. Discarding incomplete
+pieces cannot hurt. Delete at most one full component per remaining
+odd conflict. This leaves an independent set of the contracted forest
+of size at least the original score. Every such set attains its size.
+The reduction only deletes selected junctions. Thus an original
+junction is mandatory exactly when its component belongs to every
+maximum independent set of the remaining forest.
+
+For bipartite graphs the intersection of the maxima is empty exactly
+in the presence of a perfect matching \cite{core}. In that case both
+color classes are maximum. Otherwise a vertex missed by a maximum
+matching cannot occur in any minimum cover, by K\"onig's theorem.
+Apply Theorem~\ref{th:query}.
+\end{proof}
+
+\pfig{queries}{.97}{Two actual chain queries after contraction. Slashed
+vertices are discarded. Blue edges give a maximum matching, with the
+unmatched vertices of this matching shown as diamonds. Only the
+second query eliminates the student's first program.}
+
+\lead{Why votes can be insufficient.}
+With the same skeleton and length multisets the five type counts
+agree. A single column permutation preserves every entry in the
+822-by-actions maximizer table. If one of four options succeeds
+under uniform hidden order, any selector receiving only these tables
+up to separate column permutations and the sizes has success probability
+$1/4$. Independent randomization cannot help. The bound permits neither
+the graph structure seen by our teacher nor external information about
+the hidden ordering.
+
+\clearpage\subsection{The prospective comparison}\label{sec:pickresults}
+
+The selector protocol at \rev{08fd3b7f27d1fac9bb81aaf316c39200d82ca35f}{08fd3b7}
+followed the pilot. Weights and generator were frozen
+at \rev{fb9fef391ac8df1895841f891354f07dbb5621eb}{fb9fef3} before generating outcomes. Each
+of seven categorical choices has a softmax over its logits, twenty
+in all. With $p_\theta$ their product over settings and $V$ the settings
+matching all answers so far, minimize
+$-\log\sum_{h\in V}p_\theta(h)$. The derivative of each logit is its
+ordinary marginal probability minus that conditional on $V$, computed
+by exact enumeration. After each bit take 96 Adam steps at rate 0.12,
+moments 0.9 and 0.999, $\epsilon=10^{-8}$, retaining moments.
+Initialize each logit independently as $N(0,0.02^2)$, using the same
+five seed identifiers. Decode each group's maximum without repair.
+All five fits recovered the equivalent programs of
+Theorem~\ref{th:messages}.
+
+\pfig{acquisition}{.97}{One-query success, averaging uniformly over
+prediction ties in each of 24 pools per panel. Earlier checkpoints,
+repeating the first example and moving the positive answer to the
+second example all gave the disagreement rates.}
+
+Each pool contained four new matrices. Use eight pools per family
+of chains, forks and two adjacent branch points, with all internal
+links odd. Designate surviving runs as in Figure~\ref{fig:queries},
+or on a fork use prefixes of lengths $(1,1,3)$ versus $(1,2,2)$.
+Only the latter permits a perfect matching. With two branch points
+place the two odd arms on the same side versus opposite sides.
+Each pool includes one option without a perfect matching.
+The other panel permutes lengths without conditioning. There,
+81 of 96 options already succeed. We recorded all 111,376 conditional
+values on 192 matrices. The initial student survives 72 of 96 structured options
+and 15 of 96 random ones. The sizes range from 447 to 718 choices.
+These contrasts describe the registered cases, with no population claim.
+
+Across all candidates the vote calculation including fingerprinting
+took 6.81 CPU seconds, the selector given proposals 0.61, matching
+given link lists 0.016 and offline labels 0.40. These have different
+inputs. Fitting took 0.46 CPU seconds. The study demonstrates label
+selection under an interface constraint, with no net compute saving.
+
+\newpart{When every individual answer can be right}\label{sec:fold}
+
+\lead{Transfer to trees with no cycle features.}
+On 128 new ordinary trees with 32 through 159 vertices we tested
+all 3,136 degree-two choices, one at a time. Every final selector
+of Section~\ref{sec:pickresults} had zero errors. The checkpoints
+after one and two examples and all repeat controls missed 733 each.
+Moving the positive label to the second example gave 1,135 errors.
+The program can predict individual outcomes although no edge or
+move labels were supplied separately. The two negative training
+answers imply 24 individual safeties by the supplied OR. Detecting
+an unsafe move and identifying an informative experiment are two
+uses of the same rule, linked by Theorem~\ref{th:query}.
+
+\lead{A later matched pair.}
+A review suggested an instructive pair of connected tests. Give the
+internal chain $A,B,C$ two terminal branches at each end and one at
+$B$. Use nineteen-cycles. Set all links to five edges, then lengthen
+two to six. Place both at $A$ for the negative input and one each at
+$A,C$ for the positive. In the first case contraction leaves the edge
+$BC$, in the second just $B$. Both contribute one to the optimum
+above $5\cdot9+5\cdot2+2\cdot3=61$. Each filter has 380 taps, 128
+reuse choices and an optimum of 317 additions. Their committee votes
+agree up to relabeling. Among 24 proposals, the first has no unsafe
+ones and the second has exactly three, the neighbors of $B$.
+
+For each encoder among the $2\cdot6\cdot4=48$ possibilities, let
+$N,P$ denote the sets of readout indices visited in the negative and
+positive examples. The number of admissible readouts is
+$2^{4-|N|}-2^{4-|N\cup P|}$. Summing gives two. Taken alone the
+examples admit 140 and 624 programs, respectively. Together they
+identify exactly the two programs of Theorem~\ref{th:messages}.
+One answer always admits a matching constant rule. We froze both orders at
+\rev{7bed8f0969a94b2a425b85b5159980c5cece6b6a}{7bed8f0}
+before optimizing this pair. Both orders recovered a correct rule
+in five of five runs. Neither single example did.
+
+\lead{Removing the supplied reduction.}
+A different question arises when the last operation must itself be
+inferred. The two answers above are compatible with a program
+predicting every individual hazard correctly, then taking their XOR.
+Three warnings yield a positive answer, but two warnings cancel.
+An exhaustive test of singletons cannot distinguish XOR from OR.
+
+\clearpage\subsection{A search over matched teaching problems}
+
+Allow any of the six associative commutative Boolean operators to
+combine the proposal bits. There is no further output map. For a
+stronger combinatorial test, on subcubic trees with every leaf
+anchored, allow \emph{any} symmetric two-input branch table, independent
+of the unary map along a path. This gives
+$2\cdot8\cdot4\cdot16\cdot6=6{,}144$ programs. For optimization keep
+the shared inner fold followed by the unary operation, allowing
+extrapolation to higher degree. This gives $4{,}608$ settings and
+26 real logits. The preceding 128-choice pair leaves 42 and 24
+compatible settings respectively.
+
+\lead{Search.}
+For each unlabelled internal tree shape with one to five junctions and
+degree at most three, fill open ports with terminal links to
+nineteen-cycles. Give every link length five or six. Label an input
+by optimizing the junction subsets with the path contributions of
+Proposition~\ref{th:match}. Pair opposite answers on the same shape
+with equal numbers of long links and the same independence number.
+Use the student's proposals. Enumerate the binary prediction vector
+for every assignment. The number of consistent programs for a pair
+is the number of ones in the positive vector outside the negative
+one. The pilot motivated the audit
+at \rev{f52160bcb3113474869754abfb62c102c77c54b6}{f52160b}. The nominated examples were known at registration.
+
+\tcap{discover}{Exhaustive search in the 6,144-setting language.
+Symmetric placements are counted separately. Identification requires
+just the two correct relabelings to remain.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Internal tree & Placements & Matched pairs & Identifying pairs\\\midrule
+One or two vertices &40&0&0\\
+Three, chain &128&38&0\\
+Four, chain &512&1,244&0\\
+Four, fork &512&1,341&0\\
+Five, chain &2,048&26,840&156\\
+Five, fork &2,048&28,677&278\\\midrule
+Total &5,288&58,140&434\\\bottomrule
+\end{tabular}
+\end{center}
+The minimum here is five for the 6,144-setting class. A later
+repeat for the shared 4,608-setting model gives four. There are
+48 identifying pairs on the four-junction chain, none on the fork
+or on smaller shapes. For example, lengthen the first internal link
+and both leftmost terminal links versus the last internal link and
+one terminal link at each of the first two junctions. Both optima
+are 76. Two shared settings survive but twelve unrestricted ones do.
+
+The first qualifying pair for the broader class uses the chain $A,B,C,D,E$, two terminal
+branches at each end and one at each interior vertex. Give length six
+to both terminal links at $A$ in the negative case and to $AB,BC$ in
+the positive one. The remaining nine links have length five.
+The next result checks identification without trusting the search.
+
+\clearpage\subsection{How two answers force the final operation}
+
+\begin{theorem}[Two weak tests]\label{th:weak}
+In either language above, a setting answers every permitted question
+correctly if and only if it answers the two five-junction tests
+correctly. No single binary test suffices.
+\end{theorem}
+
+Both graphs have 184 vertices and 36 proposals. The first contracts
+to the path $B,C,D,E$, the second to $ABC,D,E$. Both have optimum
+$7\cdot9+9\cdot2+2\cdot3+2=89$. Each scalar filter has 546 taps
+and needs 456 additions. The first query has no unsafe proposals,
+while the second has twelve, all neighbors of $A,B,C,E$. Even their
+score tables agree up to relabeling for every growth probe, since
+the ordinary links have distinct exits under both partial and full
+expansion, and terminal lengths agree.
+
+\begin{proof}
+Name the anchor state zero. The unary operation must negate. A
+constant erases link length and identity transmits the far-end state
+unchanged, giving identical readout counts on the two inputs. With
+negation, a length-$p$ link transmits the far-end bit after $p-1$
+inversions to the junction and $p-2$ to its neighbor. Applying this
+along the chain in both directions gives the table. There are also
+14 removed proposals in each case.
+
+\begin{center}
+\begin{tabular}{@{}crr@{}}\toprule
+Branch output by input sum & Negative counts $(0,1,2)$ & Positive counts $(0,1,2)$\\\midrule
+000 & $4,18,0$ & $4,18,0$\\
+001 & $5,16,1$ & $5,16,1$\\
+010 & $0,22,0$ & $0,22,0$\\
+011 & $9,4,9$ & $1,20,1$\\
+\textbf{100} & $\mathbf{4,18,0}$ & $\mathbf{8,2,12}$\\
+101 & $13,0,9$ & $9,0,13$\\
+110 & $8,10,4$ & $6,6,10$\\
+111 & $5,12,5$ & $7,4,11$\\\bottomrule
+\end{tabular}
+\end{center}
+The parity of every count agrees, eliminating XOR and equivalence
+for any readout. Constants cannot work. Each type in the negative
+input also occurs in the positive, excluding AND. Only row 100
+introduces a type, forcing OR and readout 0010. With a shared inner
+fold, negation and row 100 also force OR at the inner fold.
+Theorem~\ref{th:messages} proves correctness. Swapping the states
+gives the other encoding. Each individual test admits a matching
+constant classifier that fails its opposite.
+\end{proof}
+
+\clearpage\subsection{A failure invisible on all singleton queries}
+
+Train the 26 logits for 96 Adam steps per answer with the earlier
+objective, seeds and decoding rule. For each of the two matched
+pairs try both orders. On the new pair also repeat each example
+alone or exchange the answers. Every run fit its supplied answers.
+The search and additional training and testing took 6.67 parent CPU
+seconds. The experiments below reuse the earlier panel and are
+\emph{retrospective}. They measure sensitivity to the lessons,
+without providing a new held-out comparison.
+
+\tcap{groups}{Mistakes after 192 updates. Counts are per run.
+All five seeds agree within each row. Groups use consecutive blocks
+of up to four proposed moves. The final column asks about the entire
+proposal set of each tree.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Lessons & Matrices & Singles & Groups & Whole trees\\
+Questions & 192 & 3,136 & 834 & 128\\\midrule
+New pair, either order &0&0&0&0\\
+Negative twice &105&733&502&122\\
+Positive twice &87&2,403&332&6\\
+Swapped answers &192&3,136&834&128\\
+Earlier pair, negative first &51&0&131&65\\
+Earlier pair, positive first &114&2,493&638&125\\\bottomrule
+\end{tabular}
+\end{center}
+
+The smaller pair admits divergent completions, and the initial
+example changes which one the optimizer selects. In particular the
+negative-first fit learns the right message rule but combines the
+warnings by XOR. The positive-first fit fails also at the level
+of individual decisions. The designed pair with twelve unsafe
+proposals eliminates both ambiguities, and all ten fits reach a
+correct program. These are guarantees about decoded programs.
+They imply neither a unique real parameter vector nor general
+convergence of Adam on this class.
+
+\lead{A small witness.}
+On the path $0,1,2,3,4$, the only maximum independent set is
+$\{0,2,4\}$. Asking separately about positions 1 and 3 gives the
+same correct warnings from the two negative-first fits. Asking about
+$\{1,3\}$ gives opposite answers. Both the successful and the failed
+weight files are supplied.
+
+The strongest positive evidence here concerns experimental design
+in an explicitly bounded language. In particular the search
+identified tests for an operator missing from the earlier design.
+The researchers chose the class of reductions, the matching
+constraints, and the objective. Exact enumeration would also solve
+the small fitting problem. The new result is an information statement
+with executable trained witnesses.
+
+
 \newpart{Does saving additions save time?}\label{sec:time}
 
 The external inputs are eight $28\times20$ longitude--latitude windows
@@ -1233,15 +1944,11 @@ ordering. Even an apparent forest repair occurs under shuffled feedback.
 Together these results make it inappropriate to attribute every successful
 program to a newly acquired computational principle.
 
-The teaching results isolate a different mechanism. At a fixed observation
-vocabulary, complementary examples eliminate incompatible strategies.
-The compact fit and its two-test successor solve a whole family regardless
-of graph size. This is more information than perfect performance on the
-75 mixed matrices, which even an uncertified local rule achieved.
-The method also exposes what was supplied. A cycle observation encodes a
-nonlocal fact, the labels require exact optimization, and the last two
-examples were designed after analyzing failures. The policy receives
-neither stored cases nor a target solver at inference.
+The later experiments change the representation and supervision.
+The message program learned from global answers transfers both to
+unseen topologies and to individual moves. The two matched filters
+isolate a hidden aggregation error. The optimization and exact
+comparison costs rule out a claim of faster discovery here.
 
 \lead{Limitations.}
 All results concern positive, acyclic additions with specified shifts
@@ -1283,7 +1990,7 @@ reproducibility across architectures.
 \small
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{5pt plus .4pt minus .4pt}
+\setlength{\itemsep}{2.45pt plus .4pt minus .4pt}
 \setlength{\parskip}{0pt}
 \bibitem{tensor} A. Fawzi et al. Discovering faster matrix multiplication
 algorithms with reinforcement learning. \emph{Nature} 610, 47--53, 2022.
@@ -1381,6 +2088,21 @@ Carlo tree search. \href{https://ijcai.org/proceedings/2011/115}{\emph{IJCAI}},
 2011.
 \bibitem{earth} Natural Earth. \href{https://github.com/nvkelso/natural-earth-vector/blob/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_110m_land.geojson}{1:110m physical land polygons},
 revision \texttt{693f114}. Public domain.
+\bibitem{committee} H. S. Seung, M. Opper and H. Sompolinsky.
+Query by committee. \emph{COLT}, 1992. \doi{10.1145/130385.130417}.
+\bibitem{learnactive} K. Konyushkova, R. Sznitman and P. Fua.
+Learning active learning from data. \emph{NeurIPS}, 2017.
+\alink{1703.03365}.
+\bibitem{transferactive} K. Konyushkova, R. Sznitman and P. Fua.
+Discovering general-purpose active learning strategies. 2018.
+\alink{1810.04114}.
+\bibitem{treebp} S. Sanghavi, D. Shah and A. S. Willsky.
+Message passing for maximum weight independent set.
+\emph{IEEE Transactions on Information Theory} 55, 2009.
+\doi{10.1109/TIT.2009.2030448}.
+\bibitem{core} V. E. Levit and E. Mandrescu.
+An algorithm computing the core of a K\"onig--Egerv\'ary graph.
+2011. \alink{1102.1141}.
 \end{thebibliography}
 \endgroup
 \end{document}
