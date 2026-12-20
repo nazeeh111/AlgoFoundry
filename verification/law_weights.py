@@ -106,6 +106,28 @@ def products_of_symbols(n,k):
     return ["".join(t) for t in combinations_with_replacement(COORDINATES[:n],k)]
 
 
+def span_certificate(space,rows,width,count):
+    """Check both inclusions without assuming independence from the fit.
+
+    Columns indexed by the surviving free variables form a nonsingular
+    diagonal submatrix after permutation and scaling. Matching the
+    nullity bound from modular minors proves equality of the spaces.
+    """
+    check(len(space)==count,"wrong number of basis vectors")
+    check(all(len(v)==width and all(type(x) is int for x in v) for v in space),
+          "invalid integer basis")
+    private=set()
+    for column in zip(*space):
+        support=[i for i,v in enumerate(column) if v]
+        if len(support)==1:
+            private.add(support[0])
+    check(len(private)==count,"missing private pivot in space")
+    for v in space:
+        support=[(i,w) for i,w in enumerate(v) if w]
+        for row in rows:
+            check(sum(w*row[i] for i,w in support)==0,"nonzero basis residual")
+
+
 def verify_fit(folder):
     data=get(folder/"profiles.json")
     check(data["plan"]==PLAN and len(data["items"])==160,"training seed or length")
@@ -138,7 +160,9 @@ def verify_fit(folder):
         for token,s in snapshots.items():
             j=int(token)
             v=record["versions"][token]
-            check(s.pop("space") is not None,"missing weights")
+            space=s.pop("space")
+            span_certificate(space,rows[:j],width,width-ranks[j])
+            check(s["weights"]==(space[0] if len(space)==1 else None),"wrong single direction")
             check(s==v and s["observations"]==j and s["remaining"]==width-ranks[j],"snapshot fields")
             if v["weights"] is not None:
                 w=v["weights"]
