@@ -1,0 +1,1 @@
+{"cpu":0.812379,"elapsed":18.371646457999304,"environment":{"arch":"arm64","numpy":"2.5.5","os":"Darwin","pools":[{"api":"BLASGetThreading","library":"Accelerate","threads":1}],"python":"3.12.13","release":"27.3.0"},"memory_cpu":0.694371,"memory_elapsed":16.057311249999657}
