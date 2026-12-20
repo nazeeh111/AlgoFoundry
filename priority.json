@@ -1,0 +1,16 @@
+{
+  "observation": "higher-1",
+  "coefficients": [
+    -1,
+    0,
+    0,
+    1
+  ],
+  "order": [
+    "d",
+    "s",
+    "bd",
+    "bs"
+  ],
+  "fitted_on": "results/compression/joint.json"
+}
