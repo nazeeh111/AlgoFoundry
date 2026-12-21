@@ -1,0 +1,1 @@
+{"answer":{"attempt":6,"bits":6,"calls":[{"bits":6,"nodes":1,"status":0}],"coordinates":[-63,-122,-158,-43],"status":"feasible","x":[823,-5547,20439,-48238,72743,-60724,2516,54128,-49946,-2210,28730,884,-37298,31756,1972,-23936,22147,-11019,3303,-566,43]},"expected":6,"key":"change-16-04-shift","match":true,"ref":"5a3ce82023a62bb2d44ef06fe4fc1a56ced598068cfeb50489ba9fd6f6da9bf7"}

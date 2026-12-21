@@ -1,0 +1,1 @@
+{"cpu":0.048581999999999986,"runtime":{"arch":"arm64","numpy":"2.5.5","os":"Darwin","pools":[{"api":"BLASGetThreading","library":"Accelerate","threads":1}],"python":"3.12.13","release":"27.3.0"},"wall":0.09046875000058208}

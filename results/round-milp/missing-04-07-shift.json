@@ -1,0 +1,1 @@
+{"answer":{"attempt":8,"bits":8,"calls":[{"bits":8,"nodes":107,"status":0}],"coordinates":[-237,-658,-512,-465,230,-46,183],"status":"feasible","x":[-46,183,130,0,-5,-3,-4,0,0,1,0,0]},"expected":8,"key":"missing-04-07-shift","match":true,"ref":"905bdf140abecc00e9b1b8e9ecb65b045babbf675d730805e7885356d4dcdeac"}

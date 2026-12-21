@@ -1,0 +1,1 @@
+{"answer":{"attempt":11,"bits":11,"calls":[{"bits":11,"nodes":1,"status":0}],"coordinates":[-2031,-4027,-1834,246],"status":"feasible","x":[246,7073,-12505,10353,-121,-5434,264,3960,-66,-3091,7,3313,-2805,988,-134]},"expected":11,"key":"missing-10-04-standard","match":true,"ref":"4eedda41cd44de9af3e1c3f0f2661632f5101996344920c1712b7e57b1031bf8"}

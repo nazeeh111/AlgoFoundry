@@ -1,0 +1,1 @@
+{"answer":{"attempt":9,"bits":9,"calls":[{"bits":7,"nodes":null,"status":2},{"bits":8,"nodes":null,"status":2},{"bits":9,"nodes":1,"status":0}],"coordinates":[-477,-861,-1179,-123,164],"status":"feasible","x":[164,438,1,-2,-118,-3,-3,4,72,-41]},"expected":9,"key":"missing-04-05-unequal","match":true,"ref":"c4bbb67bf2f118ba974cd43c7301a75971acf68f4859425f87db27d13fc1e77f"}
