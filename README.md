@@ -106,6 +106,11 @@ can certify the best settings across **4,294,967,296** weight pairs,
 including every tie. The same log can expose where removing one
 training example might change the answer.
 
+The [46-weight generator](model/correction.json) trains on 639 distinct
+historical inputs. It used 2,160 filter tests to select seven updates.
+Two stages left the weights unchanged. [Train and audit it](docs/correction.md)
+or see [why ties matter](docs/deletion.md).
+
 This question led to a [general algorithm for rectangle queries](docs/grid-min.md).
 After adding signed weights to rectangles on a grid, ask where the sum
 is smallest inside any new rectangle and how many positions tie.
