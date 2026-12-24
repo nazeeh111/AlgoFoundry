@@ -1,0 +1,101 @@
+[
+  {
+    "bits": 6,
+    "source": "cycle-10-06-standard",
+    "spec": {
+      "degree": 10,
+      "drift": 3,
+      "extras": [],
+      "family": "cycle",
+      "lag": 1,
+      "noise": [],
+      "period": 2,
+      "size": 6,
+      "tolerance": "1/100"
+    }
+  },
+  {
+    "bits": 0,
+    "source": "surface-04-05-shift",
+    "spec": {
+      "degree": 4,
+      "drift": 0,
+      "extras": [
+        [
+          0,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "family": "surface",
+      "lag": 2,
+      "noise": [],
+      "period": 0,
+      "size": 5,
+      "tolerance": "1/100"
+    }
+  },
+  {
+    "bits": 1,
+    "source": "surface-05-08-shift",
+    "spec": {
+      "degree": 5,
+      "drift": 0,
+      "extras": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "family": "surface",
+      "lag": 2,
+      "noise": [],
+      "period": 0,
+      "size": 8,
+      "tolerance": "1/100"
+    }
+  }
+]

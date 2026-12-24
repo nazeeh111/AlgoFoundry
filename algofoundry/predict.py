@@ -1,4 +1,4 @@
-"""Use the fitted 32-weight policy on modulated sequences or 2D surfaces.
+"""Use the 32-weight or experimental two-law policy on cycles or surfaces.
 
 The model receives the gain and the real optimum. With no --bits an
 independent reference procedure finds the gain first. No reference
@@ -25,6 +25,7 @@ from verification.prediction import verify
 
 
 WEIGHTS="325459f9b36b677365596c02f181c0d096d9f0041901409b6adbfbe82359f57c"
+TWO_LAWS="0e92f57b7976c27718cae903de3239c1f92201d22038f8cee797b9cb8467f6dc"
 ROOT=Path(__file__).resolve().parent.parent
 
 
@@ -44,10 +45,18 @@ def actor(updates=288,root=ROOT):
     return Priority(f"learn-{updates}-101","mixture",Rule(params))
 
 
-def propose(item,updates=288,budget=1,bits=None):
+def remaining_law(root=ROOT):
+    raw=(root/"model/remaining.json").read_bytes()
+    check(sha256(raw).hexdigest()==TWO_LAWS,"unexpected scheduled policy")
+    return json.loads(raw)
+
+
+def propose(item,updates=288,budget=1,bits=None,*,remaining=False):
     """A failed proposal is recorded with its exact price and no substitute."""
     check(budget in (1,8),"use either one or eight terminal tests")
     check(bits is None or type(bits) is int and 0<=bits<=80,"use a fractional depth from 0 through 80")
+    if remaining:
+        check(updates==288 and budget==1,"the two-law fit has one proposal and no update selector")
     spec=Prediction.parse(item["spec"])
     observations=item.get("readings")
     if observations is not None:
@@ -66,16 +75,21 @@ def propose(item,updates=288,budget=1,bits=None):
     C=1<<bits
     schedule=chain(base,C)
     sensors=Sensors.make(positive,C,schedule)
-    policy=actor(updates)
-    if budget==1:
-        coords,path=play(schedule,sensors,policy)
+    if remaining:
+        from .remaining import trial
+        attempts=[trial((positive,C,schedule,sensors),remaining_law())[0]]
+    elif budget==1:
+        coords,path=play(schedule,sensors,actor(updates))
         attempts=[test(positive,C,coords,path)]
     else:
-        attempts=adaptive(positive,C,schedule,sensors,policy)["history"]
+        attempts=adaptive(positive,C,schedule,sensors,actor(updates))["history"]
     result=dict(family=spec.family,order=sensors.order,updates=updates,budget=budget,
                 sites=spec.sites,bits=bits,denominator=C,real=str(positive.real),
                 allowed_numerator=str(positive.limit*C),attempts=attempts,
                 first_success=None,origin="reference" if proof else "supplied")
+    if remaining:
+        del result["updates"]
+        result.update(policy="remaining",training_cases=3)
     if proof:
         result["reference_work"]=ref["work"]
         result["lower_nodes"]=nodes
@@ -97,7 +111,9 @@ def propose(item,updates=288,budget=1,bits=None):
 def main(argv=None):
     p=ArgumentParser(description=__doc__)
     p.add_argument("input",type=Path,help="JSON object with spec and optional readings")
-    p.add_argument("--updates",type=int,choices=(0,96,192,288),default=288)
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--updates",type=int,choices=(0,96,192,288),default=288)
+    mode.add_argument("--remaining",action="store_true",help="use the experimental schedule trained on three examples")
     p.add_argument("--budget",type=int,choices=(1,8),default=1)
     p.add_argument("--bits",type=int,help="skip the reference calculation and supply a gain exponent")
     p.add_argument("--proof",type=Path,help="write a minimum proof only if the model supplies a valid vector")
@@ -108,7 +124,7 @@ def main(argv=None):
     if a.proof and a.proof==a.report:
         p.error("use separate output paths for report and proof")
     try:
-        result,proof=propose(read(a.input),a.updates,a.budget,a.bits)
+        result,proof=propose(read(a.input),a.updates,a.budget,a.bits,remaining=a.remaining)
         # Check for conflicting files before writing either output.
         outputs=[(a.report,result),(a.proof,proof)]
         for file,payload in outputs:

@@ -105,6 +105,18 @@ at a supplied minimum depth. A search with eight attempts has a
 separate budget. Five seeds on related grids do not provide five
 independent samples of a distribution of problem families.
 
+## Fitting a switch from three known failures
+
+On the development branch after v1.2.0, use
+`sh tools/reproduce.sh remaining` from the full repository. This
+separate mode retrains the [two-law model](remaining.md), checks
+every supplied action and all 176 possible paths on the teaching
+cases, then verifies 1,440 predictions on 180 previously exposed
+grids. It includes the last published 32-weight model as a baseline.
+The exact three-case proof reader, `python3 -I verification/remaining.py`,
+also works without NumPy or a compiler. Downloads pinned to v1.2.0
+preserve the preceding study.
+
 ## Earlier program synthesis experiments
 
 With no argument the script runs `check` and the following nine core

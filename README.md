@@ -97,6 +97,33 @@ explain the remaining limits, including the absence of a matched
 general-purpose language-model agent. The original [AF3 policy](#what-happened-to-the-neural-model)
 and its negative result remain available.
 
+## Three predictions that cannot share a rule
+
+Each of [three signals](examples/remaining.json) has exactly one
+successful path. Each can be solved by a fixed mixture of predicted
+rounding errors. No single mixture, however large, solves two of
+them. The [exact proof](docs/remaining.md) identifies the conflicting
+choices and gives a finite test for shared weights, including ties.
+
+Starting from just the signals and allowed gains, the trainer searched
+176 complete paths. It learned to switch laws when the number of
+coordinates remaining after a choice drops from four to three.
+Counting from the start cannot resolve the conflict. See the
+[training history](results/remaining/stages.json) and
+[349-byte model](model/remaining.json).
+
+```sh
+python3 -m algofoundry.predict examples/prediction/remaining-cycle.json --remaining --proof build/remaining-cycle.json
+python3 -I verification/prediction.py build/remaining-cycle.json
+sh tools/reproduce.sh remaining
+```
+
+This selected training example returns **32**. The three examples
+were identified after the earlier evaluation. The switch repaired
+all three but succeeded on only 98 of 180 exposed cases, versus 132
+for the original policy. Keep the original as the default.
+[Independent review and correction](reviews/sharing-laws-disposition.md)
+
 ## How the problem changed
 
 A [learned counting rule](docs/scan-report.md) can be read in

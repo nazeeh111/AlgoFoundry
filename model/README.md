@@ -80,6 +80,22 @@ with fixed, exactly checked mathematical objectives. High-degree
 formulas can greatly amplify noise and are unsuitable for deployment
 without a separate error analysis of the signal and hardware.
 
+## An exact counterexample to sharing weights
+
+The separate [scheduled policy](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/remaining.json)
+is a small rational model. The trainer priced all 176 paths across
+three selected examples. It learned two distributions and one
+cutoff, switching at three remaining coordinates. A fixed distribution
+can solve at most one of these examples. The fit uses exact arithmetic
+on rounded inputs. It requires no task lookup at inference. The case
+selection and candidate clocks are retrospective. Prior cases were
+replayed during training. This specialized repair solves all three
+training cases but only 98 of the 180 exposed grids. Use
+`python3 -m algofoundry.predict examples/prediction/remaining-cycle.json --remaining`
+to run it. The file has SHA-256
+`0e92f57b7976c27718cae903de3239c1f92201d22038f8cee797b9cb8467f6dc`.
+See the [method, proofs and limitations](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/remaining.md).
+
 ## Learning to replace a measurement
 
 The release also contains three separate fits for exact tree programs.

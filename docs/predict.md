@@ -77,3 +77,20 @@ and checks every scalar against the signed-off JSON export. Earlier
 checkpoints come from [the training history](../results/marginal-fit/learn-101.json).
 Default budget is 1. The two new families and assumptions are
 defined [mathematically](prediction.md).
+
+## Experimental two-law fit
+
+The post-v1.2.0 option `--remaining` uses a separate policy fitted to
+three previously exposed failures. Its input format is unchanged.
+It permits one proposal. Omit `--updates` and `--budget`.
+
+```sh
+python3 -m algofoundry.predict examples/prediction/remaining-cycle.json --remaining --proof build/time.json
+python3 -I verification/prediction.py build/time.json
+```
+
+The 21 readings are $2i^3-3i+20+\mathbf1_{i\ {\rm odd}}(9-2i)$.
+At $i=-1$ the prediction is 32. The model learned to use different
+weights at the beginning and end of the solve. The original model
+misses this selected example. It performs better on the full exposed
+study and remains the default. See the [scope of the result](remaining.md).
