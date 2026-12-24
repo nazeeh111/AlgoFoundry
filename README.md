@@ -112,7 +112,8 @@ is smallest inside any new rectangle and how many positions tie.
 With m updates, construction takes O(m log m) time and space and each
 query takes O(log m) time under the stated word model. This derivation
 came from analyzing the training problem. The model did not derive
-the algorithm. [Independent checks](reviews/grid-disposition.md)
+the algorithm. [Independent checks](reviews/grid-disposition.md) ·
+[C++ API and 522,240 query results](docs/grid-results.md)
 
 ## Three predictions that cannot share a rule
 
