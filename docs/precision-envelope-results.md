@@ -2,12 +2,12 @@
 
 On 290 polynomial reconstruction and differentiation tasks, a cubic
 elimination procedure reduced a **sufficient** bit depth on every
-grid relative to the elementary triangle bound. At a stronger
-baseline that checks every corner of the joint error cube, the
-procedure saved bits on 270 grids and tied on 20. These are
-retrospective comparisons of guarantees. They are not a theorem of
-dominance or a claim about the actual minimum for an individual
-filter. The [plan](precision-envelope-plan.md) records what was
+grid relative to the elementary triangle bound. When both procedures
+use the same translation rule and check every corner of the joint
+error cube, greedy feedback saves bits over direct rounding on
+**200 grids**, ties on **87** and costs more on **three**. This
+retrospective comparison measures guarantees. The actual minimum
+for a filter can be much lower. The [plan](precision-envelope-plan.md) records what was
 already exposed.
 
 ## A practical rule
@@ -55,9 +55,17 @@ measure file size or the integer part of the coefficients.
 | Direct, translated intervals | 301 | 310 | 154 | 912 | 1644 | 3321 | 3.54 |
 | Greedy feedback | 283 | 284 | 119 | 788 | 1468 | 2942 | 2.23 |
 | Optimal interval feedback | 282 | 281 | 116 | 778 | 1463 | 2920 | 2.16 |
-| Direct, joint cube | 311 | 322 | 161 | 938 | 1669 | 3401 | 3.82 |
+| Direct, zero translation, joint cube | 311 | 322 | 161 | 938 | 1669 | 3401 | 3.82 |
+| Direct, translated, joint cube | 286 | 299 | 136 | 857 | 1593 | 3171 | 3.02 |
 | Greedy, joint cube | 282 | 277 | 117 | 771 | 1454 | 2901 | 2.09 |
 | Interval optimizer, joint cube | 278 | 275 | 114 | 763 | 1435 | 2865 | 1.97 |
+
+The [paired audit](../results/precision-tables.json) also compares
+translated greedy feedback to direct rounding **without** translation
+under the joint check. The 270 wins and 20 ties in that comparison
+combine two changes. At a fixed plan and translation, the joint
+test always requires at most as many bits as its enclosing intervals.
+For direct rounding with translation the sum falls from 3,321 to 3,171.
 
 Greedy and optimal interval depths coincide on 268 grids. On the other
 22 the greedy guarantee costs one more bit. The underlying rational

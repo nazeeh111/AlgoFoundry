@@ -1,0 +1,42 @@
+How many bits recover a missing sample?
+
+From this archive's root run pdfLaTeX on precision.tex twice, or
+three times if asked to resolve references. It uses the included
+vector figures. No bibliography processor or internet connection
+is needed. The arXiv-only archive contains the same TeX and figures.
+
+The additional offline evidence is under anc. To verify the main
+examples, the alternative rounding paths, and the six fitted signal
+networks, use Python 3.12, a POSIX shell and cmp.
+
+    cd anc
+    sh tools/audit-precision.sh quick
+
+For all width panels, central mass checks, signed phase comparisons
+and guaranteed depths, run
+
+    sh tools/audit-precision.sh full
+
+The full pass includes the quick checks. It may take several minutes
+or longer on a shared machine. Outputs stay in build/precision-check.
+Set PYTHON to an absolute path for a different Python 3.12 executable.
+The independent checks above only use the standard library.
+
+The following three examples can also be verified separately from anc.
+
+    python3 -I verification/staircase.py
+    python3 -I verification/marginal_limit.py
+    python3 -I verification/compressed.py results/compressed/critical-64-2.json
+
+The last example checks every polynomial certificate in the named
+record. An upper depth with a null minimum leaves the exact optimum
+unresolved. The p=32 pass may resolve it. The compressed timing
+records are bound to the earlier reader. The panel checker validates
+the recorded and corrected reader digests and checks the mathematics
+with the corrected implementation. A reproduced report uses archived
+clocks. It is not a new timing measurement.
+
+The code under anc is a selected verification subset. The complete
+training, source grids, agents, all attempts, held-out controls and
+fresh reproduction drivers are available in the full software release.
+The links in the manuscript give the permanent test revisions.

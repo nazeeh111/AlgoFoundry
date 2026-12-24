@@ -1,4 +1,13 @@
-# When do learned reuse decisions transfer?
+# Research papers
+
+| Paper | Main question | Files |
+|---|---|---|
+| [How many bits recover a missing sample?](precision/) | What causes sharp precision jumps, and how much can a learned proposal transfer? | [PDF](precision/precision.pdf) · [TeX](precision/arxiv.zip) · [Proof kit](precision/source.zip) |
+| [Exact measurements](experiments/) | When can a fitted expression replace an experiment? | [PDF](experiments/experiments.pdf) · [Source](experiments/source.zip) |
+| [Transfer from a failed comparison](transition/) | What can a model retain after the original comparison fails? | [PDF](transition/transition.pdf) · [Source](transition/source.zip) |
+| [When do learned reuse decisions transfer?](#when-do-learned-reuse-decisions-transfer) | What evidence identifies a reusable rule? | [PDF](paper.pdf) · [Source](source.zip) |
+
+## When do learned reuse decisions transfer?
 
 [Paper](paper.pdf) · [LaTeX, figures and standalone checks](source.zip)
 

@@ -41,13 +41,18 @@ The change column and gap column each cover 105 grids.
 | Learned sparse score | 61 | 68 | 1 / 0 | 3 / 1 |
 | Nearest-neighbor memory | 61 | 66 | 7 / 6 | 6 / 6 |
 | Fixed pairwise vote | 61 | 70 | 2 / 1 | 5 / 1 |
-| Fixed total penalty | 63 | 69 | 3 / 0 | 5 / 1 |
+| Fixed total penalty | 63 | 69 | 3 / 0 | 4 / 1 |
 | Quadratic control | 60 | 71 | 9 / 9 | 14 / 9 |
 | Final actor in raw coordinates | 32 | 48 | 3 / 31 | 5 / 23 |
 | Refit with joint cue | 61 | 69 | 1 / 0 | 3 / 0 |
 
 Each pair counts grids lost and gained when replacing the row's method
-with the deployed 288-update model at seed 101. The controls differ
+with the deployed 288-update model at seed 101. The [case-level
+audit](../results/precision-tables.json) corrects an earlier entry for the
+fixed penalty on gaps. Both methods solved 65 grids, the penalty alone
+solved four and the model alone solved one. Both missed 35.
+
+The controls differ
 in arithmetic per proposal. The retrieval comparator made 811,281,240
 distance comparisons across 4,410 query rows. No observed squared
 distance was below its $10^{-12}$ match cutoff. This checks exact

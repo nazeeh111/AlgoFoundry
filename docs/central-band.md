@@ -77,7 +77,8 @@ stored scalar, including the scale factor.
 
 For fixed real v the lower function in w starts with slope $-\tau$.
 Sort the $b_i$ and accumulate the lower weights until reaching one
-half. The crossing gives a minimizing w for this **lower** function.
+half of unit mass. Do not rescale by the mass retained in the band.
+The crossing gives a minimizing w for this **lower** function.
 Keep the terms on their positive sides at the crossing, set the
 others to zero and take a suitable fraction of the crossing term so
 the coefficient of w vanishes. This gives a global lower line in
@@ -101,7 +102,11 @@ Its signed expectation is $\alpha$. Add twice its negative part,
 restricted to the band. The lower and upper probabilities again
 bound the cost in the corresponding directions. The reader sets
 the derivative in $\alpha$ to zero by the same subgradient argument,
-using its own lower weights and a descending ordering of the roots.
+taking roots in descending order with weights $\ell_i B_i/M$ for lower
+probabilities $\ell_i$. The target is again $1/2$. At $N=4250,T=0$,
+the [exact regression check](../verification/table_checks.py) gives
+site 2147. Dividing by the retained mass instead gives site 2103
+and a strictly larger lower price.
 For the upper bound it checks $|\alpha|\le1$, $|t|\le2$ and
 $d\ge.96$ from the finite identity. Then
 $d(W^2-1)+tW+\alpha>0$ for $|W|>3$ since

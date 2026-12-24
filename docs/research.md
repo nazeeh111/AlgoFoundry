@@ -1,14 +1,15 @@
 # Can one synthesis experience change another?
 
-Survey and prior-art check, updated 20 December 2026. This is a targeted account
+Survey and prior-art check, updated 24 December 2026. This is a targeted account
 of public evidence indexed by the search date. Preprints below are
 identified by their arXiv records. Inclusion does not imply independent
 confirmation of their experimental claims. Searches covered algorithm
 discovery, model fine-tuning from search traces, neural execution,
 machine teaching, arithmetic circuit complexity, graph aggregation,
 stencil reuse, cactus independent sets and restrictions of anonymous
-message passing. The search cannot establish priority or exhaust unindexed
-work.
+message passing. The update also covers recovery formulas, fixed-point
+coefficients, feedback rounding and experimental agents. The search
+cannot establish priority or exhaust unindexed work.
 
 ## The question left open
 
@@ -255,3 +256,80 @@ use multiple proposals and independent reviews. Our unit of comparison
 is a measured scalar answer. The restricted system allows direct
 counterexamples and weight replacement while holding those answers
 fixed. The experiment includes no matched external frontier agent.
+
+## Exact filters and learned proposals
+
+There are two different questions about the value of an additional
+experiment. Can it teach the policy to make a different decision?
+Is that decision even representable? The [precision manuscript](../paper/precision/)
+separates these on finite problems for which every leaf can be costed.
+An early fit transferred parts of a decision rule. A negative
+result about all possible rounding orders prompted a new action.
+That subsequent policy also had a provable blind spot. Its one
+structural miss explains little of its aggregate shortfall.
+
+### Prior exact and approximate constructions
+
+[Ettehad and Foucart](https://foucart.github.io/publi/OR_Uncertainty_v2.pdf)
+study optimal recovery under observation errors. [Meer and Weiss](https://sites.rutgers.edu/peter-meer/wp-content/uploads/sites/69/2018/12/meeredge92.pdf)
+analyze polynomial response constraints for differentiation filters.
+[Davydov and Schaback](https://arxiv.org/abs/1611.05001) minimize
+absolute seminorms under polynomial exactness. The real optimum in
+our work is a classical benchmark. [Kodek](https://laps.fri.uni-lj.si/~duke/HPpapers/dsp13.pdf)
+studies finite word lengths for FIR design. Here the coefficients
+must have one common dyadic denominator. We let the degree of exactness
+rise with sample count, fix a single gap and bound worst-case amplification
+relative to the real optimum. These restrictions determine which
+arithmetic phases can occur. A frequency-response target would
+define a different problem.
+
+The normal limit has precedents in [Krawtchouk asymptotics](https://arxiv.org/abs/1508.07421).
+The [phase comparison](missing-law.md) needs a bound on the expected
+absolute value of a moving quadratic. Its proof uses regularity
+bounds from [Stein's method](https://arxiv.org/abs/1109.1880).
+The [short positive approximation](compressed-objective.md) uses
+the [Chu–Vandermonde identity](https://dlmf.nist.gov/15.4#ii)
+and a degree-two instance of [hypercontractivity](https://arxiv.org/abs/1205.4484).
+The distinctive step is a single relative error guarantee for
+**every** candidate, so subsequent changes in the optimizer and
+moving signs are allowed. The [exact and approximate limits](compressed-results.md)
+apply to a compressed specification. They supply no shortcut for
+reading an arbitrary input signal.
+
+### Choosing and correcting discrete decisions
+
+[Learned branching](https://arxiv.org/abs/1906.01629),
+[tree decision processes](https://arxiv.org/abs/2205.11107)
+and [learned diving](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6bbda0824bcc20749f21510fd8b28de5-Abstract-Conference.html)
+motivate a test of actual search work. [Integer proof checking](https://optimization-online.org/2016/11/5740/)
+motivates separating the policy from the checker. Here a certificate
+can exclude the preceding gain without trusting the search order,
+approximate objective or a floating-point solver's infeasibility
+status.
+
+[AdaRound](https://proceedings.mlr.press/v119/nagel20a.html),
+[Optimal Brain Compression](https://arxiv.org/abs/2208.11580) and
+[GPTQ](https://arxiv.org/abs/2210.17323) illustrate why one might
+change rounding directions or compensate remaining entries.
+[Keung et al.](https://arxiv.org/abs/2610.18139) optimize feedback
+coefficients using a trace objective for a model of random errors.
+The [guarantee studied here](precision-envelope.md) controls an
+asymmetric worst-case absolute norm over bounded errors. The exact
+planner optimizes the translated interval relaxation. Joint tests
+can change the order of plans. The corrected [comparison](precision-envelope-results.md)
+holds the translation rule constant.
+
+### What improved in the discovery process?
+
+[Wen et al.](https://arxiv.org/abs/2612.33746) separately evaluate
+measurements and prediction, edit the experimental workflow and check
+gains on additional runs. [Gu et al.](https://arxiv.org/abs/2612.18769)
+report that gains can weaken under changes to the environment or
+underlying model. Both are December 2026 preprints. Their results
+motivate distinguishing improvements to the research process from
+transfer inside a frozen policy interface. In this project changes
+to the feedback representation, construction of new signal families
+and derivations of mathematical bounds were research decisions.
+Only comparisons within an unchanged protocol isolate a weight
+intervention. The successive studies cannot be pooled as evidence
+for an increasingly capable single agent.

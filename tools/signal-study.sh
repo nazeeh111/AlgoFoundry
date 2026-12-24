@@ -39,6 +39,8 @@ case "${1:-signals}" in
     "$p" -I verification/envelope.py examples/recovery/cube.json examples/recovery/conditional.json examples/recovery/guaranteed.json
     "$p" -I verification/round_report.py --out "$root/round-report.json"
     cmp results/round-report.json "$root/round-report.json"
+    "$p" -I verification/table_checks.py --docs docs --paper paper/precision/precision.tex --out "$root/precision-tables.json"
+    cmp results/precision-tables.json "$root/precision-tables.json"
     "$p" -I verification/round_obstruction.py --out "$root/round-obstruction.json"
     cmp results/round-obstruction.json "$root/round-obstruction.json"
     "$p" -I verification/noise.py results/short-proofs/*.json results/section-proofs/*.json examples/precision/*.json

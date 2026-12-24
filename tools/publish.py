@@ -126,6 +126,13 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
                  "model/edits.json", "model/second-edits.json", "results/mini/selected.json",
                  "model/law.json", "model/query-order.json", "model/interaction.json",
                  "paper/experiments/experiments.pdf", "paper/experiments/source.zip",
+                 "paper/precision/precision.pdf", "paper/precision/source.zip", "paper/precision/arxiv.zip",
+                 "model/round-short.json", "model/scan.json", "model/scan-expanded.json",
+                 "model/guard.json", "model/period.json", "model/section.json", "model/round.json",
+                 "model/round-joint.json", "model/marginal.json",
+                 "model/guard.safetensors", "model/period.safetensors", "model/section.safetensors",
+                 "model/round.safetensors", "model/round-joint.safetensors", "model/marginal.safetensors",
+                 "results/staircase.json", "results/marginal-limit.json",
                  "SHA256SUMS"):
         if name not in files:
             continue

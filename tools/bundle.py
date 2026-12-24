@@ -163,6 +163,30 @@ def experiments(get):
     return archive(out)
 
 
+SIGNAL_NETS=("guard","period","section","round","round-joint","marginal")
+SIGNAL_RULES=("scan","scan-expanded","round-short")
+
+
+def precision(get,*,lean=False):
+    items=("precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
+           "shift.pdf","mixture.pdf","guarantees.pdf")
+    out={f:get("paper/precision/"+f) for f in items}
+    if not lean:
+        names=get("paper/precision/kit.txt").decode("utf8").splitlines()
+        if not names or names!=sorted(set(names)):
+            raise ValueError("missing or unordered offline inventory")
+        for key in names:
+            path=Path(key)
+            if (path.is_absolute() or ".." in path.parts or path.as_posix()!=key or
+                path.parts[0] not in ("algofoundry","bench","docs","verification","examples",
+                                       "tools","model","results","paper")):
+                raise ValueError("unsafe kit entry "+key)
+            out["anc/"+key]=get(key)
+        out["anc/LICENSE.txt"]=get("LICENSE")
+        out["anc/README.txt"]=get("paper/precision/checks.txt")
+    return archive(out)
+
+
 def git(*argv):
     return subprocess.check_output(["git",*argv])
 
@@ -205,6 +229,10 @@ def pack(dest,revision):
     third=experiments(base.__getitem__)
     if third!=base["paper/experiments/source.zip"]:
         raise ValueError("experiments archive differs")
+    fourth=precision(base.__getitem__)
+    lean=precision(base.__getitem__,lean=True)
+    if fourth!=base["paper/precision/source.zip"] or lean!=base["paper/precision/arxiv.zip"]:
+        raise ValueError("precision source or verification kit differs")
     weights=base["model/model.safetensors"]
     if digest(weights)!="993097fded4add6f3b799c3bb80a205a2facbb3d32d08e6f4b03a6c2482cb45c":
         raise ValueError("unexpected AF3 model")
@@ -223,6 +251,9 @@ def pack(dest,revision):
              "paper-source.zip":paper_zip,
              "experiments.pdf":base["paper/experiments/experiments.pdf"],
              "experiments-source.zip":third,
+             "precision.pdf":base["paper/precision/precision.pdf"],
+             "precision-source.zip":fourth,
+             "precision-arxiv.zip":lean,
              "interaction.json":base["model/interaction.json"],
              "law.json":base["model/law.json"],
              "query-order.json":base["model/query-order.json"],
@@ -234,6 +265,10 @@ def pack(dest,revision):
              "second-edits.json":base["model/second-edits.json"],
              "compact-edits.json":base["results/mini/selected.json"],
              "SOURCE_REVISION.txt":(commit+"\n").encode()}
+    for name in (*SIGNAL_NETS,*SIGNAL_RULES):
+        release[name+".json"]=base["model/"+name+".json"]
+    for name in SIGNAL_NETS:
+        release[name+".safetensors"]=base["model/"+name+".safetensors"]
     release["SHA256SUMS"]=checksums(release)
     for k,v in release.items():
         save(dest/k,v)
@@ -243,12 +278,17 @@ if __name__=="__main__":
     arg=argparse.ArgumentParser()
     scope=arg.add_mutually_exclusive_group()
     scope.add_argument("--paper-only",action="store_true")
+    scope.add_argument("--precision-only",action="store_true")
+    scope.add_argument("--precision-tex",action="store_true")
     scope.add_argument("--experiments-only",action="store_true")
     scope.add_argument("--transition-only",action="store_true")
     arg.add_argument("--revision",default="HEAD")
     arg.add_argument("--out",type=Path)
     a=arg.parse_args()
-    if a.paper_only:
+    if a.precision_only or a.precision_tex:
+        dest=Path("paper/precision")/("arxiv.zip" if a.precision_tex else "source.zip")
+        save(a.out or dest,precision(lambda k:Path(k).read_bytes(),lean=a.precision_tex))
+    elif a.paper_only:
         save(a.out or Path("paper/source.zip"),paper(lambda k:Path(k).read_bytes()))
     elif a.experiments_only:
         save(a.out or Path("paper/experiments/source.zip"),experiments(lambda k:Path(k).read_bytes()))

@@ -6,6 +6,7 @@ from io import BytesIO
 from pathlib import Path, PurePosixPath
 import json
 import re
+import runpy
 import zipfile
 
 CHECKPOINT = "993097fded4add6f3b799c3bb80a205a2facbb3d32d08e6f4b03a6c2482cb45c"
@@ -23,6 +24,9 @@ DIRECT = {
     "paper-source.zip":"paper/source.zip",
     "experiments.pdf":"paper/experiments/experiments.pdf",
     "experiments-source.zip":"paper/experiments/source.zip",
+    "precision.pdf":"paper/precision/precision.pdf",
+    "precision-source.zip":"paper/precision/source.zip",
+    "precision-arxiv.zip":"paper/precision/arxiv.zip",
     "interaction.json":"model/interaction.json",
     "law.json":"model/law.json",
     "query-order.json":"model/query-order.json",
@@ -34,6 +38,14 @@ DIRECT = {
     "second-edits.json":"model/second-edits.json",
     "compact-edits.json":"results/mini/selected.json",
 }
+
+
+# Run the trusted local decoder, never a module from the downloaded ZIP.
+signals=runpy.run_path(str(Path(__file__).with_name("signal_weights.py")))
+for model in (*signals["RUNS"],*signals["SMALL"]):
+    DIRECT[model+".json"]="model/"+model+".json"
+for model in signals["RUNS"]:
+    DIRECT[model+".safetensors"]="model/"+model+".safetensors"
 
 
 def check(ok, message):
@@ -54,7 +66,7 @@ def inventory(files):
 def members(raw):
     with zipfile.ZipFile(BytesIO(raw)) as z:
         names = z.namelist()
-        check(len(names)==len(set(names)) and sum(a.file_size for a in z.infolist())<128*1024**2,
+        check(len(names)==len(set(names)) and sum(a.file_size for a in z.infolist())<256*1024**2,
               "unexpected archive size or duplicate entry")
         for name in names:
             p = PurePosixPath(name)
@@ -99,6 +111,28 @@ def verify(root, commit):
     study = manuscript("transition-source.zip","paper/transition/","transition.tex")
     trial = manuscript("experiments-source.zip","paper/experiments/","experiments.tex")
     check(trial["anc/README.txt"]==source["paper/experiments/checks.txt"],"audit instructions differ")
+    precision=manuscript("precision-source.zip","paper/precision/","precision.tex")
+    check(precision["anc/README.txt"]==source["paper/precision/checks.txt"],"precision instructions differ")
+    lean=members(files["precision-arxiv.zip"])
+    check(lean=={p:b for p,b in precision.items() if not p.startswith("anc/")} and
+          set(lean)=={"precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
+                     "shift.pdf","mixture.pdf","guarantees.pdf"},"precision manuscript contents")
+    anc={k[4:] for k in precision if k.startswith("anc/")}
+    kit=set(source["paper/precision/kit.txt"].decode().splitlines())
+    check(anc==kit|{"LICENSE.txt","README.txt"},"incomplete verification kit")
+    weights=signals["verify"](source.__getitem__)
+    check(weights==signals["verify"](lambda k:precision["anc/"+k]),"kit weights differ")
+    config=json.loads(hub["config.json"])
+    check(set(config["signal_models"])==set(weights),"model inventory")
+    for model,proof in weights.items():
+        meta=config["signal_models"][model]
+        entry=meta["weights"]
+        check(entry=="model/"+model+(".safetensors" if model in signals["RUNS"] else ".json")
+              and meta["interface"]=="model/"+model+".json","wrong file mapping "+model)
+        check(hub[entry]==files[entry.split("/")[-1]] and
+              digest(hub[entry])==proof["sha256"]==meta["sha256"],
+              "advertised weights differ "+model)
+        check("parameters" not in proof or proof["parameters"]==meta["parameters"],"model shape "+model)
     for name,record in (("law","laws/selected"),("query-order","laws/order-selected"),
                         ("interaction","interaction/selected")):
         check(files[name+".json"]==source["results/"+record+".json"],"fit mismatch "+name)
@@ -121,6 +155,8 @@ def verify(root, commit):
     control = json.loads(source["results/aggregate/3-joint.json"])[0]["versions"][-1]
     check(json.loads(files["parity-control.json"])==control, "control mismatch")
     return dict(commit=commit, assets=len(names),hub_members=len(hub),source_members=len(source),
+                precision_members=len(precision),arxiv_members=len(lean),signal_models=weights,
+                precision_sha256=digest(files["precision.pdf"]),
                 paper_members=len(paper),transition_members=len(study),safetensors_sha256=CHECKPOINT,
                 experiment_members=len(trial),experiments_sha256=digest(files["experiments.pdf"]),
                 pdf_sha256=digest(files["paper.pdf"]),transition_sha256=digest(files["transition.pdf"]))

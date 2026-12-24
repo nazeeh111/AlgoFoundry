@@ -1,16 +1,116 @@
 # AlgoFoundry
 
-**Can learning on one problem remove experiments on another?**
+**Can experience on one problem teach a model to invent a better algorithm on another?**
 
-AlgoFoundry is an open-weight research project on discovering algorithms
-from executable tests. Its neural search policy learned useful choices
-early and regressed with further training. A follow-up identified one
-transferable rule exactly, including what makes it fail.
+AlgoFoundry trains open-weight policies on the outcomes of their own
+program and filter choices. It can generate candidates, test them,
+learn from alternatives and produce independently checkable proofs.
+Some choices transfer. Continued training has repeatedly lost ground
+to earlier checkpoints or simple fixed rules.
 
-[Run the experiment](https://nazeeh111.github.io/research/algofoundry/probes/#learn) ·
-[Paper](paper/experiments/experiments.pdf) · [LaTeX and offline checks](paper/experiments/source.zip) ·
-[Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
-[Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
+[Open the bit lab](https://nazeeh111.github.io/research/algofoundry/width/) ·
+[Run a trained policy](https://nazeeh111.github.io/research/algofoundry/precision/#search) ·
+[Research paper](paper/precision/precision.pdf) · [LaTeX](paper/precision/arxiv.zip) ·
+[Offline proof kit](paper/precision/source.zip) · [Model card](model/README.md) ·
+[Reproduce](docs/reproduction.md) · [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
+
+## A missing reading and a 19-bit jump
+
+Suppose a polynomial reading is missing at site 1. Recover it exactly
+from the others, while allowing at most 1% more worst-case input
+noise than the best real-valued formula. How many binary fractional
+bits must the coefficients have?
+
+At one fixed width, tightening the allowed excess from **1% to
+0.9996%** raises the minimum from **102 to 121 bits**. That multiplies
+the denominator by **524,288**. The [interactive proof](https://nazeeh111.github.io/research/algofoundry/width/#tolerance)
+checks the [756-byte certificate](results/staircase.json) locally.
+Only [eleven depths](docs/staircase.md) are ever minimal in this
+interval. Try entering `0.99995102`.
+
+Changing the width can produce a jump too. With N observations at
+sites 0 and 2 through N, we require exactness through degree N − 3.
+Adding a reading raises the degree by one.
+
+[![A dip from 27 to 20 bits at width 1,537, and a growing separation between the central widths and their neighbors.](docs/precision-jumps.png)](https://nazeeh111.github.io/research/algofoundry/width/)
+
+The [period-nine theorem](docs/window-law.md) explains the repeated
+dips. An [independent calculation](docs/compressed-results.md)
+confirms two adjacent widths needing 134 and 161 bits. The
+[polynomial algorithm](docs/compressed-objective.md) can design a
+compressed formula without visiting all the sites. It proves an
+explicit tolerance guarantee at every width. A second inequality
+determines whether the result is an exact minimum. These are analytic
+results from investigating failures. The neural policies did not
+derive the theorems. The filters at extreme degrees amplify noise
+exponentially, and applying one still requires reading the data.
+
+### Check the result locally
+
+From the project root with Python 3.12, these commands need only the
+standard library.
+
+```sh
+python3 -I verification/staircase.py
+python3 -m algofoundry.compressed 1099511628427 --out build/width.json
+python3 -I verification/compressed.py build/width.json
+python3 -I verification/marginal_limit.py
+```
+
+The second command gives an **84-bit** minimum. The last checks a
+15-reading problem with exactly one valid path among 128. No mixture
+in the released model's score class can take the necessary fifth
+action, regardless of how many components are added.
+
+### Watch a weight update change a filter
+
+Install the verification dependencies in a virtual environment.
+These two cases are selected illustrations from the completed study.
+
+```sh
+python3 -m pip install -r requirements-verify.txt
+python3 -m algofoundry.predict examples/prediction/surface.json --proof build/surface.json
+python3 -I verification/prediction.py build/surface.json
+python3 -m algofoundry.predict examples/prediction/cycle.json --budget 8 --proof build/cycle.json
+python3 -I verification/prediction.py build/cycle.json
+```
+
+On the surface, the [trained weights](model/marginal.safetensors)
+produce the predicted value **111**. The initial weights miss the
+budget on the same input. On the cycle the first four attempts fail
+and the fifth returns a valid filter predicting **104**. The command
+reports both the reference work used to find the bit depth and the
+individual model attempts. [Try a different checkpoint](docs/predict.md)
+or [design a small differentiator and export C](docs/use-filter.md).
+
+| Frozen comparison | What changed | What survived a stronger control |
+|---|---|---|
+| [338 weights, 60 problems](docs/section-results.md) | Training reduced the work of choosing integer sections on forecasts and sums. | Last-stage-only training won on sums at all five seeds. |
+| [414 weights, 210 problems](docs/rounding-results.md) | At seed 101 one-shot success rose from 55 to 132, then fell to 126. | Every ordering fails on 44 grids. A fixed portfolio won with eight calls. |
+| [32 weights, 180 problems](docs/marginal-results.md) | The final policy solved 57 cycles and 75 surfaces. | A linear fit solved 67 and 74. None of seven overall criteria passed. |
+| [Deterministic guarantee, 290 exposed problems](docs/precision-envelope-results.md) | A cubic planner changed how rounding errors propagate. | With the same translation rule and joint check, it lowered the guaranteed depth in 200 cases, tied in 87 and lost in three. |
+
+The one-shot tests give all actors the true minimum depth. They
+measure the cost of finding a formula **at that depth**. The
+[prior-art review](docs/research.md) and [protocols](docs/reproduction.md)
+explain the remaining limits, including the absence of a matched
+general-purpose language-model agent. The original [AF3 policy](#what-happened-to-the-neural-model)
+and its negative result remain available.
+
+## How the problem changed
+
+A [learned counting rule](docs/scan-report.md) can be read in
+reverse to generate pairs of graphs that are difficult to distinguish.
+The same cancellation later led to [numerical filters](docs/guard-report.md)
+and [compact determinant products](docs/period-results.md). A change
+of representation eliminated every success in one transfer test.
+That failure motivated measuring the cost of exact coefficients.
+The following earlier studies separate reusable rules from the
+information needed to identify them.
+
+[Measurement paper](paper/experiments/experiments.pdf) ·
+[Measurement source](paper/experiments/source.zip) ·
+[Train a formula](https://nazeeh111.github.io/research/algofoundry/probes/#learn)
 
 ## When a large test is unavoidable
 
@@ -304,5 +404,5 @@ representation. The underlying end-block algorithm is classical. The
 
 Source and weights use the [MIT license](LICENSE). The [land layer](data/README.md)
 is public domain. The demo includes Geist fonts under the
-[SIL Open Font License](demo/fonts/OFL.txt). All three papers are unbranded
+[SIL Open Font License](demo/fonts/OFL.txt). All four papers are unbranded
 research drafts with internal reproducibility checks.

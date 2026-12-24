@@ -10,7 +10,7 @@ checkout root.
 
     git clone https://github.com/nazeeh111/AlgoFoundry.git
     cd AlgoFoundry
-    git checkout v1.1.0
+    git checkout v1.2.0
     python3 -m venv .venv
     . .venv/bin/activate
     python3 -m pip install -r requirements-verify.txt
@@ -30,10 +30,77 @@ necessary.
     python3 -I verification/basis.py
     python3 -I verification/primary.py
 
-## Rebuild the science
+## Missing-sample experiment
 
-The following are the other nine modes of the same script. With no
-argument the script runs all ten in order. It uses one worker. Timings
+The [paper](../paper/precision/README.md) has a standalone verification
+kit. The four commands below need just Python 3.12 from the full
+checkout. The first verifies all eleven attainable depths, the next two
+design and check a compressed filter at a specified width, and the last
+verifies the unique feasible path and the policy obstruction.
+
+    python3 -I verification/staircase.py
+    python3 -m algofoundry.compressed 1099511628427 --out build/width.json
+    python3 -I verification/compressed.py build/width.json
+    python3 -I verification/marginal_limit.py
+
+For a larger audit, `sh tools/audit-precision.sh full` checks all
+four width panels and every feedback guarantee. The release retains
+inconclusive tests. The 18 critical cases were new at the
+[compressed freeze](compressed-plan.md) and the remaining 118 were
+retrospective. See [sensitivity](sensitivity.md) for the eight signed
+comparisons, and [staircase](staircase.md) for the subsequent
+single-width analysis. The proof kit is a subset of the full project.
+
+## Train and compare the signal models
+
+`sh tools/reproduce.sh signal-check` checks the released exports,
+reference proofs, exact C filters, browser solvers, aggregate reports,
+paired manuscript tables and selected hard comparisons without
+retraining. The [prediction guide](predict.md) also exercises the
+actual Safetensors policy. To run a complete study, start in a clean
+checkout with the environment above and select a mode below. Output
+paths shared with other modes are intended for one writer. Use a
+fresh checkout for a new run. With a second environment for the
+optional optimizer, set `PYTHON_NUMERIC` to its absolute interpreter.
+
+| Mode after `sh tools/reproduce.sh` | What is regenerated |
+|---|---|
+| `scans` | Learn a counting rule, reverse it, search for graph pairs and check witnesses |
+| `guards` | Fit the failed-construction policy and replay the derivative shift |
+| `period` | Refit the compact-product policy and test the representation change |
+| `precision` | Rebuild the enumeration baseline, 338-weight section models, 60 test grids and minimum proofs |
+| `rounding` | Regenerate the 414-weight policies, controls, 210 test grids, agent search and full ordering oracle |
+| `pilots` | Rebuild the early ordering experiments separately |
+| `widths` | Generate 2,054 full-row proofs |
+| `windows` | Regenerate the 3,072 phase and 118 band cases |
+| `compressed` | Generate the 136 short polynomial proofs and compare every case |
+| `sensitivity` | Recompute signed profiles, the fixed contrast and the eleven depths |
+| `envelope` | Generate and check 290 grids with 14 deterministic guarantees each |
+| `marginal-fit` | Train 60 fits including the released 32 weights, compare exports and run the small fixture |
+| `marginal` | Include `marginal-fit`, then replay all 180 grids, 120 single actors, ten agents and the exact path audit |
+| `signals` | Run `signal-check` and the studies above in dependency order, with each shared stage run once |
+| `external` | Run HiGHS on 60 section grids and 210 ordering grids after installing `requirements-signals.txt` |
+| `refresh-times` | Retake section, ordering and width timings, keeping the original timing records |
+
+The last two modes are separate from `signals`. Native studies also
+use a C11 compiler. Pin the numerical libraries to one thread.
+The script sets the thread limits and compares deterministic outputs.
+`compressed` checks the one documented [reader revision](compressed-results.md)
+separately from the case bytes. The stored process and elapsed times
+are preserved for reproducing the reports. They are not equality
+targets for new measurements.
+
+The protocols for [sections](section-freeze.md), [orders](rounding-freeze.md)
+and [integer choices](marginal-freeze.md) preserve the source and
+target chronology. The latter two charge a terminal formula check
+at a supplied minimum depth. A search with eight attempts has a
+separate budget. Five seeds on related grids do not provide five
+independent samples of a distribution of problem families.
+
+## Earlier program synthesis experiments
+
+With no argument the script runs `check` and the following nine core
+modes. Use `signals` separately for the signal studies. It uses one worker. Timings
 can vary greatly under load. The source tree includes precomputed records
 for comparison, with new outputs placed under build/.
 
@@ -165,7 +232,7 @@ checkpoints/frozen/local.af.
 
 ## Release files
 
-`python3 tools/bundle.py --revision v1.0.0` packages only files committed
+`python3 tools/bundle.py --revision v1.2.0` packages only files committed
 at that revision. It verifies every ZIP member and creates separate
 checksum lists for the downloadable files and the Hub snapshot. The latter
 includes both root-level Safetensors and the canonical compiler layout.

@@ -1,0 +1,2706 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.95in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{22,76,120}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={How many bits recover a missing sample?},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/precision/}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\intextsep}{10pt}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\src}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\project}{https://github.com/nazeeh111/AlgoFoundry}
+\newcommand{\rev}[2]{\href{\project/commit/#1}{\texttt{#2}}}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-8pt}
+\refstepcounter{figure}\label{fig:#1}\noindent{\small\textbf{Figure \thefigure.} #3\par}\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.} #2\par}\vspace{2pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=8000
+\interlinepenalty=50
+\setlength{\jot}{3.5pt}
+\linespread{1.065}
+\renewcommand{\arraystretch}{1.07}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How many bits recover a missing sample?\par}
+\vspace{5pt}
+{\large Arithmetic jumps and learned synthesis of exact filters\par}
+\end{center}
+\vspace{-2pt}
+\begin{abstract}
+Given the values of a polynomial of degree at most $N-3$ at
+$0,2,\ldots,N$, recover its value at 1. How many fractional bits
+must the coefficients of a linear formula have to incur at most
+one percent more worst-case input noise than a real optimum?
+The minimum $a_N$ is typically about $(5/2)\log_2 N$, yet both signs
+of a jump of size $(1/2+o(1))\log_2 N$ occur in a single step.
+We prove a period-nine law on expanding windows, a limiting distribution
+and an analogous sharp instability under a vanishing tolerance change
+at fixed width. A positive polynomial approximation to an entire
+family of objectives gives a certified design in time polynomial
+in $\log N$ and the requested accuracy in bits. Its uncertainty
+concerns the tolerance. A separate test certifies exact depths.
+We also study whether learning from previous filters reduces the
+experiments required to design a new one. The trained proposals beat
+several controls but fail the registered tests of cumulative transfer.
+A 15-sample instance separates a limitation of the score function
+from a limitation of its weights.
+\end{abstract}
+
+\fig{jumps}{1}{\textbf{The cost of another observation.}
+At 1,537 readings the denominator can be 128 times smaller than at
+either neighbor. The centers on the right are $3\cdot2^r+3(-1)^r+4$.
+Left and right neighbors coincide in depth at every plotted exponent.
+Each point is independently certified. The degree rises with the width.}
+
+\noindent
+At widths 1,572,864, 1,572,865 and 1,572,866 the exact answers
+are 50, 40 and 50 bits. This pattern arises because an integer
+constraint meets two different scales in a binomial distribution.
+A learned filter proposal led us to study how much freedom the
+denominator actually permits. The mathematical derivation and
+the learned decisions have different sources of evidence.
+
+\newpage
+\section{Question and main results}\label{sec:main}
+Let $N\ge4$ and $S_N=\{0\}\cup\{2,\ldots,N\}$. A formula with gain
+$C=2^a$, $a$ a nonnegative integer, has integer numerator $p$ and obeys
+\begin{equation}\label{eq:moments}
+  \sum_{i\in S_N}p_i f(i)=C f(1)\qquad(\deg f\le N-3).
+\end{equation}
+Observation errors bounded by one give worst-case output error
+$\sum_i|p_i|/C$, attained by matching signs. Write $R_N$ for the
+minimum with arbitrary real coefficients and gain one. Define
+$a_N(\epsilon)$ as the smallest a giving error at most
+$(1+\epsilon)R_N$, and $a_N=a_N(.01)$. There is no bound on the
+integer part. Exactness on constants implies $R_N\ge1$.
+
+\begin{theorem}[Two scales]\label{th:overview}
+At every width,
+\[
+ 2\log_2 N-O(1)\le a_N\le(5/2)\log_2 N+O(1).
+\]
+On a set of natural density one, $a_N/\log_2 N\to5/2$.
+Put $N_0=3\cdot 2^r+3(-1)^r+4$. For every integer $r\ge9$,
+\[
+ a_{N_0}=2r+2,\qquad
+ a_{N_0\pm1}=2r+3\left\lceil\lfloor r/2\rfloor/3\right\rceil+3.
+\]
+The starting exponent is sharp. The upper and lower limits of
+$(a_{N+1}-a_N)/\log_2 N$ are $1/2$ and $-1/2$, respectively.
+\end{theorem}
+
+\begin{theorem}[Tolerance instability]\label{th:tolerance}
+For positive $\epsilon_N\le.01$ tending to .01,
+\[
+ \limsup_{N\to\infty}\frac{a_N(\epsilon_N)-a_N}{\log_2 N}\le\tfrac12 .
+\]
+Equality holds for some sequence strictly below .01.
+Even changes of order $N^{-1/4}$ can give a limit superior of at
+least $3/8$.
+\end{theorem}
+
+\begin{theorem}[Uniform design]\label{th:compression}
+For $p\ge8$ an integer, a deterministic algorithm polynomial in
+$p+\log N$ returns a compressed formula and a depth a satisfying
+\[
+ a_N(.01)\le a\le a_N(.01-2^{-p}).
+\]
+It proves these inequalities, with an additional sufficient test
+for exactness at .01. A second algorithm certifies an exact
+minimum in time polynomial in $\log N$ on a set of density one.
+\end{theorem}
+
+The depth gap in Theorem~\ref{th:compression} need not be small.
+At $N=281\,474\,976\,713\,251$, reducing the allowed excess from
+1\% to 0.9996\% changes the certified minimum from 102 to 121.
+This example keeps the task fixed. The construction compresses the design.
+Reading the observations still takes linear work. In fact $R_N$ grows exponentially.
+High-degree extrapolation is a diagnostic setting for quantization.
+We make no recommendation to amplify physical sensor noise this much.
+
+\newpage
+\section{Context and provenance}\label{sec:context}
+\lead{Numerical recovery.}
+Worst-case reconstruction from boundedly inaccurate data belongs to
+optimal recovery \cite{recovery}. Polynomially exact numerical
+differentiation and minimization of absolute coefficient norms are
+well studied \cite{meer,davydov}. Finite coefficient precision also
+arises in the design of digital filters \cite{kodek}. The conjunction
+here is specific. We impose exact polynomial moments, a common
+binary denominator, independent bounded errors and an allowance
+relative to the best real formula. Holding the number of surplus
+observations fixed causes the reproducing degree to grow. Neither
+a frequency-response specification nor a fixed degree has that
+combination of constraints.
+
+\lead{Analysis.}
+The normal limit of fixed-degree Krawtchouk polynomials and
+higher-order approximations are classical \cite{minabutdinov}.
+The absolute value has two moving corners. We derive a uniform
+finite bound using the normal Stein equation \cite{ross} and track
+the effects of rounding both free parameters. Our compression proof
+uses the terminating hypergeometric sum, a fourth-moment inequality
+on signs and polynomial summation. Approximation of binomial tails
+via incomplete beta functions \cite{dlmf} has a different output.
+Here one positive surrogate preserves every absolute objective
+simultaneously. Its real and integer solutions can be compared
+without the central mass.
+
+\lead{Learning to propose.}
+Execution-guided algorithm search includes instruction and tensor
+decomposition policies \cite{alphadev,alphatensor}, evolving programs
+\cite{funsearch,alphaevolve}, and learning reusable programs and
+libraries \cite{dream}. Formal search makes verification part of
+the reward loop \cite{proof}. Cross-task fine-tuning on discovery trajectories
+has already been studied at much larger scales \cite{eft}.
+Changing an agent or its stored programs can also change future
+results \cite{harness,compass}. To separate mechanisms, we freeze
+the input description, admissible actions and final checker and
+replace only the checkpoint. The resulting tasks have exact costs
+for complete decisions, including all possible continuations on
+small instances. We can test whether any weights could repair an
+observed failure. This is narrower than comparing general discovery
+systems on open problems.
+
+\lead{Origin of the claims.}
+The learning studies started with exact differentiation. We
+subsequently studied different functionals, missing readings and
+two new signal spaces. Counterexamples changed the chosen action
+space twice. Those changes were research decisions. The training
+code fits policies using measured outcomes and proposes filters
+autonomously within each space. The analytical results were derived
+while investigating the failures. The models did not produce the
+proofs. Our targeted literature review through 24 December 2026
+cannot establish global priority. Section~\ref{sec:evidence}
+records which predictions preceded their observations, which data
+were reused, and how to reproduce the calculations.
+
+\newpage
+\section{Two coordinates and the exact objective}\label{sec:chart}
+For $P(z)=\sum_{i\in S_N}p_i z^i$, use the falling factorials
+as a basis in \eqref{eq:moments}. The difference $B(z)=Cz-P(z)$
+vanishes to order $N-2$ at one. Its coefficient at site one fixes
+the middle entry of the remaining quadratic. Thus
+\begin{equation}\label{eq:chart}
+ B(z)=(1-z)^{N-2}\bigl(v+(C+(N-2)v)z+wz^2\bigr).
+\end{equation}
+The observed values of the numerator are recovered by negating
+the observed coefficients of B. Conversely every pair in
+\eqref{eq:chart} works. Integrality is equivalent to $v,w\in\Z$
+for integral C, by the constant and leading coefficients. This is
+the compressed representation in Theorem~\ref{th:compression}.
+
+Put $Q_i=N(N-1)(-1)^i[z^i]B/\binom Ni$. Expanding gives
+\begin{equation}\label{eq:quad}
+ Q_i=i(i-1)w-i(N-i)C-(N-1)(N-i)(i-1)v .
+\end{equation}
+If $I\sim\operatorname{Bin}(N,1/2)$, the observed numerator norm is
+\[
+ \frac{2^N}{N(N-1)}\E[\ind_{I\ne1}|Q_I|].
+\]
+The augmented norm includes $|[z]B|=C$. Below we use the augmented
+norm in the analysis and the observed norm in the algorithms.
+
+\lead{Normalization.}
+For $N>4$, set $h=N-4$, $e=1/\sqrt N$, $c=N(N-2)/(h(N-1))$ and
+$H=hN/2^N$. Write
+\begin{align}
+ \tau&=\frac{hN}{4C},&
+ \alpha&=\tau(C+(N-3)v-w),&
+ \delta&=\frac{h\sqrt N}{2C}(C+hv),\label{eq:phase}\\
+ t&=\delta-2e\alpha,&
+ d&=\frac{N+\alpha}{N-1}-ce\delta
+    =\frac{N}{N-1}(1-\alpha/h)-cet .\label{eq:d}
+\end{align}
+Inserting $i=(N-\sqrt N W)/2$ in \eqref{eq:quad} and collecting
+coefficients gives the following identity for $W=(N-2I)/\sqrt N$,
+a normalized sum of independent uniform signs,
+\begin{equation}\label{eq:J}
+ J(\alpha,\delta)=\frac{hN}{C2^N}\sum_{i=0}^N|[z^i]B|
+   =\E|\alpha+tW+d(W^2-1)|.
+\end{equation}
+Write $R=\min_{\alpha,\delta\in\R}J$. Then $R_N=(R-H)/H$.
+Acceptance at excess $\epsilon$ is exactly
+$J\le(1+\epsilon)R-\epsilon H$. Here $H$ accounts for the
+unobserved site.
+
+The admissible constants form $\tau\Z$ independently of the chosen
+integral v. The phases form a translated grid with spacing
+$h^2\sqrt N/(2C)$. The least absolute phase is
+\begin{equation}\label{eq:eta}
+ \eta=\frac{h^2\sqrt N}{2C}\dist(C/h,\Z).
+\end{equation}
+This second grid is responsible for the large jumps.
+
+\newpage
+\section{A finite comparison with normal moments}\label{sec:normal}
+For standard normal Z with density $\phi$, put
+$G(\alpha,t,d)=\E|\alpha+tZ+d(Z^2-1)|$. All finite decimals
+in inequalities denote exact rationals.
+
+\begin{lemma}[Absolute quadratic]\label{lem:stein}
+For $N\ge4096$, $|\alpha|\le1$, $|t|\le2$ and $.96\le d\le1.04$,
+the difference between \eqref{eq:J} and G is at most $15/N$.
+\end{lemma}
+\begin{proof}
+Both signed means equal $\alpha$. It suffices to compare expectations
+of $g(x)=(d-\alpha-tx-dx^2)_+$ and double the error. Unless it
+vanishes identically, g has two corners and Lipschitz constant
+$L=\sqrt{t^2+4d(d-\alpha)}<4$. Take the bounded solution of
+\[
+ f'(x)-xf(x)=g(x)-\E g(Z).
+\]
+Use $\|f'\|_\infty\le L$ and $\|f''\|_\infty\le2L$
+from \cite[Lemma 2.5, part 2]{ross}, the latter almost everywhere.
+The equation gives local absolute continuity of $f'$.
+
+Omit one summand of W to obtain Y, retaining the normalizing
+denominator. For a function b let $T_y(b)$ be the mean of its values
+at $y\pm e$ minus its average on that interval. Exchangeability gives
+\[
+ \E Wf(W)=\E\frac{f(Y+e)-f(Y-e)}{2e},\qquad
+ \E g(W)-\E g(Z)=\E T_Y(f').
+\]
+Integration by parts expresses $T_y(b)$ as the integral of the
+second derivative measure of b at $y+u$ against
+$(e^2-u^2)/(4e)$ for $|u|\le e$. Its kernel has integral $e^2/3$.
+Since $(xf)''=2f'+xf''$ and $\E|Y|\le1$, the contribution of
+$xf$ is bounded by $2L(2+e)e^2/3$.
+
+For g the continuous part of the second derivative is between
+$-2d$ and zero. The remaining part consists of two atoms of
+mass L. For each corner only one atom of Y can contribute
+strictly positive kernel, as the spacing is $2e$. Its probability
+is at most e. Indeed $\binom{2m}m4^{-m}\le1/\sqrt{2m+1}$ by
+induction on m, and the odd row follows by multiplying by
+$(2m+1)/(2m+2)$. The kernel is bounded by $e/4$, whence
+\[
+ -2de^2/3\le\E T_Y(g)\le Le^2/2.
+\]
+Adding the contributions in the Stein equation and doubling gives
+the assertion since $2(8(2+1/64)/3+2)<15$.
+\end{proof}
+
+The order $1/N$ matters. The directional correction to be measured
+in Section~\ref{sec:sign} has order $1/\sqrt N$. An error
+of that same order would not determine its sign.
+
+\newpage
+\subsection{The real optimum}\label{sec:gaussian}
+Write $F(u)=\min_bG(b,u,1)$ and $F_0=F(0)$. Let $r(u)$ give the
+interval $(l,z)=(-r-u/2,r-u/2)$ normal probability $1/2$. The
+unique minimizing constant is $\alpha(u)=1+u^2/4-r(u)^2$, by the
+median property. Integration by parts and differentiation give
+\begin{align}
+ F(u)&=2\{(z+u)\phi(z)-(l+u)\phi(l)\},\label{eq:normal}\\
+ F'(u)&=2\{\phi(r-u/2)-\phi(r+u/2)\}.\label{eq:der}
+\end{align}
+The mass equation has positive derivative in r. At the optimum
+the constant derivative of G vanishes and the two roots have
+probability zero, justifying \eqref{eq:der}. Partial minimization
+preserves convexity, and F is even, strictly increasing for $u>0$
+and at least $|u|\E|Z|$ by reflection. Define the unique positive
+$t_*$ by $F(t_*)=1.01F_0$. In particular,
+\[
+ .85734<F_0<.85735,\quad .2000<t_*<.2001,\quad
+ .54<\alpha(t_*)<.56 .
+\]
+Appendix~\ref{sec:constants} details the rational inequalities.
+
+For $0\le u\le1/4$, symmetry and interval inclusion give
+$r(0)\le r(u)\le r(0)+u/2$. Since $.67<r(0)<.68$, the two
+positive density arguments in \eqref{eq:der} lie in $[.54,.94]$
+where $2x\phi(x)>1/4$. Integrating and using convexity above
+$1/4$ yields
+\begin{equation}\label{eq:quadratic}
+ F(u)\ge F_0+\tfrac18\min(u^2,|u|/4).
+\end{equation}
+
+\begin{lemma}\label{lem:R}
+For $N\ge4096$, $|R-F_0|\le17/N$.
+\end{lemma}
+\begin{proof}
+Take $\alpha=\alpha(0)$ and $t=0$. Then $|d-1|\le1/(N-1)$
+and $\E|Z^2-1|\le\sqrt2$. Lemma~\ref{lem:stein} gives the upper
+bound. In particular $1.02R<1$. At any point with $J\le1$,
+expectation gives $|\alpha|\le1$ and reflection gives
+$|t|\E|W|\le1$. Interpolation with $\E W^2=1$ and $\E W^4\le3$
+gives $|t|\le\sqrt3$. Equation~\eqref{eq:d} puts d in $[.96,1.04]$.
+
+Now $G\ge d F(t/d)$ and $d\ge1-4/(h(N-1))-1.01e|t|$.
+If $|t|\ge d/4$, the term $|t|/32$ in \eqref{eq:quadratic}
+covers the linear loss $1.01F_0e|t|$. Otherwise completing the
+square in $t^2/(8d)-1.01F_0e|t|$ costs at most
+$2d(1.01 F_0)^2/N$. Including $4F_0/(h(N-1))$, the loss is
+below $2/N$. Apply Lemma~\ref{lem:stein} to the real optimizer.
+\end{proof}
+Thus $R_N\sim 2^NF_0/(N(N-4))$. Small relative excess can coexist
+with enormous absolute error.
+
+\newpage
+\subsection{One-sided finite tests}\label{sec:finite}
+\begin{lemma}\label{lem:tests}
+For $N\ge4096$, $\tau>1$ precludes acceptance. For $N\ge65536$
+the following two tests suffice, respectively, for rejection and
+for construction at one percent. Put $B_0=\tau/2+1/N$.
+\begin{align}
+ \eta&\ge t_*+6e+500/N,\label{eq:reject}\\
+ \tau&\le .08,\qquad
+ \min\{.07,t_*-\eta-1.25e\}
+ \ge25(B_0^2+.32e+38/N).\label{eq:accept}
+\end{align}
+In \eqref{eq:accept} use v nearest $-C/h$ and a grid constant
+within $B_0$ of $\alpha(t_*)$. Take $w=C+(N-3)v-\alpha/\tau$.
+The rejection test also excludes any single row whose absolute
+phase meets \eqref{eq:reject}.
+\end{lemma}
+\begin{proof}
+If $\tau>1$, any acceptable point has $\alpha=0$ by the bounds
+in Lemma~\ref{lem:R}. By reflection
+$G\ge d\,\E|Z^2-1|>.96\cdot .967$, a contradiction after the
+finite errors.
+
+Put $\mu=F'(t_*)$ and $\nu=F(t_*)-t_*\mu$. From \eqref{eq:der}
+and $\sinh(x)\ge x$ for $x\ge0$ we obtain
+\[
+ \mu\ge 2\phi(\sqrt{r^2+t_*^2/4})rt_*>.08,\qquad
+ r=r(t_*)\in(.67,.69).
+\]
+Also $0<\nu<1$. A tangent to F and
+\eqref{eq:d} yield
+\[
+ G\ge \nu d+\mu|t|\ge\nu+(\mu-1.01e\nu)|\delta|-2e\mu .
+\]
+At \eqref{eq:reject} this exceeds $F(t_*)+33/N$, since
+$4\mu>1.01\nu(t_*+6e)$ and $500(\mu-1.01e\nu)>33$.
+Lemmas~\ref{lem:stein} and~\ref{lem:R} exclude the row.
+
+For construction $.499\le\alpha\le.601$ and
+$|t|\le\eta+1.25e<t_*$. Changing the Gaussian constant at $t_*$
+costs at most $B_0^2$. Indeed the first derivative vanishes at the
+median and the second is twice the
+density of $Z^2+t_*Z$ at $1-\alpha$. That density equals
+$(\phi(r-t_*/2)+\phi(r+t_*/2))/(2r)<1$, where
+$r=\sqrt{1-\alpha+t_*^2/4}$. For fixed $\alpha$, the derivative
+of $G(\alpha,u,1)$ in u equals
+$2\int_{r-u/2}^{r+u/2}x\phi(x)\,dx$, now with
+$r=\sqrt{1-\alpha+u^2/4}$. For $.12\le u\le t_*$ the limits
+lie in $[.52,.84]$ and $2x\phi(x)>1/3$. The derivative is at
+least $1/25$. By evenness and convexity the reduction from $t_*$
+to $|t|$ saves at least the left minimum of \eqref{eq:accept}
+divided by 25.
+
+Lastly $|d-1|\le1.61/N+1.01et_*$ costs at most $2.5/N+.32e$
+by Cauchy--Schwarz. Combining \eqref{eq:accept} and
+Lemma~\ref{lem:stein} gives $J\le F(t_*)-20.5/N$,
+at most $1.01R-.01H$ by Lemma~\ref{lem:R} and $H<1/N$.
+\end{proof}
+
+\newpage
+\section{How many widths meet a common budget?}\label{sec:distribution}
+Rejection for $\tau>1$ gives the universal lower bound of
+Theorem~\ref{th:overview}. For $C\ge K N^{5/2}$,
+$\eta\le1/(4K)$ and $\tau=O(N^{-1/2})$. For sufficiently large
+fixed K and N, \eqref{eq:accept} gives the upper bound. Increasing
+K and choosing the grid constant nearest $\alpha(0)$ yields a ratio
+below 1.005 by continuity and the finite bounds. We will use this
+stronger margin later.
+
+\begin{theorem}[Distribution]\label{th:distribution}
+Draw h uniformly from the integers in $[X,2X)$, set $N=h+4$,
+and take a common dyadic gain C with $C/X^{5/2}\to c_0\in(0,\infty)$.
+Then
+\begin{equation}\label{eq:cdf}
+ \lim_{X\to\infty}\Pr(2^{a_N}\le C)
+    =\int_1^2\min\{1,4t_*c_0 x^{-5/2}\}\,dx.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We first show joint uniform distribution of $(h/X,\{C/h\})$ on
+$[1,2]\times[0,1]$, where braces denote fractional part. Restrict
+to any subinterval in the first coordinate. For fixed positive
+integer m set $f(h)=mC/h$, $d_h=f(h+1)-f(h)$. The differences
+increase with total variation $O_m(\sqrt X)$ and consecutive
+separations comparable to $X^{-1/2}$. Constants may depend on $c_0$.
+Discard differences within $X^{-1/4}$ of an integer. Their count
+is $O_m((1+\sqrt X)(1+X^{1/4}))=O_m(X^{3/4})$.
+
+For each remaining run between integers put $z_h=\exp(2\pi i f(h))$.
+Sum
+\[
+ z_h=(z_h-z_{h+1})/(1-\exp(2\pi i d_h)).
+\]
+The reciprocal has constant real part and imaginary part proportional
+to a monotone cotangent. Its supremum norm and total variation on
+the run are $O(X^{1/4})$. Summation by parts gives the same bound
+for each of $O_m(\sqrt X)$ runs. The entire sum is $o(X)$.
+Conjugation covers negative m. The Fourier criterion on each
+subinterval gives the joint distribution.
+
+Uniformly on the band,
+$\eta=(h/X)^{5/2}\dist(C/h,\Z)/(2c_0)+o(1)$ and $\tau=o(1)$.
+The two tests of Lemma~\ref{lem:tests} decide outside every fixed
+positive strip around $t_*$. The equality boundary has area zero.
+For fixed x the allowed fraction in the second coordinate is the
+integrand in \eqref{eq:cdf}. Feasibility is monotone over dyadic
+gains by doubling the numerator.
+\end{proof}
+
+\lead{A typical exponent.}
+At the first dyadic gain above $\epsilon X^{5/2}$, every sequence
+has a subsequence with ratio tending to a point of
+$[\epsilon,2\epsilon]$. The upper limiting share with a smaller
+optimum is $O(\epsilon)$ by \eqref{eq:cdf}. Let $\epsilon$ tend to
+zero and sum successive doubling bands. Every fixed exponent deficit
+has density zero. Taking successive cutoffs with deficits tending
+slowly to zero gives the density-one assertion.
+
+\newpage
+\subsection{An exact partial algorithm}\label{sec:partial}
+For each width, the phase tests of Lemma~\ref{lem:tests} need just
+a few short integers and the same constants. Replace $\sqrt N$
+by $\lfloor\sqrt N\rfloor$ in the lower phase bound and by
+$\lfloor\sqrt N\rfloor+1$ in the upper one. Use
+$1/\lfloor\sqrt N\rfloor$ as an upper bound on e, and outward
+endpoints for $t_*$. Select the constant grid point nearest the
+midpoint of a bracket for $\alpha(t_*)$ of width at most $1/N$.
+
+Doubling C cannot increase $\eta$ since an old nearest multiple
+can be doubled. Thus the conservative acceptance test is monotone.
+For $N\ge65536$ use bisection up to $a=3\,\mathrm{bitlength}(N)+2$.
+Here $C\ge4N^3$, $\tau\le1/(16N)$ and the upper phase is at most
+$(\sqrt N+1)/(16N)$. These satisfy \eqref{eq:accept}. Report a
+minimum only with a lower exclusion at the preceding depth.
+Appendix~\ref{sec:constants} gives the bit cost of the brackets.
+
+\begin{proposition}\label{prop:density}
+The partial algorithm certifies an exact minimum on a set of
+natural density one.
+\end{proposition}
+\begin{proof}
+On a doubling band include dyadic gains between
+$\epsilon X^{5/2}$ and $KX^{5/2}$, and one adjacent power on
+each side. There are boundedly many for fixed $\epsilon,K$.
+Conservatism tends uniformly to zero there. On any subsequence
+take a further one along which the normalized gains converge.
+No limiting phase distribution has an atom at $t_*$, by the joint
+distribution above. A union bound suffices even for dependent
+phases. Large K ensures acceptance at the top. The exceptional
+share below the bottom is $O(\epsilon)$ as just proved. Let
+$\epsilon$ decrease to zero and sum bands.
+\end{proof}
+This result does not bound the expected cost of running a second,
+slower algorithm whenever the first returns only an upper bound.
+
+\fig{cumulative}{1}{\textbf{Testing the distribution law.}
+Empirical points use every integer h in $[X,2X)$, with a common
+power-of-two gain at each point. The curve is \eqref{eq:cdf}.
+The largest discrepancy over measured depths falls from .275 to
+.024. These deterministic observations supply no sampling error bars.}
+
+\newpage
+\section{Two progressions with sharp starting points}\label{sec:tails}
+\begin{theorem}\label{th:progressions}
+For all $r\ge9$ one has $a_{2^r+4}=2r-1$. For all $r\ge12$ one
+has $a_{3\cdot2^r+4}=\lceil5r/2\rceil+4$. Both onsets are sharp.
+\end{theorem}
+\begin{proof}
+First take $h=2^r$ and $r\ge13$. Choose $C=h^2/2$, $v=-h/2$,
+$w=v-1$. Then $\delta=0$, $\alpha=\tau=.5+2/h$, $|t|\le1.01e$,
+$|d-1|\le1.51/N$. From Appendix~\ref{sec:constants},
+$G(.5,0,1)<.85829$. At $d=1$ and fixed constant the derivative
+in u on $[0,|t|]$ is at most u by the density integral, since
+$2x\phi(x)\le1$ for positive x. Consequently
+\[
+ G\le .85829+2/h+(1.01e)^2/2+1.51\sqrt2/N
+   < .85829+5/N .
+\]
+The finite errors leave strict slack at one percent. At half
+the gain $\tau>1$ rules out every integer.
+
+Now take $h=3\cdot2^r$, $r\ge16$ and $a=\lceil5r/2\rceil+4$.
+The distance from $C/h$ to an integer is $1/3$ at both this depth
+and the preceding one. Considering the two parities gives
+\[
+ \eta\le(3\sqrt3/32)\sqrt{1+4/h}<.1625,\qquad
+ \eta_{\rm prev}\ge3\sqrt6/32>.2296 .
+\]
+Here $e<.00226$ and $\tau<.00056$. The left minimum in
+\eqref{eq:accept} exceeds .034 and its right side is below .024.
+Equation~\eqref{eq:reject} applies one bit earlier.
+
+The finite certificates below finish the proof. The first row
+uses the median and signed checks of Section~\ref{sec:rank}. In the
+second row these also cover $r=11,12$. A separate signed-interval
+calculation covers $r=12$ through 15, with the overlap deliberate.
+The preceding failures at $r=8$ and $11$ establish sharpness.
+\end{proof}
+
+\tab{onsets}{\textbf{Last failures and the finite bridges.}
+Bold entries disagree with the eventual formulas. Dashes refer
+to indices already covered analytically or outside the required
+finite bridge.}
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$r$&8&9&10&11&12&13&14&15\\
+\midrule
+$2^r+4$&\textbf{21}&17&19&21&23&---&---&---\\
+$3\cdot2^r+4$&24&27&\textbf{30}&\textbf{31}&34&37&39&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the second progression the two early matches at $r=8,9$ were
+misleading. The asymptotic formulas preceded the first panel.
+The sharp starting points were conjectured after that panel. In
+particular the later checks at $r=13,14,15$ have a different
+evidential status from the motivating counterexamples.
+
+\newpage
+\section{A period of nine on an expanding window}\label{sec:window}
+Let $X=2^r$, $\sigma=(-1)^r$, $m=\lfloor r/2\rfloor$ and
+$N=3X+4+\ell$. Put $b=\ell-3\sigma$.
+\begin{theorem}\label{th:local}
+For every $r\ge20$ and integer $|\ell|\le\max(4,X^{1/4}/10)$,
+\[
+ a_N=\begin{cases}
+ 2r+2,& b\equiv0\pmod9,\\
+ \lceil5r/2\rceil+4,& b\equiv3,6\pmod9,\\
+ 2r+m+3+((-m-t)\bmod3),& b\equiv\pm 2^t\pmod9,\quad 0\le t\le2.
+ \end{cases}
+\]
+Here remainders modulo three lie in $\{0,1,2\}$.
+\end{theorem}
+\begin{proof}
+At $C=X^2 2^j$, $j\ge0$, division gives
+\[
+ C/h=2^j\left(\frac{X-\sigma}{3}-\frac b9+
+                    \frac{\ell^2}{9h}\right).
+\]
+The first term inside parentheses is integral. Write $p_0=r-2m$
+and $j=m+k$. Omitting the last term gives a phase $\lambda\eta_0$,
+where
+\[
+ \eta_0=\frac{\sqrt{3\cdot2^{p_0}}}{2^{k+1}}\,
+           \dist(2^{m+k}b,9\Z),\qquad
+ \lambda=\left(\frac h{3X}\right)^2\sqrt{\frac N{3X}} .
+\]
+Distance to a set is one-Lipschitz. Thus
+\[
+ |\eta-\lambda\eta_0|\le \frac{h\sqrt N\,\ell^2}{18X^2}<.0046 .
+\]
+Indeed $|\ell|/X\le4/2^{20}$, $\ell^2/\sqrt X\le1/64$,
+$e<.000565$ and $.99999<\lambda<1.00001$.
+The absolute bound also holds at $j=2$.
+
+When $9\mid b$, take $j=2$, so $.5624<\tau<.5626$ and
+$\eta<.0046$. Choose v nearest $-C/h$, set $\alpha=\tau$, and
+take $w=C+(N-3)v-1$. Then $|t|<.0053$ and $|d-1|<.000004$.
+The median bracket gives $.544<\alpha(0)<.546$. The density of
+$Z^2$ is below one on $[.437,.456]$. Taylor expansion as in
+Lemma~\ref{lem:tests} yields
+\[
+ G(\tau,t,d)\le F_0+.019^2+.0053+2(.000004).
+\]
+The last three terms plus $33/N$ sum to less than
+$.00857<.01F_0$. Hence $J\le1.01R-.01H$ by the finite bounds.
+At the preceding gain $2\tau>1$, proving rejection.
+
+\newpage
+When $3\mid b$ and $9\nmid b$, take $k=4+p_0$. The distance in
+$\eta_0$ is three at both k and $k-1$. The current ideal phase
+is at most $3\sqrt3/32$ and the preceding one at least
+$3\sqrt6/32$.
+
+Otherwise write $b\equiv\pm2^t\pmod9$. The distance cycles
+through 1, 2, 4 according as $m+k+t$ has remainder 0, 1, 2
+modulo three. The formula takes the first $k\ge3$ giving
+remainder zero. At that k the ideal phase is at most $\sqrt6/16$.
+One step earlier the distance is four and the ideal phase is at
+least $\sqrt3/8$, since $k\le5$.
+
+In both nonzero cases the current $\eta_0<.1625$ and preceding
+$\eta_0>.2165$. At the proposed depth $\tau<.00028$. With the
+bounds on the phase remainder, \eqref{eq:accept} holds here and
+\eqref{eq:reject} one bit earlier.
+\end{proof}
+
+\lead{Proof of Theorem~\ref{th:overview}.}
+For $\ell=3\sigma$ the first case applies. Its two neighbors have
+$t=0$ in the last case, giving the stated formula. For $9\le r<20$
+use the finite certificates of Table~\ref{tab:neighbors}. At $r=8$
+the predicted neighbors would require 25 bits but need only 22.
+The universal bounds and density statement were proved in
+Section~\ref{sec:distribution}. Applying the two universal bounds
+to successive widths bounds both normalized jumps by $1/2+o(1)$
+in magnitude. The two sides of the displayed triples attain both
+limits. \hfill$\square$
+
+\tab{neighbors}{\textbf{An exact depth at three consecutive widths.}
+The first two rows were known before this prediction was registered.
+The remaining comparison has one deliberate overlap at width 98,304.
+Every integer exclusion was computed without supplying the prediction
+to the solver.}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & Central width & Left & Center & Right\\
+\midrule
+8&775&22&18&22\\
+9&1,537&27&20&27\\
+\midrule
+10&3,079&29&22&29\\
+11&6,145&31&24&31\\
+12&12,295&33&26&33\\
+13&24,577&35&28&35\\
+14&49,159&40&30&40\\
+15&98,305&42&32&42\\
+16&196,615&44&34&44\\
+17&393,217&46&36&46\\
+18&786,439&48&38&48\\
+19&1,572,865&50&40&50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{The spatial scale of the transition}\label{sec:scale}
+The reason for the exponent $1/4$ can be seen at every odd
+multiplier. Keep $X=2^r$ and take $h=DX+\ell$ with D fixed,
+positive and odd. Call an offset aligned if
+$\ell\equiv DX\pmod{D^2}$. Put $u=\ell^2/(2\sqrt{DX})$.
+\begin{proposition}\label{prop:odd}
+For $|\ell|\le KX^{1/4}$, uniformly for fixed $K,\varepsilon>0$,
+\begin{itemize}
+\item aligned offsets with $u\le t_*-\varepsilon$ have
+$a_N=2r+O(1)$,
+\item unaligned offsets and aligned offsets with
+$u\ge t_*+\varepsilon$ have $a_N=(5/2)r+O(1)$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+At $C=X^22^j$,
+\[
+ C/h=2^j\left(\frac{DX-\ell}{D^2}+\frac{\ell^2}{D^2h}\right).
+\]
+For aligned offsets at fixed nonnegative j, the first term
+including its multiplier is the nearest integer for large r.
+The phase magnitude is
+$h\sqrt N\,\ell^2/(2D^2X^2)=u+o(1)$ uniformly.
+Choose a sufficiently large fixed j for the grid penalty in
+\eqref{eq:accept} to be smaller than the margin. The universal
+lower bound completes the first claim.
+
+For the other cases choose $j=\lfloor r/2\rfloor-L$ for a large
+fixed integer L. The remainder after multiplication by $2^j$
+is $O_{D,K}(2^{-L})$. For aligned offsets keep this below one half
+and apply \eqref{eq:reject} to the same phase. In the unaligned
+case the first term stays at distance at least $1/D^2$ from an
+integer since D is odd. Keep the remainder below $1/(2D^2)$.
+The phase is then bounded below by a positive constant depending
+only on D times $2^L$. Increase L and apply \eqref{eq:reject}.
+The universal upper bound completes the proof.
+\end{proof}
+
+Even for $D=1$ the cheap regime does not include every constant
+multiple of $X^{1/4}$. Take $r=4j$ and $\ell=2^j$.
+At $C=X^{5/2}$ the remainder including its multiplier is
+$X/h\to1$. At half that gain it tends to $1/2$. The phases
+therefore tend to zero and $1/2$ respectively. Since $\tau\to0$,
+$a_{X+2^j+4}=10j$ for all sufficiently large j.
+
+The interval of cheap offsets and the complete local formula are
+different conclusions. The first controls an exponent, while the
+second fixes every integer depth. Very close to $t_*$ even the
+exponent requires keeping track of a sign.
+
+\newpage
+\section{Directional and tolerance sensitivity}\label{sec:sign}
+Fix a signed phase $\delta=\sigma u$, $u>0$, $\sigma=\pm1$.
+Minimize only the continuous constant, writing
+$M_\sigma(u)=\min_{\alpha\in\R}J(\alpha,\sigma u)$.
+Use the constants of Lemma~\ref{lem:tests} and set
+\[
+ A(u)=2\alpha(u)F'(u)+u(F(u)-uF'(u)),\qquad
+ \kappa=A(t_*)/\mu=2\alpha(t_*)+t_*\nu/\mu .
+\]
+
+\begin{proposition}\label{prop:sign}
+Uniformly for u in a sufficiently small fixed neighborhood of $t_*$,
+\[
+ M_\sigma(u)=F(u)-\sigma e A(u)+O(e^2).
+\]
+Consequently the endpoint of the acceptable continuous phase
+magnitudes on side $\sigma$ is $t_*+\sigma\kappa e+O(e^2)$,
+where $3.0840475850<\kappa<3.0840475856$.
+\end{proposition}
+\begin{proof}
+The Gaussian minimizing polynomial has two distinct real roots.
+Near it the roots and the absolute integral are smooth. The second
+derivative in the constant is twice a positive density at the median.
+At the minimum the derivatives of G in its last two arguments
+are $\sigma F'(u)$ and $F(u)-uF'(u)$ by reflection and homogeneity.
+For bounded constants, $t=\sigma u-2e\alpha$ and
+$d=1-e\sigma u+O(e^2)$.
+
+Taking the Gaussian minimizing constant gives cost below one for
+large N. Any minimizing constant therefore has $|\alpha|\le1$.
+In this compact range, replacing t,d by $\sigma u,1$ costs $O(e)$.
+The finite-normal error is $O(e^2)$. Uniqueness of the limiting
+minimum confines all minimizers to the smooth neighborhood, uniformly
+on a sufficiently small closed interval of u.
+
+There the Gaussian penalty is bounded below by a positive multiple
+of $(\alpha-\alpha(u))^2$. The first-order perturbation changes
+by at most $O(e|\alpha-\alpha(u)|)$ on moving the constant.
+Completing a square costs $O(e^2)$. Evaluating at $\alpha(u)$ gives
+the reverse bound. This proves the expansion. Rounding $\alpha(u)$
+to the nearest multiple of $\tau$ gives the same upper estimate
+with error $O(\tau^2+e^2)$ as both parameters tend to zero.
+
+The acceptable set of continuous signed phases is a bounded interval
+by convexity and the moment bounds, containing zero in its interior
+for large N. The ratio in observed units is $(M_\sigma(u)-H)/(R-H)$.
+Since $R=F_0+O(e^2)$, substitution of
+$u=t_*+\sigma\kappa e\pm K e^2$ gives opposite decisions for
+sufficiently large fixed K, using $\mu>0$.
+\end{proof}
+
+The sign effect is systematic. At equal magnitudes the positive
+phase has smaller cost near the critical point. A continuous
+phase in this calculation need not correspond to an integral v.
+We next identify a setting where it does.
+
+\newpage
+\subsection{A fixed width and two tolerances}\label{sec:fixed}
+Put $X=2^r$, $m=\lfloor r/2\rfloor$, $h=X+\ell$, $N=h+4$ and
+take $\ell/X^{1/4}\to\sqrt{2t_*}$. At $C=X^22^j$ for $j\ge0$,
+the integer $v=-2^j(X-\ell)$ gives the positive phase
+\[
+ u_N=\frac{h\sqrt N\,\ell^2}{2X^2},
+\]
+independent of j. Other phases differ by multiples of
+$D_j=h^2\sqrt N/(2C)$. At $j=m$ the spacing tends to $1/2$
+for even r and $1/\sqrt2$ for odd r. All other magnitudes are
+eventually above .28 and fail by Lemma~\ref{lem:tests}.
+At $j=m+1$ the adjacent negative phase has limiting magnitude
+$1/4-t_*$ or $1/(2\sqrt2)-t_*$, strictly below $t_*$.
+Here $\tau\to0$, giving strict slack for any tolerance tending to .01.
+
+At $j=m$, $\tau=O(e)$. Proposition~\ref{prop:sign} thus gives
+for sufficiently large fixed K and all sufficiently large r,
+\[
+ \begin{array}{ll}
+ u_N>t_*+\kappa e+K e^2 &\Rightarrow a_N=2r+m+1,\\[1pt]
+ u_N<t_*+\kappa e-K e^2 &\Rightarrow a_N\le 2r+m.
+ \end{array}
+\]
+Solving the boundary equation for a real positive offset gives
+$\sqrt{2t_*}X^{1/4}+\kappa X^{-1/4}/\sqrt{2t_*}+O(X^{-1/2})$.
+This displacement is much smaller than one grid step. The argument
+makes no frequency prediction about integers in the remaining strip.
+
+\begin{proof}[Proof of Theorem~\ref{th:tolerance}]
+Take $\ell$ nearest to $\sqrt{2(t_*-1/r)}X^{1/4}$. Then
+$u_N=t_*-1/r+O(X^{-1/4})$. For the .01 test,
+$j=\lceil\log_2 r\rceil$ suffices eventually. The saving in the
+Gaussian cost is $\mu/r+o(1/r)$. Rounding the constant and the
+finite correction together cost $o(1/r)$.
+
+Tighten the tolerance by $1/r$. At $j=m$ even the continuous
+constant fails because $F_0>\mu$ and the allowed cost drops by
+$F_0/r+o(1/r)$. Thus
+\[
+ a_N(.01-1/r)=2r+m+1,\qquad
+ a_N(.01)\le 2r+\lceil\log_2 r\rceil .
+\]
+Extend the tolerances to all other widths with positive values
+strictly below .01 approaching .01. The .01 lower bound and the
+uniform .005 construction give an upper limit $1/2$ for every
+sequence.
+
+Finally take $\ell=\lfloor\sqrt{2t_*}X^{1/4}\rfloor-1$. Now
+$t_*-u_N$ is bounded above and below by positive constants times
+$X^{-1/4}$, with upper constant 2 eventually. Choosing
+$j=\lceil r/8\rceil+B$ with B sufficiently large makes the
+rounding cost smaller than the saving. Tightening by $2X^{-1/4}$
+excludes the optimum at $j=m$ since $F_0>\mu$. This gives at
+least $1/2-1/8=3/8$ in the same normalization.
+\end{proof}
+
+\newpage
+\section{Computing an exact minimum}\label{sec:rank}
+The preceding analysis yields two design algorithms. We first
+describe a total solver with linear arithmetic count. Section
+\ref{sec:surrogate} replaces its table by short polynomials,
+obtaining a uniform guarantee in terms of the tolerance.
+
+\subsection{A median from one interval}
+For $i\ge2$ put $D_i=\binom{N-2}{i-2}$. From \eqref{eq:quad}
+the observed numerator norm and its zero crossings are
+\begin{align}
+ J_C^{\rm obs}(v,w)&=|v|+\sum_{i=2}^ND_i|w-b_i(v)|,\label{eq:median}\\
+ b_i(v)&=\frac{C(N-i)}{i-1}+\frac{(N-1)(N-i)}i v .
+\end{align}
+For fixed v a weighted median minimizes the norm over w. Its floor
+and ceiling suffice for the integer minimum. The continuous profile
+$M_C(v)=\min_w J_C^{\rm obs}(v,w)$ is convex and piecewise affine.
+
+Order roots by $(b_i,-i)$, breaking ties according to the order
+immediately to the right in v. For $i<j$ the sign of $b_i-b_j$
+is the sign of
+\[
+ Cij+Nv(i-1)(j-1)=(i-1)(Cj+Nv(j-1))+Cj .
+\]
+For $i>j$ it is the opposite sign. Put $u=Cj+Nv(j-1)$.
+The indices of all keys through j form one interval. For $u\ge0$
+it is $[j,N]$. Otherwise set $l=\min(N,1+\lfloor Cj/(-u)\rfloor)$.
+The interval is $[l+1,j]$ if $l<j$, and $[j,l]$ otherwise.
+Subtract two binomial prefix sums to obtain its weight.
+
+The consecutive comparison has sign $2C+(C+Nv)(i-1)$.
+The keys decrease then increase, with minimum at N for $C+Nv\ge0$,
+and otherwise at
+\[
+ m=\min(N,2+\lfloor2C/(-C-Nv)\rfloor).
+\]
+Bisect each increasing list $m,m-1,\ldots,2$ and $m+1,\ldots,N$
+for the first key reaching half the mass. Take the lesser qualifying
+key. This takes $O(\log N)$ rank queries.
+
+\lead{Profile and derivative.}
+Write $D_i b_i=A_i C+B_i v$ with
+$A_i=\binom{N-2}{i-1}$ and $B_i=(N-2)A_i-\binom{N-2}i$.
+Use a tilde for twice the sum on the selected interval minus
+the total. At median j,
+\[
+ \begin{aligned}
+ M_C(v)&=|v|+\widetilde D b_j-\widetilde A C-\widetilde Bv,\\
+ M_C'(v+)&=\sgn_+(v)+\widetilde D (N-1)(N-j)/j-\widetilde B .
+ \end{aligned}
+\]
+The right sign at zero is positive. At arbitrary w, find the
+interval with $b_i\le w$ by bisection on both lists. Substitute
+w for $b_j$ in the value formula.
+
+\newpage
+\subsection{A rational optimizer and a lower certificate}\label{sec:rankproof}
+At unit gain, each breakpoint is zero or
+$-ij/(N(i-1)(j-1))$. Its denominator is at most $N^3$.
+The profile is coercive by $|v|$. All breakpoints lie in $(-2,1)$.
+Bisect by the right derivative to isolate the leftmost minimum
+in a bracket of width below $N^{-6}$. Distinct rationals of
+denominator at most $N^3$ are separated by at least $N^{-6}$.
+The closest such rational to the midpoint is therefore the optimizer
+$v_*$. A median gives the second coordinate $w_*$.
+
+For successive $C=1,2,4,\ldots$ visit integral v from
+$\lfloor Cv_*\rfloor$ downwards and from $\lfloor Cv_*\rfloor+1$
+upwards. Stop a side when $M_C(v)$ exceeds the budget. For each
+remaining row try both adjacent integer values of w. Convexity
+proves the stops because $Cv_*$ minimizes the real profile at gain C.
+Return at the first success.
+
+Any qualifying real row at large N has $J<1$. By the moment
+bounds $|\delta|\le2+2e$, hence $|v+C/h|=O(C/N^{5/2})$.
+The universal bound gives $C=O(N^{5/2})$ at every searched depth.
+Including the two stopping rows gives $O(1)$ rows per depth.
+Thus there are $O(N)$ arithmetic operations to build the table
+and $O(\log^2N)$ for search. The table stores $O(N^2)$ bits.
+An elementary binomial recurrence, multiplying and dividing by
+short factors, costs $O(N^2\log N)$ bit operations to construct it.
+
+\lead{Reading a proof.}
+Expand the two directions in \eqref{eq:chart}. At the proposed
+real vertex, fix the signs of nonzero entries and solve for signs in
+$[-1,1]$ at the two zeros annihilating both directions. A vertex
+has two independent zeros, and \eqref{eq:quad} forbids a third.
+The signed sum lower bounds every real cost and is tight at this
+one. Expand the integer pair and check the cap. Finally apply
+the two-sided row search at half the gain using directly sorted
+rational roots. This avoids the rank and derivative implementation.
+
+\fig{arithmetic}{.95}{\textbf{Exact pricing and refinement.}
+Left, process-time medians of three interleaved runs of the same
+outer search. The axes are logarithmic. Right, the separate
+central-band method settled every earlier upper bound on this
+exposed list. It can still abstain in general.}
+
+\newpage
+\section{One short polynomial for all filters}\label{sec:surrogate}
+A table with $O(N^2)$ bits is already prohibitive at moderate N.
+An approximation to a single binomial tail need not preserve the
+order of two objectives near a tie. We approximate the full cost
+function from Section~\ref{sec:chart} with \emph{one} positive
+family of weights and then optimize that surrogate exactly. Only
+the final inequalities require allowance for its error.
+
+\begin{lemma}[Uniform moment control]\label{lem:moment}
+Write $T=\E[\ind_{I\ne1}|Q_I|]$ and $\|Q\|_2=(\E Q_I^2)^{1/2}$
+for \eqref{eq:quad}. Then $\|Q\|_2\le18T$ for every real triple
+$(v,C,w)$.
+\end{lemma}
+\begin{proof}
+The identity $B(1)=0$ bounds the omitted absolute coefficient by
+the sum of the others. Thus $\E|Q_I|\le2T$ even for $C=0$.
+For completeness, a polynomial f of degree at most s in independent
+uniform signs satisfies $\|f\|_4^2\le3^s\|f\|_2^2$, an elementary
+case of hypercontractivity on the cube \cite{bonami}. Reduce squares
+of signs to one and write $f=g+\xi h$ in the last sign. Averaging
+the fourth power over $\xi$ gives $g^4+6g^2h^2+h^4$. By
+Cauchy--Schwarz, $\|f\|_4^2\le\|g\|_4^2+3\|h\|_4^2$.
+Induct on the number of signs, using $\deg h\le s-1$ and
+$\|f\|_2^2=\|g\|_2^2+\|h\|_2^2$. Interpolation gives
+$\|f\|_2\le3^s\|f\|_1$. Use $s=2$ for $Q_I$.
+\end{proof}
+
+\lead{Localize.}
+Write $N=2m+q$, $q\in\{0,1\}$. At distance k from the nearest
+central site the indices are $m-k,m+q+k$, counting the middle
+entry once for even N. For $p\ge8$ retain $k\le K$ with
+\[
+ L=p+9,\quad K=\min\bigl(m,\lfloor\sqrt{.7NL}\rfloor\bigr),\quad
+ D=16(L+1)(\lfloor\sqrt L\rfloor+2).
+\]
+An omitted site has $|2i-N|>2\sqrt{.7NL}$. The sign-sum bound
+$(\cosh t)^N\le \exp(Nt^2/2)$ follows from the power series.
+Use Markov's inequality with $t=2\sqrt{.7L/N}$ in both
+directions. The omitted probability is at most $2\exp(-1.4L)$. Cauchy--Schwarz
+and Lemma~\ref{lem:moment} bound its contribution to T by
+$18\sqrt2\,2^{-L}T$.
+
+On the retained sites the orthogonal basis $1,W,W^2-1$ has
+squared norms $1,1,2-2/N$ in the full distribution. Hence
+$|Q_i|\le(2+|W|+W^2)\|Q\|_2\le8(L+1)\|Q\|_2$ since
+$|W|\le2\sqrt L+1$. The central mass
+$u=2^{-N}\binom Nm\le1/\sqrt N$, as in Lemma~\ref{lem:stein}.
+The number of retained sites times u is at most
+$2(\lfloor\sqrt L\rfloor+2)$.
+
+\newpage
+\subsection{Positive weights by a terminating series}\label{sec:positive}
+Let $x=2i-N$ and $z=k(k+q)=(x^2-q^2)/4$. The central ratio equals
+\begin{equation}\label{eq:series}
+ R_k=\frac{\binom N{m-k}}{\binom Nm}
+   =\sum_{j=0}^k(-1)^j\prod_{b=0}^{j-1}
+       \frac{z-b(b+q)}{(b+1)(m+q+1+b)}.
+\end{equation}
+This is the terminating Chu--Vandermonde identity. In rising
+factorials, set $c=m+q+1$, $b=k+q$. Integrate $(1-t)^k$
+against the density proportional to $t^{b-1}(1-t)^{c-b-1}$ on
+$[0,1]$. Integration by parts on the monomials gives
+$\sum_{j=0}^k(-1)^j\binom kj(b)_j/(c)_j=(c-b)_k/(c)_k$.
+Here $0<b<c$ except at $k=q=0$, where the identity is immediate.
+Cancel the factorials to obtain \eqref{eq:series}.
+
+Take the first odd j for which the absolute term at K is at most
+$2^{-L}/D$ and $K(K+q)\le(j+1)(m+q+j+1)$. Retain terms through
+$J=j-1$, taking $J=K$ if no such j occurs through K.
+Let $U(x^2)$ be this polynomial. The individual absolute terms
+are nondecreasing in k until termination, with zero terms beyond
+each terminating index. From the first omitted term the ratio
+test ensures decreasing magnitudes in j. The alternating remainder
+therefore gives
+\[
+ 0<R_k\le U(x^2)\le R_k+2^{-L}/D\qquad(k\le K).
+\]
+Moreover $K(K+q)/(m+q+1)\le1.4L+1\le1.5L$. At $j=16L-1$
+the absolute term, if reached, is at most
+$(1.5L)^j/j!\le(1.5\exp(1)L/j)^j<3^{-j}<2^{-L}/D$.
+The ratio test also holds, so $J<16L$ independently of N.
+
+\begin{proposition}\label{prop:surrogate}
+For all real triples simultaneously, the surrogate
+$\widehat T=u\sum_{k\le K,\ i\ne1}U(x^2)|Q_i|$ (one term per
+retained observed site) satisfies
+\[
+ (1-\delta_0)T\le\widehat T\le(1+\delta_0)T,\qquad
+ \delta_0=2^{-p-4}.
+\]
+One can set $\delta_0=0$ if $J=K=m$.
+\end{proposition}
+\begin{proof}
+The retained excess is at most
+$8(L+1)\cdot2(\lfloor\sqrt L\rfloor+2)\cdot18T\cdot2^{-L}/D
+=18\cdot2^{-L}T$. The omitted sites contribute only in the
+opposite direction and cost at most $18\sqrt2\,2^{-L}T$.
+Both errors are below the asserted bound.
+\end{proof}
+This argument includes a filter chosen after arbitrarily many
+calls to the surrogate. It requires neither a union bound over
+queries nor prior knowledge of the optimizer.
+
+\newpage
+\subsection{Optimize once and test twice}
+Let $\widehat R$ be the real minimum of the surrogate at unit gain.
+The central mass u can be omitted from all comparisons. Set
+\[
+ \theta_-=1.01\frac{1-\delta_0}{1+\delta_0},\qquad
+ \theta_+=1.01\frac{1+\delta_0}{1-\delta_0}.
+\]
+Find the first dyadic gain C for which an integer pair has
+$\widehat T\le C\theta_-\widehat R$. Apply
+Proposition~\ref{prop:surrogate} also to the real infimum.
+The true ratio of this pair is at most 1.01. At the preceding gain
+every ratio strictly exceeds
+\[
+ \theta_-\frac{1-\delta_0}{1+\delta_0}
+ =1.01-\frac{4.04\delta_0}{(1+\delta_0)^2}
+ \ge1.01-2^{-p}.
+\]
+If every preceding surrogate ratio also exceeds $\theta_+$, its
+true ratio exceeds 1.01. This proves exactness. At unit gain
+no exclusion is needed.
+
+\lead{Pricing.}
+For $a=0,1,2$ construct the primitive polynomial of opposite parity
+with zero constant satisfying
+\begin{equation}\label{eq:primitive}
+ P_a(x+1)-P_a(x-1)=x^a U(x^2).
+\end{equation}
+The difference of $x^d$ has leading term $2dx^{d-1}$. Cancel the
+leading terms successively. As x advances by two, a whole interval
+is priced by two endpoint evaluations. Common denominators are
+$4^J J!(m+q+1)_J$ for U and an additional factor
+$2^{2J+3}(2J+3)!$ for its primitives. The triangular elimination
+has $O(J)$ steps with multipliers of $O(J)$ bits, so the resulting
+integer lengths are polynomial in $p+\log N$.
+
+\lead{Search.}
+Use Section~\ref{sec:rank} with the original roots, changing the
+weights to $U(x^2)i(i-1)$ on retained sites $i\ge2$. Site zero
+if retained has term $U(N^2)N(N-1)|v|$. All signed sums come
+from \eqref{eq:primitive}. Two positive-weight roots of distinct
+slopes already make the profile coercive. Breakpoints retain their
+denominator bound.
+
+The .005 margin of Section~\ref{sec:distribution} passes the smaller
+surrogate threshold even at $p=8$. At bounded N, rounding both
+coordinates of a real optimizer gives a uniform gain bound.
+Every row passing the larger surrogate test has true ratio below
+1.02. The moment argument in Section~\ref{sec:rankproof} still bounds
+the number of rows per depth. Thus $O(\log^2 N)$ interval queries
+suffice. This proves Theorem~\ref{th:compression} in conjunction
+with Proposition~\ref{prop:density}.
+
+\lead{Scope.}
+The theorem counts arithmetic on the compressed answer, with p
+as a numerical precision parameter. At high degree the largest
+numerator entries themselves can require order N bits.
+
+\newpage
+\subsection{A checker with different summation and sign logic}
+For an independent computation write
+$x^{\underline j}=x(x-1)\cdots(x-j+1)$. The numerator in
+the product of \eqref{eq:series} has the form
+\[
+ \prod_{b<j}(k-b)(k+q+b)=
+ \begin{cases}
+ (k+j)^{\underline{2j}},&q=1,\\
+ \big((k+j)^{\underline{2j}}+(k+j-1)^{\underline{2j}}\big)/2,&q=0 .
+ \end{cases}
+\]
+For either shift $s=0,1$, multiplication of
+$(k+j-s)^{\underline{2j}}$ by $u=k-j-s$ or $u(u-1)$ gives
+the falling factorial of order $2j+1$ or $2j+2$. Expand the
+factors $1,k,k^2$ in these terms. For order d the sum up through
+$k=b$, starting at $k=j+s$, is
+$(b+j-s+1)^{\underline{d+1}}/(d+1)$ by telescoping.
+On the even row at $j=0$, restore the central half omitted by
+the second translate. This gives the three interval moments
+without solving \eqref{eq:primitive}.
+
+The reader bisects each monotone half of $Q_i$ to find its sign
+ranges. It verifies the real dual at the proposed optimizer. The
+certificate also supplies a median site for each visited row at
+the preceding gain. The reader checks the w subgradient, both
+adjacent integers whenever the row might work, and the two
+stopping inequalities. The same convexity proof applies.
+
+\lead{A resource check.}
+At site one, $|Q_1|=(N-1)C\le(N+\sqrt N+2)18T$, hence
+$T\ge C/48$ for $N\ge4$. Rounding the two real coordinates
+adds at most $2^{N-2}(N+1)/2$ to the observed numerator norm
+by \eqref{eq:chart}. Its optimum is at least
+$2^NC/(48N(N-1))$. At $C\ge2^{11}N^3$ the surcharge is below
+.003, with sufficient room for both surrogate errors. The reader
+can therefore reject depths above $3\,\mathrm{bitlength}(N)+11$
+before constructing the gain. Rational inputs use bounded integer
+numerators and denominators derived from the breakpoints.
+
+\lead{Beyond quadratics.}
+For fixed degree d in place of two, let $E_j$ be the elementary
+symmetric sums of the signs and X their sum. Orthogonality gives
+$\|E_j\|_2^2=\binom Nj$. Counting repeated indices yields
+$(j+1)E_{j+1}=XE_j-(N-j+1)E_{j-1}$.
+For $N\ge2d$, induction gives
+$|E_j|/\sqrt{\binom Nj}=O_d((1+\sqrt L)^j)$ on the band for
+$j\le d$. Expansion in this basis and the fourth-moment argument
+extend the uniform approximation to absolute moments of any
+degree-d polynomial in X, using $L=p+O_d(1)$ and polynomial D.
+A missing term must be dominated by the rest as above.
+Recursively partition signs by the first finite difference, then
+bisect the monotone intervals. Sum $d+1$ moments by primitives.
+This gives an objective oracle. The integer search proved here
+uses the special two-coordinate geometry.
+
+\newpage
+\section{Finite certificates and measurements}\label{sec:finitecases}
+Three implementations give complementary checks. Section
+\ref{sec:rankproof} prices every entry. The preceding construction
+can replace the entire row. An intermediate method uses simple
+intervals in a central band and may abstain. We give details because
+some sharp starting exponents use these finite proofs.
+
+\subsection{Exact signs on a short segment}
+For $N\ge100$ let $r_i=(-1)^i[z^i]B$ and
+$I_0=\{i:(N-2i)^2\le9N\}$. At $i\ge2$,
+$r_i=D_i(w-b_i)$ in the notation of \eqref{eq:median}. Start by
+assigning negative signs everywhere. Since
+$-\sum_i r_i=2^{N-2}(C+(N-3)v-w)$, correcting these signs on
+$I_0$ gives
+\begin{equation}\label{eq:band}
+ J\ge\tau\left(C+(N-3)v-w+
+        2\sum_{i\in I_0}2^{2-N}D_i(w-b_i)_+\right).
+\end{equation}
+Equality holds if $Q_i\le0$ on the two omitted intervals, which
+can be checked at their endpoints and at either integer adjacent to
+an interior maximum of the quadratic. A lower bound requires no
+assumption on the omitted signs.
+
+For the finite bridge in Theorem~\ref{th:progressions} we use
+exact binomial entries on the segment. For any signs in $[-1,1]$
+the signed sum is an affine lower bound. At a zero entry adjust
+the sign to annihilate w. At unit gain two such lines with opposite
+v slopes give a global real lower bound at their intersection.
+A real pair with verified signs supplies the upper bound. At the
+preceding dyadic gain two further lines cover opposite half-lines in
+v separated by an open interval between consecutive integers.
+Each line exceeds the observed budget throughout its half-line,
+after subtracting the unobserved coefficient C. The checker computes
+the total with all signs negative, then uses only the nontrivial
+corrections. It also verifies the upper witness.
+
+\lead{An interval implementation.}
+For larger widths replace the probabilities in the positive parts
+in \eqref{eq:band} by lower bounds. This preserves the global
+lower inequality. Upper probabilities suffice only where the
+omitted signs are justified. To enclose the central binomial mass
+$u_m=\binom{2m}m/4^m$ use
+\[
+ L_m=m+\tfrac14+\tfrac1{32(m+1)},\qquad
+ U_m=m+\tfrac14+\tfrac1{32m},\qquad
+ \frac1{\sqrt{\pi U_m}}\le u_m\le\frac1{\sqrt{\pi L_m}} .
+\]
+Indeed $\pi u_m^2g_m$ tends to one for either g by the gamma ratio
+limit \cite{dlmf}. The sign of its difference is that of
+$(2m+1)^2g_{m+1}-(2m+2)^2g_m$, equal to $9/(32(m+2))$ for L
+and $(1/(m+1)-4/m)/32$ for U. See also \cite{wallis}.
+
+\newpage
+For an odd row multiply by $(2m+1)/(2m+2)$. Propagate towards
+smaller indices in row n by multiplying at k by $k/(n+1-k)$.
+Round outwards at fixed binary scale, using symmetry for the
+other side. The designer uses row $N-2$. The reader instead uses
+row N, signs reversed, and coordinates $\alpha,T=\sqrt N\,\delta$.
+With $z=N-2i$, the polynomial inside \eqref{eq:J} equals
+\[
+ \frac{hN(z^2-N)+4hi(i-1)\alpha+
+     (h(N-1)z-(N-2)(z^2-N))T}{hN(N-1)} .
+\]
+Start from its signed expectation $\alpha$ and add twice the
+negative part on the retained band. For upper bounds, $|\alpha|\le1$,
+$|t|\le2$, $d\ge.96$ ensure positivity beyond three standard
+deviations since $.96(3^2-1)-2\cdot3-1>0$.
+
+With lower probabilities $\ell_i$ and roots $\alpha_i(T)$, the
+lower price is $\alpha+2\sum_i w_i(\alpha_i(T)-\alpha)_+$, where
+$w_i=4i(i-1)\ell_i/(N(N-1))$. In descending root order stop
+when the accumulated weight reaches $1/2$ of the \emph{full} mass
+(one), without renormalizing. At this crossing a fraction of the
+last term cancels the unit slope and gives a global lower line in T.
+Two lines bound R below by L. A witness supplies $R\le U<.99$.
+Since $J<1$ implies $|T|\le 2\sqrt N+2$, minimize the maximum of the
+lines on this interval enlarged by rounding up the square root.
+
+Check the positive witness with an upper price at most
+$1.01L-.01/N^4$, using $H<N^{-4}$. At half the gain enumerate
+every v passing the T bound. Check the lower price at the two
+adjacent multiples of $\tau$ around the crossing, requiring both to
+exceed $1.01U$. The solver abstains on unresolved inequalities.
+With $C\le 8N^2\lfloor\sqrt N\rfloor$ there are boundedly many
+v per depth. Each visit sorts $O(\sqrt N)$ sites. Each supporting
+line uses sums at a common scale and only one fractional crossing
+weight. The next intersection thus has $O(\log N)$ bits independently
+of the last query denominator. Capping the number of visits at
+$O(\log N)$ gives $O(\sqrt N\log^2 N)$ operations on $O(\log N)$-bit
+numbers. The finite bridge above uses exact large entries and has a
+different bit cost.
+
+\lead{What the panels test.}
+The full-row study verifies 2,054 minima, including every width 4
+through 2,051. At width 1,028 the median process time was 13.745 ms
+for rank and 690.791 ms for sorting. The 50.3-fold ratio compares
+two Python routines. The rank argument accounts for their different
+operation counts. It supplies no universal timing ratio.
+
+The phase panel used 256 blocks in each of 12 bands starting at
+powers of two with exponents $16,20,24,32,40,64,96,128,192,256,512,1024$.
+It certified 2,998 minima and 74 upper bounds. The latter, distributed
+as 65, 8, 1 in the first three bands, motivated the interval method.
+All 74 were resolved retrospectively, with 25 unchanged depths
+and the largest reduction from 43 to 35 at width 119,539.
+The 118-case interval exercise took 11.54 process seconds, excluding
+independent verification.
+
+\newpage
+\subsection{Testing at the critical scale}\label{sec:cttest}
+To challenge the estimates near $t_*$, put $X=2^r$. Center on
+$\ell=\operatorname{round}(\sqrt{2t_*}X^{1/4})$ and take
+$N=X+4+\ell+i$ for $i=-1,0,1$. Width selection alone substitutes
+$.200076084670672923$ for $t_*$. We froze the 18 cases after the
+first two panels and before the new runs. The registered rule uses
+$p=16$ throughout, then $p=32$ on every unsettled new width.
+
+\tab{critical}{\textbf{A 27-bit jump.}
+Entries are ordered by offset $-1,0,+1$. Parentheses denote a
+sufficient depth with an unresolved minimum. A reader with a
+different polynomial summation verified all reported minima.}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$ & Phase tests & Uniform, $p=16$ & After refinement \\
+\midrule
+24 & (51), (52), 61 & 48, 50, 61 & 48, 50, 61\\
+32 & (68), 81, 81 & 66, 81, 81 & 66, 81, 81\\
+40 & (85), 101, 101 & 84, 101, 101 & 84, 101, 101\\
+48 & (102), (105), 121 & 100, (121), 121 & 100, 102, 121\\
+56 & (119), (121), 141 & 118, (141), 141 & 118, 118, 141\\
+64 & (136), (137), 161 & (161), (161), (161) & 134, 134, 161\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=64$ the middle width is $18\,446\,744\,073\,709\,593\,076$.
+Adding one observation and raising the degree by one multiply
+the least denominator by $2^{27}$. The uniform method settled all
+18 new minima after refinement. Only the first three qualified
+for the interval comparison under its 100,000-term band limit.
+All three results agreed.
+
+\fig{shift}{.95}{\textbf{Sign and scale.}
+Left, the measured scaled difference
+$\sqrt N(M_- - M_+)/(2(R-H))$ at opposite continuous phases near $t_*$.
+The limit is $\mu\kappa/F_0$. Interval widths are below marker size.
+Right, the certified depths in Table~\ref{tab:critical} after
+subtracting $2r$. Coincident curves share the same answer.}
+
+In the separate signed test, $N=2^r+17$ and the magnitude was
+$\lfloor\sqrt N\,t_*\rfloor/\sqrt N$. Both certified endpoints
+of $t_*$ give the same floors as the selection constant on these
+eight widths. At exponent 120 the fixed decimal is one integer
+too low. The limit uses $t_*$. Independent bounds at $p=48$ confirm the sign at all
+eight widths. At $r=12$ direct expansion and sorting agree on
+$[.287589136656,.287589136657]$. At 56 the interval is
+$[.308052256854,.308052497658]$. The limit follows from
+Proposition~\ref{prop:sign}. The signed profiles used 37.39 process
+seconds, with 3.44 more to check the profiles, constants and
+fixed-width contrast.
+
+\newpage
+\section{Learning from filter designs}\label{sec:learning}
+The preceding algorithms collapse the two-parameter problem to
+ordered one-dimensional searches. More free entries produce many
+possible sections, commitments and equivalent decision paths.
+We now ask which computations can be avoided by updating a model.
+A path is a hypothesis about an entire exact filter. Its measured
+cost supplies supervision even if the filter fails its noise test.
+
+Our first hypothesis was that the work of completing candidate
+sections would teach a reusable branching priority. After that
+gave a mixed result we asked whether feedback from complete
+filters could teach an ordering that constructs the entire numerator
+without backtracking. A structural failure of ordering led to
+learning the distribution of errors still to come. Those are three
+separate experiments. Only comparisons inside a frozen experiment
+isolate the effect of changing weights.
+
+\subsection{A common reference problem}\label{sec:general}
+Let m observations have positive integer error bounds $w_i$.
+There are $m-s$ independent signal constraints and a linear target.
+In each case a particular integer vector b at unit gain and integer
+null columns H give every real numerator as
+$x=Cb+Hv$. They have the additional property
+$x\in\Z^m\Longleftrightarrow v\in\Z^s$ at integral C.
+Use $J_w(x)=\sum_i w_i|x_i|$, real optimum R at unit gain,
+and $S=\epsilon R$. The acceptance inequality is
+$J_w(x)\le C(R+S)$. Symbols hereafter refer to this general problem.
+
+For observations $0,\ldots,n$, exactness through degree k leaves
+$s=n-k$ free entries. An integer difference of exact numerators is
+$(1-z)^{k+1}Q$ with $\deg Q<s$. The columns
+$Q_j=(1+z)^j(-z)^{\lfloor(s-1-j)/2\rfloor}$, $0\le j<s$,
+have unit triangular coefficients in powers of $1+z$.
+Thus they give an integer basis. Prediction at a negative integer
+uses the truncated expansion of $z^{-d}$ at one. Sums and changes
+use the same operations on these expansions. For differentiation
+the unit target is the $k$th difference through degree k at unit
+spacing, with the polynomial sign convention fixed per chart.
+
+For an interior gap p on $0,\ldots,n+1$ use
+$z^p(1-(1-z)^{k+1})$ as particular solution, with $1\le p\le s$.
+Now $\deg Q\le s$ and the coefficient at p in the null product
+is zero. Put $u=s-p$, $y=1+z$. An integer basis is
+\[
+ \begin{aligned}
+ z^{p+1}y^j(-z)^{\lfloor(u-1-j)/2\rfloor},&&0\le j<u,\\
+ y^u(z^i-\lambda_i z^p),\quad
+ \lambda_i=[z^{p-i}](1-z)^{k+1}y^u,&&0\le i<p.
+ \end{aligned}
+\]
+The second group eliminates the first p coefficients by a unit
+triangular system. The next coefficient is then forced, leaving
+a multiple of $z^{p+1}$ covered by the first group.
+
+\newpage
+\subsection{Certificates for more than two coordinates}\label{sec:dual}
+At a real vertex choose s zero readings J with $A=H_J$ invertible.
+The optimizer is denoted $x^*=b+Hv^*$. To certify optimality, find
+$g$ with $g^\top H=0$, $|g_i|\le w_i$ and $g_i=w_i\sgn(x^*_i)$
+at each nonzero entry. Then $g^\top b=J_w(x^*)=R$ gives a
+lower bound attained at the submitted point. These elementary
+certificates implement the distinction between candidate finding
+and exact verification in integer optimization \cite{vipr}.
+
+\lead{A reference solver.}
+For the final two signal spaces we use a pivot calculation even
+in degenerate sections. Let B include the already fixed terms,
+F denote the free columns and $T=(H_{J,F})^{-1}$ at a vertex.
+Put $M=H_{:,F}T$. Then $x=B-MB_J$. Choose $g_J$ to annihilate
+$H_{:,F}$ after fixing the other signs. For a violation $|g_j|>w_j$
+at $j\in J$, the direction $\sgn(g_j)M_{:j}$ has cost derivative
+$w_j-|g_j|<0$ when the remaining entries are nonzero. Move to the
+first new zero.
+
+For zero steps, treat $B_i$ as $B_i+\varepsilon^{i+1}$ for a
+positive formal infinitesimal. Each off-basis row has coefficient
+one on its own perturbation and no other off-basis row contains it.
+Thus signs and ratio ties are resolved. Every exchange decreases
+the perturbed objective strictly. Finitely many bases and bounded
+level sets give termination. The limiting signs still certify the
+unperturbed optimum. The checker needs none of the pivot decisions.
+
+\lead{Excluding integer regions.}
+Choose a nonintegral coordinate j at the real minimizer. Try integers
+outwards from its floor and ceiling. After fixing it to t, minimize
+over the remaining real coordinates. If that cost exceeds the cap,
+the child's signed dual gives an affine minorant
+$g^\top B+t\,g^\top H_{:j}$ for all t, with B taken before the
+new assignment. It is at most the cap at the parent optimum.
+Its slope thus excludes the entire outward half-line. Otherwise
+recurse. An integral optimum supplies a witness. Positive weights
+and full column rank bound the feasible integers in every section.
+A cap on the procedure returns an unresolved case.
+
+A proof contains the real primal and dual, an integer numerator at
+the reported depth and signed bounds covering all integers at the
+preceding depth. Every moment and every inequality is checked in
+the original observations. At unit gain only feasibility is required.
+This reference is allowed substantially more work than a learned
+proposal. Later experiments explicitly supply its depth to every
+actor, including controls.
+
+\newpage
+\subsection{Experiment I. Which coordinate to fix?}\label{sec:slice}
+The first comparison includes finding the depth. We trained a
+338-weight neural branching rule on differentiation, inspired by
+learned branching and diving in integer optimization
+\cite{gasse,tree,diving}. Given the current bounded feasible polytope,
+choose an axis and intersect it with integer hyperplanes. At an axis
+the true interval endpoints and a fixed order of integer trials are
+available to every method. Interpolation between crossing vertices
+and removal of dependent or repeated records yield the next section.
+The work unit counts one nonterminal slice or one interpolated
+vertex record before deduplication. Crossing-pair tests are also
+counted because this unit can omit significant arithmetic.
+
+The network scores the 18 descriptors u of an axis by
+$u a+\tanh(uB+b)c$, with width 16. Descriptors include geometry,
+integer distances, dispersion, position and minimum-range indicators.
+The teacher measures subsequent work after alternative first choices.
+The loss combines cross entropy on minimum-cost actions, distributing
+weight over ties, with expected excess work in units of three,
+capped at 60 per action. There are three stages of 256 updates,
+batches of 32 and 30\% earlier experience in later stages.
+
+At test time predict $f(-1)$ or $\sum_{d=1}^3 f(-d)$ from
+nonnegative sites. Cross degrees $5,8,11,14,17$, five to seven
+free coordinates and two error profiles. Each of the 30 cases per
+family allows 512 nonterminal sections, 200,000 crossing-pair
+tests and 16,384 interpolations, checked between atomic slices.
+
+\tab{sections}{\textbf{Total work on the two families.}
+Seed 101 was selected before testing. Its listed methods completed
+all cases. A fixed rule is chosen separately per family in hindsight.}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Method & Forecast & Sum\\
+\midrule
+Initial weights & 4,661 & 6,286\\
+256 updates & 6,775 & 9,804\\
+512 updates & 4,570 & 5,850\\
+768 updates & 4,528 & 6,140\\
+Last block only & 4,546 & 5,798\\
+Linear fit & 4,523 & 6,113\\
+Five-neighbor retrieval & 4,921 & 9,165\\
+Best fixed rule & 4,582 & 5,895\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All five final fits beat their initial, first-stage and scrambled
+controls in both families under the registered completion-first
+comparison. Every last-block-only fit beat its full counterpart on
+sums. For forecasting the deployed model saves 54 work units
+against the best fixed rule yet tests 36,018 crossing pairs against
+35,499. An independent implementation replayed 39,176 neural
+decisions. This supports a learned branching preference. Neither
+a cumulative advantage nor a runtime advantage was established.
+
+\newpage
+\subsection{Experiment II. Learn from all rounding orders}\label{sec:order}
+Next we sought a whole numerator in a single proposal. At each
+zero reading $i\in J$, compute the allowed interval $[-a_i,b_i]$
+of displacements from the real optimum along $H A^{-1} e_i$.
+Each ray follows a sum of weighted absolute linear functions.
+The convex hull of the $2s$ endpoints lies within budget. In
+inactive-reading coordinates r its gauge is
+\begin{equation}\label{eq:gauge}
+ \rho(r)=\sum_i\max(r_i/b_i,-r_i/a_i).
+\end{equation}
+At gain C an integral numerator with $\rho(r)\le C$ is acceptable.
+
+Let $t_i=A^{-1}e_i$, $u_i=-a_i t_i$, $v_i=b_i t_i$ and
+$D=\sum_i(u_i+v_i)$. Uniform measure on the unit-gain hull in
+parameter coordinates has mean and covariance
+\begin{equation}\label{eq:cov}
+ m=v^*+\frac D{s+1},\qquad
+ V=\frac{\sum_i(u_i u_i^\top+v_i v_i^\top)-DD^\top/(s+1)}
+              {(s+1)(s+2)} .
+\end{equation}
+Indeed the orthant volumes factor, giving independent positive
+sign probabilities $b_i/(a_i+b_i)$. Conditional on the signs,
+rescaled magnitudes are uniform on a simplex with a slack variable.
+Their first, mixed second and individual second moments are
+$1/(s+1)$, $1/((s+1)(s+2))$ and twice the latter, respectively.
+Averaging gives \eqref{eq:cov}. Positive radii give positive
+definiteness.
+
+Start at $Cm$ with covariance $C^2V$. At pivot j round the current
+center to t, ties to even, and update the remaining entries by
+\[
+ m'_i=m_i+\frac{V_{ij}}{V_{jj}}(t-m_j),\qquad
+ V'_{ik}=V_{ik}-\frac{V_{ij}V_{jk}}{V_{jj}} .
+\]
+These are the Gaussian conditional formulas for matched moments.
+They need not give the conditional mean of the uniform hull.
+Such error feedback also occurs in quantization
+\cite{adaround,obc,gptq,feedback}. Here the final check is a
+weighted absolute norm under exact response constraints.
+
+\lead{Learning from the terminal signal.}
+Fixing entries B to z gives mean on the remaining F equal to
+$m_F+V_{FB}V_{BB}^{-1}(z-m_B)$ and covariance given by the Schur
+complement. Thus equal assignments merge in a directed acyclic
+graph, even when reached by different orders. We score a coordinate
+with a shared 30-input, 12-hidden-unit network with a linear skip
+and a hyperbolic tangent, 414 weights in total. Descriptors include
+relative scales, positions, changes of phase and a comparison of
+quadratic penalties for the two possible orders of each pair.
+This last cue encodes a two-step approximation supplied by the
+researcher. It uses no terminal cost query.
+
+\newpage
+At a terminal state put $r=(J_w(x)-CR)/(CS)$ and assign loss
+$\ind_{r>1}+\frac12\min(2,\log(1+r))$. For softmax probabilities
+$p_{uj}$ at u and child $v(u,j)$ define $L_u=\sum_jp_{uj}L_{v(u,j)}$.
+Propagate occupancy $\pi_u$ from unit root mass. Differentiating
+the recursion gives
+\[
+ \frac{\partial L_{\rm root}}{\partial\,\mathrm{logit}_{uj}}
+      =\pi_u p_{uj}(L_{v(u,j)}-L_u).
+\]
+All action paths through the same assignment are included. This
+eliminates sampling error over orders for an individual training
+case. The stochasticity of minibatches and initialization remains.
+
+Use 64 derivative grids in each of three stages. Each grid supplies
+three gains around a first successful fixed rule. The 576 instances
+have 850,176 orders and 20,709 distinct within-instance filters.
+Of these instances 550 have nonconstant feedback. Each stage
+runs 96 Adam updates with four grids per batch and a cosine learning
+rate from .025 towards .005. Later stages replace every fourth
+batch by earlier experience. At deployment take the first maximum
+after rounding scores to six decimals. No training graph is loaded.
+
+\lead{Two new targets.}
+At degrees $4,7,10,13,16,20,24$, four to eight free coordinates,
+and three profiles, predict an exterior change $f(-2)-f(-1)$ or
+recover a missing value at site 1. Use unit weights, unequal weights
+or shifted targets $f(-1)-f(0)$ and site 2 respectively. All 210
+reference depths were resolved. Each actor receives the true depth,
+an optimal real formula and the permitted geometry. It submits one
+numerator. The primary cannot backtrack. In another comparison it
+provides priors for search.
+
+\tab{orders}{\textbf{Single numerators at the minimum gain.}
+Counts are out of 105 per family. The last two columns are cases
+won and lost on replacing each row by the final primary fit.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Method, seed 101 where applicable&Change&Gap&Change $+/-$&Gap $+/-$\\
+\midrule
+Initial &31&24&32/3&43/1\\
+96 updates &63&69&1/4&1/4\\
+192 updates &63&69&0/3&0/3\\
+288 updates &60&66&---&---\\
+Scrambled feedback &34&27&28/2&40/1\\
+Last block only&63&71&1/4&1/6\\
+Reversed blocks&63&68&1/4&1/3\\
+Evolution&63&70&1/4&1/5\\
+Linear fit&61&71&0/1&0/5\\
+Fixed total penalty&63&69&0/3&1/4\\
+Final on raw coordinates&32&48&31/3&23/5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{Separating learning failures from action limits}\label{sec:ceil}
+The 140 actors made 29,400 submissions. All final primary fits
+beat their own initial and scrambled versions in both families.
+Only one of ten seed--family comparisons also beat the first fitted
+checkpoint. All eight registered joint criteria failed. On the
+shifted missing-value profile the deployed model solved 15 of 35,
+against 26 on the standard profile and 25 with unequal errors.
+The shift accounted for the entire net decline in gap counts from
+96 to 288 updates.
+
+To determine whether ordering could repair the failures, we
+enumerated every centered order \emph{after} seeing the test
+results. Equal partial assignments share a suffix computation.
+Propagating multiplicities checks the total of $s!$ paths per
+grid. The enumeration certifies the best possible outcome in this
+class for each case. We charge its work separately.
+
+\tab{orderlimit}{\textbf{Reachability over 1,941,408 orders.}
+The lower two rows intersect the first three. The oracle can
+choose a different order on every grid.}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Property & Change & Gap\\
+\midrule
+Every order succeeds &17&9\\
+Some orders succeed &64&76\\
+No order succeeds &24&20\\
+At least one centered actor succeeds &76&79\\
+Successful order exists but all 128 centered actors miss &5&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of 331,036 partial or complete states, the calculation yields
+48,622 distinct terminal signals counted within grid. Only 2,719
+are valid, attained by 442,642 orders. At a shifted degree-ten
+change problem with seven free coordinates, 36 of 5,040 orders
+succeed but all 140 single policies miss. Conversely no training
+of an ordering policy using these updates can solve the 44
+unreachable cases. An alternative chart or quadratic rule solved
+12 of those. The structural limit is specific to the update.
+
+\lead{Do more attempts repair the problem?}
+Eight agents each had eight terminal checks at the true depth.
+Six used tree search, one random orders, and one a fixed
+portfolio. Repeated proposals were charged. At a prefix the tree
+maximizes mean reward plus $1.4p_j\sqrt{1+N}/(1+N_j)$ for parent
+and action visit counts $N,N_j$. Use reward $1/(1+r)$ at a leaf,
+unvisited mean zero, and skip exhausted subtrees. An independent
+replay reconstructed 50,400 adaptive choices. The final learned
+prior reached 64 changes and 74 gaps by eight calls. The portfolio
+reached 72 and 76. A strong frozen strategy survived the larger
+budget on both targets. The experiment did not establish general
+superiority to autonomous search.
+
+\newpage
+\subsection{Experiment III. Predict the errors still to come}\label{sec:mixture}
+To change the reachable set, fix each pivot by the smallest
+conditional variance. At every step except the last, the policy
+can choose the nearer integer or its adjacent alternative across
+the center. At an integral center the alternative is one larger.
+The last choice is nearest. The order depends on the covariance
+only, and the $2^{s-1}$ paths give distinct numerators.
+
+At a continuous intermediate numerator x set
+$y_i=w_i x_i/(CS)$ and $\gamma_i=g_i/w_i$. The normalized excess
+is exactly
+\[
+ r(y)=\sum_i(|y_i|-\gamma_i y_i)=(J_w(x)-CR)/(CS).
+\]
+Write $B_{ij}$ for the change in $y_i$ when a unit pivot error is
+propagated by the conditional update. Compute these columns once.
+After a tentative choice let $e_j$ be the distance of each remaining
+center to an integer, with q the next pivot. Form
+\begin{equation}\label{eq:cues}
+ U_i=\sqrt{\sum_jB_{ij}^2/12},\qquad
+ P_i=\sqrt{\sum_jB_{ij}^2 e_j^2},\qquad
+ F_i=|B_{iq}| e_q .
+\end{equation}
+The remaining phases can change, so these are predictors.
+
+For a symmetric sign, $\E|y\pm t|=|y|+(t-|y|)_+$ at $t\ge0$.
+Take eight possible perturbation magnitudes
+$t_{ij}=a_jU_i+b_jP_i+c_jF_i$ and probabilities $p_j$.
+Use softplus on each of the 24 coefficients and softmax on eight
+logits. The predicted cost is
+\begin{equation}\label{eq:law}
+ \widehat r(y)=r(y)+\sum_{i,j}p_j(t_{ij}-|y_i|)_+ .
+\end{equation}
+This expectation uses only marginals. It assumes no independence
+between readings. We test its decisions, without asserting that it
+identifies the actual distribution. The actor chooses lower cost,
+preferring nearer on a tie after rounding the difference to six
+decimal places. The five reading inputs (absolute value, excess
+contribution and three cues) use seven decimal places.
+
+\lead{Training.}
+Expand every path on the exposed grids. Give a terminal excess r
+loss $\ind_{r>1}+\frac14\log(1+\min(r,10))$. Back up the smaller
+child loss at each node. Let $\Delta$ be the best reachable loss
+in the nearer child minus that in the other child. With
+$z=16\log((1+\widehat r_{\rm near})/(1+\widehat r_{\rm other}))$
+the training loss at this prefix is
+\[
+ p_{\rm visit}|\Delta|\log(1+\exp(-\sgn(\Delta)z)).
+\]
+Here $p_{\rm visit}$ is the prefix probability under an .8
+probability of choosing nearer at every step. Unlike the expected
+loss over orders, this objective distills a best continuation.
+Training computes the derivatives and updates all 32 scalars.
+
+\newpage
+\subsection{Changing the signal space}\label{sec:new}
+By this stage all earlier univariate grids are exposed. The new
+source stream consists of 192 derivatives, then 30 forecasts and
+30 sums, then the 210 changes and gaps. The 462 binary trees
+give 16,592 terminal vectors, including 2,598 valid ones. At least
+one path works on 420 grids. Each stage shuffles batches of six
+and takes 96 Adam steps at rate .04, preserving optimizer moments
+across stages. Seed 101 visits 60,360 decision nodes counting
+repetitions and 2,373,280 reading rows. There are 60 fits including
+controls. The following two signal spaces were unseen apart from
+implementation fixtures through degree two.
+
+\lead{Cyclic drift.}
+At time i let
+\[
+ f(i)=p(i)+\sum_{j=1}^{d-1}\ind_{i\equiv j\bmod d}\,q_j(i),
+ \qquad \deg p\le k,\quad \deg q_j\le u=\lfloor k/3\rfloor .
+\]
+Observe $0,\ldots,m-1$ and predict $f(-a)$.
+The shift polynomial $(1-z)^{k-u}(1-z^d)^{u+1}$ annihilates
+all modes and has degree $k+1+(d-1)(u+1)$. Independence on the
+integers follows by restriction to residue classes. As both end
+coefficients have magnitude one, an initial segment of this length
+already has full rank and backward prediction gives an integral
+particular solution. Its s shifts generate the null space with
+a unit triangular tail up to signs. Apply the centered change of
+coordinates from Section~\ref{sec:general}. We used degrees
+$4,6,8,10,12,14$ and $(d,a)=(2,1)$, shifted to $(3,2)$.
+
+\lead{Polynomial surfaces.}
+For bivariate polynomials of total degree at most k observe all
+nonnegative integer pairs with $i+j\le k$ and add s sites one
+at a time, retaining a downward closed set. Predict $(-1,-1)$,
+shifted to $(-2,-1)$. On the triangular core the Newton basis
+$\binom xi\binom yj$ is unit triangular in total degree order.
+This gives an integer prediction. The mixed forward difference
+at zero of orders $i,j$ for any added site annihilates the signal,
+has unit coefficient there, and touches no later site. Thus the
+null columns are again integral with unimodular tail. We used
+degrees 3 through 8.
+
+Both designs cross four to eight free coordinates with standard,
+unequal and shifted profiles, 90 cases each. Unequal bounds are
+integers from 8 to 20. A public revision fixes the layouts and
+weights. The reference allows 4,096 continuous child solves and
+80 bits. Every case was resolved and independently checked, with
+2,481 proof nodes in total. The experiment charges for one terminal
+test at the true depth. It permits the two continuous moves and
+sensitivity computations per nonfinal choice. The penultimate
+comparison can encode both final phases. This is meaningful prior
+information about the test.
+
+\newpage
+\subsection{What accumulated?}\label{sec:outcomes}
+We used seeds 101, 211, 307, 401 and 503. Seed 101 was nominated
+before each test. Transfer in Experiments II and III requires improvement
+over both initialization and the first trained checkpoint on every
+seed and family. Accumulation further requires passing the feedback
+contrast and beating repetition, reversal and stage mixing. The
+reported means or best alternatives never replace these criteria.
+
+\fig{mixture}{1}{\textbf{Replacing the checkpoint on the same cases.}
+Blue denotes the preselected seed, gray the other four seeds. Dashed
+lines are the fixed total-penalty score in A and B, and a linear
+fit at penalty .01 in C and D. The first two tasks change the
+functional. The last two change the signal space. Each count charges
+one terminal test per case at a supplied gain.}
+
+The ordering fits moved substantially on both targets in the
+first 96 updates. Their later changes are much smaller. Even a
+small change can be informative about cumulative learning if it
+survives matched controls. The surface experiment is a useful
+counterexample. Its average success over seeds peaks after the first
+block, when every fitted example is still a derivative. No new
+geometric input is required for that early improvement. The
+subsequent changes in the source distribution do not preserve it.
+
+\newpage
+\subsection{Single proposals under distribution shift}
+\tab{law}{\textbf{The learned perturbation law.}
+Each column counts successes on 90 grids. The final two columns give
+cases gained and lost by switching to the final fit, within each
+task. An evolution update uses eight batch evaluations.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Actor, seed 101 where applicable & Cycle & Surface & Cycle $+/-$ & Surface $+/-$\\
+\midrule
+Initial &53&73&9/5&6/4\\
+96 updates &55&77&7/5&2/4\\
+192 updates &60&74&1/4&3/2\\
+288 updates &57&75&---&---\\
+Repeat first stage &56&76&6/5&3/4\\
+Repeat last stage &58&75&0/1&1/1\\
+Evolution &57&75&3/3&2/2\\
+Remove separate next error &53&72&4/0&3/0\\
+Remove both phase inputs &55&70&12/10&7/2\\
+Earlier learned order &55&62&11/9&17/4\\
+Nearest at each pivot &54&61&12/9&18/4\\
+Linear fit, penalty .01 &67&74&1/11&3/2\\
+Five-neighbor retrieval &56&57&8/7&20/2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\label{sec:agents}
+The 120 actors include 75 distribution checkpoints and controls,
+28 fixed scores, four regularized linear fits, retrieval, an earlier
+128-weight phase model and eleven older ordering procedures.
+The controls include reversing feedback signs independently at
+random nodes, reusing only the first or last block, reversing or
+mixing blocks, input masks, changed occupancy, separate loss terms
+and evolution. Each evolutionary fit evaluates opposite-paired
+proposals on a common batch, moving 80\% toward the mean of the
+best two over 36 generations. The batch counts match. Distinct
+state counts and CPU time differ.
+
+All ten final fits beat scrambled feedback. Only two, both cyclic,
+beat initialization and 96 updates together. Eight of ten beat
+both phase ablations. The best fixed scores in hindsight solved
+62 cyclic cases (current square plus largest standardized pending
+square) and 76 surfaces (next displacement only at unit scale).
+The linear fit uses a richer menu of 30 hand-specified features.
+None of the seven registered overall criteria passed.
+
+The deployed model solved 17, 14 and 26 of 30 cyclic grids in the
+standard, unequal and shifted profiles, compared with 23, 26 and
+26 surfaces. The entire cyclic change from 192 to 288 steps
+decomposes into $-3,-1,+1$. For four through eight free entries
+the counts are $(12,13,11,13,8)$ and $(16,14,18,16,11)$ out of 18.
+These cases are dependent. Neither separate profiles on a common
+grid nor different training replicates are independent draws of
+a new problem family.
+
+\newpage
+\subsection{Searching the proposal tree}
+For the second binary comparison a prior is computed only at the
+first visit to each prefix. For a model with two nonnegative scores
+use the logarithmic contrast z defined in Section~\ref{sec:mixture}
+as a logit, with clipped nonzero magnitudes between $10^{-5}$ and
+14 and equal probability at a tie. The linear rule uses its raw
+contrast. Trees skip exhausted children. At four free coordinates
+this exhausts all eight binary paths. The portfolio uses the
+residual, two phase rules, a uniform-error rule, two squared-error
+measures, the peak displacement and nearest rounding. It can submit
+the same formula more than once.
+
+\tab{agents}{\textbf{Cumulative hits against the number of terminal tests.}
+Each budget includes the first proposal. The tree policy uses the
+same exploration coefficient as in Experiment II and searches
+binary action prefixes.}
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{Cyclic drift}&\multicolumn{4}{c}{Surface}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Prior or strategy&1&2&4&8&1&2&4&8\\
+\midrule
+Uniform &54&59&67&72&61&70&73&77\\
+Residual &53&58&69&75&69&73&76&81\\
+Fixed phase &56&57&58&69&70&70&77&80\\
+Sum of squares &61&62&67&73&67&69&74&80\\
+Initial &53&53&64&68&73&73&79&81\\
+192 updates &60&62&68&76&74&74&80&84\\
+288 updates &57&59&67&76&75&77&80&83\\
+Linear fit &67&68&74&77&74&76&79&84\\
+Random paths &19&29&35&49&17&35&46&56\\
+Fixed portfolio &53&66&71&72&69&77&82&83\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final tree used 1,957 distinct prefix scores in 7,200 visits.
+The portfolio made 1,440 calls with only 469 distinct within-grid
+outputs. The linear prior led the final model by one grid on
+each family at budget eight. Across all ten agents,
+14,400 terminal tests and 57,600 adaptive tree actions were checked.
+Independent enumeration of all leaves was reserved for this audit.
+No competing actor had access to that enumeration.
+
+The deployed single actor cost .233 process seconds on these
+180 problems. The linear comparator took .391 and retrieval 3.336.
+Each of these measurements excludes shared input geometry, threshold
+resolution, training and loading. Equal terminal budgets allow the
+effect of additional calls to be measured directly. Arithmetic per
+call and total cost differ.
+
+\newpage
+\section{An expressive limit of the learned score}\label{sec:obstruction}
+Does the model merely need more components? Consider a fixed
+decision with nearer branch a and alternative b. Let $q_{ci}$
+be the nonnegative triple from \eqref{eq:cues}, $h_{ci}$ the
+absolute reading and $g_{ci}$ its excess contribution. For
+$z\in\R_{\ge0}^3$, define the one-component cost
+\[
+ L_c(z)=\sum_i[g_{ci}+(q_{ci}\cdot z-h_{ci})_+].
+\]
+The model compares expectations of these costs under the same
+distribution of z. An upper bound on $L_a-L_b$ therefore applies
+to every mixture, even one selected anew at this prefix with
+knowledge of the best continuation.
+
+\begin{proposition}\label{prop:vertex}
+If any coordinate of $\sum_i(q_{ai}-q_{bi})$ is positive,
+$\sup_{z\ge0}(L_a-L_b)$ is infinite. Otherwise the supremum is
+attained at a vertex of the subdivision of the octant by the hinge
+planes of branch b.
+\end{proposition}
+\begin{proof}
+Along the corresponding axis a positive asymptotic slope gives
+the first claim. In each b cell, $L_a-L_b$ is convex. Along any
+recession direction the eventual slope is the dot product of the
+summed difference with a nonnegative vector, hence nonpositive
+under the second hypothesis. Convexity precludes an increase
+anywhere along that ray. Each cell is a pointed polyhedron, the
+sum of its recession cone and the convex hull of its vertices.
+The maximum over that hull is attained at a vertex.
+\end{proof}
+
+\lead{An exact failure.}
+Take the cyclic problem with $k=4$, drift degree one, period two,
+unit weights, target $-1$ and eight free coordinates. There are
+15 readings. The real optimum is $2519/435$ and the minimum
+dyadic depth is six. The pivot order, indexed from zero, is
+$7,5,3,1,6,4,2,0$. Of 128 paths only \texttt{0000100} succeeds
+(0 means nearer, with final rounding automatic). It has cost 374.
+At prefix \texttt{0000} the necessary next action is 1.
+
+In units of $10^{-7}$ the summed slope vector is
+$(0,-9952188,-3357930)$. It uses the stated seven-place observations.
+Enumerating independent
+triples of b planes and coordinate faces gives 71 distinct
+nonnegative vertices. The exact supremum is
+\[
+ -32084548764981319/2559302063340000000 < -.0125 .
+\]
+Thus the nearer action is forced for any number of components in
+\eqref{eq:law} under exact scoring. The certificate reconstructs
+the input from rational conditional moments and rounds radicals
+by integer comparisons. It tests all 128 paths. All 120 single
+actors missed this case. The final search agent found the answer
+on attempt five, the linear agent on attempt four.
+
+\newpage
+\subsection{How much of the failure does this explain?}
+On the completed trial, a separate implementation expanded all
+8,928 binary paths. Of 1,040 valid leaves, 468 occur in cycles and
+572 on surfaces. At least one path works on 80 cyclic and 86
+surface grids. The remaining 14 are unreachable under this order
+and action set. Even perfect recognition of every possible failure
+would not change that fact.
+
+Apply Proposition~\ref{prop:vertex} in each direction at relevant
+prefixes. Permit fresh coefficients on every visit, allow zero
+coefficients and use the exact decision threshold on the stored
+precision. At an exact half unit of the six-place comparison the
+nearer action wins. This relaxation tests the possibility of
+making a necessary move in isolation. It does not require the
+same law to work on two different inputs.
+
+\tab{limits}{\textbf{Post hoc upper bounds on success.}
+Rows after the first use stored outcomes or alternatives unavailable
+to the actor. None is an additional matched competitor.}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Cycles & Surfaces\\
+\midrule
+Single final proposal &57&75\\
+Reachable with prefix-specific component choices &79&86\\
+Reachable with unrestricted binary choices &80&86\\
+Grids with a certified integer solution &90&90\\
+\midrule
+Reachable cases missed by the final model &23&11\\
+First irreversible mistake forced by the score &1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The vertex obstruction is decisive on one instance. It explains
+little of the aggregate loss. On the other 33 reachable failures
+the necessary action at the first irreversible choice was
+available to some local component. This leaves open several
+explanations, including competition between examples for shared
+weights, the loss used in training and inadequacy of the three
+supplied features across decisions. The weaker result does not
+imply that a single distribution could realize all those choices.
+
+\lead{Memorization controls.}
+The five-neighbor comparator measured distances between scaled
+differences of the 30 input scores. Across 14,517,000 comparisons
+no squared distance fell below $10^{-12}$. An analogous control
+over ordering graphs made 811,281,240 comparisons with no match.
+This rules out literal matching by these descriptors on the
+retrieval policies' own trajectories. It leaves shared algebra,
+related grids, and other forms of memorization possible.
+The primary policies use their frozen parameters without any
+program archive at inference.
+
+\lead{Interpreting the outcome.}
+In Sections~\ref{sec:order} and \ref{sec:mixture} every actor
+receives the minimum denominator. These tests cannot show that a
+policy can discover that denominator or has learned the asymptotic
+law of Sections~\mbox{\ref{sec:distribution}--\ref{sec:sign}}.
+
+\newpage
+\section{A constructive guarantee after a failed proposal}\label{sec:envelope}
+One response to unreliable ordering is to ask for a denominator
+that suffices \emph{before} any terminal trial. We derive two such
+bounds for the general response problem. The construction is
+analytical. It can be used with a learned or fixed order.
+
+\subsection{All conditional orders}
+\begin{proposition}\label{prop:all}
+For the unit-gain covariance in \eqref{eq:cov}, the condition
+\begin{equation}\label{eq:every}
+ C^2\ge \frac{s}{4(s+2)}\operatorname{tr}(V^{-1})
+\end{equation}
+suffices for every adaptive order of sequential nearest rounding
+with the conditional updates of Section~\ref{sec:order}.
+\end{proposition}
+\begin{proof}
+Each facet of \eqref{eq:gauge} has normal entries $q_i$ chosen
+as $1/b_i$ or $-1/a_i$. Write $u_i$ for the ratio of the opposite
+radius to the selected radius and $U=\sum_i u_i$. For the
+projection $Y=q^\top r$ at unit gain, the moments from
+Section~\ref{sec:order} give
+\[
+ 1-\E Y=\frac{1+U}{s+1},\qquad
+ \operatorname{Var}Y=
+ \frac{s+2sU+(s+1)\sum_i u_i^2-U^2}{(s+1)^2(s+2)} .
+\]
+The squared ratio of slack to standard deviation is at least
+$(s+2)/s$ since $\sum_i u_i^2\le U^2$. Apply Cauchy--Schwarz
+in each transformed facet normal. The ellipsoid
+$(v-m)^\top V^{-1}(v-m)\le (s+2)/s$ is contained in the hull.
+
+At gain C the right side becomes $C^2(s+2)/s$ about $Cm$,
+keeping the unit-gain inverse covariance as the metric.
+The squared displacement increments by
+$\delta_j^2/V_{jj\mid B}$ for the rounding error $\delta_j$ at
+pivot j after assignments B, by the Schur complement formula.
+Linear regression on B has residual variance at least that from
+all other entries, which equals $1/(V^{-1})_{jj}$.
+As $|\delta_j|\le1/2$, summing bounds the displacement by
+$\operatorname{tr}(V^{-1})/4$. The inclusion proves the claim.
+\end{proof}
+
+\lead{Why change the feedback?}
+Condition~\eqref{eq:every} protects an entire class of orderings.
+The required denominator may be much larger than the true minimum.
+We can design the allowed movements of the remaining coordinates
+as well as their order. The next bound optimizes a different,
+explicit relaxation in the original signal geometry.
+
+\newpage
+\subsection{Optimal translated intervals}\label{sec:feedback}
+At pivot j choose a correction vector $\ell_j$ equal to one at j
+and zero on all earlier pivots. Add the rounding error times
+$\ell_j$ to the current parameter vector. Let L be the matrix of
+these columns in pivot order, unit lower triangular in that order.
+For fixed L set
+\[
+ d_i=\frac12\sum_j|(A\ell_j)_i|,\qquad
+ p_i=\frac1{a_i+b_i}.
+\]
+Start at $Cv^*+A^{-1}z$. In inactive samples every output lies
+in the box with intervals $[z_i-d_i,z_i+d_i]$. This allows all
+errors in a cube and then treats its projected intervals
+independently.
+
+\begin{proposition}\label{prop:optimal}
+The least upper bound on \eqref{eq:gauge} from this box, optimized
+over z, is
+\[
+ B(L)=\sum_i\frac{2d_i}{a_i+b_i}
+      =\sum_j\sum_i p_i|(A\ell_j)_i|,\qquad
+ z_i=d_i\frac{b_i-a_i}{a_i+b_i}.
+\]
+Hence $C\ge B(L)$ suffices. The minimum of $B(L)$ over all orders
+and fixed linear feedback is $D(\{1,\ldots,s\})$, where
+$D(\varnothing)=0$ and
+\begin{align*}
+ D(F)&=\min_{j\in F}\{g(F,j)+D(F\setminus\{j\})\},\\
+ g(F,j)&=\min_{|Z|=|F|-1}
+  \frac{\sum_{i\notin Z}p_i|\det A_{Z\cup\{i\},F}|}
+       {|\det A_{Z,F\setminus\{j\}}|}.
+\end{align*}
+Omit terms with zero denominator and use empty determinant one.
+\end{proposition}
+\begin{proof}
+The maximum over a box separates by row. Equate the two endpoint
+costs $(z_i+d_i)/b_i$ and $(d_i-z_i)/a_i$ to minimize the larger.
+This gives the displayed translation and bound. The translation
+is in numerator units.
+
+At free set F each column cost can be minimized independently of
+later columns. On the affine space with pivot j equal to one and
+entries outside F zero the weighted norm of $A\ell$ is coercive.
+A minimizer can be chosen with $|F|-1$ independent zero rows in
+the other free variables. Otherwise move along a null direction
+of the current zero rows. The cost is locally affine and therefore
+constant until another independent row vanishes. Coercivity ensures
+a finite step. Iteration gives the required rank. Take the
+cofactor vector of $A_{Z,F}$, normalized by its j component.
+Expansion with one more row gives the determinant ratio. Inducting
+over F proves optimality.
+\end{proof}
+
+\newpage
+\subsection{Cubic planning and the cost of the relaxation}
+The exact dynamic program shares square minors across states.
+There are $\binom{2s}s$ such minors, including the empty one,
+and $\binom{2s}{s-1}$ pairs of row and column sets with one
+more column. Expanding once per minor, then sharing numerators
+at fixed $Z,F$, costs $O(s\binom{2s}s)$ arithmetic and
+$O(\binom{2s}s)$ stored scalars using word-size subset indices.
+
+A cheaper rule keeps an invertible square submatrix of
+$M=\operatorname{diag}(p)A$ on available rows U and columns F.
+Put $W=M_{U,F}^{-1}$ and $Y=M_{:,F}W$. Initially $Y=I$.
+For $W_{ji}\ne0$ the direction $W_{:i}/W_{ji}$ on F costs
+$\|Y_{:i}\|_1/|W_{ji}|$. Choose the greatest saving over the
+unchanged basis column, breaking ties by smaller cost. Drop row
+i and pivot j. Before deletion subtract
+$W_{:i}W_{j:}/W_{ji}$ from W and $Y_{:i}W_{j:}/W_{ji}$ from Y.
+Multiplication by the retained submatrix proves the inverse update.
+Column norms, scoring all pairs and updating cost $O(s^2)$ per
+step. Thus the planner needs cubic arithmetic and quadratic space
+after the rays are known.
+
+\fig{guarantees}{.98}{\textbf{Cost and quality of guarantees.}
+Direct denotes ordinary rounding with the triangle bound.
+Greedy and optimal refer to the translated independent intervals.
+At eight coordinates the median additional planning cost was
+4.218 ms for greedy and 73.186 ms for optimal.}
+
+On 290 exposed tasks the greedy interval depth matched the optimal
+interval depth on 268 cases and lost one bit on the rest. The
+underlying rational bounds agreed only 24 times. A stronger test
+checks the joint error cube $[-1/2,1/2]^s$ for a chosen translation.
+By convexity it suffices to test the corners, at exponential cost.
+With this check and the same translation rule on both sides,
+greedy feedback saved bits over direct rounding on 200 grids,
+tied on 87 and lost on three. Using zero translation for direct
+rounding gives 270 wins and 20 ties but changes two factors.
+Greedy even beat the interval optimizer on six joint tests.
+Optimality for intervals need not persist on the cube.
+
+\newpage
+\section{Practical costs and examples}\label{sec:costs}
+The benefits of an inexpensive sufficient construction and of an
+accurate proposal at the true minimum need not agree.
+Table~\ref{tab:feedback} compares one guaranteed depth per grid,
+independent of a lucky rounding. The reference
+depth is certified independently of the proposals.
+
+\tab{feedback}{\textbf{Sums of depths on exposed grids.}
+Columns cover 20 derivatives, 30 forecasts, 30 sums, 105 changes
+and 105 gaps. The last column is mean excess bits above the true
+minimum. These sums are bookkeeping across problems. They exclude
+integer parts, inputs and accumulator widths.}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Procedure & Deriv. & Forecast & Sum & Change & Gap & Excess\\
+\midrule
+Exact minimum &237&211&64&552&1,230&0\\
+Triangle &334&351&194&1,067&1,790&4.97\\
+Every order \eqref{eq:every}&307&321&160&941&1,679&3.84\\
+Translated direct &301&310&154&912&1,644&3.54\\
+Greedy intervals &283&284&119&788&1,468&2.23\\
+Optimal intervals &282&281&116&778&1,463&2.16\\
+Direct cube, $z=0$ &311&322&161&938&1,669&3.82\\
+Translated direct cube &286&299&136&857&1,593&3.02\\
+Greedy joint cube &282&277&117&771&1,454&2.09\\
+Optimal plan, joint cube &278&275&114&763&1,435&1.97\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The full audit checked 4,060 guarantees including 106,048 corners
+over four joint tests. The interval optimum attained the exact
+minimum only once. At the true gain its particular rounding
+succeeded on 153 grids, including 112 of the 210 changes and gaps.
+The deployed ordering policy succeeded on 126 of those 210 even
+though it provides no such tight uniform guarantee.
+
+\lead{A small filter that can be applied.}
+At unit spacing the eighth derivative through degree eight on
+16 sites has real minimum $22/35$ and minimum depth 13 for one
+percent excess. One accepted numerator at gain 8,192 is
+\[
+ \begin{split}
+ (164,-661,754,2,-44,-593,2,374,\\[-3pt]
+ 380,9,-618,-26,12,733,-650,162).
+ \end{split}
+\]
+Its absolute coefficient sum after normalization is $81/128$, a
+relative excess $19/2816$. Different valid numerators at that
+depth were found by enumeration and by the learned solver.
+A signed 29-bit accumulator suffices on signed 16-bit inputs here.
+An exported C11 implementation uses 64 bits after a range check.
+Independent tests compared 23,414 outputs over 22 filters.
+This checks arithmetic interoperability. Higher derivatives still
+amplify errors by the inverse spacing raised to the derivative
+order, and a model of smoothness beyond the prescribed moments
+is needed to control approximation bias.
+
+\newpage
+\subsection{Pricing the comparison}
+All reported CPU measurements are process times on a shared
+Apple arm64 machine with one numerical thread per job.
+Simultaneous unrelated work caused large differences between
+process and elapsed times. The archive separates deterministic
+mathematical records from the timing ledgers.
+
+\tab{resources}{\textbf{Measured process seconds.}
+Each row covers its own study or subroutine. A row for held-out
+search does not include the cost of obtaining training traces.
+Elapsed time and individual calls are in the electronic records.}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Component & CPU s\\
+\midrule
+I. Source collection, fitting and development &20.76\\
+I. Matched evaluation with setup &35.72\\
+I. Fresh timed solves and external optimizer &8.76\\
+II. Training and recorded pilots &281.14\\
+II. Single proposals and agent search &209.74\\
+II. Other measured setup, reference, timing and optimizer &67.86\\
+II. Additional order enumeration and path replay &43.97\\
+III. Training with recorded preparation &49.76\\
+III. Single proposals and agent search &45.64\\
+III. Other recorded components &7.40\\
+\midrule
+18 critical widths, phase solver and checks &.055\\
+18 critical widths, polynomial at 16, including checks &34.13\\
+Five refinements at 32, including checks &43.26\\
+118 old widths, polynomial at 16, including checks &21.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first study collected 1,502 decisions and 5,973 action records
+including 545 censored costs. Of 1,216 informative examples,
+1,053 trained the rule. Three interleaved full solves of each
+timed grid gave sums of per-grid medians of 75.52 ms for the
+learned policy on forecasts, versus 61.35 ms for a fixed span rule.
+On sums the respective times were 95.39 and 82.59 ms against the
+shortest-range and corner rule. In Experiment II a complete solve
+on 14 grids took 1,207.12 ms with the final ordering hybrid, versus
+1,086.55 ms by pure corner slicing, again summing medians.
+
+A separate single-threaded HiGHS comparison \cite{highs} obtained
+valid witnesses at the same minimum depths on all 60 and all
+210 cases in 107 and 442 optimizer calls, respectively. The
+per-call node limit was 2,048. Numerical infeasibility decisions
+are excluded from the mathematical proofs.
+
+All 118 old cases matched at $p=16$. The largest primitive coefficient
+on the 18 new widths had 16,275 bits. The maximum series length
+was 187 terms. Elapsed times for the first pass and refinement
+were 749.48 and 838.04 seconds. These measurements favor trying
+the very cheap phase method first. No global time for research,
+aborted work, independent audits or publication is inferred from
+the sum of the listed components.
+
+\newpage
+\section{Interpretation and limitations}\label{sec:conclusion}
+Three notions of success can be separated in this problem.
+The first is certainty about an answer. A valid numerator alone
+gives an upper bound. Signed lower certificates and independent
+moment reconstruction establish minimality. The distinction
+matters even when the allowed uncertainty seems negligible.
+At the fixed width of Table~\ref{tab:fixed}
+the two continuous and integer alternatives give a particularly
+short explanation. At depth 101, a continuous second coordinate
+can pass the original test on the surviving row. The two closest
+integers both fail. At 120 the continuous minimum itself exceeds
+the tighter threshold. The higher precision witness restores
+enough freedom in the first coordinate.
+
+The second is an algorithmic improvement. The interval rank
+query changes the arithmetic complexity of repeated weighted
+medians. The uniform surrogate avoids enumerating even a central
+band by controlling the entire family of costs before optimizing.
+Neither advance implies that an exponentially ill-conditioned
+reconstruction should be deployed at astronomical widths.
+The cubic guarantee for ordinary filters and the short integer
+examples are more direct computational uses. On small grids
+feature construction and exact verification can overwhelm savings
+in search. None of these algorithms is claimed to be globally
+optimal among implementations.
+
+The third is cumulative discovery in the weights. Across the
+specified changes of functional, fitting on differentiation can
+reduce section work. A simple linear fit removed the small advantage
+over fixed rules on prediction. In the two later tests, improvements
+over random initialization or a corrupted teacher did not reliably
+survive comparison with earlier trained checkpoints and strong
+frozen alternatives. The explicit obstruction shows why adding
+capacity within one representation could never solve one cyclic
+case. Most reachable losses did not have this explanation.
+
+\lead{Threats to validity.}
+Tasks were designed within one research program. Even the two new
+signal spaces share an integer chart, exact real geometry and
+error objective with earlier training. The held-out tests are
+prospective within those definitions, with small implementation
+fixtures and disclosed earlier observations. The code was frozen
+publicly, so the panels were reproducible rather than secret.
+Post hoc action enumeration uses more knowledge than any actor.
+No matched general-purpose language-model agent was run. Equal
+terminal calls do not imply equal wall time, equal optimization
+work, or equality of information supplied to alternative algorithms.
+
+\lead{Open questions.}
+Can the exact minimum be computed for every width in time polynomial
+in its bit length, with no tolerance gap? Can one learn a shared
+choice rule that predicts which error correlations matter, and
+measure an advantage after charging for its training? The first
+question requires controlling near equality. The second needs
+new tests because all the grids reported here are now exposed.
+The evidence supports a transfer of some decision preferences.
+A general cumulative advantage in algorithm invention remains open.
+
+\newpage
+\appendix
+\section{Constants and reproducible finite inequalities}\label{sec:constants}
+The constants in Section~\ref{sec:normal} can be checked without a
+floating-point normal distribution routine. Let
+$h(x)=\exp(-x^2/2)$, $I(x)=\int_0^xh(t)\,dt$ and $D=\sqrt{\pi/2}$.
+The median radius solves
+$I(r-u/2)+I(r+u/2)=D$. The normalizing factor cancels from
+the comparisons of \eqref{eq:normal}. For $0\le x\le1$ consecutive
+alternating sums bound $h(x)$ and $I(x)$ with summands
+\[
+ \frac{(-x^2/2)^j}{j!},\qquad
+ \frac{x(-x^2/2)^j}{(2j+1)j!}.
+\]
+Machin's identity $\pi/4=4\arctan(1/5)-\arctan(1/239)$, the
+alternating arctangent series and integer square roots enclose D.
+For the half-unit correction let $x=1/\sqrt2$. Integration by
+parts gives
+\[
+ G(.5,0,1)=\tfrac12+2(xh(x)-I(x)/2)/D,\qquad
+ G(0,0,1)=2h(1)/D .
+\]
+Through term 18, bracketing each square root at scale $10^{20}$
+and $r(0)$ between .6744897501 and .6744897502 suffices to check
+$.85734<F_0<.85735$, $G(.5,0,1)<.85829$ and $G(0,0,1)>.967$.
+
+\lead{Finer phase bounds.}
+For the signed comparison we use the rational bracket
+\[
+ .20007608467067292395<t_*<.20007608467067292398 .
+\]
+Check the
+mass equation at both ends of each proposed radius interval,
+then test the signs of $100F(t)-101F(0)$ at the respective
+critical endpoints. The radius is increasing for $t>0$ by
+symmetry and interval inclusion after moving the center toward
+zero. Thus opposing endpoint substitutions in $1+t^2/4-r^2$
+enclose the optimal constant. The same method applied to
+\eqref{eq:der} gives the following certified bounds,
+\[
+ \begin{aligned}
+ .085636856872&\le\mu\le .085636856873,\\
+ .848787759004&\le\nu\le .848787759192,\\
+ .308052378889&\le\mu\kappa/F_0\le .308052379000.
+ \end{aligned}
+\]
+The recorded radius intervals, integer comparisons and an independent
+mass calculation accompany the source. The approximation used to
+choose test widths is held fixed. It is not substituted for $t_*$
+in a limiting argument.
+
+\newpage
+\subsection{Cost when the constants require increasing precision}
+To certify a width N use
+$p=\max(12,5+\lceil .302\,\mathrm{bitlength}(N)\rceil)$ decimal
+places and five additional places for the radii. This p is local
+to the constant calculation. At integer scale $10^{p+18+g}$, with
+g the number of decimal digits of p, compute absolute exponential
+terms from the previous upper and lower values by multiplication
+by $x^2/(2j)$ and directed rounding. Multiply by $x/(2j+1)$ for
+the integral. When the upper term is at most one unit, one more
+unit suffices for the alternating remainder. The ratio is at most
+$1/2$ throughout. Each term enclosure loses at most four units by
+the geometric recursion. There are $O(p)$ terms and total outward
+loss $O(p)$ units. The additional guard places absorb this error.
+
+The mass derivative in radius is bounded away from zero in the
+small working neighborhood, as is $F'$ near $t_*$. Nested bisections
+thus determine brackets in polynomial bit cost. If a comparison
+does not separate at a trial point, retain a constant number of
+adjacent mesh intervals around it. Widen endpoints before testing
+the signs strictly. The implementation can suggest brackets using
+Newton iterations. Acceptance requires the integer checks including
+a width at most $1/N$ for the optimal constant. The independent
+bisection construction supplies the polynomial bound.
+
+\lead{The four-parts-per-million example.}
+The following entries are outward bounds in units of $10^{-12}$
+on relative excess. The fixed width is $281\,474\,976\,713\,251$.
+Use $p=32$ at 101 and 102 bits, and $p=16$ at 120 and 121 bits.
+These are binary precision parameters for the positive surrogate.
+
+\tab{fixed}{\textbf{One problem, two different minima.}
+The tighter threshold is $9\,996\,000\,000$ units. The original
+threshold is $10\,000\,000\,000$. At depth 101 the indicated
+continuous row is the only row that might pass.}
+\begin{center}
+\begin{tabular}{rlrr}
+\toprule
+Bits & Test & Lower & Upper\\
+\midrule
+101 & Continuous median &9,999,510,151&9,999,510,211\\
+101 & Integer below &10,009,077,231&10,009,077,291\\
+101 & Integer above &10,006,640,964&10,006,641,024\\
+102 & Feasible numerator &9,999,553,575&9,999,553,635\\
+120 & Better adjacent real row &9,997,583,761&10,001,436,605\\
+120 & Other adjacent real row &22,448,842,637&22,452,742,978\\
+121 & Feasible numerator &621,283,765&625,100,841\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds on the integer neighbors apply to the surrogate
+median and its adjacent integers. The signed inequalities at the
+stopping rows exclude all further v. No assumption of a unique
+real optimizer is required.
+
+\newpage
+\subsection{All intermediate depths at the same width}\label{sec:staircase}
+We extend Table~\ref{tab:fixed} retrospectively. As the allowed excess
+ranges over $[.009996,.01]$, which minimum depths can occur?
+Write $x=-4\,722\,366\,482\,826\,175\,447\,040$ for the row at
+depth 120. At precision 72, the signed median computation bounds
+the true continuous profile excess at $x-1$, x and $x+1$ by intervals contained,
+respectively, in $(.022,.023)$, $(.0099995,.0099996)$ and
+$(.121,.122)$. The two outer values rule out every other integer
+row by convexity. Every successful shallower filter must scale
+into row x by doubling. Hence for $101\le a\le120$ the only
+possible v is $x/2^{120-a}$, an integer at every one of these depths.
+
+The certificate supplies one w at each such a. It suffices to
+verify that its cost is lower than at both immediate integer
+neighbors. This proves minimality on the row by convexity. All 40
+comparisons are strict with outward price intervals. At 101
+the optimum exceeds the maximum allowed ratio. A separate witness
+at 121 passes the tightest test. For two successive depths either
+the new pair is twice the preceding one, in which case the normalized
+filter has not changed, or the new interval lies strictly below
+the old one. Every strict improvement in the range is separated
+by a rational tolerance. Table~\ref{tab:staircase} gives one
+choice per minimum.
+
+\tab{staircase}{\textbf{Every attainable minimum and one allowance
+at which it is necessary.} The selected allowances are interior
+examples or endpoints of the tested range. The exact transition
+values are enclosed, with interval width at most $2\cdot10^{-22}$
+in relative cost.}
+\begin{center}
+\begin{tabular}{rr@{\hspace{2.7em}}rr}
+\toprule
+Allowed excess (\%) & Bits & Allowed excess (\%) & Bits\\
+\midrule
+1 &102 & .99995102 &111\\
+.999954 &105 & .999951018127 &116\\
+.999952 &106 & .9999510181265 &118\\
+.99995105 &108 & .99995101812643 &119\\
+.99995103 &109 & .9996 &121\\
+.9999510212 &110 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, no tolerance here can make 112, 113, 114 or 115
+the minimum. The normalized optimal filter at each is the same
+as at 111. The short certificate uses 756 bytes in the archived
+serialization. Regenerating it from the earlier witnesses took
+5.84 process seconds. Checking all continuous and integer comparisons
+took 7.74 more. The browser also rechecks the signed inequalities
+and second-coordinate prices using integer arithmetic. This one
+exposed width provides no estimate of the prevalence of such gaps.
+
+\newpage
+\section{Evidence and reproduction}\label{sec:evidence}
+The following immutable public revisions locate the input
+specifications and distinguish prospective tests from analyses
+of exposed cases. The DOI and preprint links in the bibliography
+identify related work. Software, trained weights, schedules,
+negative outcomes and complete per-case records are in the
+\href{\project}{public repository}. The source package contains
+a separate offline check directory.
+
+\tab{revisions}{\textbf{Public sequence of decisions.}
+Short identifiers link to full revisions. The first three learning
+protocols fixed the test design and deployment seed before
+substantive testing in their respective target families.}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Revision & Material available at that point\\
+\midrule
+\rev{135c1b6b1e43649138f56fa61fd373d31031bc40}{135c1b6}&Experiment I, fitted branching policies and targets\\
+\rev{d7a63e2e9641610fda544484c55970792035a026}{d7a63e2}&Experiment II, order policies and initial width predictions\\
+\rev{8ee88bdf918ba4a713532698ccdc1f39daf0b5da}{8ee88bd}&Finite onsets and the large-width exercise\\
+\rev{935408a47b50c0526bbf19ae492c543c9d0b1404}{935408a}&Neighbor prediction and period-nine conjecture\\
+\rev{b16401ed0d5d395aea00402be4dc023b0b3348de}{b16401e}&Experiment III, 60 fits and the new signal spaces\\
+\rev{7c8ee0d8259489966088a8b9f704dfc9cf45c7c1}{7c8ee0d}&Uniform tolerance target and critical-scale schedule\\
+\rev{e45294a858c0f571e1fb55659a42301f5cb588f5}{e45294a}&Polynomial solver and original reader before measurement\\
+\rev{3f2545120e326375381d6e292485cca55f44a325}{3f25451}&Fixed tolerance contrast and signed phase prediction\\
+\rev{70c48135f282609e28851b8835d5b1ad600cc0f6}{70c4813}&Completed width results and reader input-size repair\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What was held out.}
+The first width panel included exposed fixtures at 4, 5 and 6.
+The early onsets motivated the second study. The 30 follow-up
+neighbors included one earlier width, and the other 88 interval
+cases were retrospective. All 118 then served as exposed comparisons
+for the positive surrogate. Its 18 critical widths were new. The
+fixed-width tolerance example was selected from those results.
+An interruption occurred after 15 complete critical records and
+two signed profiles. Those records and their timing hashes were
+verified before continuing. Reader input-size checks were tightened
+after review. The scoring and trial generators were unchanged.
+
+\lead{Reproduction.}
+With Python 3.12, NumPy, Safetensors, a C++17 compiler and Node,
+the supplied driver reruns each study individually. A separate
+optional comparison uses SciPy and HiGHS. The release preserves
+the schedules and clocks used for the tables, independent of
+new measurements. Most mathematical certificates use only
+standard-library integer and rational arithmetic. The
+\texttt{anc/README.txt} file gives commands for the offline subset,
+including the 15-reading obstruction and the precision contrast.
+The test harness distinguishes an inconclusive result from a
+proved rejection. All unresolved outcomes are retained.
+
+\newpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{recovery}
+M. Ettehad and S. Foucart.
+\href{https://foucart.github.io/publi/OR_Uncertainty_v2.pdf}
+{Instances of computational optimal recovery: Dealing with
+observation errors}. Author manuscript.
+
+\bibitem{meer}
+P. Meer and I. Weiss.
+\href{https://sites.rutgers.edu/peter-meer/wp-content/uploads/sites/69/2018/12/meeredge92.pdf}
+{Smoothed differentiation filters for images}.
+\emph{Journal of Visual Communication and Image Representation}
+3, 58--72 (1992).
+
+\bibitem{davydov}
+O. Davydov and R. Schaback.
+Minimal numerical differentiation formulas.
+\src{1611.05001} (2016, revised 2018).
+
+\bibitem{kodek}
+D. M. Kodek.
+\href{https://laps.fri.uni-lj.si/~duke/HPpapers/dsp13.pdf}
+{Length limit of optimal finite wordlength FIR filters}.
+\emph{Digital Signal Processing} 23, 1798--1805 (2013).
+
+\bibitem{minabutdinov}
+A. Minabutdinov.
+The higher order asymptotic expansion of the Krawtchouk
+polynomials. \src{1508.07421} (2015).
+
+\bibitem{ross}
+N. Ross. Fundamentals of Stein's method.
+\src{1109.1880} (2011), Lemma 2.5, part 2.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/5.11\#iii}{\S5.11(iii), gamma function ratios},
+\href{https://dlmf.nist.gov/8.18}{\S8.18, incomplete beta functions},
+and \href{https://dlmf.nist.gov/15.4\#ii}{\S15.4(ii), argument unity}.
+
+\bibitem{wallis}
+C. Mortici.
+\href{https://files.ele-math.com/articles/mia-13-58.pdf}
+{A new method for establishing and proving accurate bounds for the Wallis ratio}.
+\emph{Mathematical Inequalities \& Applications} 13, 803--815 (2010).
+
+\bibitem{bonami}
+B. Barak et al. Hypercontractivity, sum-of-squares proofs,
+and their applications. \src{1205.4484} (2012).
+
+\bibitem{alphadev}
+D. J. Mankowitz et al. Faster sorting algorithms discovered
+using deep reinforcement learning. \emph{Nature} 618, 257--263
+(2023). \doi{10.1038/s41586-023-06004-9}.
+
+\bibitem{alphatensor}
+A. Fawzi et al. Discovering faster matrix multiplication algorithms
+with reinforcement learning. \emph{Nature} 610, 47--53 (2022).
+\doi{10.1038/s41586-022-05172-4}.
+
+\bibitem{funsearch}
+B. Romera-Paredes et al. Mathematical discoveries from program
+search with large language models. \emph{Nature} 625, 468--475
+(2024). \doi{10.1038/s41586-023-06924-6}.
+
+\bibitem{alphaevolve}
+A. Novikov et al. AlphaEvolve: A coding agent for scientific and
+algorithmic discovery. \src{2506.13131} (2025).
+
+\bibitem{dream}
+K. Ellis et al. DreamCoder: Growing generalizable, interpretable
+knowledge with wake-sleep Bayesian program learning.
+\src{2006.08381} (2020).
+
+\newpage
+\bibitem{proof}
+T. Hubert et al. Olympiad-level formal mathematical reasoning
+with reinforcement learning. \emph{Nature} 651, 607--613
+(2026). \doi{10.1038/s41586-025-09833-y}.
+
+\bibitem{eft}
+Y.-J. Lee et al. Evolution Fine-Tuning: Learning to discover
+across 371 optimization tasks. \src{2606.29082} (2026).
+
+\bibitem{harness}
+Y. Wen et al. Recursive autonomous science through self-improving
+agent harnessing. \src{2612.33746} (2026).
+
+\bibitem{compass}
+L. Gu et al. RSI-Compass: An extensible framework for evaluating
+autonomous research, self-improvement, and recursive self-improvement.
+\src{2612.18769} (2026).
+
+\bibitem{vipr}
+K. Cheung, A. Gleixner and D. E. Steffy.
+\href{https://optimization-online.org/2016/11/5740/}
+{Verifying integer programming results}.
+ZIB Report 16-58 (2016, updated 2019).
+
+\bibitem{gasse}
+M. Gasse, D. Ch\'etelat, N. Ferroni, L. Charlin and A. Lodi.
+Exact combinatorial optimization with graph convolutional neural
+networks. \src{1906.01629} (2019).
+
+\bibitem{tree}
+L. Scavuzzo et al. Learning to branch with tree MDPs.
+\src{2205.11107} (2022).
+
+\bibitem{diving}
+M. Paulus and A. Krause.
+\href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/6bbda0824bcc20749f21510fd8b28de5-Abstract-Conference.html}
+{Learning to dive in branch and bound}. NeurIPS (2023).
+
+\bibitem{adaround}
+M. Nagel, R. A. Amjad, M. van Baalen, C. Louizos and T. Blankevoort.
+\href{https://proceedings.mlr.press/v119/nagel20a.html}
+{Up or down? Adaptive rounding for post-training quantization}.
+ICML (2020).
+
+\bibitem{obc}
+E. Frantar, S. P. Singh and D. Alistarh.
+Optimal brain compression: A framework for accurate post-training
+quantization and pruning. \src{2208.11580} (2022).
+
+\bibitem{gptq}
+E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh.
+GPTQ: Accurate post-training quantization for generative
+pre-trained transformers. \src{2210.17323} (2022).
+
+\bibitem{feedback}
+W.-Y. Keung, C. Cui, W.-K. Ma, J. Cid-Sueiro and H. V. Cheng.
+Revisiting error feedback for model quantization.
+\src{2610.18139} (2026).
+
+\bibitem{highs}
+HiGHS project. \href{https://highs.dev/}{HiGHS optimization
+software}. Used through the
+\href{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html}
+{SciPy mixed-integer linear programming interface}.
+
+\end{thebibliography}
+\end{document}

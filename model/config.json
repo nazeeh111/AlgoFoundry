@@ -6,11 +6,73 @@
   "message_passing_rounds": 2,
   "activation": "tanh",
   "dtype": "float64",
-  "score_quantum": 0.000001,
+  "score_quantum": 1e-06,
   "seed": 101,
   "phase": "echo",
   "shortlist_width": 12,
   "default_attempts": 1,
   "input": "Residual matching incidence",
-  "output": "Scalar priority for each distinct matching footprint"
+  "output": "Scalar priority for each distinct matching footprint",
+  "signal_models": {
+    "guard": {
+      "weights": "model/guard.safetensors",
+      "interface": "model/guard.json",
+      "role": "Decide whether to test a candidate",
+      "parameters": 468,
+      "sha256": "11ba742a0f733056ceb50e85a9fc81d28ea1709acd3d108cfb3eda2b23567634"
+    },
+    "period": {
+      "weights": "model/period.safetensors",
+      "interface": "model/period.json",
+      "role": "Select edits of determinant products",
+      "parameters": 252,
+      "sha256": "26d398a372f0bc2243be2bed17d8f3318fe6592745fe7271b4c690fb8d5fcb4a"
+    },
+    "section": {
+      "weights": "model/section.safetensors",
+      "interface": "model/section.json",
+      "role": "Choose an integer slice in an exact solver",
+      "parameters": 338,
+      "sha256": "4b8af4696b334c37ed117e94f6a06376b1c9cf8d8ed7e013c4354725d7da9282"
+    },
+    "round": {
+      "weights": "model/round.safetensors",
+      "interface": "model/round.json",
+      "role": "Choose a conditional rounding order",
+      "parameters": 414,
+      "sha256": "fed8ddda47781c4c557d00a1d9b27ff44220e2e7d3a4d3370dcebc6d88ea9bf0"
+    },
+    "round-joint": {
+      "weights": "model/round-joint.safetensors",
+      "interface": "model/round-joint.json",
+      "role": "Order with a joint rounding cue",
+      "parameters": 414,
+      "sha256": "97f2a227c713bb6eb25951ab3b9258510608e2fae435eacd4fa30311b43a70f3"
+    },
+    "marginal": {
+      "weights": "model/marginal.safetensors",
+      "interface": "model/marginal.json",
+      "role": "Choose a rounding direction from unresolved error estimates",
+      "parameters": 32,
+      "sha256": "325459f9b36b677365596c02f181c0d096d9f0041901409b6adbfbe82359f57c"
+    },
+    "scan": {
+      "weights": "model/scan.json",
+      "interface": "model/scan.json",
+      "role": "Decode a reversible signed accumulation rule",
+      "sha256": "243689d999b4ff4e76660c5aaf497d0e6b21de30b865505254d6bacd265ced05"
+    },
+    "scan-expanded": {
+      "weights": "model/scan-expanded.json",
+      "interface": "model/scan-expanded.json",
+      "role": "Inverse signed accumulation after counterexamples",
+      "sha256": "8a91b7ef3cb57ca9aa588103ce3a536cb8e27ad75adab6007a08b0be0329b4a2"
+    },
+    "round-short": {
+      "weights": "model/round-short.json",
+      "interface": "model/round-short.json",
+      "role": "Short learned ordering score",
+      "sha256": "96ddd0631d7236f912828cab7f419c6e0e88d41bdc4a976a3c1cf87715f24a08"
+    }
+  }
 }

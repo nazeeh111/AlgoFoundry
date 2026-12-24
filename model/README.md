@@ -22,6 +22,64 @@ expands the program to input coefficients.
 [Transfer paper](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/transition/transition.pdf) ·
 [AF3 study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf)
 
+## Learn a decision, then certify the result
+
+The [precision study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/precision/precision.pdf)
+asks whether a fitted decision can transfer to new filters under
+a fixed experiment budget. The following are separate seed-101
+policies trained from their own source cases. They do not share
+weights with AF3. All six binary files have matching JSON exports,
+training histories, comparison actors and an independent scalar
+[reader](https://github.com/nazeeh111/AlgoFoundry/blob/main/tools/signal_weights.py). The [configuration](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/config.json)
+specifies the dimensions and file digests. The smaller discrete
+rules are `model/scan.json`, `model/scan-expanded.json` and
+`model/round-short.json`.
+
+| Model in `model/` | Parameters | Updates | Supervision and test |
+|---|---:|---:|---|
+| [guard.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/guard.safetensors) | 468 | 1,536 | Learn from failed graph constructions. All seeds regressed on derivative filters. |
+| [period.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/period.safetensors) | 252 | 384 | Choose edits in a product construction. All eight test primes succeeded, as did fixed controls. A change of representation defeated every trajectory. |
+| [section.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/section.safetensors) | 338 | 768 | Predict work after choosing an integer section. The final fit improved over initialization in both families. Last-stage-only training won on sums for every seed. |
+| [round.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/round.safetensors) | 414 | 288 | Use the expected cost over all orders. One-proposal successes at 0, 96, 192 and 288 updates were 55, 132, 132 and 126 out of 210. |
+| [round-joint.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/round-joint.safetensors) | 414 | 288 | Refit with a cue about a pair of rounding errors. The joint rule solved 130 of 210. |
+| [marginal.safetensors](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/marginal.safetensors) | 32 | 288 | Learn eight signed perturbation distributions from binary choice trees. It solved 57 of 90 cycles and 75 of 90 surfaces. A linear fit solved 67 and 74. |
+
+### Run the weights
+
+From this repository's root with Python 3.12, run
+
+    python3 -m pip install -r requirements-verify.txt
+    python3 -I tools/signal_weights.py
+    python3 -m algofoundry.predict examples/prediction/surface.json --proof build/surface.json
+    python3 -I verification/prediction.py build/surface.json
+    python3 -m algofoundry.predict examples/prediction/cycle.json --budget 8 --proof build/cycle.json
+    python3 -I verification/prediction.py build/cycle.json
+
+The inputs are deliberately selected examples. The first prediction
+is 111. The second is 104 and takes five attempts to find, with
+all eight charged. A miss returns status 3. The trained policy
+chooses integers given the depth and real optimum. The separate
+solver finds and certifies the depth unless supplied with `--bits`.
+The model cannot take credit for the reference solver's search.
+See [inputs and checkpoint interventions](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/predict.md),
+[training and tests](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/reproduction.md) and the
+[interactive section solver](https://nazeeh111.github.io/research/algofoundry/precision/#search).
+
+### Scope of the evidence
+
+The 32-weight study used all 210 older rounding tests as source
+data. New tests changed the signal space to cyclic sequences and
+bivariate polynomials. Stages of 96 updates each processed earlier
+derivative, forecast or sum, and change or gap problems. At inference
+the model estimates the absolute residual cost of alternative integers.
+It receives no stored solution. Even with unrestricted mixture size,
+one [necessary decision is impossible](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/marginal-results.md).
+This explains one of the 34 reachable misses. None of the seven
+registered joint criteria passed. Use these policies to experiment
+with fixed, exactly checked mathematical objectives. High-degree
+formulas can greatly amplify noise and are unsuitable for deployment
+without a separate error analysis of the signal and hardware.
+
 ## Learning to replace a measurement
 
 The release also contains three separate fits for exact tree programs.
