@@ -22,8 +22,8 @@ compare_export() {
 }
 
 case "${1:-signals}" in
-  scans|guards|period|precision|rounding|pilots|widths|windows|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times) ;;
-  *) echo 'Choose scans, guards, period, precision, rounding, pilots, widths, windows, envelope, marginal-fit, marginal, external, refresh-times, signal-check or signals.' >&2; exit 2;;
+  scans|guards|period|precision|rounding|pilots|widths|windows|compressed|sensitivity|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times) ;;
+  *) echo 'Choose scans, guards, period, precision, rounding, pilots, widths, windows, compressed, sensitivity, envelope, marginal-fit, marginal, external, refresh-times, signal-check or signals.' >&2; exit 2;;
 esac
 case "${1:-signals}" in
   signal-check|signals)
@@ -32,6 +32,9 @@ case "${1:-signals}" in
     "$p" -I verification/missing_constants.py
     "$p" -I tools/signal_weights.py
     "$p" -I verification/wide.py examples/precision-trillion.json
+    "$p" -I verification/compressed.py results/compressed/critical-64-1.json results/compressed/critical-64-2.json
+    "$p" -I verification/sensitivity.py --out "$root/sensitivity-verified.json"
+    cmp results/sensitivity-verified.json "$root/sensitivity-verified.json"
     "$p" -I verification/round_proof.py examples/recovery/minimum.json examples/recovery/difference.json
     "$p" -I verification/envelope.py examples/recovery/cube.json examples/recovery/conditional.json examples/recovery/guaranteed.json
     "$p" -I verification/round_report.py --out "$root/round-report.json"
@@ -221,6 +224,25 @@ case "${1:-signals}" in
     compare_dir window
     "$p" -I verification/window.py --folder "$root/window" --clocks results/window-cost --out "$root/window-verified.json"
     cmp results/window-verified.json "$root/window-verified.json"
+    ;;
+esac
+
+case "${1:-signals}" in
+  compressed|signals)
+    "$p" -m bench.compressed --out "$root/compressed"
+    # The archived reader predates the input-size repair. All case
+    # bytes must agree. The independent checker validates both hashes.
+    diff -qr -x inputs.json results/compressed "$root/compressed"
+    "$p" -I verification/compressed_panel.py --folder "$root/compressed" --out "$root/compressed-verified.json"
+    cmp results/compressed-verified.json "$root/compressed-verified.json"
+    ;;
+esac
+case "${1:-signals}" in
+  sensitivity|signals)
+    "$p" -m bench.sensitivity --out "$root/sensitivity"
+    compare_dir sensitivity
+    "$p" -I verification/sensitivity.py --folder "$root/sensitivity" --out "$root/sensitivity-rebuilt.json"
+    cmp results/sensitivity-verified.json "$root/sensitivity-rebuilt.json"
     ;;
 esac
 

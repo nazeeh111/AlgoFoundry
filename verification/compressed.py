@@ -8,6 +8,7 @@ from math import isqrt,lcm
 from pathlib import Path
 import argparse
 import json
+import re
 
 
 def check(ok,msg):
@@ -29,9 +30,11 @@ def limits(n,p,j,k):
         for b in range(h):
             num*=k*(k+q)-b*(b+q)
             den*=(b+1)*(m+q+1+b)
-        check((num<<L)*16*(L+1)*(isqrt(L)+2)<=den and
+        check(num*16*(L+1)*(isqrt(L)+2)<=(den>>L) and
               k*(k+q)<=(h+1)*(m+q+h+1),"insufficient approximation")
-    err=F(0) if m==k==j else F(1,1<<(p+4))
+    if m==k==j:
+        return F(101,100),F(101,100)
+    err=F(1,1<<(p+4))
     safe=F(101,100)*(1-err)/(1+err)
     wide=F(101,100)*(1+err)/(1-err)
     check(safe*(1-err)>=(F(101,100)-F(1,1<<p))*(1+err),"tolerance implication")
@@ -183,17 +186,29 @@ class Table:
                 x+=direction
 
 
+def coordinate(text,n):
+    """Designer vertices are intersections with denominators at most N^5."""
+    check(type(text) is str and len(text)<=5+12*n.bit_length() and
+          re.fullmatch(r"-?[0-9]+(?:/[1-9][0-9]*)?",text),"invalid rational")
+    a=F(text)
+    check(a.denominator<=n**5 and abs(a.numerator)<=4*n**6,"coordinate range")
+    return a
+
+
 def verify(cert):
     n,p,a=cert["width"],cert["precision"],cert["upper"]
     K,terms=cert["radius"],cert["terms"]
     check(all(type(z) is int for z in (n,p,a,K,terms)) and n>=4 and p>=8 and
-          0<=a<=2*n+10 and terms>0,"parameters")
+          0<=a<=min(2*n+10,3*n.bit_length()+11) and terms>0,"parameters")
     exact=cert["minimum"] is not None
     check(not exact or (type(cert["minimum"]) is int and cert["minimum"]==a),"minimum field")
+    check(type(cert["real"]) is list and len(cert["real"])==2,"real pair")
+    origin,second=[coordinate(t,n) for t in cert["real"]]
+    check(type(cert["integer"]) is list and len(cert["integer"])==2,"integer pair")
+    check(type(cert["medians"]) is list,"exclusion evidence")
     low,high=limits(n,p,terms-1,K)
+    check(low!=high or exact,"zero-error certificates must report a minimum")
     table=Table(n,K,terms-1)
-    check(len(cert["real"])==2 and all(type(t) is str for t in cert["real"]),"real pair")
-    origin,second=map(F,cert["real"])
     R=table.optimal(origin,second)
     v,w=cert["integer"]
     check(type(v) is int and type(w) is int,"integral coordinates")
@@ -210,5 +225,22 @@ def verify(cert):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files",nargs="+",type=Path)
-    for f in ap.parse_args().files:
-        print(json.dumps(verify(json.loads(f.read_bytes()))))
+    ap.add_argument("--max-precision",type=int,default=256,
+                    help="resource limit for the numeric precision p, adjustable for trusted proofs")
+    opts=ap.parse_args()
+    for f in opts.files:
+        try:
+            data=json.loads(f.read_bytes())
+            check(type(data) is dict,"expected a JSON object")
+            if "precision" in data:
+                records=[data]
+            else:
+                check("p16" in data,"expected a certificate or a compressed study record")
+                records=[data[t]["certificate"] for t in ("p16","p32") if t in data]
+                check(all(d["width"]==data["width"] for d in records),"width mismatch")
+            for record in records:
+                check(type(record["precision"]) is int and record["precision"]<=opts.max_precision,
+                      "precision exceeds the command-line work budget")
+                print(json.dumps(verify(record)))
+        except (OSError,TypeError,ValueError,KeyError,ArithmeticError,IndexError) as error:
+            ap.error(f"{f}: {error}")

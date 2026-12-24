@@ -1,7 +1,7 @@
 """Independent finite expansions and adversarial certificates."""
 from copy import deepcopy
 from fractions import Fraction as F
-from math import comb
+from math import comb,isqrt
 from unittest import TestCase
 from algofoundry.compressed import Compressed,coefficients,evaluate,truncation
 from algofoundry.missing import Profile
@@ -75,6 +75,19 @@ class CompactObjectives(TestCase):
         d["integer"]=[2*i for i in d["integer"]]
         with self.assertRaises(ValueError):
             verify(d)
+
+    def test_short_input_large_exponents(self):
+        doc,_=Compressed(199).solve()
+        for t in ("1e100000000000000","1e-999999999999999","1/0002","0/0","1_000","2.5",
+                  str(199**7),"1/"+str(199**6)):
+            with self.subTest(t=t),self.assertRaises(ValueError):
+                verify({**doc,"real":[t,"0"]})
+        # Even with consistent depth fields, reject before forming 1<<N.
+        n=(1<<40)+651
+        with self.assertRaisesRegex(ValueError,"parameters"):
+            verify({**doc,"width":n,"upper":n,"minimum":n})
+        with self.assertRaisesRegex(ValueError,"insufficient approximation"):
+            limits(1<<100,1<<38,2,isqrt(7*(1<<100)*((1<<38)+9)//10))
 
     def test_term_limit(self):
         for b in (4,9,20,37,63,128,1024):
