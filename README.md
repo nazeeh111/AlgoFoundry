@@ -97,6 +97,23 @@ explain the remaining limits, including the absence of a matched
 general-purpose language-model agent. The original [AF3 policy](#what-happened-to-the-neural-model)
 and its negative result remain available.
 
+## How much can one experience change?
+
+A generator gets two attempts. If its first filter fails, it can
+reverse one decision and try again. Two 16-bit weights select the
+first path and the decision to reverse. [Learning from a partial log](docs/trace-fit.md)
+can certify the best settings across **4,294,967,296** weight pairs,
+including every tie. The same log can expose where removing one
+training example might change the answer.
+
+This question led to a [general algorithm for rectangle queries](docs/grid-min.md).
+After adding signed weights to rectangles on a grid, ask where the sum
+is smallest inside any new rectangle and how many positions tie.
+With m updates, construction takes O(m log m) time and space and each
+query takes O(log m) time under the stated word model. This derivation
+came from analyzing the training problem. The model did not derive
+the algorithm. [Independent checks](reviews/grid-disposition.md)
+
 ## Three predictions that cannot share a rule
 
 Each of [three signals](examples/remaining.json) has exactly one
