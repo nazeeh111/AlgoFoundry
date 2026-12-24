@@ -15,6 +15,13 @@ from algofoundry.scan_search import read,save
 from algofoundry.scan import check
 
 
+# This pilot predates three extra controls in the subsequent trial.
+# Reproducing it must be independent of later additions to the registry.
+PILOT_FIXED=("first","smallest","largest","easiest","exposed","tournament",
+             "penalty","worst","minimax","mean")
+PILOT_DIRECT=("nearest","quadratic","quadratic-first","quadratic-exposed","damped")
+
+
 def alternatives(g):
     # For each first choice, count its share of working complete orders.
     cap=g.limit*g.gain
@@ -56,8 +63,11 @@ def expand(o,f):
 
 def run(sparse,out,cost):
     start,wall=process_time(),perf_counter()
+    check(set(PILOT_FIXED)<=set(FIXED) and set(PILOT_DIRECT)<=set(DIRECT),
+          "a pilot method is no longer implemented")
     programs=read(sparse)["sequence"]
-    actors={m:m for m in FIXED}
+    check(len(programs)==3,"expected the three pilot scores")
+    actors={m:m for m in PILOT_FIXED}
     actors.update({f"short-{j}":Sparse(u["rule"]) for j,u in enumerate(programs)})
     summary={}
     counterexample=None
@@ -67,14 +77,14 @@ def run(sparse,out,cost):
         for key,opt,gain,f in known(tag):
             g=collect(opt,gain,f,True)
             answers={m:proposal(opt,f,gain,a) for m,a in actors.items()}
-            answers.update({m:direct(opt,gain,m) for m in DIRECT})
+            answers.update({m:direct(opt,gain,m) for m in PILOT_DIRECT})
             info=g.evidence
             total.update(grids=1,states=sum(info["states"]),leaves=info["states"][0],arcs=g.arcs,
                          orders=factorial(g.spec.size),some=int(info["valid"]>0),
                          every=int(info["valid"]==factorial(g.spec.size)))
             for name,reply in answers.items():
                 total[name]+=int(reply["success"])
-                if name not in DIRECT:
+                if name not in PILOT_DIRECT:
                     check([list(reply["coords"]),reply["cost"]] in info["outcomes"],"missing leaf")
             counts=alternatives(g)
             root=f.at_gain(gain)

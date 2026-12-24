@@ -90,6 +90,14 @@ separately from the case bytes. The stored process and elapsed times
 are preserved for reproducing the reports. They are not equality
 targets for new measurements.
 
+The early diagnostic uses exactly the 18 actors in the archived
+[252 case records](../results/round-pilots/diagnostic.json). The later
+[ordering trial](rounding-results.md) also used `no-dual`, `plain-weight`
+and `no-shift`. An initial replay picked up those three additions from
+the shared method list. Restricting the pilot generator to its original
+actor set restores the exact file. The replay still compares every
+byte and the later trial still runs all controls.
+
 The protocols for [sections](section-freeze.md), [orders](rounding-freeze.md)
 and [integer choices](marginal-freeze.md) preserve the source and
 target chronology. The latter two charge a terminal formula check
