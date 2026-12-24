@@ -5,6 +5,7 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 python_executable="${PYTHON:-python3}"
 case "${1:-all}" in
+  influence) exec sh tools/check-influence.sh ;;
   correction) exec sh tools/check-correction.sh ;;
   grid) exec sh tools/check-grid.sh ;;
   remaining) exec sh tools/check-remaining.sh ;;
@@ -61,7 +62,7 @@ case "${1:-all}" in
     "$python_executable" -m verification.law_intervention
     ;;
   primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks|scans|guards|period|precision|rounding|pilots|widths|windows|compressed|sensitivity|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times|remaining|grid|correction|all]" >&2; exit 2 ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks|scans|guards|period|precision|rounding|pilots|widths|windows|compressed|sensitivity|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times|remaining|grid|correction|influence|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)

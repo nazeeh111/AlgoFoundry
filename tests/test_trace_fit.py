@@ -196,3 +196,20 @@ class DeletionTests(TestCase):
             self.fail("a capped search requested another result")
         boxes,cnt = observe(stored,one(),0,0,5,cap=0)
         self.assertEqual((cnt,point(boxes,0,0)),(1,(1,0)))
+
+    def test_delete_caps_never_cut_an_optimal_tie(self):
+        from algofoundry.close_deletions import close
+        from algofoundry.deletions import refits
+        rng=Random(412051)
+        for _ in range(80):
+            trees=[table(rng,rng.randint(1,5)) for i in range(12)]
+            records=[{} for row in trees]
+            def ask(i,x,y):
+                yield from run(trees[i],9,x,y)
+            with self.assertRaises(ValueError):
+                close(records,ask,9)
+            learn(records,ask,9,capped=True)
+            observed,history=close(records,ask,9)
+            full=[encode(t.values(),9) for t in trees]
+            self.assertEqual(refits(full,9,settled=True),observed)
+            self.assertEqual(history[-1]["witnesses"],[])

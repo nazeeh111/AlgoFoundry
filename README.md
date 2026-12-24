@@ -106,6 +106,12 @@ can certify the best settings across **4,294,967,296** weight pairs,
 including every tie. The same log can expose where removing one
 training example might change the answer.
 
+In [one fixed experiment](docs/five.md), 1,683 tests settle all
+23,439 best settings on 639 tasks. How many more tests must a proof
+retain to settle **all** 639 single deletions? Exactly five. Only one
+of those five is indispensable. The online procedure used ten extra
+tests. We found the shorter proofs retrospectively.
+
 The [46-weight generator](model/correction.json) trains on 639 distinct
 historical inputs. It used 2,160 filter tests to select seven updates.
 Two stages left the weights unchanged. [Train and audit it](docs/correction.md)
