@@ -48,6 +48,12 @@ case "${1:-signals}" in
     node tests/precision.cjs
     "$p" -I tools/demo_width.py
     node tests/width.cjs
+    "$p" -I tools/demo_contrast.py
+    node tests/contrast.cjs
+    "$p" -I verification/tolerance.py --out "$root/tolerance.json"
+    cmp results/tolerance.json "$root/tolerance.json"
+    "$p" -I verification/staircase.py --out "$root/staircase-verified.json"
+    cmp results/staircase-verified.json "$root/staircase-verified.json"
     "$p" -I verification/marginal_limit.py --out "$root/marginal-limit.json"
     cmp results/marginal-limit.json "$root/marginal-limit.json"
     "$p" -I verification/marginal_report.py --seed "$marginal" --panel results/marginal-panel --prices results/marginal-inference-cost --audit results/marginal-audit.json --out "$root/marginal-report.json"
@@ -243,6 +249,11 @@ case "${1:-signals}" in
     compare_dir sensitivity
     "$p" -I verification/sensitivity.py --folder "$root/sensitivity" --out "$root/sensitivity-rebuilt.json"
     cmp results/sensitivity-verified.json "$root/sensitivity-rebuilt.json"
+    "$p" -m algofoundry.staircase --out "$root/staircase.json"
+    cmp results/staircase.json "$root/staircase.json"
+    "$p" -I verification/staircase.py --input "$root/staircase.json" --out "$root/staircase-rebuilt.json"
+    cmp results/staircase-verified.json "$root/staircase-rebuilt.json"
+
     ;;
 esac
 

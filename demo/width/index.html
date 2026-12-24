@@ -95,6 +95,48 @@
       <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/window-law.md">See the period-nine proof ↗</a>
     </div>
   </section>
+  <section class="fixed" id="tolerance" aria-busy="true" aria-labelledby="fixed-title">
+    <div class="intro-tight">
+      <div class="kicker">One fixed problem</div>
+      <h2 id="fixed-title">Four parts per million can cost 19 bits</h2>
+      <p>Hold the width at 281,474,976,713,251. Only the noise allowance changes. Choose a depth to see where it becomes necessary, or enter your own percentage.</p>
+    </div>
+    <div class="fine">
+      <div class="controls">
+        <div id="available" aria-label="Possible minimum bit depths"></div>
+        <p class="step-key">Teal depths occur as minima. Crossed-out depths are skipped.</p>
+        <div class="power-label"><label for="tier">Verified allowances</label><span id="tier-label">Loading</span></div>
+        <input type="range" id="tier" min="0" max="10" value="10" disabled>
+        <div class="preset-row">
+          <button type="button" disabled data-cap="100000000000000000000">1%</button>
+          <span>Looser to tighter</span>
+          <button type="button" disabled data-cap="99960000000000000000">0.9996%</button>
+        </div>
+        <form id="cap-select">
+          <label for="cap">Allowed excess (%)</label>
+          <div><input id="cap" type="text" value="0.9996" maxlength="24" inputmode="decimal" autocomplete="off" spellcheck="false" disabled>
+          <button type="submit" disabled>Test</button></div>
+        </form>
+        <p id="control-message" role="alert"></p>
+      </div>
+      <div class="tight-result" aria-live="polite">
+        <div class="kicker" id="fixed-status">Preparing local check…</div>
+        <div class="bit-amount"><output id="tight-depth">–</output> <span>fractional bits</span></div>
+        <p id="tight-ratio"></p>
+        <div class="cap-data"><span>Allowed excess</span><strong id="relative-cap">–</strong></div>
+        <p id="bracket"></p>
+      </div>
+    </div>
+    <details id="fixed-proof">
+      <summary>How can a short certificate cover so many readings?</summary>
+      <p>A polynomial with 367 terms bounds the cost of every candidate. At 120 bits, just one first-coordinate row can meet even the looser budget. Every shallower solution would have to double into it. On each eligible row, convexity reduces the remaining decision to neighboring integers.</p>
+      <p>The browser verifies three row minima and tests both neighbors of the best integer at each depth from 101 to 120. It checks a feasible pair at 121. The slider moves between examples, with one for each attainable minimum. A custom input can fall inside a narrow interval where the proof leaves the answer open.</p>
+      <div><button id="fixed-download" disabled>Download full proof ↓</button>
+      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/sensitivity.md">Read the theorem ↗</a></div>
+      <pre><code>python3 -I verification/staircase.py --input staircase.json</code></pre>
+    </details>
+  </section>
+
   <section class="limits">
     <h2>What this experiment measures</h2>
     <p>The chart uses 2,048 verified depths. Selecting a width runs the rank algorithm and a separate proof checker on this device. The nine-width display applies a proved formula. These calculations measure coefficient precision. They do not reduce the number of readings or the very large noise amplification at high degrees.</p>
@@ -105,5 +147,8 @@
 <script src="timeline.js"></script>
 <script src="solver.js"></script>
 <script src="page.js"></script>
+<script src="record.js"></script>
+<script src="contrast.js"></script>
+<script src="allowances.js"></script>
 </body>
 </html>

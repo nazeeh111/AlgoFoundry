@@ -108,3 +108,11 @@ arithmetic on the main thread.
 Use `node tests/width.cjs --all` to compare all 2,048 certificates with
 the Python study, and `python3 -I verification/missing.py width-1537.json`
 to check a downloaded example from the project root.
+
+The [fixed width panel](width/index.html#tolerance) reads a 756-byte
+certificate and verifies the complete set of 11 possible depths over a
+continuous interval of allowances. Whole percentages are typed as
+`1` and `0.9996`. The input is parsed as a decimal rational, even
+at values differing by less than a binary64 rounding unit. See
+[the proof](../docs/staircase.md). Run `node tests/contrast.cjs`
+for the full integer-price comparison and corruption tests.
