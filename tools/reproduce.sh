@@ -4,6 +4,10 @@ set -eu
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 python_executable="${PYTHON:-python3}"
+case "${1:-all}" in
+  scans|guards|period|precision|rounding|pilots|widths|windows|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times)
+    exec sh tools/signal-study.sh "$1" ;;
+esac
 make -j1
 case "${1:-all}" in
   check|all)
@@ -54,7 +58,7 @@ case "${1:-all}" in
     "$python_executable" -m verification.law_intervention
     ;;
   primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks) ;;
-  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks|all]" >&2; exit 2 ;;
+  *) echo "usage: tools/reproduce.sh [check|primary|discoveries|growth|selector|mesh|transfer|interactions|experiments|benchmarks|scans|guards|period|precision|rounding|pilots|widths|windows|envelope|marginal-fit|marginal|signals|signal-check|external|refresh-times|all]" >&2; exit 2 ;;
 esac
 case "${1:-all}" in
   primary|all)
@@ -166,4 +170,9 @@ case "${1:-all}" in
     "$python_executable" -m bench.interaction --seed 2043a350149558d53da3143016e31686f03a752b
     "$python_executable" -I verification/interaction_times.py build/interaction-timing
     ;;
+esac
+
+case "${1:-all}" in
+  check) sh tools/signal-study.sh signal-check ;;
+  all) sh tools/signal-study.sh signals ;;
 esac

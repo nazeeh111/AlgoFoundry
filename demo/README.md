@@ -94,3 +94,17 @@ to compare the browser inputs against the release. Use
 and 216 altered proofs. Check a downloaded certificate with
 `python3 -I verification/noise.py next-6-bits.json`. The demo runs
 offline after loading the local files.
+
+Open the [bit lab](width/index.html) to solve the missing-reading
+problem at any of 2,048 widths. After a chart selection, the browser
+derives the real vertex, integer pair and first acceptable denominator
+using BigInt arithmetic. It also checks the optimality conditions and
+excludes the previous denominator by sorting. The height string only
+draws the chart and checks agreement. The second plot applies the
+[period-nine theorem](../docs/window-law.md). A worker keeps the
+controls responsive on the web. Direct file access runs the same
+arithmetic on the main thread.
+
+Use `node tests/width.cjs --all` to compare all 2,048 certificates with
+the Python study, and `python3 -I verification/missing.py width-1537.json`
+to check a downloaded example from the project root.

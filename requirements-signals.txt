@@ -1,0 +1,3 @@
+-r requirements-verify.txt
+scipy==1.18.1
+threadpoolctl==3.8.0
