@@ -55,3 +55,26 @@ Failed starts and partial batches have no complete execution receipts.
 The completed timings therefore give a lower bound on resources spent
 across the entire study. No scores, prompts, weights, ordering within
 batches or generated specifications were changed to handle these events.
+
+A later interruption occurred after ascending batch 017 and nine
+aperture batches 027 through 035. A further restart reached model
+initialization but produced no additional scored batch. Each restart
+began by hashing every completed batch against its timing record.
+The successful restart first checked both pilot batches, then resumed
+the ascending run at 018 and the reverse run at 026. The ascending
+run used its own initialization and the reverse run did the pilot
+comparison. The first nine reverse batches have individual thread
+CPU and elapsed times. Their process could not save a final
+process-wide timer across the interruption. Retained individual
+clocks do not recover the missing process total.
+
+The [assembly tool](../bench/field_archive.py) preserves a first
+selection record. It checks each digest and compares every shared
+batch byte for byte before copying. A late replay adds timing evidence
+and checks the independent scores against the original run. The
+selection cannot be changed when more batches become available.
+Both ordering rules and a one-part-in-a-billion logit discrepancy
+are exercised in [the tests](../tests/test_field_archive.py).
+An additional check on the actual pilot stored its two batches
+separately and reconstructed both complete comparisons. All 1,081
+proposals and 120 precision proofs gave identical reports.
