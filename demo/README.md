@@ -144,3 +144,25 @@ from the problem geometries. The claims and information model are
 python3 -I tools/evidence_data.py --out demo/evidence/data.js
 node tests/evidence.cjs
 ```
+
+## Twelve matching measurements
+
+[Cost curves](bounds/index.html) reconstructs both physical examples
+of the [two-price certificate](../docs/two-prices.md). Choose an
+integer price, or disclose parity. The browser constructs a response
+by interpolating two sums of absolute values, verifies every reported
+average exactly and checks whether the result meets the threshold.
+The green curve uses the physical formula. The alternative illustrates
+the freedom left by the observation interface.
+
+The same page applies the trained integer rules to the 98 trials
+where some extreme rule on the correct side could abstain. It adds
+the fixed counts of the 2,062 unanimous observations. The [separate
+Python checker](../verification/blend.py) reconstructs the entire
+source. Rebuild the export and run the JavaScript tests from the root.
+
+```sh
+python3 -m tools.bounds_data --out build/bounds.js
+cmp build/bounds.js demo/bounds/data.js
+node tests/bounds.cjs
+```

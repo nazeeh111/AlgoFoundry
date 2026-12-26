@@ -177,8 +177,8 @@ def run(root):
                     unresolved=q,min_pair_misses=sum(t["optimal_misses"] for t in tests)))
         print(j,"checked",len(values),"trials",sparse_misses,flush=True)
     check(all(t["excess"]>0 for t in tests),"four-row lower bound failed")
-    check(read("model/screen.json")==read(root/"screen/fits/stage-5-k2.json")["model"] and
-          read("model/blend.json")==combo["model"],"wrong release")
+    check(read(Path("model/screen.json"))==read(root/"screen/fits/stage-5-k2.json")["model"] and
+          read(Path("model/blend.json"))==combo["model"],"wrong release")
     return dict(stages=reports,minimum_rows_at_final=4)
 
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What can twelve measurements hide? · AlgoFoundry</title>
+  <meta name="description" content="Build alternative cost curves with identical measurements. Replay a trained filter model and see where an exact price is still needed.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a class="home" href="../index.html"><img src="../mark.svg" width="28" height="28" alt="">AlgoFoundry</a>
+    <nav aria-label="Labs">
+      <a href="#curves" aria-current="page">Cost curves</a>
+      <a href="../evidence/index.html">Evidence lab</a>
+      <a href="../precision/index.html">Filter lab</a>
+    </nav>
+    <div class="right"><a href="#training">Replay training</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/two-prices.md">Proof ↗</a></div>
+  </div></header>
+  <main class="wrap" id="curves">
+    <div class="intro">
+      <h1>What can twelve measurements hide?</h1>
+      <p>A filter passes if its final cost stays below the limit or lands exactly on it. Change the orange curve to see how the answer can flip while every reported measurement stays the same.</p>
+    </div>
+    <noscript>Enable JavaScript for the exact arithmetic. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/two-prices.md">Read the proof</a>.</noscript>
+    <div id="error" hidden role="alert"></div>
+    <section class="lab" aria-label="Compare compatible convex curves">
+      <div class="plot-side">
+        <div class="toolbar">
+          <h2>Cost above the limit</h2>
+          <div class="modes" aria-label="Filter problem" role="group">
+            <button id="block" aria-pressed="true">Block</button>
+            <button id="cycle" aria-pressed="false">Cycle</button>
+          </div>
+        </div>
+        <figure>
+          <svg id="chart" role="img" aria-label="Cost relative to the allowed limit"></svg>
+          <figcaption><span class="key">Actual filter</span><span class="key proposed">Alternative curve</span><span id="progress">Fraction of the last step</span></figcaption>
+        </figure>
+        <div class="match">
+          <span><i aria-hidden="true">✓</i><strong id="agreements">12 of 12 readings match</strong></span>
+          <button id="inspect" aria-expanded="false" aria-controls="measures">Inspect readings ↓</button>
+        </div>
+      </div>
+      <aside>
+        <div class="kicker" id="name"></div>
+        <div class="price"><h2>Alternative cost</h2><span id="verdict"></span></div>
+        <div class="controls">
+          <button id="minus" aria-label="Decrease cost">−</button>
+          <output id="chosen" for="price"></output>
+          <button id="plus" aria-label="Increase cost">+</button>
+        </div>
+        <input id="price" type="range" aria-label="Alternative integer price" min="14528" max="14537" value="14534">
+        <div class="ends"><span id="low"></span><span id="high"></span></div>
+        <label class="parity"><input id="even" type="checkbox">Require the same parity</label>
+        <dl>
+          <div><dt>Actual cost</dt><dd id="true"></dd></div>
+          <div><dt>Passing limit</dt><dd id="threshold"></dd></div>
+          <div><dt>Possible prices</dt><dd id="choices"></dd></div>
+        </dl>
+        <p id="explain" aria-live="polite"></p>
+        <button id="save" class="solid">Save this comparison ↓</button>
+      </aside>
+    </section>
+    <section id="measures" class="frame" hidden aria-label="Input readings">
+      <div class="toolbar"><h2>Twelve exact agreements</h2><button id="close">Close ↑</button></div>
+      <p>A direct reading samples one point. A folded reading averages two points. One fold includes the final price and its reflection. Each equality below is checked with integers before rounding for display.</p>
+      <div id="values"></div>
+    </section>
+    <section class="story">
+      <h2>Where the curve matters</h2>
+      <div>
+        <p id="location"></p>
+        <p>Over 639 problems, a checker needed <a href="../evidence/index.html">1,272 individual outcomes</a> to recover all winning policies under a binary outcome model. Giving it twelve exact readings on each of those paths settled 1,270 outcomes without a direct price.</p>
+        <p>The two remaining prices are the examples above. Their actual replies certify all 640 fits. Knowing whether each price is even or odd leaves only the block price to query. This comparison counts direct requests. Producing the readings can cost more than evaluating the filter.</p>
+        <p>The orange curves show what the measurements alone permit. They can differ from the response dictated by the physical equations. The two-price result concerns the observed replies. Other replies can require additional measurements.</p>
+      </div>
+    </section>
+    <section id="training" class="frame">
+      <h2>What did the weights learn?</h2>
+      <p>The learner trained on five rounds of its own filter experiments. Select a checkpoint and replay its rules on the same 2,160 recorded trials. A rule can certify a pass or a failure. When neither is certain, it requests the price.</p>
+      <div class="replay">
+        <div class="grid-side">
+          <h3>The 98 trials where the rule matters</h3>
+          <div id="matrix" role="img" aria-label="Decisions on 98 trials"></div>
+          <div class="keys"><span>Pass</span><span>Failure</span><span>Price requested</span></div>
+          <p class="small">Every admissible rule on the correct side already settles the other 2,062 trials. Their counts are included in the total.</p>
+        </div>
+        <div class="model">
+          <label for="weights">Rule set</label>
+          <select id="weights">
+            <option value="sparse">Four learned bounds</option>
+            <option value="single">Two selected bounds</option>
+            <option value="pair">Two fitted mixtures</option>
+            <option value="simple">Two secant bounds</option>
+            <option value="all">All eighteen bounds</option>
+          </select>
+          <div class="period"><label for="stage">Training stage</label><output for="stage" id="stage-label">5 of 5</output></div>
+          <input id="stage" type="range" min="1" max="5" value="5" step="1">
+          <p id="learned"></p>
+          <div class="tally" aria-live="polite"><strong id="asks"></strong><span>direct price requests<br>on 2,160 trials</span></div>
+        </div>
+      </div>
+      <p class="note">These are familiar problems. On two new real datasets, the four learned rules made 18 requests across 3,806 lines. The synthetic control also made 18, and the first checkpoint made 17. Extra training did not improve that result.</p>
+    </section>
+    <details>
+      <summary>What the browser verifies</summary>
+      <p>The chart uses the real weighted absolute cost and another sum of positive absolute terms. The browser computes an integer interval from eighteen linear inequalities, checks the extreme prices, then interpolates the curves to reach each selected price. It compares all twelve measurements exactly. Only the drawing uses floating point.</p>
+      <p>The training replay uses the released integer coefficients and measurements for the 98 contested examples, plus precomputed counts for the unanimous ones. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/verification/blend.py">independent reader</a> reconstructs all 2,160 examples. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/verification/measurement_model.py">certificate checker</a> reconstructs all 640 fits.</p>
+    </details>
+    <footer><a href="../evidence/index.html">Explore the winning policies →</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/convex.md">Derivation of the bounds ↗</a></footer>
+  </main>
+</body>
+</html>
