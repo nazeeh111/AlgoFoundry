@@ -78,3 +78,25 @@ are exercised in [the tests](../tests/test_field_archive.py).
 An additional check on the actual pilot stored its two batches
 separately and reconstructed both complete comparisons. All 1,081
 proposals and 120 precision proofs gave identical reports.
+
+
+## Final reconciliation
+
+At the first complete panel, batches 000–022 had finished in
+ascending order. The independently computed aperture batches
+018–035 were complete. All five overlapping batches matched.
+The [selection receipt](../results/field-time/selection.json)
+fixes 000–017 from the ascending run and 018–035 from the independent
+run. It was never replaced after scoring.
+
+The ascending execution was interrupted again after batch 025 and
+after batch 028. It first rechecked all previous receipts, then
+loaded at 026 and 029 respectively. Another session ended after 034. The final invocation checked
+the saved batch receipts and finished the remaining audit. No duplicate receipt was used to change this selection.
+The complete ascending experiment reproduced the selected audit and
+summary byte for byte. All eighteen aperture batches, including
+the logged digit scores and decisions, were byte identical.
+The [replication record](../results/field-time/replication.json)
+retains all completed duplicate costs and the original and replay
+initializations. The [independent clock reader](../verification/field_clocks.py)
+reconstructs the separate totals.

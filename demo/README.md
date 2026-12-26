@@ -195,3 +195,26 @@ and balanced schedules, all stored disjoint comparisons and 4,320
 sequential replays. The study concerns training paths and familiar
 tasks. The [memory analysis](../docs/read-memory.md) specifies the
 information available to the programs.
+
+## Transfer lab
+
+Open [Two proofs change the first move](reversal/index.html).
+Set which of 53 optional rules are available, and switch the
+sample that trains the reading order. The result compares two
+policies under the *same* verifier. Move the probability slider
+to commit to a strategy before learning which rules are available.
+
+The data are a compressed representation of real experiments.
+A fixed order saves one reading if any of the proofs available by
+that prefix can fire. The exporter sums equal sets of proofs across
+all paths. The resulting expressions recover the exact charges
+on both field families for every subset. The program map identifies
+the trained response. No network call or fitting on a test task
+is needed. The [proof](../docs/proof-map.md) describes the restrictions.
+
+```sh
+mkdir -p build
+python3 -B -m bench.reversal_demo --out build/reversal.js
+cmp demo/reversal/evidence.js build/reversal.js
+node tests/reversal.cjs
+```

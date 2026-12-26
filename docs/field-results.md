@@ -183,3 +183,36 @@ The trained policy saves just two continuous children relative to the
 initial rule and spends four more pivots. The volume-only solver was
 faster on this panel. Times exclude the common initial real-valued
 calculation and the independent proof check.
+
+
+## Full replay and cost
+
+The selected panel was fixed before discovery of the strongest
+[reading results](read-results.md). Finishing the separate ascending
+run reproduced every recorded decision and digit score in all 18
+independently repeated batches, as well as the complete summary
+and audit. The main selection used 6,734 prompts and 258,658
+nonpadding suffix tokens. The additional calculation used 3,658
+prompts and 141,288 suffix tokens. The first selection contains
+21,563 submissions across the 41 agents. The independent reader
+checked 2,160 depth proofs.
+
+The [clock reconstruction](../results/field-clocks.json) gives
+2,452.06 CPU seconds for language inference in the selected panel,
+4.06 for its task setup, 1,543.41 plus 2.26 for the duplicate
+panel segment, and 30.17 for eight recorded initializations
+in both executions together. The complete ascending version alone
+spent 2,384.94 CPU seconds in inference. It overlaps the preceding
+totals and cannot be added to them. CPU charges use per-worker
+clocks for concurrent batches. Wall times overlap as well. Interrupted
+starts with no receipt add unmeasured cost. See the
+[selection and restart history](field-scheduling.md) and
+[all timings](../results/field-time).
+
+Run `sh tools/check-fields.sh` to verify the archived trajectories,
+summaries and charges. This reads saved logits. The `local` and
+`effects` modes reproduce the 40 non-language agents and additional
+diagnostics. The `frozen` mode takes the pinned GGUF path as its
+second argument and repeats inference. The [registered protocol](field-plan.md)
+gives the model name, format and exact checksum. No third-party model
+weights are included in this repository.

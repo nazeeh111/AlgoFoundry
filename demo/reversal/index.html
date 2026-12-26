@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two proofs change the first move · AlgoFoundry</title>
+  <meta name="description" content="Try any subset of 53 proofs. Replay which measurement a search system learns to buy first, and how that choice transfers to other problems.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="evidence.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a href="../index.html" class="identity"><img src="../mark.svg" width="28" height="28" alt="">AlgoFoundry</a>
+  <nav aria-label="Transfer lab">
+    <a href="#experiment" aria-current="page">Transfer lab</a>
+    <a href="#uncertainty">Unknown rules</a>
+    <a href="../reading/index.html">Reading lab</a>
+  </nav>
+  <a class="source" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/proof-map.md">Read the proof <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+  <section class="intro" id="experiment">
+    <p class="kicker"><i></i> Experiment  <span> / </span> Verification and learning</p>
+    <h1>Two proofs change the first move</h1>
+    <p>A filter has a noise limit. A verifier can buy measurements until it can prove the filter passes or fails. Add two shortcuts and the order it learns can cost more on new problems.</p>
+  </section>
+  <noscript>To change the proof library, turn on JavaScript. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/stronger-results.md">Read the static results</a>.</noscript>
+  <p id="error" role="alert" hidden></p>
+  <section class="desk" aria-label="Change the proof library">
+    <aside>
+      <div class="flex"><h2>Available proofs</h2><output id="count">161 / 161</output></div>
+      <p class="help">Try turning either of the first two rules off.</p>
+      <div id="toggles">
+        <label><input id="u" type="checkbox" checked><span class="key">U</span><span class="desc">Accept with one read<small>Uses the wide average alone</small></span><span class="switch"></span></label>
+        <label><input id="l" type="checkbox" checked><span class="key">L</span><span class="desc">Reject with two reads<small>Also uses the three-quarter step</small></span><span class="switch"></span></label>
+        <label><input id="v" type="checkbox" checked><span class="key">V</span><span class="desc">A second way to accept<small>Also uses the half step</small></span><span class="switch"></span></label>
+      </div>
+      <div class="tools"><button id="none" type="button">Original 108</button><button id="all" type="button">All 161</button></div>
+      <details id="details">
+        <summary>Inspect the other 50 additions</summary>
+        <p class="help">Each line is an expression that must be nonnegative. The numbers after x identify sensors. The target is f(1).</p>
+        <div class="tools"><button type="button" id="extras-off">Clear 50</button><button type="button" id="extras-on">Enable 50</button></div>
+        <div id="additional"></div>
+      </details>
+    </aside>
+    <div class="route">
+      <div class="flex">
+        <h2>Learned reading order</h2>
+        <div class="tabs" role="group" aria-label="Training sample">
+          <button type="button" id="history" aria-pressed="true">Historical</button>
+          <button type="button" id="balanced" aria-pressed="false">Balanced</button>
+        </div>
+      </div>
+      <p id="sample" class="help"></p>
+      <figure>
+        <svg id="tree" viewBox="0 0 580 218" role="img" aria-labelledby="tree-title tree-desc">
+          <title id="tree-title">First measurement and learned split</title>
+          <desc id="tree-desc"></desc>
+          <defs>
+            <marker id="end" markerWidth="8" markerHeight="8" refX="4" refY="3.5" orient="auto"><path d="M0,0 L5,3.5 L0,7" stroke="#587980" fill="none"/></marker>
+          </defs>
+          <g fill="none" stroke="#769295" stroke-width="1.5" marker-end="url(#end)">
+            <path d="M290 72V83Q290 96 277 96H149Q136 96 136 109V151"/>
+            <path d="M290 72V83Q290 96 303 96H431Q444 96 444 109V151"/>
+          </g>
+          <rect x="165" y="5" width="250" height="67" rx="10" fill="#123e43"/>
+          <text class="over" x="290" y="28" fill="#b8dfd7">FIRST READING</text>
+          <text id="root-label" class="big" x="290" y="53" fill="white"></text>
+          <g fill="#fff">
+            <rect x="34" y="110" width="204" height="30"/>
+            <rect x="342" y="110" width="204" height="30"/>
+          </g>
+          <text class="cut" id="low" x="136" y="130"></text>
+          <text class="cut" id="high" x="444" y="130"></text>
+          <rect class="next" x="6" y="157" width="260" height="54" rx="9"/>
+          <rect class="next" x="314" y="157" width="260" height="54" rx="9"/>
+          <text class="target" id="left" x="136" y="191"></text>
+          <text class="target" id="right" x="444" y="191"></text>
+        </svg>
+        <figcaption id="tree-note">A proof stops the search immediately. Follow a branch only if another reading is needed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="outcomes" aria-labelledby="results-heading">
+    <div class="flex"><h2 id="results-heading">What retraining changes</h2><span class="small">Lower counts are better</span></div>
+    <p class="help">Each arrow compares keeping the old order with learning a new one. Both use the proofs you selected.</p>
+    <div class="readouts">
+      <article id="training">
+        <h3>Training</h3>
+        <div class="number"><span class="before"></span><span class="arrow">→</span><strong></strong></div>
+        <p class="diff"></p>
+        <span class="legend">2,160 source proposals</span>
+      </article>
+      <article id="heat">
+        <h3>Heat diffusion</h3>
+        <div class="number"><span class="before"></span><span class="arrow">→</span><strong></strong></div>
+        <p class="diff"></p>
+        <span class="legend">216 tasks · weighted reads</span>
+      </article>
+      <article id="aperture">
+        <h3>Coded apertures</h3>
+        <div class="number"><span class="before"></span><span class="arrow">→</span><strong></strong></div>
+        <p class="diff"></p>
+        <span class="legend">216 tasks · weighted reads</span>
+      </article>
+    </div>
+    <p class="status" role="status" aria-live="polite" id="conclusion"></p>
+    <div class="footnote">
+      <p>The two field samples each contain 18,144 filter proposals. Each task has equal weight, normalized to 256 proposals. Compare costs within a column. The measurements are already available here. Computing them also takes work.</p>
+      <button id="save" type="button">Save this comparison ↓</button>
+    </div>
+  </section>
+
+  <section class="theory">
+    <div>
+      <h2>What the system found</h2>
+      <p>On the historical sample, the first action changes exactly when U and L are both present. V can change the training bill. None of the other 50 additions affects the selected order or its training cost. They can still help verify a new proposal.</p>
+    </div>
+    <div>
+      <h2>How we checked every choice</h2>
+      <p>There are 2<sup>53</sup> possible libraries. The solver trained on the richest library in a group and tried its winning order on the poorest. Matching costs settled the entire group. Six fits were enough on history and three on balanced data.</p>
+    </div>
+  </section>
+
+  <section class="game" id="uncertainty" aria-labelledby="game-title">
+    <div class="lesson">
+      <p class="kicker">A commitment problem</p>
+      <h2 id="game-title">What if the rules arrive later?</h2>
+      <p>Commit to an order before you know the verifier. With what probability should you choose the wide average first? The remaining probability goes to the half step.</p>
+      <p>Regret is the expected number of extra reads on the historical sample compared with choosing an order after seeing the rules. The worst library determines the score.</p>
+      <p class="links"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/results/proof-game-check.json">Inspect the certificate ↗</a></p>
+    </div>
+    <div class="wager">
+      <label for="mix">Chance of choosing the wide average <output id="percent" for="mix"></output></label>
+      <input id="mix" type="range" min="0" max="106" step="1" value="3">
+      <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="flex"><div><p class="help">Worst expected regret</p><strong id="regret"></strong><span class="small"> extra reads</span></div><button id="solve" type="button">Use optimum</button></div>
+      <p class="small" id="adversary" aria-live="polite"></p>
+    </div>
+  </section>
+  <footer><p>These are retrospective measurements on two specific training samples. The page replays exact saved costs locally. No training service runs in your browser.</p><div><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/stronger-results.md">Transfer evidence ↗</a><a href="../reading/index.html">Try a filter →</a></div></footer>
+</main>
+</body>
+</html>

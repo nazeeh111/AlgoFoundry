@@ -31,6 +31,8 @@ if [ "$mode" != effects ] && [ "$mode" != read ]; then
     cmp "$out/audit.json" results/fields/audit.json
     "$py" -B -m bench.field_metrics --root results/fields --out "$out/summary.json"
     cmp "$out/summary.json" results/fields/summary.json
+    "$py" -I -u verification/field_clocks.py --out "$out/clocks.json"
+    cmp "$out/clocks.json" results/field-clocks.json
 fi
 if [ "$mode" = effects ] || [ "$mode" = all ]; then
     "$py" -I -u verification/field_effects.py --source-only --out "$out/weights.json"
