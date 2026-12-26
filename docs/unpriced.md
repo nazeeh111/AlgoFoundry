@@ -99,3 +99,70 @@ prices. It would be possible to reconstruct them from the inputs.
 The twelve unrounded measurements are themselves expensive numerical
 observations. The [timings](../results/unpriced-time.json) include
 preparing the geometry once. They exclude finding the reference depths.
+
+## Could different hidden prices have changed the result?
+
+The agreement above holds on one actual price vector. The
+[price-interval checker](../verification/price_invariance.py)
+addresses a stronger counterfactual. Hold the 2,160 input vectors,
+their thresholds and order fixed. Allow each hidden price to range
+independently over **every integer** between the two sharp projected
+bounds. At the final checkpoint 2,006 intervals are singletons.
+The largest contains 3,193 prices. The sum of all interval sizes
+is 25,833. No actual price file enters this check.
+
+Coverage does not vary. On one side let $A_i(c)$ and $B_i(c)$
+be the rounded one-sided slacks for a coverage-tied competitor and
+for the chosen group at price $c$. Each group uses the smallest
+slack of its rows. Rounding to nearest with ties to even is monotone,
+so the best unrounded row also gives the rounded minimum.
+The minimum advantage of the chosen group is exactly
+
+$$
+  \min_{c_1,\ldots,c_n}\sum_i(A_i(c_i)-B_i(c_i))
+     =\sum_i \min_{c_i}(A_i(c_i)-B_i(c_i)).
+$$
+
+Each term depends on only one price, so the minima can be attained
+simultaneously. Check zero margins using the actual sparsity and
+lexicographic tie-breaks. Readout order depends only on coverage.
+
+**Fourteen of fifteen sparse fits are invariant**, including every
+four-rule fit. The final six-rule model is the exception. Its chosen
+upper triple has 29 coverage-tied alternatives. One can pull six
+units of total rounded slack ahead. The [complete certificate](../results/price-invariance.json)
+records the price assignment as deviations from the interval floors.
+These are statements for the original price-based trainer, even
+though they were established without opening the price log.
+
+### Moving prices while keeping every success
+
+Now anchor at the actual prices and additionally keep the 2,160
+success bits fixed. There are 153 prices with another integer option
+on the same side of the threshold. For each tied competitor, take the
+best possible reduction of its slack disadvantage at each coordinate.
+A change to at most $k$ prices can recover no more than the sum of
+the $k$ largest reductions, and independent choices attain that sum.
+
+The [search](../bench/price_shift.py) and [separate calculation](../verification/price_shift.py)
+find a minimum of **eight price changes** to change the final
+six-rule fit. The winning alternative starts eight units behind.
+Each of the eight edits removes one unit, then the tie-break selects
+the alternative. The [witness](../results/price-shift.json) gives
+eight positive sums of absolute values realizing those prices at
+the same measurements and respecting even the real lower bounds.
+The [reader](../results/price-shift-verified.json) checks all these
+properties and the minimum edit count. The lower bound allows the
+whole convex price interval. Its matching upper bound works even
+with those extra restrictions. This leaves no role for changing a
+binary outcome in the construction.
+
+The edits concern independent response curves with the path schedule
+fixed. Retraining the original proposer with different prices could
+change the schedule. The curves need not arise from one common
+instrument. The effect is small enough to be induced by a tie in
+the rounded slack, and says nothing by itself about transfer.
+
+Run `sh tools/check-price-stability.sh` to inspect both certificates.
+Use `sh tools/check-price-stability.sh all` to repeat the price edits
+and isolated fits as well.
