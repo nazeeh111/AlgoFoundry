@@ -71,9 +71,18 @@ $$
                  \sum_r \lambda_r b_r = 27.
 $$
 
+The full path table has 25,468 labels. There are 24,196 outside the
+base. For these twelve rivals we need inspect only **1,884** of them.
+On each rival and task, stop at a possible pass in the constructed
+world or once the potential extra failures on this task reach the
+row deficit. Any later path has zero marginal capped credit for that
+row. A label that matters to a different rival is still examined
+there. These 1,884 labels concern checking this lower bound. The
+discovery search explored 2,485 labels outside the base.
+
 To bound what an extra vector can contribute, grant a failure
 whenever the corresponding label is included, except where a
-passing response has been demonstrated. For 399 possibilities the
+passing response has been demonstrated. For 399 of the examined labels the
 upper bound already proves a pass. For two further ambiguous paths
 the proof supplies explicit passing curves with positive absolute
 terms and the same twelve averages. The alternate prices are 45,194
@@ -136,3 +145,11 @@ to make the choice reproducible.
 
 Run `sh tools/check-augmentation.sh all` with the signal dependencies
 to repeat the search and compare its outputs with the archive.
+
+
+A [bounded independent review](../reviews/extension-review.md)
+kept more retry labels, checked 7,899 local subsets and used an
+integer sweep to reconstruct every fit digest. The
+[scope clarification](../reviews/extension-disposition.md)
+distinguishes that enumeration from both the search and the final
+certificate.
