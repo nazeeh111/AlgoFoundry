@@ -37,3 +37,21 @@ the duplicate reference setup, fixture replay, and storage of the
 read-only layer files are separate from the submission budget.
 The 522,640,096-byte third-party GGUF and its intermediate arrays
 are excluded from the published files.
+
+## Execution notes
+
+An environment restart interrupted the first ascending run during
+batch 011 and the independent replay before it produced any scored
+batch. We checked the existing 11 pairs of result and timing files
+by their digests. The original frozen driver resumed at batch 011
+without overwriting a receipt. A second issue concerned the independent
+replay's first timing receipt. The fixture comparison had passed but the
+new timing directory did not yet exist. We created it in the clean
+checkout and repeated the run at the unchanged public revision.
+The distributed scheduler now creates that directory itself. A
+regression test starts with a missing parent directory.
+
+Failed starts and partial batches have no complete execution receipts.
+The completed timings therefore give a lower bound on resources spent
+across the entire study. No scores, prompts, weights, ordering within
+batches or generated specifications were changed to handle these events.

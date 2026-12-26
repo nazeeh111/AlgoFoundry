@@ -172,6 +172,7 @@ def run(model,root,timing,seed,workers,fixture=False,comparison=None,compare_onl
     if compare_only:
         print(process(shared,pending,root,None,workers,True),flush=True)
         return
+    timing.mkdir(parents=True,exist_ok=True)
     slot=len(list(timing.glob("qwen-load-*.json")))
     mark=timing/f"qwen-load-{slot:03}.json"
     receipt=timing/f"concurrent-{slot:03}.json"

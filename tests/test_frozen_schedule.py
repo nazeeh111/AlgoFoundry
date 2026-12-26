@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import numpy as np
-from bench.frozen_schedule import DiskLayers,process,read
+from bench.frozen_schedule import DiskLayers,process,read,run
 
 
 class CheckBatches(TestCase):
@@ -32,3 +32,21 @@ class CheckBatches(TestCase):
             self.assertFalse(saved[0][0].flags.writeable)
             with self.assertRaisesRegex(ValueError,"projection differs"):
                 DiskLayers(path).append([params+1])
+
+    def test_fresh_timing_destination(self):
+        # The first write is a load receipt and precedes process().
+        from types import SimpleNamespace
+        directory="bench.frozen_schedule."
+        with TemporaryDirectory() as tmp, patch(directory+"Model"), \
+                patch(directory+"Engine",return_value=SimpleNamespace(common={"branch":59})), \
+                patch(directory+"schedule",return_value=[("000.json",[])]), \
+                patch(directory+"process",return_value={"files":["000.json"]}), \
+                patch.dict("os.environ",{k:"1" for k in (
+                    "OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","VECLIB_MAXIMUM_THREADS")}):
+            base=Path(tmp)
+            timing=base/"new"/"timing"
+            self.assertFalse(timing.exists())
+            run(None,base,timing,"fixtures",2,fixture=True)
+            receipt=read(timing/"qwen-load-000.json")
+            self.assertEqual(receipt["starts_at"],"000.json")
+            self.assertEqual(read(timing/"concurrent-000.json")["workers"],2)
