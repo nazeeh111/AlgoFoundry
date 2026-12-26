@@ -115,7 +115,10 @@ tests. We found the shorter proofs retrospectively.
 The [46-weight generator](model/correction.json) trains on 639 distinct
 historical inputs. It used 2,160 filter tests to select seven updates.
 Two stages left the weights unchanged. [Train and audit it](docs/correction.md)
-or see [why ties matter](docs/deletion.md).
+or see [why ties matter](docs/deletion.md). Removing one example
+changed the coefficients in [328 of 639 complete retrainings](docs/omissions.md).
+A test limited to the final step detected three changes. We are
+[testing whether those cases identify useful interventions](docs/contacts-plan.md).
 
 This question led to a [general algorithm for rectangle queries](docs/grid-min.md).
 After adding signed weights to rectangles on a grid, ask where the sum
