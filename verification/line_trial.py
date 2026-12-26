@@ -138,6 +138,8 @@ def verify(folder,fixture=False):
     masks={}
     stats={}
     labels=Counter()
+    improvements=Counter()
+    tied=Counter()
     visits=0
     count=0
     for case,Ft in data(fixture):
@@ -153,6 +155,8 @@ def verify(folder,fixture=False):
             labels[group]+=1
             y={t:Ft(t*factor) for t in program["sites"]}
             a,b=y[0]//100,y[100]//100
+            improvements[group]+=b<a
+            tied[group]+=b==a
             check([a,b]==truth[index],"changed objective")
             check(set(votes[index])==set(bank),"changing competitors")
             point=[y[l]+y[r] for l,r in reader["sensors"]]+[2*y[0]]
@@ -173,9 +177,13 @@ def verify(folder,fixture=False):
     check(count==len(truth)==len(votes)==(14 if fixture else 3806),"case count")
     if not fixture:
         report=read(folder/"summary.json")
+        check(set(report["groups"])==set(missed),"extra or missing subgroup")
         for key,all_rows in missed.items():
             result=report["groups"][key]
-            check(result["count"]==labels[key],"case total")
+            check(result["count"]==labels[key] and result["improved"]==improvements[key]
+                  and result["tied"]==tied[key],"case total")
+            check(set(result["arms"])==set(all_rows) and set(result["pairs"])==set(all_rows)-{"k2-5"}
+                  and len(result["portfolios"])==3,"missing comparisons")
             for policy,cases in all_rows.items():
                 s=stats[key][policy]
                 check(result["arms"][policy]==dict(queries=len(cases),tests=s["tests"],
@@ -200,7 +208,16 @@ def verify(folder,fixture=False):
                 for i,t in freq[0].items():
                     for j,h in freq[1].items():
                         rates[labels[key]-i-j]+=t*h
-                check(dict(table["histogram"])==rates,"portfolio distribution")
+                check(table==dict(candidates=sum(rates.values()),best=min(rates),worst=max(rates),
+                      mean=str(F(sum(i*n for i,n in rates.items()),sum(rates.values()))),
+                      histogram=[list(v) for v in sorted(rates.items())]),"portfolio distribution")
+        def agreed(target,others):
+            return all(pair(items["k2-5"],items[other])["positive"]
+                       for name,items in missed.items() if name.endswith(target) for other in others)
+        controls=("secants","synthetic")
+        check(report["decision"]==dict(experience=agreed("-unit",controls),
+            cumulative=agreed("-unit",controls+("k2-1","k2-3")),shift=agreed("-double",controls)),
+              "unsupported compound decision")
     return dict(problems=count,comparisons=visits,wrong=0,policies=len(bank),groups=labels)
 
 

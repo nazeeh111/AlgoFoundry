@@ -6,7 +6,8 @@ queried if we can reason from a candidate's numerical forecasts?
 Give the observer the [twelve exact summaries](convex.md) on the
 same path identifiers. It can recover every optimum, all the ties,
 and the omitted outcomes using **two** exact integer price queries.
-Both are necessary for the **observed replies** under the interface below.\nIf a parity bit is
+Both are necessary for the **observed replies** under the interface below.
+If a parity bit is
 also available on each ambiguous price, the minimum is **one**.
 
 | Information available | Additional direct prices required |
@@ -36,7 +37,10 @@ The price at 1 is an integer and, when given, obeys a parity condition.
 We may require the known lower bound from the real optimum throughout
 this interval. A direct query returns the price at 1. Unobserved
 portions of different curves can vary independently. The required
-answer must hold for **every** family of curves compatible with the\nmeasurements **and the actual disclosed replies**. The minimum\nis the size of a certificate for these data. The size of a decision\ntree that handles other price replies is a separate question. The rule
+answer must hold for **every** family of curves compatible with the
+measurements **and the actual disclosed replies**. The minimum
+is the size of a certificate for these data. The size of a decision
+tree that handles other price replies is a separate question. The rule
 for choosing which labels to disclose supplies no additional advice.
 
 For physical inputs the actual curve is a weighted sum of absolute
