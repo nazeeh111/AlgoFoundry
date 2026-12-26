@@ -124,14 +124,15 @@ def prefix_costs(totals):
 
 def conditional(v,i,pending,totals,prefix):
     """Solve all thresholds of feature i together. Prefix can delay the test."""
-    n=len(v)
     order=np.argsort(v,kind="stable")
     split=np.flatnonzero(v[order[:-1]]!=v[order[1:]])
     if not len(split):
         return None,0
     full=len(totals)-1
     size=len(split)
-    dtype=np.uint16 if n*full.bit_length()<=65535 else np.int64
+    mass=int(totals[0])
+    require(0<=mass*full.bit_length()<1<<63,"cost does not fit in signed 64 bits")
+    dtype=np.uint16 if mass*full.bit_length()<=65535 else np.int64
     # Store only states with i already acquired. The coordinate mapping
     # deletes that bit. The first half of a row is the left subtree.
     work=np.empty(((full+1)//2,2*size),dtype=dtype)
