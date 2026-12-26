@@ -45,3 +45,38 @@ The JSON parser, Python gradient optimization, correspondence between
 masks and source matrices, geometric triangulation, reduction from
 addition circuits, native code and performance observations are not
 formalized. Those components have separate executable checks.
+
+## Certifying all optima under missing observations
+
+[Audit.lean](Audit.lean) is independent of the forest development.
+It formalizes the stopping rule and the counting argument for the
+[minimum evidence study](../docs/minimum-log.md). Run the optional
+check from the repository root with the same Lean release.
+
+    python3 -I verification/audit_lean.py
+
+The input consists of fixed first and retry paths, a function that
+assigns failure bits and a set of disclosed observations. A successful
+first attempt hides the retry. The same observation can occur at
+arbitrarily many weights. For each fit, the retained and omitted task
+lists are separate parameters. A sufficient log fixes the whole set
+of minimizers, its cost, and each omitted loss at every minimizer.
+
+* `exactStop` proves sufficiency and necessity of checking all the
+  optimistic minimizers for complete trajectories, assuming only that
+  an optimistic minimum is attained.
+* `retained` forces the trajectories of every true minimizer.
+  `rival` requires a strict integer gap at every losing weight.
+* `upper` justifies granting a failure on each label whose success
+  has not been established, to bound what a competing log could do.
+* `combine` sums weighted rival demands against local allowances.
+  `minimumSize` derives 1,272 from the stated demand, local surplus
+  bounds, price and base count. Relaxing the summed allowance by
+  three units admits an arithmetic counterexample. The runner checks
+  that this change breaks the proof.
+
+The six declarations depend only on `propext` and, for five of them,
+`Quot.sound`. Lean does not read the trajectories or enumerate the
+640 fits. The [separate reader](../verification/minimum_log.py)
+checks those data, derives the 870 compulsory winning labels and
+verifies the numerical inequalities used in the last theorem.
