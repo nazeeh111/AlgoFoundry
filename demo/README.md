@@ -166,3 +166,32 @@ python3 -m tools.bounds_data --out build/bounds.js
 cmp build/bounds.js demo/bounds/data.js
 node tests/bounds.cjs
 ```
+
+## Reading lab
+
+Open [reading/index.html](reading/index.html). Start with the
+shared half step and select one measurement at a time. Replay the
+fifth-stage cutoff and lookup on the only two source groups where an
+identical first value increases the lower bound. Inspect the integer
+proof and export only the values requested by the two candidate
+filters. The chart below the example replays six fits on two
+schedules, with optional removal of their 345 shared paths.
+
+The [data builder](../tools/read_data.py) packages 3,975 unique
+measurement vectors and the deployed parameters. It includes no
+terminal prices. The browser forms integer thresholds from rational
+bounds with `BigInt`. It verifies that individual products, sums and
+limits remain exactly representable. It reevaluates all 108 forms on
+the stored data for aggregate statistics and uses a separate sequential
+reader for each interactive path. All computations run locally.
+
+```sh
+python3 -I tools/read_data.py --check
+node tests/reading.cjs
+```
+
+The test checks both collisions, every aggregate in the original
+and balanced schedules, all stored disjoint comparisons and 4,320
+sequential replays. The study concerns training paths and familiar
+tasks. The [memory analysis](../docs/read-memory.md) specifies the
+information available to the programs.

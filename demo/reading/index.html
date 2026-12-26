@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which reading would you buy? · AlgoFoundry</title>
+  <meta name="description" content="Inspect two real filter proposals, prove their decisions and test how a learned cutoff compares with a table that memorizes training paths.">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="../bounds/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="home" href="../index.html"><img src="../mark.svg" width="28" height="28" alt="">AlgoFoundry</a>
+  <nav aria-label="Reading lab">
+    <a href="#experiment" aria-current="page">Reading lab</a>
+    <a href="#learning">Compare models</a>
+    <a href="../bounds/index.html">Cost curves</a>
+  </nav>
+  <div class="right"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/read-memory.md">Read the proof ↗</a></div>
+</div></header>
+<main class="wrap" id="experiment">
+  <div class="intro">
+    <h1>Which reading would you buy?</h1>
+    <p>Two filters have the same first reading. Each needs a decision on whether its noise is within budget. Choose a measurement below. It costs one read for each filter still waiting for proof.</p>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <noscript>Enable JavaScript for this local experiment or <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/read-memory.md">read the result</a>.</noscript>
+  <section class="frame bench" aria-labelledby="desk">
+    <div class="toolbar">
+      <h2 id="desk">Pick the next reading</h2>
+      <div class="modes" role="group" aria-label="Proposal pair">
+        <button type="button" id="change" aria-pressed="true">Change</button>
+        <button type="button" id="cycle" aria-pressed="false">Cycle</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="work">
+        <div class="guide"><span>Dots show where each reading samples the last step.</span><span class="limit">Target</span></div>
+        <div id="choices" class="tiles" role="group" aria-label="Available measurements"></div>
+        <p id="caption">The half step is already paid for. A fold averages two positions and subtracts the starting level.</p>
+        <div class="actions">
+          <button type="button" id="single" class="solid">Replay one cutoff</button>
+          <button type="button" id="table">Replay lookup</button>
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+      <section class="record" aria-labelledby="live">
+        <div class="meter"><h3 id="live">Reads used</h3><output id="spent" aria-live="polite">2</output></div>
+        <p id="target"></p>
+        <div id="results"></div>
+        <p id="hint" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+  <details id="math">
+    <summary>Check each proof and its inputs</summary>
+    <p>The verifier has 108 inequalities. As you buy readings, it checks each inequality whose inputs are all available. A decision is valid when an integer sum meets a bound derived from the filter’s budget. The bound allows ten ticks of rounding error per reading.</p>
+    <div id="formula"></div>
+    <button type="button" id="save">Save this trace ↓</button>
+  </details>
+  <section class="story">
+    <h2>Why two cases can cost an extra read</h2>
+    <div>
+      <p id="story"></p>
+      <p>These two pairs are the only such conflicts on 2,160 recorded proposals. Even a program that remembers every first value must spend an extra reading on each pair. The best total is 4,497.</p>
+      <p>The verifier can use readings it already paid for. It cannot use a filter’s name, its choice sequence or the hidden cost to pick the next value. The display shows names and paths so you can audit each case.</p>
+    </div>
+  </section>
+  <section class="frame study" id="learning" aria-labelledby="question">
+    <h2 id="question">Does a bigger table help on other paths?</h2>
+    <p>Replay the actual programs on two samples drawn from the same pool of 639 tasks. Lower totals mean fewer stored values opened. Producing the stored values takes extra work.</p>
+    <div class="control-row">
+      <div>
+        <label for="fit">Fit to replay</label>
+        <select id="fit">
+          <option value="0">Stage 1 · 514 paths</option>
+          <option value="1">Stage 2 · 695 paths</option>
+          <option value="2">Stage 3 · 1,415 paths</option>
+          <option value="3">Stage 4 · 1,802 paths</option>
+          <option value="4" selected>Stage 5 · 2,160 paths</option>
+          <option value="5">Balanced fit · 2,160 paths</option>
+        </select>
+      </div>
+      <label class="remove"><input type="checkbox" id="exclude" checked> Exclude the 345 paths in both samples</label>
+    </div>
+    <div id="charts" class="charts"></div>
+    <div class="insight" id="contrast" aria-live="polite"></div>
+    <p class="note">The first five fits use a growing search history. The balanced fit uses three or four paths per task chosen independently of the outcomes. Removing shared paths changes which tasks are represented. Both samples come from familiar families.</p>
+  </section>
+  <section class="story">
+    <h2>What each program knows</h2>
+    <div>
+      <p><strong>Fixed order</strong> uses one priority list. <strong>One cutoff</strong> reads the half step and chooses between two lists. <strong>Lookup</strong> compares that same reading with many cut points. The resulting orders achieve the smallest possible training cost, even compared with programs that can branch after every read.</p>
+      <p>Every model stops as soon as the values it has read prove the answer. If none does, it pays for twelve reads and requests the exact price. The browser recalculates decisions from the stored measurements, thresholds and weights. It never sends your choices to a server.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../bounds/index.html">Compare compatible cost curves</a>
+  <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/read-order.md">Training algorithm ↗</a>
+  <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/tools/read_data.py">Source data ↗</a>
+</footer>
+</body>
+</html>
