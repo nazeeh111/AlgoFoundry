@@ -96,3 +96,16 @@ class TieRange(TestCase):
     def test_reject_invalid_shapes_and_singletons(self):
         for example in (b"-1 0 1\n",b"3 0 1\n42 2 1 0\n1 1\n",b"3 0 2\n0 2 1 0\n1 3\n0 2 1 0\n1 5\n"):
             self.assertNotEqual(run([str(self.exe)],input=example,capture_output=True).returncode,0)
+
+class RangeAudit(TestCase):
+    def test_incomplete_optimum_list(self):
+        from verification.memory_range import m,read,validate_gaps
+        repo=Path("results")
+        bank=m["bank"](repo)
+        fit=read(repo/"read-order/balanced.json")
+        rows=[bank[tuple(i)] for i in read(repo/"unpriced/balanced.json")["inputs"]]
+        report=read(repo/"read-order-check.json")["verified"]["balanced"]
+        self.assertEqual(len(report["optimal_gaps"]),2)
+        report["optimal_gaps"].pop()
+        with self.assertRaisesRegex(ValueError,"incomplete or altered"):
+            validate_gaps(rows,fit,report)

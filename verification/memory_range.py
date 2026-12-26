@@ -173,6 +173,13 @@ def witness(w,d,train,test):
     return score(test)
 
 
+def validate_gaps(rows,fit,reported):
+    """Find every optimum gap again, before looking at target values."""
+    fresh=m["optimal"](rows,fit)
+    check(fresh==reported,"incomplete or altered one-comparison certificate")
+    return fresh
+
+
 def audit(location):
     repo=Path("results")
     data=m["bank"](repo)
@@ -186,6 +193,7 @@ def audit(location):
         test=[data[tuple(j)] for j in other if tuple(j) not in rows]
         check(len(train)==2160 and len(test)==1815,"sample sizes")
         w=read(repo/"read-memory"/(key+".json"))
+        optimum=validate_gaps(train,read(repo/"read-order"/(key+".json")),single[key])
         lower=base["certify"](train,w)
         r=read(location/(key+".json"))
         check((r["minimum"],r["cuts"])==(lower["minimum"],lower["forced"]),"unverified objective")
@@ -194,7 +202,7 @@ def audit(location):
         for i,name in enumerate(("best","worst")):
             value=witness(r[name]["program"],w,train,test)
             check(result["range"][i]==r[name]["cost"]==value,"different extreme")
-        result["one"]=evaluator.one(single[key]["optimal_gaps"],single[key]["adaptive"])
+        result["one"]=evaluator.one(optimum["optimal_gaps"],optimum["adaptive"])
         out[key]=result
         print(key,result,flush=True)
         del evaluator
