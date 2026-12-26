@@ -1,0 +1,1 @@
+{"extra":34,"partition":[1379,388],"prices":1717,"summary":{"different":7,"disrupted":{"chosen":3,"least":3,"least_at":[702,11542],"mean":"3","most":3},"loss":215,"marginal_counts":[510,40,89],"omitted":{"chosen":225,"least":221,"mean":"351014343635637301129/1550297039740042440","most":229},"optima":23439,"total_gap":3,"unstable_ties":8}}

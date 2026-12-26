@@ -1,0 +1,1 @@
+{"plan":[["block-14-20-even","01011"]],"prefixes":8189,"previous":12,"steps":[{"challenges":[[2285,25538]],"constraints":0,"proposal":[]},{"challenges":[[2157,25538]],"constraints":2,"proposal":[[54,[0,1,1]]]},{"challenges":[[2285,22882]],"constraints":4,"proposal":[[175,[1,0,0,0,0,1]]]},{"challenges":[],"constraints":6,"proposal":[[209,[0,1,0,1,1]]]}]}

@@ -1,0 +1,1 @@
+{"plan":[["1-059","01010"]],"prefixes":8189,"previous":9,"steps":[{"challenges":[[2285,25538]],"constraints":0,"proposal":[]},{"challenges":[[2157,25538]],"constraints":2,"proposal":[[54,[0,1,1]]]},{"challenges":[],"constraints":4,"proposal":[[121,[0,1,0,1,0]]]}]}

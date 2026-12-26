@@ -1,0 +1,1 @@
+{"plan":[["change-24-05-standard","1010"]],"prefixes":8502,"previous":14,"steps":[{"challenges":[[2285,25538]],"constraints":0,"proposal":[]},{"challenges":[[2157,25538]],"constraints":2,"proposal":[[54,[0,1,1]]]},{"challenges":[[2152,25538]],"constraints":4,"proposal":[[510,[0,0,0,1,0]]]},{"challenges":[],"constraints":6,"proposal":[[343,[1,0,1,0]]]}]}

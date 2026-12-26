@@ -106,11 +106,13 @@ can certify the best settings across **4,294,967,296** weight pairs,
 including every tie. The same log can expose where removing one
 training example might change the answer.
 
-In [one fixed experiment](docs/five.md), 1,683 tests settle all
-23,439 best settings on 639 tasks. How many more tests must a proof
-retain to settle **all** 639 single deletions? Exactly five. Only one
-of those five is indispensable. The online procedure used ten extra
-tests. We found the shorter proofs retrospectively.
+An [exact evidence bound](docs/minimum-log.md) on 639 tasks
+identifies **1,272 observations** as the smallest log that can certify
+all the winners and replays for every single omission, given the
+fixed policy class and geometry. The search tested 4,211 paths.
+With a particular starting log of 1,683 tests already fixed,
+[exactly five more](docs/five.md) suffice. A learned planner and a
+fixed forecast [chose the same five tests](docs/design.md).
 
 The [46-weight generator](model/correction.json) trains on 639 distinct
 historical inputs. It used 2,160 filter tests to select seven updates.
