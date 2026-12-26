@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What can a failed test prove? · AlgoFoundry</title>
+  <meta name="description" content="Remove a real observation and see how it changes which filter policies can win. Check the exact minimum of 1,272 observations in your browser.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a class="home" href="../index.html"><img src="../mark.svg" width="29" height="29" alt="">AlgoFoundry</a>
+    <nav aria-label="Experiments">
+      <a href="#explore" aria-current="page">Evidence lab</a>
+      <a href="../width/index.html">Bit lab</a>
+      <a href="../precision/index.html">Filter lab</a>
+    </nav>
+    <div class="right"><a href="#proof">Proof</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/minimum-log.md">Methods ↗</a></div>
+  </div></header>
+  <main class="wrap" id="explore">
+    <noscript>This page recomputes its results in JavaScript. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/minimum-log.md">Read the static proof</a>.</noscript>
+    <div class="intro">
+      <h1>What can a failed test prove?</h1>
+      <p>A model gets two attempts to design a low-noise filter. Hide one failure and see which settings can suddenly claim the best score.</p>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section class="experiment" aria-label="Effect of a recorded failure">
+      <div class="left">
+        <div class="toolbar">
+          <h2>Failures by weight pair</h2>
+          <div class="modes" role="group" aria-label="View range">
+            <button id="focus" aria-pressed="true">Detail</button><button id="full" aria-pressed="false">Full grid</button>
+          </div>
+        </div>
+        <div id="plot">
+          <canvas id="map" aria-label="Map of failure counts for different first-choice and retry weights. Select a point or use the coordinate inputs." role="img"></canvas>
+          <svg id="guides" aria-hidden="true"></svg>
+        </div>
+        <div class="legend"><span>Best</span><div id="scale"></div><span>More failures</span><span class="space"></span><span class="ring"></span>Rival</div>
+        <div class="probe">
+          <div class="coords"><label>First choice <input id="x" type="number" min="0" max="65535" step="1"></label><label>Retry <input id="y" type="number" min="0" max="65535" step="1"></label></div>
+          <div id="detail" aria-live="polite"></div>
+        </div>
+        <p class="hint">Choose a point on the map or enter weights from 0 to 65,535.</p>
+      </div>
+      <aside>
+        <div class="sample">
+          <span id="step">Failure 01 / 18</span>
+          <button id="back" aria-label="Previous failure">←</button><button id="next" aria-label="Next failure">→</button>
+        </div>
+        <h2 id="task"></h2>
+        <div class="path" id="path" role="img"></div>
+        <div class="measures"><span>Measured <b id="price"></b></span><span>Limit <b id="cap"></b></span></div>
+        <button class="action" id="toggle" disabled>Hide this result</button>
+        <div class="result" role="status">
+          <p class="eyebrow" id="status">Computing…</p>
+          <output id="count">—</output>
+          <p id="count-label">winning weight pairs</p>
+          <p id="effect"></p>
+        </div>
+        <button id="jump">Inspect the rival ↗</button>
+      </aside>
+    </section>
+    <div class="scope">
+      <b id="scope-key"></b>
+      <p id="scope-body"></p>
+    </div>
+    <section class="proof" id="proof" aria-labelledby="proof-title">
+      <div class="text">
+        <p class="eyebrow">Minimum evidence</p>
+        <h2 id="proof-title">How many results must we keep?</h2>
+        <p>Each point on the map chooses how to round a filter coefficient and which decision to change after a miss. A lower failure count wins. The audit must identify every tied winner, including when any one training problem is left out.</p>
+        <p>For these 639 problems, exactly <strong>1,272</strong> observations suffice. Checking that no shorter log works uses 149 more. Finding the log took 4,211 trials.</p>
+        <div class="verify"><button id="check" class="dark">Check all 640 fits</button><span id="progress" role="status"></span></div>
+      </div>
+      <figure>
+        <figcaption>What the minimum log contains</figcaption>
+        <div id="composition" aria-label="870 outcomes used by winners. 18 other indispensable failures. 384 additional outcomes."></div>
+        <dl>
+          <div><dt><i class="c1"></i>Used by winners</dt><dd>870</dd></div>
+          <div><dt><i class="c2"></i>Other indispensable failures</dt><dd>18</dd></div>
+          <div><dt><i class="c3"></i>Further outcomes in this log</dt><dd>384</dd></div>
+        </dl>
+      </figure>
+    </section>
+    <div id="receipt" hidden>
+      <h2>What your browser checked</h2>
+      <p id="proof-numbers"></p>
+      <p id="lower-numbers"></p>
+      <button id="download">Save the check as JSON ↓</button>
+    </div>
+    <details>
+      <summary>How to read the experiment</summary>
+      <p>Each test path follows a sequence of nearest or alternative integer choices. A zero means nearest. A one means the alternative. For any one task, a first success costs zero, a successful retry costs one and two failures cost two. The chart adds these losses over the included tasks.</p>
+      <p>A hidden result is unknown. The chart gives it the benefit of the doubt by counting it as a success. If an apparent winner relies on that assumption, the remaining evidence cannot certify the result. The 18 illustrative failures are necessary even though none is used by any winner.</p>
+      <p>Weights here interpolate two fixed pairs of scoring rules. The display uses exported integer prefix scores and measured filter costs. It rebuilds exact regions, finds the minima, checks all tied winners and enumerates small subsets for the lower bound. It does not redo physical measurements or train the model. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/verification/minimum_log.py">independent Python reader</a> recomputes the physical quantities.</p>
+      <p>The proof treats unobserved outcomes as independent binary variables. It applies to the specified geometry and policy class. The separate classification of indispensable labels used all 4,211 reachable observations.</p>
+    </details>
+    <footer><a href="../index.html">Explore other discoveries</a><a href="https://github.com/nazeeh111/AlgoFoundry/tree/main/results/minimum-log">Download the evidence ↗</a></footer>
+  </main>
+</body>
+</html>

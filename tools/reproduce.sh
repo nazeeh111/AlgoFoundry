@@ -45,6 +45,7 @@ case "${1:-all}" in
     "$python_executable" -I verification/transition.py
     "${CXX:-c++}" -O2 -std=c++17 -Wall -Wextra -pedantic tests/edits.cpp -o build/test-edits
     build/test-edits
+    node tests/evidence.cjs
     node tests/demo.cjs
     node tests/probes.cjs
     "$python_executable" -I tools/demo_probes.py

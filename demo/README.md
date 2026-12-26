@@ -116,3 +116,31 @@ continuous interval of allowances. Whole percentages are typed as
 at values differing by less than a binary64 rounding unit. See
 [the proof](../docs/staircase.md). Run `node tests/contrast.cjs`
 for the full integer-price comparison and corruption tests.
+
+## [Evidence lab](evidence/index.html)
+
+Open `evidence/index.html` directly. A complete square of two
+16-bit weights fits into a table of 1,140 by 237 constant cells
+because decisions switch at integer thresholds. Hide one of 18
+real failure measurements. The map recalculates the optimistic
+score, counting every unobserved path as a success. Touch the map
+or type a pair of coordinates. The omitted case stays fixed while
+an observation is hidden.
+
+The full check starts afresh from the 1,272 outcomes, even if
+a result is hidden in the illustration. It includes all 639
+deletions and every tied minimizer. Only cells within two failures
+of the full minimum can win after a deletion. Another 149 success
+records support a lower bound on all possible logs for this
+fixed policy class. Neither calculation needs a server.
+
+The browser uses exported integer prefix scores and measured
+noise prices. It checks the consequences of these quantities.
+[The physical reader](../verification/minimum_log.py) computes them
+from the problem geometries. The claims and information model are
+[specified here](../docs/minimum-log.md).
+
+```sh
+python3 -I tools/evidence_data.py --out demo/evidence/data.js
+node tests/evidence.cjs
+```
