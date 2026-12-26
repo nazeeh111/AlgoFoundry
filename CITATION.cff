@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "AlgoFoundry"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+license: MIT
+repository-code: "https://github.com/nazeeh111/AlgoFoundry"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25627515"
+    description: "Zenodo version DOI: How many bits recover a missing sample? Arithmetic jumps and learned synthesis of exact filters"
+  - type: doi
+    value: "10.5281/zenodo.25627514"
+    description: "Zenodo concept DOI: How many bits recover a missing sample? Arithmetic jumps and learned synthesis of exact filters"
+  - type: doi
+    value: "10.5281/zenodo.25628157"
+    description: "Zenodo version DOI: When do learned reuse decisions transfer? How two tests identify a transferable experiment selector"
+  - type: doi
+    value: "10.5281/zenodo.25628156"
+    description: "Zenodo concept DOI: When do learned reuse decisions transfer? How two tests identify a transferable experiment selector"
+  - type: doi
+    value: "10.5281/zenodo.25628179"
+    description: "Zenodo version DOI: Learning an exact tree algorithm from a failed comparison"
+  - type: doi
+    value: "10.5281/zenodo.25628178"
+    description: "Zenodo concept DOI: Learning an exact tree algorithm from a failed comparison"
+  - type: doi
+    value: "10.5281/zenodo.25628194"
+    description: "Zenodo version DOI: How many trees identify an algorithm, and how large must they be?"
+  - type: doi
+    value: "10.5281/zenodo.25628193"
+    description: "Zenodo concept DOI: How many trees identify an algorithm, and how large must they be?"
