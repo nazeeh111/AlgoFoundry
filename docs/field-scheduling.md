@@ -91,8 +91,11 @@ run. It was never replaced after scoring.
 
 The ascending execution was interrupted again after batch 025 and
 after batch 028. It first rechecked all previous receipts, then
-loaded at 026 and 029 respectively. Another session ended after 034. The final invocation checked
-the saved batch receipts and finished the remaining audit. No duplicate receipt was used to change this selection.
+loaded at 026 and 029 respectively. The session ended after 034 while its original process
+continued in the background. A later invocation checked the
+35 visible receipts. When it reached inference all 36 were
+already complete, and it launched no further model load.
+No duplicate receipt was used to change this selection.
 The complete ascending experiment reproduced the selected audit and
 summary byte for byte. All eighteen aperture batches, including
 the logged digit scores and decisions, were byte identical.

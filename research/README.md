@@ -96,3 +96,43 @@ trial from supervision acquired through pricing.
 python3 -Bu -m research.advice --out build/advice --timing build/advice-time.json
 diff -qr results/development/advice build/advice
 ```
+
+
+## Development of the two-score search model
+
+All 1,071 problems in this [development set](frontier) were visible.
+The 639 earlier tasks contain 25,468 paths. The other 432 contain
+36,288. The full-tree pilots looked beyond the limited observations
+used by the selected trainer. Retain this distinction when calculating
+the cost of discovering and then using a method.
+
+From the repository root in a fresh checkout, run these scripts in
+order. The cache is local under `work/next`. Use an empty checkout for
+a cold replay. Model fitting also needs NumPy.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+PYTHONPATH=. python3 -Bu research/frontier/explore.py earlier fields
+python3 -Bu research/frontier/pilot.py earlier
+python3 -Bu research/frontier/front.py earlier
+python3 -Bu research/frontier/front.py earlier fields
+PYTHONPATH=. python3 -Bu research/frontier/proto.py
+python3 -Bu research/frontier/diverse.py
+```
+
+The files `explore.txt`, `first-pilot.txt`, `front-hist.txt`,
+`front-all.txt`, `proto.txt` and `diverse.txt` in
+[the pilot directory](frontier) preserve the console output in that
+order. The prototype also writes eight JSON histories, retained here
+as `pilot-*.json`. CPU times and wall times vary. The exploratory
+parameter sweeps retain their selection summaries and code, with
+coefficients recoverable from the programs. They did not save every
+discarded vector. Compare the two-source result with the cold
+[training run](../docs/frontier.md) and the distinct
+[prospective test](../docs/signed-plan.md).
+
+[Tree construction](frontier/tree-times.json) used about 55.72 CPU
+seconds on completed tasks. The five scripts after tree construction
+recorded approximately 140.3 CPU seconds combined. These are
+development costs in addition to the nine training runs. The tree
+cache is regenerated from the sources and need not be downloaded.
