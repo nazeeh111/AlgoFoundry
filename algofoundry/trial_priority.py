@@ -108,11 +108,13 @@ def contest(rows,oracle,preference,*,batch=1,seed="0"):
     features = [descriptors(r) for r in rows]
     failures=set()
     if isinstance(preference,str):
-        require(preference in ("hash","rare","second","compact"),"unknown rule")
+        require(preference in ("hash","rare","second","compact","impact"),"unknown rule")
     else:
         require(len(preference)==DIM and all(type(x) is int for x in preference),"priority weights")
     known = [{} for _ in rows]
+    simulations=0
     def order(i,j):
+        nonlocal simulations
         key=sha256(f"{seed}/tie/{i}/{j}".encode()).digest()
         x=features[i][j]
         if preference=="hash":
@@ -123,6 +125,13 @@ def contest(rows,oracle,preference,*,batch=1,seed="0"):
             score=-x[13]
         elif preference=="compact":
             score=-x[7]
+        elif preference=="impact":
+            simulations+=1
+            higher,alternate=solver.solve(failures|{(i,j)})
+            require(higher>=value,"nonmonotone counterfactual")
+            moved=sum(pair(r,policy.select(r["features"]))!=pair(r,alternate.select(r["features"]))
+                      for r in rows)
+            score=((higher-value)*(len(rows)+1)+moved)*(UNIT+1)-x[13]
         else:
             score=dot(x,preference)
         return -score,key,i,j
@@ -151,7 +160,7 @@ def contest(rows,oracle,preference,*,batch=1,seed="0"):
         history.append(dict(weights=policy.export(),floor=value,queries=queries))
         if not pending:
             return dict(weights=policy.export(),loss=value,queries=total,history=history,
-                        failures=len(failures))
+                        failures=len(failures),simulations=simulations)
         # A success leaves the objective and canonical choice unchanged.
         if any(answer for _,_,answer in queries):
             value,policy=solver.solve(failures)
