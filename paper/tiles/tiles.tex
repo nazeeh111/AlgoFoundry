@@ -1,0 +1,515 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.9in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{23,76,103}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Sharp bounds for greedy dyadic blocking of two-dimensional arrays},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/tiles/}}
+\linespread{1.055}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus .7pt minus .5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.12}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:#1}\raggedright\small\textbf{Figure \thefigure.}\enspace #3
+\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp bounds for greedy dyadic blocking\\[4pt]
+of two-dimensional arrays\par}
+\end{center}
+\begin{abstract}
+An array has one directory entry per occupied block and reserves
+every slot of that block. Block dimensions are powers of two.
+Subject to a power-of-two slot budget $B$, how many extra entries
+can result from always taking the better next doubling?
+For a support closed under decreasing either coordinate, the sharp
+worst ratio for $B\ge32$ is $D/2$, where $B$ equals $2D^2$ or $4D^2$
+and $D$ is a power of two. We determine the exact smaller maxima when
+every executed choice must be strict. With arbitrary support the ratios
+are $B/2$ and $(B/2-1)/4$, respectively. The key estimate charges the odd
+rows of a rounded array to padding already incurred on alternating
+columns. An exact monotone search requires at most $2\log_2 B+1$
+block-count queries. We give explicit extremal arrays and independent
+finite checks of the bounds.
+\end{abstract}
+
+\section{A locally cheaper move}
+Consider 111 occupied sites with column heights $15,7,\ldots,7,5$,
+where 7 occurs thirteen times. There is space for 128 sites after
+padding. Which dimension should be doubled first?
+\fig{fork}{.9}{Each outline marks an occupied block. Solid cells are data,
+hatched cells are padding. The first two layouts are the available
+first moves. The third is the optimum.}
+The horizontal choice wins the first comparison by one entry. Both
+subsequent moves exceed capacity. Starting vertically instead allows two
+more doublings and reduces the directory to 16 entries. There is no
+uncertainty in the counts, choice of origin or tie between the moves.
+
+This example illustrates two competing effects of coarsening. The
+directory shrinks, but the padding can grow. We determine the extremal
+price of committing to the locally better direction and explain why
+allowing holes in the support changes the order of that price.
+
+\clearpage
+\section{The model and exact ratios}
+Let $S$ be a finite nonempty subset of $\mathbb Z_{\ge0}^2$.
+For $a,b\in\mathbb Z_{\ge0}$ put $u=2^a$, $v=2^b$, and write
+\[
+ T(u,v)=\{(\lfloor x/u\rfloor,\lfloor y/v\rfloor):(x,y)\in S\},
+ \qquad H(u,v)=|T(u,v)|.
+\]
+The tile grid starts at the origin and has one global shape. Each
+occupied tile reserves its full rectangle, even at the boundary. The
+\emph{directory size} is $H$ and the \emph{slot count} is $uvH$.
+For a power of two $B\ge |S|$, a layout fits if $uvH\le B$.
+Write $J$ for the smallest directory size of a fitting layout.
+
+Starting at $(1,1)$, compare $H(2u,v)$ with $H(u,2v)$. Choose the
+smaller count if it fits, allowing either on equality. Both moves have
+the same tile area. Stop when neither fits, continuing through a plateau
+if a move fits. Let $G$ denote the final directory size. A run is
+\emph{strict} if each executed step had a unique better direction.
+A tie between two infeasible moves is immaterial.
+
+A \emph{lower set} contains the integer rectangle from $(0,0)$ to
+each of its points. Equivalently, the nonempty columns start at zero,
+occupy consecutive rows from zero, and decrease weakly in height.
+
+\begin{theorem}\label{thm}
+For each power of two $B\ge32$, write $B=2D^2$ or $4D^2$ with $D$
+a power of two. The maximum of $G/J$ over all inputs and allowed runs
+is as follows.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Support and capacity & Ties allowed & Strict runs\\
+\midrule
+Lower set, $B=2D^2$ & $D/2$ & $D/2-1/D$\\
+Lower set, $B=4D^2$ & $D/2$ & $D/2-1/(4D)$\\
+Arbitrary set & $B/2$ & $(B/2-1)/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The arbitrary-support row also holds at $B=16$. All lower-set runs
+are optimal at capacities through 16. In particular
+$G/J\le\max\{1,\sqrt{B/8}\}$ for every lower set.
+\end{theorem}
+
+\lead{How to read the table.}
+Consider increasing the bit budget from 13 to 14. In the first case
+$B=2\cdot64^2$. In the second $B=4\cdot64^2$. The largest ratio stays
+at 32, but the largest ratio without ties increases from
+$32-1/64$ to $32-1/256$. At the next bit both maxima nearly double.
+The capacity alone therefore determines two different losses, depending
+on whether the outcome requires a particular tie decision.
+
+The bit budget $\log_2 B$ is odd in the first row and even in the
+second. At $B=32{,}768$ the first row allows a factor of 64. Requiring
+strict choices changes the extremal value to $64-1/128$.
+
+\lead{Scope.} This is a constrained storage problem. A directory entry
+may itself be large, for example a vector of coarse coordinates for
+decoding. If a boundary description or direct indexing formula is
+available, such a directory may be unnecessary. The ratios apply to
+the specified representation. They do not estimate running time.
+
+\clearpage
+\section{Exact search at comparable query cost}
+When one dimension doubles, adjacent sibling tiles merge. Each old
+occupied tile is contained in an occupied parent. Thus the directory
+size is nonincreasing and the slot count is nondecreasing in each
+exponent. Both properties hold for arbitrary supports.
+
+\begin{proposition}\label{search}
+For $B=2^k$ an exact algorithm makes at most $2k+1$ calls to $H$.
+For a lower set given as $m$ runs of equal column heights, it uses
+$O(m(k+1))$ operations on $O(k+1)$-bit integers and constant working
+storage beyond the input.
+\end{proposition}
+\begin{proof}
+Start at $(a,b)=(0,k)$ and maintain the best feasible count seen.
+If $(2^a,2^b)$ fits, record its count if better and increase $a$.
+Otherwise decrease $b$. Stop on leaving $[0,k]^2$.
+The largest fitting $b$ cannot increase as $a$ increases. The first
+fit at fixed $a$ therefore has the smallest count in that column of
+the exponent grid. A failure excludes that $b$ for all later $a$.
+Each move either increases $a$ or decreases $b$, yielding the bound.
+
+A run of columns in $[l,r)$ of common height $z$ contributes
+\[
+   \big(\ceil{r/u}-\ceil{l/u}\big)\ceil{z/v}
+\]
+to $H$. Indeed the leftmost member of each tile column is tallest,
+and the first factor counts multiples of $u$ in $[l,r)$. Sum over
+runs. Each nonempty dimension of a lower set has length at most $B$.
+\end{proof}
+
+This is a specialization of saddleback search~\cite{bird}. Greedy
+also uses $O(k+1)$ queries. The difference lies in what a comparison
+allows the search to rule out. A failed slot test rules out a quadrant.
+The smaller of two feasible entry counts need not rule out anything
+beyond that comparison.
+
+\lead{A checkable search path.}
+For Figure~\ref{fig:fork}, the algorithm probes the following
+exponents. A plus indicates that the layout fits.
+\[
+\begin{array}{c|rrrrrrrrrr}
+a&0&0&0&0&0&1&1&1&1&2\\
+b&7&6&5&4&3&3&2&1&0&0\\
+\text{fits}&-&-&-&-&+&-&-&-&+&-
+\end{array}
+\]
+Only two counts at feasible positions need to be compared, 16 and 62.
+The failed probes certify that no omitted position improves the
+result. This path uses ten queries. Greedy uses five counting the
+initial count and the two final rejections. Comparable order of
+growth leaves room for a difference in work on a particular input.
+
+\lead{Origin of the question.}
+A development comparison of blocked index sets suggested checking
+the full dyadic baseline. For example consider nonnegative triples
+with $x^2+y^2+2z^2\le32$, and $B=128$. The unblocked count is 99.
+The first three candidate counts are $55,55,54$. Doubling the third
+axis first leaves two choices of cost 31 and one of cost 32.
+Doubling the first two axes gives 30. No layout with three doublings
+fits. These counts follow by enumerating the $6^3$ candidate triples
+and the exponent triples of sum at most seven. The example motivates
+the question. Theorem~\ref{thm} concerns two dimensions.
+
+\clearpage
+\section{The first departure and a padding identity}
+Assume $G>J$. Fix an optimum. Follow greedy until the first step
+that would make one dimension exceed the corresponding optimal
+dimension. Such a step exists. Otherwise a further move toward the
+optimum fits by monotonicity, or greedy already has the optimal layout.
+
+Exchange axes so the departure doubles width. At the parent $(u,v)$,
+the optimal width already equals $u$. Its height is $Mv$ with $M\ge2$
+a power of two. Work in units of the parent tile. Put
+\[
+ T=T(u,v),\qquad A=|T|,\qquad K=B/(uv),\qquad L=K/M.
+\]
+Here $L$ is a power of two and $J\le L$. Let $t\ge1$ count greedy
+doublings from this parent, including departure. Then $2^tG\le K$.
+
+Suppose $S$ is a lower set, so $T$ is one too. Each odd-length row
+adds one slot when width doubles. Let $g,h$ count odd rows and odd
+columns, respectively. Greedy's choice gives $g\le h$.
+Write $z_1\ge\cdots\ge z_w>0$ for the column heights of $T$. The
+horizontal doubling keeps $z_1,z_3,\ldots$. Let $h'$ count the odd
+heights kept, and let $c=\ceil{w/2}$.
+
+Round each height to $Z_i=M\ceil{z_i/M}$, with deficit
+$e_i=Z_i-z_i$. Let $E=\sum e_i=MJ-A$. Denote by $o$ the number
+of odd rows in the optimal coarse array, of heights $Z_i/M$.
+
+\begin{lemma}\label{balance}
+$E+g=Mo+2\sum_{i\ {\rm even}}e_i\ge Mo+2(h-h')$.
+\end{lemma}
+\begin{proof}
+A row of length $j$ contributes one to the alternating sum of
+column heights if $j$ is odd, zero otherwise. Thus $\sum_i
+(-1)^{i+1}z_i=g$ and $\sum_i(-1)^{i+1}Z_i=Mo$. Subtract the
+second identity from the first and add $E$. Each odd height at
+an even position has deficit at least one, since $M$ is even.
+\end{proof}
+\fig{parity}{.81}{The plus sign marks a row of odd length.
+Here $M=4$, $g=6$, $E=12$ and $Mo=8$. The five striped cells in
+even columns contribute twice, giving $12+6=8+10$.}
+
+\clearpage
+\section{Bounding the unused capacity}
+Let $q=L-J$ count unused entries in units of the optimal tile.
+We need a relation between $q$ and the width $w$ at departure.
+
+\begin{lemma}\label{width}
+The optimal coarse array has $o\ge q+2$ odd rows and
+$2c\le L-2q$.
+\end{lemma}
+\begin{proof}
+The parent has width at least two. At width one, height would be
+strictly preferable unless $A=1$, when no suboptimal run is possible.
+Consequently $o<J$ because the first optimal row contains $w\ge2$
+cells. Another width doubling at the optimum costs $J+o$ slots in
+optimal-tile units and would strictly reduce the directory. Hence
+$J+o>L$. Summing row lengths gives $o\equiv J\pmod2$. Since
+$L\ge J\ge2$ is a power of two, $o$ and $q$ have the same parity.
+This proves the first assertion. The first row alone uses $w$
+entries, and the other odd rows use at least $o-1$ more. Therefore
+$w\le L-2q-1$, giving the second assertion.
+\end{proof}
+
+The parent has slack $s=K-A=E+qM$. Greedy spends $g$ at departure.
+At step $j$ after the parent the current tile area in parent units
+is $2^j$. For $j\ge1$ the current width is at most $c$. Doubling
+height adds at most $2^jc$ slots, one tile for each odd column.
+Greedy cannot spend more. At $j=t$ even this move is unaffordable.
+Adding the actual costs and the upper bound for the failed test gives
+\[
+ s < g + \sum_{j=1}^{t}2^jc = g+(2^{t+1}-2)c.
+\]
+The strict sign is essential. Combining this with Lemma~\ref{balance}
+and $g\le h$ yields
+\begin{align*}
+ (q+o)M &\le s+g-2(h-h')\\
+ &< 2h'+(2^{t+1}-2)c \le 2^{t+1}c.
+\end{align*}
+By Lemma~\ref{width}, $(q+1)M<2^{t-1}(L-2q)$. For $q\ge1$ divide
+by at least two. For $q=0$ the two sides are powers of two and the
+inequality is strict. In either case
+\begin{equation}\label{mainineq}
+ M\le 2^{t-2}(L-2q),\qquad K=ML\le2^{t-2}(J^2-q^2).
+\end{equation}
+It follows that
+\begin{equation}\label{basic}
+ G/J \le \sqrt K\,2^{-(t+2)/2}\le\sqrt{B/8}.
+\end{equation}
+Here the first inequality uses both $2^tG\le K$ and
+$K\le2^{t-2}J^2$. The second uses $K\le B$ and $t\ge1$.
+
+\lead{Why the power-of-two assumption matters.}
+If $q=0$, the odd columns force a strict comparison between $M$ and
+$2^{t-1}L$. Both quantities lie on the same scale of powers of two.
+The next smaller value is half as large. This discrete step supplies
+the same factor of two that a positive $q$ would give directly. A
+nonintegral normalized capacity would also invalidate the parity
+argument in Lemma~\ref{width}.
+
+\clearpage
+\section{The sharp upper bounds for lower sets}
+There are two places where equality can be lost in~\eqref{basic}.
+A departure below the root reduces the available capacity $K$ in
+parent units. An additional step after departure increases $t$.
+We will use the following bounds to treat the few surviving cases.
+\begin{equation}\label{vertical}
+ G\le MJ/2,\qquad M^2\le2^{t-2}K.
+\end{equation}
+For the first inequality, the first vertical doubling toward the
+optimum gives at most $MJ/2$ entries, since each tile in that optimum
+contains $M/2$ of these vertical tiles. Greedy does at least as well,
+with strict inequality at a strict departure. The second follows
+from~\eqref{mainineq} by multiplying the first bound by $M$.
+For $B\le8$, \eqref{basic} precludes a suboptimal run. For $B=16$,
+the same holds unless $t=1$ and $K=16$. In that case $M^2\le8$
+implies $M\le2$, and~\eqref{vertical} suffices.
+
+\subsection*{Odd bit budget}
+Let $B=2D^2$ with $D\ge4$. For $t\ge2$ or $K<B$, \eqref{basic}
+gives $G/J\le\sqrt B/4<D/2-1/D$. We can thus take $K=B$
+and $t=1$. Then $M\le D$. For $M<D$ we have $M\le D/2$ and
+$G/J\le D/4$. If $M=D$, then $L=2D$ and $(q+1)M<L-2q$ forces
+$q=0$. This gives $J=2D$ and $G\le D^2$.
+
+For a strict step $h-g\ge2$, since $g$ and $h$ have the parity
+of $A$. Each odd-height column contributes an odd deficit, each
+even-height column an even deficit. Hence $E\ge h$ and $E-h$ is
+even. If $E-g=2$, we need $h-g=2$ and $E=h$. Every deficit is
+then at most one. Going back from the rounded heights to the
+original heights can change only the last row of each vertical
+block of $D$ rows. Consequently $g\ge o(D-1)\ge2D-2$, so
+$h\ge2D$. This contradicts $w\le L-2q-1$. Thus $E-g\ge4$
+and $G=(MJ-E+g)/2\le D^2-2$.
+
+\subsection*{Even bit budget}
+Let $B=4D^2$. If $M\le D$, \eqref{vertical} gives $G/J\le D/2$.
+At $M=D$ strictness improves this to $D/2-1/J\le D/2-1/(4D)$
+by integrality. At $M<D$ we already have $G/J\le D/4$.
+
+If $M>D$ then $M\ge2D$ and $t\ge2$. For $t\ge3$ or $K<B$,
+\eqref{basic} gives $G/J\le D/(2\sqrt2)$, which suffices.
+Otherwise $t=2$, $K=B$, $M=L=2D$. Equation~\eqref{mainineq}
+forces $q=0$. Thus $G\le D^2$. For a strict step, Lemma~\ref{balance}
+and $h-g\ge2$ give
+\[
+ E-g\ge 2M+2(h-h')-2g\ge 2M+4-2h'\ge M+4,
+\]
+using $h'\le c\le L/2$. The second step adds at most $2h'\le M$,
+so at least four slots remain. Hence $G\le D^2-1$ and
+$G/J\le D/2-1/(2D)$.
+
+\clearpage
+\section{Attaining the bounds}
+Put $e=0$ for a tie and $e=1$ for a strict choice. All column
+indices in the lists below are one-based. In either case
+$D\ge4$ is a power of two.
+
+\lead{Odd bit budget.} For $B=2D^2$, use $2D-1$ columns. Give the
+first column height $2D-1$, the last height $D-1-2e$ and every
+intermediate column height $D-1$.
+
+\lead{Even bit budget.} For $B=4D^2$, use $4D-1$ columns. Give the
+first column height $2D-e$, the next $2D-2$ columns height $D$ and
+the final $2D$ columns height $D-1$.
+
+\tab{slots}{Allocated slots in the two constructions. These are the
+entries multiplied by the tile area. The parameter $e$ equals zero
+or one.}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Tile width and height & $B=2D^2$ & $B=4D^2$\\
+\midrule
+$1\times1$ & $B-2D+1-2e$ & $B-2D-e$\\
+$2\times1$ & $B-4e$ & $B-2e$\\
+$1\times2$ & $B-2e$ & $B$\\
+$4\times1$ & $B+2D$ & $B+2D-4e$\\
+$2\times2$ & $B+2D-4e$ & $B+2D$\\
+$1\times D$ & $B$ & $B$\\
+$1\times 2D$ & $2D(2D-1)$ & $2D(4D-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify the table one may use the run formula in
+Proposition~\ref{search}. For instance, in the even-bit construction all
+$2D-e$ rows are odd. Doubling width adds $2D-e$ slots. The number
+of odd columns is $2D+e$, so doubling height exactly fills the budget.
+
+The horizontal move wins or ties the first comparison. After it,
+neither next doubling fits. The last four rows of Table~\ref{tab:slots}
+exclude every possible improvement by monotonicity except a purely
+vertical move to height at most $D$. Height $D$ is feasible and
+minimizes the directory on that axis. Thus
+\[
+ J=B/D,\qquad
+ G=\begin{cases}
+ D^2-2e,& B=2D^2,\\
+ 2D^2-e,& B=4D^2.
+ \end{cases}
+\]
+These attain all four claimed lower-set ratios. The example of
+Figure~\ref{fig:fork} is the odd-bit strict case with $D=8$.
+
+\lead{Near equality with little slack.}
+For $D=128$ and $B=2D^2$, the tie construction contains 32,513
+points. Removing the two topmost points of the last column reduces
+this to 32,511. The immediate horizontal count drops from 16,384
+to 16,382, the vertical one from 16,384 to 16,383. Four slots remain
+after the strictly cheaper move. Neither next move can use so little
+space. Both supports have an optimum of 256 entries.
+
+\clearpage
+\section{Removing the shape restriction}
+For any suboptimal greedy run at least one doubling occurs, so
+$G\le B/2$. Equality of the ratio with $B/2$ is possible.
+Place a point in column zero at each even height from zero through
+$B-2$. Both moves leave the count unchanged. Doubling width fills
+the budget, after which both next moves exceed it. A single vertical
+tile of height $B$ suffices.
+
+Now assume a strict departure at $(u,v)$ as in Section~4.
+A vertical doubling was feasible. Greedy's strict step leaves at
+most $B/2-1$ entries. Moreover at least one pair of occupied
+horizontal siblings merged, since the vertical step could not have
+increased the count. Those siblings remain occupied in the same
+horizontal positions after grouping $M$ rows vertically. A horizontal
+doubling at the optimum would therefore leave at most $J-1$ entries.
+If $J\le3$, then
+\[
+  2(J-1)\le 2^{\ceil{\log_2 J}}\le L,
+\]
+and the doubling would fit and improve the optimum. Thus $J\ge4$.
+
+For attainment let $M=B/4\ge4$. Fill columns zero and one at heights
+$0,\ldots,M-2$, and columns two and four at the even heights in
+that range. Width doubling gives $2M-1$ entries against $2M$ for
+height. From that choice width four costs $6M-4$ slots and a
+two-by-two tile costs $6M$ slots. A vertical tile of height $M$
+gives four entries. No greater height fits. This proves
+Theorem~\ref{thm}.
+
+\lead{Why continue on a plateau?}
+Consider just the two points $(0,0)$ and $(2,0)$ at capacity 16.
+Neither first doubling merges the points. Two horizontal doublings
+do. Three vertical doublings instead exhaust capacity and leave both
+entries. A rule that stops on the first plateau is a different
+algorithm with different paths.
+
+\fig{ratios}{.84}{The exact largest ratios on a logarithmic scale.
+The two lower-set curves approach one another rapidly. Removing the
+lower-set condition changes the dependence on the slot budget from
+square-root to linear.}
+
+\clearpage
+\section{Computation and limitations}
+For a finite check, we assigned occupied cells to blocks by integer
+division, enumerated all exponent pairs with $a+b\le\log_2 B$, and
+computed the smallest and largest ending counts over all greedy tie
+choices. The latter recursion branches even on plateaus. We checked
+the monotone search against exhaustive minimization and the upper
+bounds by integer comparisons.
+
+\tab{test}{Finite enumeration. A case pairs a nonempty support with a
+fitting power-of-two capacity, through $32$ on the first row and
+$256$ on the second. A path includes all executed tie decisions.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & Supports & Cases & Paths & Suboptimal cases\\
+\midrule
+All $4\times4$ supports & 65,535 & 172,940 & 773,810 & 3,776\\
+Lower sets in $10\times10$ & 184,755 & 546,897 & 4,607,065 & 894\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a case is suboptimal if some path is. Of the 894 lower-set
+cases, 130 have a strict suboptimal run. Four attain the nontrivial
+square-root bound. The separate constructions were checked directly
+at 24 lower-set and 22 arbitrary-support parameter choices. These
+tests complement the proof. They cannot establish a universal bound.
+
+A partial formal check in Lean 4.19 using the standard library proves
+the column-pair identity and the arithmetic implication leading to
+$8G^2\le BJ^2$. Its explicit hypotheses include the geometric
+inequalities for the capacity, odd rows and remaining slack. The
+reduction to those hypotheses, exact bit refinements and examples
+are proved here on paper.
+
+\lead{Related work.} Estimation of padding for a specified block shape
+is a studied component of sparse layout selection~\cite{fill}. Variable
+block row formats allow different partitions of the rows and
+columns~\cite{vbr}. Our results concern one uniform dyadic grid, exact
+queries and an entry objective under a hard capacity. The example
+shows a limitation of one-step comparisons even with exact counts.
+Neither the query algorithm nor the finite tests establish a speedup
+in a sparse matrix kernel.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{fill}
+W. Ahrens.
+\href{https://dspace.mit.edu/entities/publication/a73705d0-8a70-4a96-b593-e0565bad3268}{\emph{A Parallel Fill Estimation Algorithm for Sparse Matrices and Tensors in Blocked Formats}}.
+Master's thesis, Massachusetts Institute of Technology, 2019.
+\bibitem{vbr}
+W. Ahrens and E. G. Boman.
+\href{https://arxiv.org/abs/2005.12414v2}{On optimal partitioning for sparse matrices in variable block row format}.
+arXiv:2005.12414v2, 2021.
+\bibitem{bird}
+R. S. Bird.
+\href{https://www.cs.ox.ac.uk/publications/publication2664-abstract.html}{Improving saddleback search: A lesson in algorithm design}.
+In T. Uustalu, editor, \emph{Mathematics of Program Construction},
+LNCS 4014, pp. 82--89. Springer, 2006.
+\end{thebibliography}
+\endgroup
+\end{document}

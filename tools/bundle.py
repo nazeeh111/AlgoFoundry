@@ -169,6 +169,7 @@ DISCOVERY_RULES=("correction","intervention","frontier","remaining","acquisition
                  "screen","read-order","centering","trial-order")
 DISCOVERY_EVIDENCE=("program-map","proof-game","teaching-order")
 PAPERS={
+    "tiles":("tiles.tex","fork.pdf","parity.pdf","ratios.pdf"),
     "precision":("precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
                  "shift.pdf","mixture.pdf","guarantees.pdf"),
     "rice":("rice.tex","widths.pdf","labels.pdf","refresh.pdf","trade.pdf"),
@@ -279,7 +280,7 @@ def pack(dest,revision):
              "second-edits.json":base["model/second-edits.json"],
              "compact-edits.json":base["results/mini/selected.json"],
              "SOURCE_REVISION.txt":(commit+"\n").encode()}
-    for study in ("evidence","transfer","rice"):
+    for study in ("evidence","transfer","rice","tiles"):
         prefix="paper/"+study+"/"
         release[study+".pdf"]=base[prefix+study+".pdf"]
         for small,suffix in ((True,"arxiv.zip"),(False,"source.zip")):

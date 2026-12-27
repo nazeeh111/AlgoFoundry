@@ -22,7 +22,7 @@ class NumericalRelease(TestCase):
                 discovery_weights.verify(lambda p:b"{}" if p==entry["weights"] else get(p))
 
     def test_manuscripts_and_kit_selection(self):
-        for study in ("transfer","evidence","rice"):
+        for study in ("transfer","evidence","rice","tiles"):
             root=Path("paper",study)
             short=members((root/"arxiv.zip").read_bytes())
             self.assertEqual(set(short),set(bundle.PAPERS[study]))

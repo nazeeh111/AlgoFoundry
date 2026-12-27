@@ -14,6 +14,8 @@ first choice unique and leaves the greedy count at **16,382**. In
 two dimensions we can find the optimum with only a linear number of
 tests in the bit budget.
 
+[Read the paper](../paper/tiles/tiles.pdf) ·
+[Source and offline checks](../paper/tiles/) ·
 [Exact search](../algofoundry/dyadic_tiles.py) ·
 [Independent enumeration](../verification/dyadic_tiles.cpp) ·
 [Tests](../tests/test_dyadic_tiles.py)

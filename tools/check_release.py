@@ -53,7 +53,7 @@ for model in discovery["ROWS"]:
     DIRECT[model+".json"]="model/"+model+".json"
 for name in ("program-map","proof-game","teaching-order"):
     DIRECT[name+".json"]="results/"+name+".json"
-for study in ("evidence","transfer","rice"):
+for study in ("evidence","transfer","rice","tiles"):
     DIRECT[study+".pdf"]="paper/"+study+"/"+study+".pdf"
     for kind in ("source.zip","arxiv.zip"):
         DIRECT[study+"-"+kind]="paper/"+study+"/"+kind
@@ -133,6 +133,7 @@ def verify(root, commit):
     check(anc==kit|{"LICENSE.txt","README.txt"},"incomplete verification kit")
     papers={}
     for name,required in (
+            ("tiles",{"tiles.tex","fork.pdf","parity.pdf","ratios.pdf"}),
             ("rice",{"rice.tex","widths.pdf","labels.pdf","refresh.pdf","trade.pdf"}),
             ("evidence",{"evidence.tex","growth.pdf","responses.pdf","rule-learning.pdf"}),
             ("transfer",{"transfer.tex","signed-data.tex","repair.tex","switch.pdf","separation.pdf"})):

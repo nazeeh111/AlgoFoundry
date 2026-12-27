@@ -141,6 +141,7 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
                  "model/trial-order.json", "results/experiment-order/clock-check.json",
                  "results/experiment-order/study-check.json", "results/experiment-order/ties-check.json",
                  "results/rice/clock-check.json","results/rice/unclocked-check.json","results/rice/packed.txt",
+                 "paper/tiles/tiles.pdf", "paper/tiles/source.zip", "paper/tiles/arxiv.zip",
                  "paper/rice/rice.pdf", "paper/rice/source.zip", "paper/rice/arxiv.zip",
                  "paper/transfer/transfer.pdf", "paper/transfer/source.zip", "paper/transfer/arxiv.zip",
                  "paper/evidence/evidence.pdf", "paper/evidence/source.zip", "paper/evidence/arxiv.zip",

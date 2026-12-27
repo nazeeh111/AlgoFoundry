@@ -1,0 +1,31 @@
+Sharp bounds for greedy dyadic blocking of two-dimensional arrays
+
+Extract the archive and run pdflatex tiles.tex three times from its root.
+The short archive contains only tiles.tex and the three PDF figures.
+
+In the reproduction archive, change into anc/ and run the following
+with Python 3.12, a POSIX shell and a C++17 compiler.
+
+    python3 -m algofoundry.dyadic_tiles 8
+    python3 -m algofoundry.dyadic_tiles 128 --square
+    python3 -I verification/tiling_example.py
+    sh tools/check-dyadic-tiles.sh
+
+Set PYTHON and CXX to select other local executables. The shell script
+runs the Python tests and compares an independent finite enumeration
+against results/tiles/bounds.txt. The sharp counter tracks nontrivial
+equality in the lower-set square-root bound only.
+
+For the optional formal check, install Lean 4.19.0 with its standard
+library and run the next command inside anc/.
+
+    python3 -I verification/tile_lean.py --lean /path/to/lean
+
+The arithmetic implication and column-pair identities are formalized.
+The mathematical reduction and the sharp refinements are written proofs.
+
+To regenerate the figures with Matplotlib, run python3 figures.py from
+anc/paper/tiles/. It writes three vector PDFs beside that script.
+Use those files in the top-level typesetting directory to rebuild the
+paper. The data in the figures are computed by the drawing script.
+PDF metadata and font versions can vary between toolchains.

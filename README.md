@@ -22,6 +22,7 @@ entries under the best layout. Greedy can use 16,384. The worst ratio
 on these shapes grows as the square root of the capacity. There is
 an exact search with at most 31 probes at this budget.
 
+[Paper](paper/tiles/tiles.pdf) · [Reproduce the figures and proof](paper/tiles/) ·
 [Sharp bounds and examples](docs/dyadic-tiles.md) ·
 [Arithmetic in Lean](formal/Tiles.lean) ·
 [Run the search](algofoundry/dyadic_tiles.py)

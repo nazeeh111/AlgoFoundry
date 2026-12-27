@@ -1,0 +1,11 @@
+algofoundry/__init__.py
+algofoundry/dyadic_tiles.py
+formal/Tiles.lean
+formal/lean-toolchain
+paper/tiles/figures.py
+results/tiles/bounds.txt
+tests/test_dyadic_tiles.py
+tools/check-dyadic-tiles.sh
+verification/dyadic_tiles.cpp
+verification/tile_lean.py
+verification/tiling_example.py
