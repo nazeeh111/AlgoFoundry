@@ -37,6 +37,13 @@ pooled loss among 54 local methods, 164 versus 166. It lost on each
 family to different competitors. The original transfer test failed.
 Only two of its 83 second attempts succeeded.
 
+The complete set of optimal training ties gives just **38 patterns of
+loss on 960 tasks**. Even with perfect foresight, freely reordering
+their final proposals leaves 75 tasks unsolved. Passing the original
+test requires new successful formulas on at least eight of those
+tasks.
+
+[Which errors need a new formula?](docs/instrument-reach.md) ·
 [Study and diagnosis](docs/instrument-results.md) ·
 [Before testing](docs/instrument-plan.md) ·
 [All 981 comparison rows](results/instruments/comparisons.csv)

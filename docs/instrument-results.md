@@ -84,6 +84,17 @@ after seeing the answers is unavailable to a deployed solver. All cases
 have a verified solution at the announced bit count. The last column
 therefore indicates a failure of the tested search procedures.
 
+## What a different training tie could change
+
+The [complete audit of the training ties](instrument-reach.md) found
+38 loss patterns from 25,171,238,116 optimal parameter encodings.
+Only 19 cases can change loss. All final source minimizers beat
+every best constant in both families. All lose on rays to beam 14.
+Even an oracle that selects and reorders any final proposal from
+any of them needs new passing formulas on at least seven ray tasks
+and one moment task before the primary decision is possible.
+This last calculation is a post-study bound with perfect information.
+
 The separate preregistered repair spent extra arithmetic on a weighted
 median calculation for each free coordinate, falling back to the planned
 second formula if nothing changed. It used the same submission limit.
