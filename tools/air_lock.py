@@ -44,8 +44,14 @@ def git(*args):
 
 
 def check_history(seed):
-    check(git("rev-list","--diff-filter=A","HEAD","--",PROTOCOL)==seed,"protocol introduced elsewhere")
-    check(not git("diff","--name-only",seed,"--",*FILES),"registration drift")
+    check(git("log","--format=%H","--diff-filter=A","HEAD","--",PROTOCOL)==seed,"protocol introduced elsewhere")
+    # Git 2.54 rejects diff-filter on rev-list. The second public
+    # commit records the corrected reader. All other inputs must be
+    # byte-identical to the first, and verify() also binds this reader.
+    changed=git("diff","--name-only",seed,"--",*FILES)
+    check(changed=="tools/air_lock.py","unexpected registration difference")
+    original=subprocess.check_output(["git","show",seed+":tools/air_lock.py"])
+    check(sha256(original).hexdigest()=="f9ab480ae7dbf5f254a5bb46d91596ee6cb415a08ab6c0e0f8368b88c79b01f6","unexpected first reader")
 
 
 def register():
