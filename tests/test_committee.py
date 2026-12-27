@@ -1,6 +1,5 @@
 """Check support and lookahead identities against explicit complete programs."""
 from itertools import product
-from hashlib import sha256
 from random import Random
 from unittest import TestCase
 from algofoundry.committee import counters,run,SmallFit

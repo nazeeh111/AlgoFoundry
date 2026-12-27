@@ -105,3 +105,80 @@ ideas of [query by committee](https://cris.huji.ac.il/en/publications/query-by-c
 and [differential inference](https://arxiv.org/abs/1301.3847) predate
 this construction. Any benefit of changing the learned priorities
 requires its own comparison on new inputs.
+
+## How the selector learns
+
+[Build the training stream](../bench/committee_data.py) ·
+[Train](../bench/committee_train.cpp) ·
+[Reconstruct the stream independently](../verification/committee_inputs.py) ·
+[Replay the purchases](../verification/committee_replay.cpp)
+
+The learner reuses 68 groups of numerical experiments and 96 groups
+from the previous coding experiment. All are **training data for this
+model**. In particular the earlier air-quality test has lost its
+status as a test for this model. The program sees the four numerical
+families in order, then the coding pilot, particulate measurements
+and dew points. The cumulative roster sizes are 18, 36, 52, 68, 80,
+122 and 164. The scientific question concerns reuse on later problems.
+
+Start with a zero score. At each stage replay the history available
+so far for every proposed weight vector. Each simulation pays one
+unit for a previously undisclosed binary label. Minimize the sum of
+purchases needed to certify optimality, including successes. The
+learner has the outcome tables for simulation. This is offline
+optimization of an adaptive policy. It would be incorrect to charge
+only the winning simulation as the cost of collecting training data.
+
+A move multiplies old coefficients by eight and adds a signed power
+of two from 1 through 32 times the previous largest absolute
+coefficient (at least one) to one term. Divide by the common divisor
+and remove zeros. Try each nonconstant field alone. After a nonzero
+move, also try each field multiplied by the higher numbered input
+of the last selected term. This is a restricted search for interactions.
+At equal cost prefer no update, then fewer nonzero terms, a single
+field, lower ordered input indices, smaller magnitude and lower signed
+step, in that order. Features and operations were supplied by humans.
+The choice of terms and coefficients is learned.
+
+The trainer caches states by disclosed failures. A success can remove
+an offer but cannot change any other offer or its priority. Up to the
+first rejection in score order the trainer can thus count all unseen
+successes at once. It discards the cache between groups and stages.
+The [independent reader](../verification/committee_training.py)
+regenerates the legal moves, choices and cumulative rosters. It prices
+each proposal by selecting **one** still unpaid experiment at a time.
+It checks the price on each group, including proposals that lost.
+Neither the cache nor prior query outcomes enter the deployed weights.
+
+Run the compact test with Python 3.12, the verification dependencies
+and a C++17 compiler. It uses synthetic groups and tests all seven
+modes. The mutation test moves one purchase between groups without
+changing the sum, and requires the independent reader to reject it.
+
+```sh
+sh tools/check-committee.sh smoke
+```
+
+For a real fit, run the following from the repository root. Choose a
+fresh output path. Training histories can be regenerated using only
+the tracked outcomes. The check rebuilds them independently.
+
+```sh
+mkdir -p build
+c++ -O3 -std=c++17 bench/committee_train.cpp -o build/learn
+c++ -O3 -std=c++17 verification/committee_replay.cpp -o build/replay
+python3 -B -m bench.committee_train --driver build/learn --folder build/fit
+python3 -I verification/committee_inputs.py build/fit/lessons.txt
+python3 -I verification/committee_training.py --file build/fit/growing.json \
+    --executable build/replay --out build/fit/checked.json
+```
+
+The controls limit the vocabulary to the original incidence fields
+(`static`), the ten added fields (`support`), or their union without
+products (`linear`). The `fresh` control resets the weights and uses
+only the current family. It has one update per family and a smaller
+optimization budget. The `reversed` mode adds the same groups in
+reverse family order. The `permuted` mode rearranges labels within
+each group using the tie ranks as indices. This last control preserves
+the number of failures but can couple a label to tie priority. It is
+a sensitivity check, not an exchangeability test.
