@@ -1,0 +1,3310 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.95in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{22,76,120}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={What does a search policy learn from a trial?},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/evidence/}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\intextsep}{10pt}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\src}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\project}{https://github.com/nazeeh111/AlgoFoundry}
+\newcommand{\rev}[2]{\href{\project/commit/#1}{\texttt{#2}}}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-8pt}
+\refstepcounter{figure}\label{fig:#1}\noindent{\small\textbf{Figure \thefigure.} #3\par}\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.} #2\par}\vspace{2pt}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=8000
+\interlinepenalty=50
+\setlength{\jot}{3.5pt}
+\linespread{1.065}
+\renewcommand{\arraystretch}{1.07}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What does a search policy learn from a trial?\par}
+\vspace{6pt}
+{\large Exact certificates and transfer in integer filter design\par}
+\end{center}
+\vspace{-2pt}
+\begin{abstract}
+When an algorithm improves after seeing experimental outcomes,
+which of those outcomes did it need? We study two-attempt search
+for low-noise integer filters. For a fixed family of $2^{32}$
+policies on 639 problems we certify the minimum, every minimizer
+and each deleted problem's replay, for the full fit and every
+single deletion. Exactly 1,272 binary observations suffice and
+no smaller log works if unobserved labels can vary independently.
+Give an observer twelve exact averages per retained path instead.
+The minimum additional number of direct prices for the observed
+replies falls to two, or one with parity. One measurement includes
+the target in a symmetric average. These counts exclude the
+cost of obtaining the observations. We derive the sharp convex bounds for this
+interface. Four fitted inequalities are necessary and sufficient
+to match the full envelope on 2,160 source trials. We recover
+the same four from different paths without terminal feedback.
+On 3,806 external image and acoustic tests the four rules request
+18 prices, tying a generic control and losing by one to an earlier
+fit. In two prospective studies on 432 and 384 physical tasks,
+neither learned proposer meets its joint transfer criteria.
+\end{abstract}
+
+\section{Three roles of experience}\label{sec:intro}
+
+Imagine a filter designer who writes down a sequence of rounding
+choices, tests the resulting formula and gets one chance to repair
+it. After months of work the designer hands over a notebook of
+trials and a new rule for choosing a formula. A colleague can
+reproduce the reported score. Could the colleague also say what
+would have happened without one of the problems? Could the colleague
+have obtained the rule without seeing the final costs at all?
+
+These are distinct questions about the same experiment. The choice
+of what to try carries information. Intermediate numerical work
+can already reveal the answer. The last measurement may supply
+a further signal that changes the next choice. Attributing a
+successful design to accumulated feedback requires separating the
+three. Here we can vary them one at a time and sometimes rule out
+all alternative explanations \emph{within an explicit observation
+model}.
+
+\subsection{A falsifiable version of the question}
+
+Our working hypothesis is that a useful form of experience is
+learning which partial computations predict a repairable failure.
+A search policy should then make fewer failed attempts on new
+measurement equations, even when both an earlier policy and the
+new one have the same opportunity to retry. A second learner
+attempts a different task. Can it turn observations along the
+search into reusable, rigorously safe tests for skipping the
+final evaluation?
+
+There are two ways this explanation could fail. A new optimizer
+may owe its apparent improvement to the particular training cases
+or to a choice among tied weights. Or the measurements supplied to
+the learner may determine its output even with the recorded outcomes
+erased. We give algorithms to test both possibilities.
+
+\lead{What is fixed.}
+A search can construct previously unseen integer formulas, compare
+them, update its weights and use the new weights on another task.
+The domain, allowed integer moves, available measurements and
+the use of convexity are supplied. The proof search computes
+coefficients of inequalities and constructs alternative responses.
+The analysis of that search and the data structure in
+Appendix~\ref{sec:grid} are mathematical contributions of this study.
+The trained policy produced neither proof.
+
+\lead{What is measured.}
+The historical corpus is exposed. It is suitable for exact
+identification statements. In particular, the 1,272 result is
+an instance certificate with a matching lower bound. It is neither
+a training budget nor a sample complexity result. The first four
+prospective comparisons were fixed before their outcomes were examined.
+One tests a rule for intervening on training, one tests the
+trained proposer on different instruments, one tests the learned
+inequalities on images and sound measurements, and a further study
+examines the order in which the verifier reads existing measurements.
+A later comparison tests a new beam policy on signed measurement
+operators after exposing all earlier tasks.
+
+\lead{Which parameters.}
+The first proposer has 46 signed weights. An update optimizes two
+integers that mix the current policy with proposed directions.
+We can inspect the entire two-dimensional section of an update
+without assuming that a local minimum is global. A result for a
+fixed section does not identify what a sequence of freshly
+proposed directions would do. We perform complete retrainings
+to examine that difference.
+
+\lead{Why keep the ties.}
+Even the full-data optimum on our reference section has 23,439
+different settings. A log that certifies the chosen one may
+silently admit extra optimizers. There is then no reason for a
+different implementation to choose a policy with the same
+behavior on new problems.
+
+\section{Two attempts at an exact formula}\label{sec:setup}
+
+Measurements have the form $Mv+\eta$ for a clean signal $v$ and
+errors satisfying $|\eta_i|\le w_i$. To estimate $t^\top v$,
+use an integer row $r$ divided by $C=2^b$. Exactness for every
+allowed signal is the equation $M^\top r=Ct$ in a basis of the
+signal space. The exact worst-case error is
+\[
+ C^{-1} P(r),\qquad P(r)=\sum_i w_i|r_i|.
+\]
+The triangle inequality is attained by taking each error at its
+bound with the sign of $r_i$. Let $R$ be the least error allowing
+real coefficients. Assume $R>0$ and $\epsilon>0$. We accept an integral
+price at most $K=\lfloor C(1+\epsilon)R\rfloor$. A primal feasible
+row and a matching dual functional certify $R$. A legal candidate
+at depth $b$ together with infeasibility at depth $b-1$ certifies
+minimality when $b>0$, since doubling preserves the formula.
+At zero depth only feasibility is needed.
+
+\lead{Representing the search.}
+In the instances studied here the integral solutions are
+parameterized by
+\[
+                r=C r_0+H z,\qquad z\in\Z^s.
+\]
+The input includes an ordered choice of independent zero coordinates
+at a real optimum. These fix a basis and a conditional rounding
+schedule. On a prefix the next coordinate has a rational center.
+Call its nearest integer 0 and its alternative neighbor 1, breaking
+nearest ties to even. Follow $h=s-1$ binary choices and round the
+last center to the nearest integer. The search is restricted to
+these paths. A certificate for the global minimum precision uses
+a separate integer search. An unrestricted solution at that depth
+can lie outside the path class.
+
+\lead{An example of a decision.}
+Let $u$ be the noise-weighted signal at the current conditional
+mean, $B$ its change per unit innovation at the next coordinate,
+$e$ the change to the nearest integer and $g$ the dual sign vector.
+A forecast used in the initial policy compares the two children's
+values of
+\[
+      \sum_i (|z_i|-g_i z_i),\qquad z=u+\tfrac34 eB.
+\]
+This is a signed forecast, with the next innovation partly applied.
+The dual term gives the excess above the real optimum after
+normalization. Another forecast simply compares distances. These
+are intermediate numerical calculations on both branches.
+They can be very informative about the final price.
+
+\subsection{The policy, its log and the audit target}
+
+At a prefix compare two integer scores $a,b$ evaluated on that
+prefix. Write $Q=65{,}535$ and $W=\{0,\ldots,Q\}^2$.
+At weights $(x,y)\in W$, take branch 1 iff
+\[
+                     (Q-x)a+xb>0.
+\]
+After a failure on $p$, reverse the earliest decision maximizing
+$(Q-y)u_j+yv_j$. Follow the branch rule on the regenerated suffix.
+The priorities can use the failed program and its measured
+response. Once these are fixed the priorities are independent
+of the mixing weights. A successful first attempt ends the run.
+
+\lead{Two levels of the model.}
+For the general learner, each branch score is a dot product on
+19 integer features and each priority uses 27. The two endpoints
+are the incumbent and a proposed update. For the fixed reference
+section, $a$ is the signed forecast contrast and $b=10^6$.
+Given nonnegative costs $A,B$ on the two branches, the contrast is
+$10^6(A-B)/(0.05+A+B)$ rounded to the nearest integer. Costs are
+rounded to seven decimals first, with ties to even throughout.
+Here $(u_j,v_j)=(1-2p_j)(a_j,d_j)$ where $d_j$ is the distance
+contrast. The hypothetical retry $q$ on this section therefore
+depends on geometry and weights alone.
+
+Write $f_{ip}\in\{0,1\}$ for a failure on task $i$, path $p$.
+With the two paths at weight $\theta$ understood, the loss is
+\begin{equation}\label{eq:cost}
+ d_i(\theta)=f_{ip}(1+f_{iq}),\qquad
+ D(\theta)=\sum_i d_i(\theta).
+\end{equation}
+For $N$ tasks, $D=2N-S_1-S_2$, where $S_j$ counts successes
+within $j$ attempts. A one-unit improvement can trade an earlier
+success for two later ones. We report both counts.
+
+\lead{Required output.}
+For the full fit and each deletion $i$, return the minimum
+and the entire set of minimizing weights. For each optimum after
+deletion also return the omitted task's loss there. Call this
+vector of answers the \emph{audit}. A log is sufficient if every
+allowed completion gives the same audit. A path label is indexed
+by task and complete path and can be reused anywhere. The choice
+of which labels to reveal conveys no advice about their hidden
+values. Only the observation model changes across the next sections.
+
+\section{A log sufficient for every deletion}\label{sec:partial}
+
+First allow each undisclosed path outcome to be an independent
+bit. Within a task, reusing a path reuses its bit. In a partial log
+replace every unknown by success. Write $\underline d_i$ for this
+optimistic cost, $\underline D$ for the total, and $C_0(\theta)$
+for the number of tasks whose entire run at $\theta$ is known.
+An unknown first outcome leaves the run unresolved even if its
+possible retry has been observed.
+
+\begin{theorem}[Stopping rule]\label{th:stop}
+The log determines the audit if and only if $C_0(\theta)=N$
+at every optimistic optimizer of the full fit and of each
+single deletion.
+\end{theorem}
+
+\begin{proof}
+Changing an unknown to a failure cannot decrease the loss at
+any weight. All settled optimizers retain their costs. If the
+condition holds, no extra weight can join them and all omitted
+replays are determined.
+
+Conversely, consider an unresolved optimistic winner and the
+completion setting every unknown to success. Flip just the first
+unknown on a reached unresolved trajectory. If this is the first
+attempt the loss rises from zero to at least one. If it is the retry
+the loss rises from one to two. On a retained task this raises the
+minimum or removes that weight from the winning set. On the omitted
+task it changes its replay. Both completions respect the log.
+\end{proof}
+
+The proof also applies when a recorded failure supplies a fixed
+priority vector and unknown failures admit any consistent priority.
+The flip of an unknown first outcome costs at least one for
+every choice of priority. The numerical lower bounds below use
+only the fixed, label-independent priorities.
+
+\lead{Active fitting.}
+Query an unresolved winner on its unresolved tasks, record the
+outcomes and reoptimize. Each iteration discovers a new label.
+Termination follows from finiteness. This approach controls the
+number of useless trials on easy sections, but has no general
+sublinear guarantee. It matters that the optimistic computation
+can be performed directly from the partial log. We describe that
+computation next.
+
+\subsection{Where a failed attempt can be reused}
+
+Fix one path $p$ of length $h$. At each of its prefixes,
+agreement with the recorded bit imposes an integer half-line
+constraint on $x$. Denote their intersection inside $[0,Q]$
+by $I_p$. Let $J_{p,j}$ impose agreement except at step $j$,
+where disagreement is required. This is the set that yields $p$
+when the action at step $j$ is reversed. It is independent of
+which first path triggered the reversal.
+
+\begin{lemma}\label{lem:two}
+At most two of the intervals $J_{p,j}$ are nonempty, even when
+$I_p$ is empty. All nonempty ones can be found in $O(h)$ time.
+\end{lemma}
+\begin{proof}
+To violate one lower bound alone it must be strictly larger
+than every other lower bound, including the domain boundary.
+There is at most one such constraint. Likewise only the unique
+strictly smallest upper bound can be violated alone. An always
+false constraint can be written as $x\ge Q+1$. Keep the two
+largest lower and two smallest upper bounds with multiplicity.
+They suffice to intersect the remaining constraints when reversing
+either exceptional bound.
+\end{proof}
+
+The winning interval $K_{p,j}$ of reversal $j$ after a recorded
+failure $p$ is given by an upper envelope of lines in $y$.
+Sort by slope, discarding dominated parallel lines, and insert
+lines on a stack with their first winning integer. A new steeper
+line must lead by one unit if it loses a tie. Pop the top while
+the new line wins no later than the top's first winning integer.
+Each line is pushed and popped at most once.
+
+\lead{Rectangle compilation.}
+A success contributes $(0,1)$ on $I_p\times[0,Q]$ and a failure
+contributes $(1,0)$ there. For every recorded $q$ add
+$(f_{iq},1)$ on
+\[
+              (J_{q,j}\cap I_p)\times K_{p,j}
+\]
+for each overlapping recorded first failure $p$. The two components
+sum to $(\underline D,C_0)$ because the first path and the
+conditional retry are unique. For each $j$ the $J_{q,j}$ are
+pairwise disjoint. Two sorted lists of disjoint intervals have
+at most the sum of their lengths in overlaps, by charging the later
+start. With $f$ records on one task there are $O(hf)$ visits.
+Using binary search to begin each scan, total compilation costs
+$O(fh\log(h+1)+f\log(f+1))$ word operations including the envelopes.
+
+\subsection{One field of costs, many fits}\label{sec:index}
+
+The loss levels on task $i$ are nested sets
+$S_{ik}=\{\theta:\underline d_i(\theta)\ge k\}$ for $k=0,1,2$.
+Each is a disjoint union of rectangles, with $S_{i0}=W$.
+The minimum after omitting $i$ is
+\begin{equation}\label{eq:levels}
+ \min_{\theta\in W}(\underline D-\underline d_i)
+ =\min_{k\in\{0,1,2\}}\left(\min_{\theta\in S_{ik}}\underline D-k\right).
+\end{equation}
+Use $+\infty$ on the empty set. At each point the best eligible
+$k$ is the actual loss. Moreover, a point attaining a winning
+term cannot have higher task loss than $k$ because its own higher
+level would strictly improve that term. Thus the winning levels
+are disjoint and their multiplicities give the whole histogram
+of omitted losses across the optimal weights.
+
+\begin{theorem}[Static rectangle minima]\label{th:grid}
+A zero grid with $m$ signed rectangle additions admits a static
+index of $O(n\log n)$ words built in $O(n\log n)$ time,
+$n=m+2$. An arbitrary later rectangle query returns the minimum,
+its multiplicity and the lexicographically first attaining point
+in $O(\log n)$ time. We count constant-time word operations on
+coordinates, partial sums, counts, products through the grid area
+and bit scans, with words of at least $\lceil\log_2 n\rceil$ bits.
+\end{theorem}
+
+Appendix~\ref{sec:grid} proves the theorem. The main device is to
+propagate the minimum of the ancestor contribution over the clipped
+ends of a query. This avoids a new binary search at each level.
+Compared with Lemma 8.2 of Lau and Ritossa~\cite{lau}, the bound
+saves one logarithmic factor in preprocessing, space and query time
+for the static additive setting. We make no claim for interleaved
+updates or assignments.
+
+With $m$ total compiled rectangles a constant number of these
+indexes gives all deletion minima, counts, representatives and
+stopping tests in $O(N+n\log n)$ time and space for one log.
+Use $\underline D$ to count and $(N+1)\underline D+C_0$ to detect
+an unresolved optimizer. There are at most $1+m$ loss rectangles
+to query. For an integral external loss $0\le T\le B$, using
+$(B+1)\underline D\pm T$ also recovers both extrema of $T$ among
+ties, including external rectangles in $m$. This is an implicit
+representation. Listing billions of individual ties would incur
+its own output cost.
+
+\section{The price of an audit in bits}\label{sec:minimum}
+
+The historical set consists of 639 distinct tasks after removing
+three duplicate derivative specifications. We fix the ordered
+basis as well as the real optimum. On twelve cycles and ten surfaces
+more responses are zero than needed for a basis. Changing the selected
+zeros can change the very first path. The independent reader checks
+the geometry by duality and recovers all 24,829 prefix comparisons,
+including unreachable ones, by rational arithmetic. These agree with
+the stored precision conventions. Section~\ref{sec:experiments}
+describes the other fits.
+
+\begin{theorem}[An instance minimum]\label{th:binary}
+On the specified two-direction section and the supplied 639
+geometries the minimum number of labels determining the audit
+in the independent-bit model is exactly 1,272.
+\end{theorem}
+
+\lead{Upper certificate.}
+An independently read log of this size induces a subdivision into
+$1{,}140\times237$ cells. Scanning the optimistic cost after each
+deletion verifies Theorem~\ref{th:stop} throughout. The full minimum
+is 215 at 23,439 pairs. Deletion minima are 213, 214 and 215 on
+89, 40 and 510 tasks respectively. The union of all winning sets has
+367,511 pairs.
+
+\lead{Indispensable labels.}
+Every label actually reached by any true optimum, including on a
+deleted task, must be revealed. Flipping it alone changes that
+weight's included loss or its omitted replay. This argument also
+applies to a failed first attempt, whose loss falls to zero if it
+becomes a success. The union $M$ of the reached labels has size 870.
+One representative of each winning cell suffices to recover the
+union since each reached trajectory is settled and its boundaries
+were included in the subdivision.
+
+A separate erasure calculation on the 4,211 reachable labels finds
+18 further individually compulsory outcomes, all failures.
+Deleting one label from the entire table tests indispensability
+because sufficiency is monotone under disclosure of further true
+labels. This gives only 888 individually necessary labels.
+Proving that the remaining 384 places cannot be saved requires
+a collective obstruction.
+
+\subsection{A weighted obstruction to every shorter log}
+
+Write $m_i$ for the true minimum without task $i$. The lower
+certificate gives 34 triples $(\theta_r,i_r,\lambda_r)$
+with positive integer weights. Each $\theta_r$ is a nonwinner for
+the indicated deletion. In any sufficient log the optimistic
+loss of this rival must be at least $m_{i_r}+1$. Otherwise a
+completion with all unknowns passing would lower the minimum
+or add a tie. Summing gives the requirement
+\[
+          B=\sum_r\lambda_r(m_{i_r}+1)=108{,}696.
+\]
+
+Let $T_j$ consist of the successes on task $j$ verified in the
+upper certificate or a further 149 successful trials supplied for
+this proof. These are properties of the actual instances. A
+competing log is free to omit any of these successes outside $M$.
+Let $S$ be its extra labels on task $j$ and let $z_p$ indicate
+membership of $p$ in $M\cup S$ on that task. For the two paths
+$p,q$ of rival $r$ on task $j$ the optimistic contribution
+is bounded above by
+\[
+ u_{jr}(S)=\ind_{\{p\notin T_j\}}
+       \big(z_p+\ind_{\{q\notin T_j\}}z_p z_q\big).
+\]
+Indeed this grants any disclosed outcome outside the known
+successes the full benefit of failing. A failed retry still
+requires disclosure of its first failure.
+
+Charge 40 per extra label and maximize separately for each task,
+\[
+       H_j=\max_S\bigg(\sum_{r:i_r\ne j}\lambda_r u_{jr}(S)-40|S|\bigg).
+\]
+Only labels appearing in those terms matter. The largest set to
+consider contains twelve labels. Exact enumeration gives
+$\sum_j H_j=92{,}653$. For $k$ total labels beyond $M$ it follows that
+\[
+      108{,}696\le92{,}653+40k,\qquad k\ge402.
+\]
+Even 401 more fall short by three weighted units. Together with
+the upper certificate this proves Theorem~\ref{th:binary}.
+The proof of minimality inspects 1,421 labels, distinct from the
+1,272 required to recover the audit.
+
+\subsection{Three costs of the same certificate}\label{sec:cost}
+
+There are 25,468 possible complete binary paths in the source
+tasks. Our retrospective builder prices the 4,211 reached by the
+reference section, over both attempts, on the observed outcomes.
+It forms a common subdivision of $2{,}498\times1{,}056$ cells.
+This larger subdivision is a search aid. It is not needed to
+inspect the retained certificate.
+
+Write $L=\min D$ and $\Delta_i=L-m_i$. At a given point the
+least excess over any of the optima, including the full fit, is
+\[
+          D-L-\max\{0,\max_i(d_i-\Delta_i)\}.
+\]
+This follows by subtracting $m_i$ from $D-d_i$ for each $i$.
+The zero cells give the compulsory trajectories. Replacing the
+losses by their optimistic values while holding $L$ and $\Delta$
+fixed identifies violated rival constraints outside these cells.
+
+For discovery, put one variable in $[0,1]$ on each remaining
+failed path. Replace the product for a retry by an auxiliary
+bounded above by each factor. The constraints require a lower
+bound on loss, so the auxiliary can take the smaller factor.
+We added violated rivals in batches. A first unrestricted integer
+solve ran out of its allotted time without a feasible incumbent.
+Fixing integral coordinates of the relaxation led to 1,273
+labels. Freeing all positive coordinates led to 1,272.
+Multipliers from the relaxation suggested the integer prices in
+the proof. No floating-point objective or claimed solver status
+is needed for either certificate.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{cost}{Distinct path labels on the same reference section.
+The last column describes the work charged by each number.}
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Labels & Purpose\\
+\midrule
+4,211 & Construct the complete reachable history\\
+1,693 & Obtain a sufficient audit online from an empty log\\
+1,688 & Keep a fixed 1,683-label log and extend it optimally\\
+1,421 & Check both sufficiency and minimality of the replacement\\
+1,272 & Reconstruct the full audit from the replacement alone\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+The training run that proposes new directions is a different
+experiment. Replacing its history by these 1,272 labels would
+not reproduce the proposed directions.
+
+\section{Keeping groups of experiments}\label{sec:bundle}
+
+The integer search in Section~\ref{sec:cost} offers no general
+approximation guarantee. A second approach uses the fact that a
+later failure matters only behind a known prefix. It applies to
+a finite explicit panel of deterministic policies with up to $h$
+attempts per task, terminating on success. Task alphabets are
+disjoint. Within a task an observed label can be reused across
+policies or attempts. The builder has the true trajectories.
+Only the reader faces unknown bits. The mandatory set $M$
+again contains the labels reached by every winner in the sense
+of a union over fits and winning policies.
+
+\lead{From the audit to a covering problem.}
+Give one row $r$ to each combination of policy and fit in which
+that policy loses. Include only tasks present in the fit.
+On task $i$ list the initial string of failures on the actual run.
+The optimistic loss equals the number of its nonempty prefixes
+whose labels have all been disclosed. This holds even when paths
+are generated adaptively, since the optimistic run stops at the
+first unknown failure. Subtract $M$ from every prefix set, credit
+each empty set and reduce the row demand of one above the true
+optimum accordingly. Drop satisfied rows. Call the remaining
+demands $b_r$ and the remaining lists
+\[
+       \varnothing\ne P_{ri1}\subseteq\cdots\subseteq P_{rih_{ri}}.
+\]
+Inclusion can be equality when a later label is compulsory. For
+selected extra labels $S_i$ write
+$d_{ri}(S_i)=\sum_k\ind_{\{P_{rik}\subseteq S_i\}}$.
+The exact extra cost is
+\begin{equation}\label{eq:cover}
+ \min\sum_i|S_i|\quad\text{subject to}\quad
+          \sum_i d_{ri}(S_i)\ge b_r\quad\text{for every }r .
+\end{equation}
+A violated constraint gives a spurious tie or a lower minimum
+under the optimistic completion. Conversely $M$ fixes all winners
+and the constraints exclude all losers.
+
+\lead{Why a single label can mislead.}
+The contribution of two labels can exceed the sum of their
+individual contributions. A common tail of failures may be
+worthless until the first failure has been purchased. Capping
+progress at each row's demand creates diminishing returns across
+different tasks. We exploit both properties.
+
+\subsection{An exact density calculation by maximum flow}
+
+At a given step let $c_r$ be the residual row demand clipped at
+zero. Choose a task $i$. Remove credited prefixes, take the
+first $c_r$ remaining ones on each row, and remove paid labels
+from each. The gain $g_i(U)$ of buying a nonempty group $U$ of
+new labels on this task is exactly the number of the resulting
+sets contained in $U$. Indeed, the completed prefixes always
+form an initial segment. Thus truncation \emph{before} optimizing
+the group gives the exact capped gain.
+
+Choose a task and group maximizing $g_i(U)/|U|$. To improve a
+candidate ratio $a/b$, solve
+\[
+                 \max_U\big(b g_i(U)-a|U|\big)
+\]
+including the empty group. Give each prefix occurrence profit
+$b$, each label cost $a$, and each prefix a directed implication
+to every label in it. A minimum cut with profits on source arcs,
+costs on sink arcs and implication capacities above total profit
+maximizes this expression on its source side. Breaking an
+implication costs more than discarding all profits.
+This is the maximum closure construction~\cite{hochbaum},
+applied to a density search~\cite{goldberg}. At positive surplus
+replace the ratio by the returned density. Zero surplus proves
+optimality. Strict increases terminate in polynomially many steps
+because the numerator and denominator are bounded by the explicit
+numbers of occurrences and labels.
+
+\begin{theorem}\label{th:harmonic}
+For $R>0$ remaining rows let $A=\max_i\sum_r h_{ri}\le hR$
+and $H_a=\sum_{j=1}^a 1/j$. Iteratively buying a group of
+maximum density costs at most $H_A$ times the optimum
+in~\eqref{eq:cover}, in polynomial time for explicit lists.
+\end{theorem}
+
+One could treat every possible group on a task as a separate
+item in a submodular cover~\cite{wolsey}. A row counts the union
+of its completed prefixes up to a cap. The item list can be
+exponential. The density calculation avoids enumerating it and
+lets later groups use labels already paid for. A direct proof
+accounts for the resulting changes in gain on the same task.
+
+\begin{proof}
+Fix optimal groups $O_i$. Distribute each initial demand
+as integer credits among the tasks, at most $d_{ri}(O_i)$ per
+task. At all times maintain credits $a_{ri}$ with
+\[
+ \sum_i a_{ri}=c_r,\qquad
+ 0\le a_{ri}\le\max\{0,d_{ri}(O_i)-d_{ri}(S_i)\}.
+\]
+Only remove credits. A purchase on task $i$ reduces the bound
+on that task by at most the number of newly credited prefixes.
+The actual row gain is that number capped at $c_r$.
+Remove any excess on $i$ first and then arbitrary credits on
+the row to attain the new sum. This preserves the invariant.
+
+Put $A_i=\sum_r a_{ri}$. When $A_i>0$, buying
+$O_i\setminus S_i$ would remove at least $A_i$ units.
+The greedy cost per unit paid this step is therefore at most
+$|O_i|/A_i$. Charge the actual cost per unit to every removed
+credit. If $k$ credits of task $i$ disappear, their total charge
+is bounded by
+\[
+ \frac{k|O_i|}{A_i}\le |O_i|\sum_{j=A_i-k+1}^{A_i} \frac1j .
+\]
+Each $A_i$ starts at most $A$ and only decreases. The charge
+sums to at most $H_A \sum_i|O_i|$. Each step purchases a new
+label and a positive-gain step exists whenever a credit remains.
+\end{proof}
+
+\lead{Large policy spaces.}
+One can start from a subset of rivals, solve afresh and add rows
+violated by the returned log. If exact separation eventually
+certifies sufficiency, the bound with $A$ from just the final
+restricted list holds relative to the global optimum. That list
+gives a relaxation. There can be many separation rounds and the
+explicit panel can itself be exponential in the input description.
+
+\lead{A second use of closure.}
+The local surplus $H_j$ in the proof of Theorem~\ref{th:binary}
+is also a maximum closure objective. Give each positive term
+its rival's profit and each nonmandatory label cost 40.
+The same network works with any number of prerequisites.
+Our independent verifier uses exhaustive integer enumeration there
+because at most twelve optional labels occur together.
+
+\subsection{An unbounded separation from individual greedy}
+
+For each $h\ge8$ take one winner and $2h$ rivals arranged in $h$
+pairs. The winner alone fails once on each of $h-1$ background
+tasks. It immediately succeeds elsewhere, always using labels
+separate from rival failures. Two main tasks each have a private
+first failure per rival followed by a common tail of $h-1$ failures
+on that task. Each pair also has $h+1$ tasks where both members
+share a first failure followed by success. Other rivals succeed
+immediately there. The winner costs at most $h-1$. Each rival
+costs $3h+1$ and still costs at least $2h+1$ after any deletion.
+
+\begin{proposition}
+Exactly $6h-2$ observations beyond the winning trajectories
+suffice. Greedy restricted to individual observations buys $h(h+1)$
+regardless of how it breaks ties.
+\end{proposition}
+\begin{proof}
+Both main tasks cost $2(2h+h-1)$ and suffice even if either is
+omitted. Suppose $k$ pairs buy fewer than $h$ pair-specific labels.
+Every such pair needs four private first labels by deleting the
+other main task. For $k\ge2$ let $d$ be the fewest pair-specific
+labels among them. Both common tails must extend at least
+$h-1-d$ steps. Hence the cost is at least
+\[
+     4k+kd+(h-k)h+2(h-1-d)\ge 6h-2.
+\]
+If $k\le1$ the other pairs cost at least $(h-1)h\ge6h-2$.
+
+While only pair-specific labels have been bought, both members of
+a pair have identical shortfalls. If fewer than $h$ have been
+bought for a pair, the full fit and all deletions of non-background
+tasks remain short for both members. At exactly $h$, the $h$
+deletions of purchased labels remain short. Thus if there are
+$t>0$ short rows per member then $t\ge h$. A private first failure
+gains at most $t$. An unused pair label gains at least
+$2(t-1)>t$. A tail alone gains nothing. This forces every
+pair label before termination.
+\end{proof}
+
+For $h=8,12,16,20$ the flow-based algorithm used exactly
+$46,70,94,118$ labels. The respective individual costs were
+$72,156,272,420$. This is a constructed stress test of a growing
+attempt budget. The filter application has only two attempts.
+
+\subsection{Counting all observations}
+
+The preceding separation concerns extra observations. There are
+$n=(h+1)^2$ tasks, so one success per task and $h-1$ failures
+give $h^2+3h$ mandatory observations. The ratio of the total
+lengths approaches two. Can it grow without bound even when
+we charge for the winning trajectories?
+
+\begin{corollary}
+Individual greedy can retain $(h^2+4h+1)/(9h-1)$ times as
+many observations as the minimum \emph{total} log. On this
+family the group algorithm returns a minimum log.
+\end{corollary}
+\begin{proof}
+Let all pairs use the same $h+1$ distraction tasks but give each
+pair a distinct failure label on each task. This leaves $n=2h+2$
+tasks. Deleting a distraction removes exactly one possible failure
+per pair. The proof of the two extra costs goes through verbatim.
+The mandatory count falls to $3h+1$, giving the stated ratio.
+
+For either construction a main group with $p$ private starts and
+$q$ consecutive tail labels has initial density
+\[
+       \frac{p}{p+q}
+        \left(n(1+q)-(h-1)\ind_{\{q=h-1\}}\right).
+\]
+The task's own deletion gains nothing and the $h-1$ background
+deletions cap the last step early. Nonconsecutive tails offer no
+improvement. For fixed $q$ maximize at $p=2h$. At this $p$ the
+ratio increases in $q$, including the last increment since
+$n(2h-1)>(h-1)(3h-2)$. Its maximum exceeds $2n$, the initial
+density of any distraction group. Only rows omitting this first
+main task remain. The other main task now has density
+$p(1+q)/(p+q)$, maximized at the same sizes and greater than two.
+It finishes the cover.
+\end{proof}
+
+Optimality is specific to these examples. For a one-attempt
+counterexample let the winner succeed on five tasks. One rival
+per element of $\{0,\ldots,6\}$ uses a common failure label on
+a task if its element belongs to the task's set, otherwise the
+winner's success. Take the universal set, $\{0\}$, $\{1,2,3\}$,
+$\{4,5,6\}$ and $\{1,2,4,5\}$. Deletion robustness requires two
+covers per element. The first four suffice and zero forces the
+first two. Greedy starts with the universal and the four-element
+sets, eventually buying all five.
+
+\fig{growth}{.91}{All retained labels including the winning
+trajectories in the shared construction. Symbols are counts from
+the two implementations. The curves are the derived lengths
+$h^2+4h+1$ and $9h-1$.}
+
+\subsection{Historical size and cost of grouping}
+
+The constructed advantage could be unrepresentative of actual
+search. We ran the two selection procedures on the full historical
+section after determining all 4,211 reachable labels. They
+share the 870 mandatory labels. Of the rest, 2,749 are failures
+eligible for purchase. Neither procedure was initialized with the
+minimum certificate. At each generation separate rivals against
+both current proposals, pool them and rerun both selection methods
+on the common list from the mandatory labels. Stop when neither
+proposal admits a violation. This took ten enlargements and a
+final separation check.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{gains}{Additional labels and group purchases on the same
+constraints. A larger set of constraints can improve a greedy
+solution because earlier choices are reconsidered.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Rivals &48&96&192&256&346&417&482&541&573&574\\
+\midrule
+Individual &211&321&360&402&415&416&420&422&422&423\\
+Grouped &211&316&361&395&415&419&423&419&420&421\\
+Groups &211&235&320&349&365&377&379&370&373&374\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+A second implementation reconstructs 237,924 nonempty prerequisites
+on these rivals. It checks the selected density at every move by
+local subset enumeration on at most fourteen labels. For an
+unchanged task the previous maximum is an upper bound because
+outstanding demands can only decrease. The separate final
+certificate checks recover all 640 fits, with no access to the
+discarded labels. The two logs of sizes 1,293 and 1,291 share
+1,255 labels. They exceed the optimum by 21 and 19, respectively.
+
+Preparation of the experiments and the partition took 19.15
+and 3.81 CPU seconds. The common search took 77.09 seconds,
+including 14.69 for separation, 26.48 for individual purchases
+and 35.43 for group choices. Grouping saved just two retained
+bits here, at additional computational cost.
+
+\section{What a partial evaluation already reveals}\label{sec:observations}
+
+We return to the two-attempt section of Section~\ref{sec:minimum}.
+The previous model deliberately ignored numerical implications of
+the geometry. A partial filter can carry considerable information
+about whether its last rounding will pass.
+
+\lead{An extra observation channel.}
+After the binary decisions, move a fraction $t$ from the last
+conditional mean to its nearest integer. The unscaled price has
+the form $F(t)=\sum_j w_j|z_j+t d_j|$, with $F(1)$ integral.
+A measurement of center $a$ and radius $b\ge0$ returns
+\begin{equation}\label{eq:fold}
+ A(a,b)=\frac{F(a-b)+F(a+b)}2
+       =\sum_j w_j\max\{|z_j+ad_j|,b|d_j|\}.
+\end{equation}
+The second equality follows by separating the cases of larger
+and smaller absolute shift. These are exact versions of partial
+costs available in the final branch's numerical calculations.
+Computing them requires additional arithmetic. In particular,
+$A(0,1)$ includes the average of the target and its reflection.
+Hiding this average would be a different experiment.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{menu}{The twelve scalar observations. Each listed center or
+radius in a row is paired with the fixed entry in the other column.}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Center & Radius & Count\\
+\midrule
+$0,-1/2,1/2,3/4$ & $0$ &4\\
+$0$ & $1/4,3/4,1,5/4,3/2,2$ &6\\
+$1/4,3/4$ & $33/50$ &2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+\lead{A sharp bound using only five.}
+Put $H_t=A(0,t)$. Convexity gives
+\begin{align*}
+     2F(3/4)-F(1/2)&\le F(1)\\
+     &\le 2H_1-4H_{3/4}+2F(3/4)+F(-1/2).
+\end{align*}
+For the upper inequality, bound $F(-1)$ below by a secant
+through $-3/4$ and $-1/2$, then subtract from $2H_1$.
+For any target between the two bounds set the reflected value
+by subtraction. Both endpoint slopes are admissible, so linear
+interpolation realizes that target for any feasible five readings.
+The interval width is $2(H_1-2H_{3/4}+H_{1/2})$.
+
+\subsection{Compiling sharp bounds from all twelve observations}
+
+We first work with arbitrary real convex functions on $[-2,2]$,
+without integrality or a lower bound on their minimum. Let $u$ be
+the measurement vector and $z=F(1)$.
+
+\begin{theorem}\label{th:facets}
+The feasible cone of $(u,z)$ has 28 facets. Ten are consistency
+conditions $C_k(u)\ge0$. For consistent observations the exact
+target interval is
+\[
+      \max_{1\le i\le6}L_i(u)\ \le z\le\
+      \min_{1\le j\le12}U_j(u),
+\]
+where all the displayed functions are homogeneous linear forms.
+\end{theorem}
+\begin{proof}
+There are 19 distinct abscissae. On their heights $v$ impose
+the 17 successive nonnegative changes in secant slope $Dv\ge0$.
+This suffices by linear interpolation. Write $Pv=(u,z)$.
+The 13 rows of $P$ are independent. For a basis matrix $N$ of
+$\ker P$ take the cone
+\[
+           \{\lambda\ge0:\lambda^\top D N=0\}.
+\]
+Every member defines a unique inequality $a^\top Pv\ge0$ via
+$a^\top P=\lambda^\top D$. Farkas' lemma gives the converse.
+The map is injective since $D$ has full row rank. Strictly convex
+samples exist and $P$ is onto, so the projected cone is full
+dimensional.
+
+An extreme ray has positive entries on a support whose restricted
+nullspace is one-dimensional. A second direction would permit
+a small perturbation of both signs. Conversely any decomposition
+of such a positive vector must stay on its support and hence on
+the same ray. Since $N$ has six columns the support size is at
+most seven.
+
+For the finite calculation enumerate all subsets of at most
+seven rows of $DN$, solve the restricted dependencies exactly
+and retain the positive ones of nullity one. Normalizing to
+primitive integer coefficients gives 28 inequalities with
+respectively 10, 6 and 12 zero, positive and negative target
+coefficients. A direct witness for each sets the curvature
+on its support to zero and all other curvatures to one.
+Integrating from two zero heights makes just that inequality
+tight, since no other extreme support is contained in it.
+\end{proof}
+
+\subsection{Independent projection and the observation contract}
+
+The discovery algorithm uses successive elimination. It substitutes
+the measurement equations, pairs positive and negative rows to
+cancel one hidden height at a time and keeps the minimal supports.
+Every nonnegative combination canceling that height decomposes into
+pairs and zero rows by matching positive with negative mass.
+The intermediate numbers of rays are $17,16,15,15,15,18,28$.
+The independent calculation in Theorem~\ref{th:facets} obtains
+the kernel from a graph of averaged pairs. A zero-measurement
+perturbation must alternate signs along every edge and vanish
+on a component containing an odd cycle or a loop. It enumerates
+the supports directly. Both procedures can be exponential on
+other menus.
+
+\lead{Direct prices.}
+Fix the path identifiers used by the 1,272-label upper certificate.
+The observer sees twelve exact measurements on each of these
+paths and the same fixed decision functions as in the binary
+experiment. It may query the integer price of a particular path.
+Every occurrence of a label uses the same price. A completion
+assigns each label its own convex response, consistent with the
+measurements supplied for that label, the integer condition and
+every direct reply. Responses can vary independently across paths.
+We may impose the real lower bound $CR$ throughout the interval.
+The upper bounds below also hold if this last restriction is removed.
+
+This model is deliberately weaker than the actual physics. The
+measurement equations together with unlimited calculation determine
+all the true prices. The checker reproduces the observations from
+the equations but may use only the stated implications in testing
+completion invariance. The alternative curves need not be realizable
+with the original instrument. The lower claim is about information
+under this interface.
+
+\lead{Cost units.}
+The observation budget is already $12\times1{,}272=15{,}264$
+exact scalars. On nine paths even the fractional state coincides
+with the completed filter. The number of additional direct prices
+is neither a bit count nor an estimate of time. We report both
+the benefits and the arithmetic cost of providing this information.
+
+\subsection{Two explicit prices, or one with parity}
+
+\begin{theorem}\label{th:two}
+For the observed replies the minimum number of direct prices
+needed for the audit is two. Given also the parity of the two
+ambiguous prices it is one.
+\end{theorem}
+\begin{proof}
+Intersect the bounds of Theorem~\ref{th:facets} with the integers.
+There are 1,191 singleton intervals. Another 79 intervals are on
+one side of their task's threshold. The 1,270 determined outcomes
+comprise 603 passes and 667 failures. The remaining two prices are
+listed below. Both pass. With these two disclosures we recover
+the log of Theorem~\ref{th:binary}, so the audit is fixed.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{ambiguous}{Paths and the alternative integer prices in the
+lower witnesses. A price of $K$ passes. Both profiles have unequal
+error weights.}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Path & Interval & $K$ & Actual & Alternative\\
+\midrule
+Block 05--10 & 0111 & 14,528--14,537 & 14,533 & 14,528 & 14,534\\
+Cycle 06--05 & 0000 & 10,006--10,007 & 10,006 & 10,006 & 10,007\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+For each alternative the certificate supplies a response
+$G(t)=\sum_j m_j|100t-a_j|$ with positive rational masses.
+Checking the twelve averages, the value at 1 and the lower bound
+at every knot suffices. The latter check even gives the real
+lower bound on the whole line. We leave all other responses at
+their observed values.
+
+When task \texttt{0-031} is omitted, $(1055,39700)$ wins and
+reaches the block path. With \texttt{1-035} omitted, $(99,11542)$
+wins and reaches the cyclic path. Each disputed path occurs on
+an included task. Changing that price raises this winner's cost.
+Either the pair ceases to win or the minimum changes. Thus neither
+price can be omitted on the observed branch.
+
+For an integral numerator $|r_i|\equiv r_i\pmod2$. The parity of
+the price follows from the signed weighted sum if that extra
+measurement is allowed. Evenness fixes the cyclic price uniquely.
+The two block witnesses are both even.
+\end{proof}
+
+\fig{responses}{.91}{Two completions with identical readings.
+The actual curve (solid, circle) and an alternative (dashed, square)
+share all twelve averages in each example. At $t=1$ their prices
+fall on different sides of the threshold. The vertical coordinate
+is $F(t)-K$. Equality passes. The plots use the positive absolute
+representations, with convex interpolation between endpoint
+witnesses in the block example.}
+
+\subsection{Different replies can require more measurements}
+
+The preceding theorem concerns the actual replies.
+Changing only the cyclic price to 10,007 leaves 153 deletion
+problems unresolved. With \texttt{0-001} omitted, $(10967,0)$
+attains the optimistic minimum 216 with only 286 trajectories
+settled. Each unmeasured label can use a constant curve at
+its largest passing integer, which the reader checks is at least
+the real optimum. Changing an included unresolved path to a
+constant failing price can disturb that optimum. If both prices
+fail, 148 deletions remain unresolved. A failure of the block
+alone leaves none.
+
+Keep the original 1,272 paths and the same two prices but
+permit additional vectors of twelve observations. For any
+additional path the measurements are those obtained from its
+original geometry. Completions must respect only the measurements
+revealed and the two replies. We seek a batch that settles
+\emph{every} pair of replies. There are four relevant outcome
+pairs because the section ignores the size of the miss.
+
+\begin{theorem}\label{th:seven}
+The smallest extension has seven vectors. This is also necessary
+on the branch where the block passes and the cycle fails.
+\end{theorem}
+
+\begin{proof}
+An initial adaptive procedure found sixteen extra paths.
+Reoptimization on the adverse branch produced the following
+seven. All are resolved without a new price.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Task identifier & Path\\
+\midrule
+\texttt{forecast-05-10-even}&0100\\
+\texttt{change-13-05-standard}&1011\\
+\texttt{missing-04-08-unequal}&0011101\\
+\texttt{missing-20-08-unequal}&0101010\\
+\texttt{cycle-04-07-shift}&011001\\
+\texttt{cycle-14-07-shift}&010111\\
+\texttt{surface-05-05-unequal}&1110\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct scans verify the stopping criterion for all 640 fits on
+each branch. The full loss is 215 if the cycle passes and 217
+otherwise. Both values have 23,439 minimizers.
+
+For necessity fix the prices at 14,528 and 10,007. Use the
+physical responses elsewhere except for two additional
+paths for which the certificate supplies passing curves at
+the same readings. This is a single completion consistent
+even with the readings at every potential additional path.
+Its audit is fixed by the upper certificate. Any alternative
+sufficient extension must recover this audit.
+
+Take twelve weighted nonwinners from the lower witness. Starting
+with only the base observations and replies, let $b_r$ be the
+extra optimistic loss required on row $r$ to exceed the certified
+minimum. These deficits are one or two. Their weighted sum is 27.
+Of 24,196 labels outside the base, only 1,884 are visited for
+these rivals before the first pass or the local deficit is reached.
+Other labels cannot increase the capped reward. Grant a failure
+to each included label unless a pass is demonstrated. We verify 399 such passes
+by upper bounds and two by the extra curves. The remaining 1,483
+possibilities receive the benefit of failing.
+
+On each task count the resulting additional prefix credits,
+truncated separately at $b_r$ for each rival. Summing these
+capped contributions must still meet the global demand. The
+independent reader enumerates subsets of at most eight relevant
+labels per task. The greatest weighted credit minus four times
+the number of extras is zero on every task. Thus $k$ extra
+vectors must satisfy $27\le4k$, which excludes six.
+\end{proof}
+
+\section{Learning a smaller set of proofs}\label{sec:proof-rules}
+
+A proposer creates paths. A second learner considers each path
+at its last fractional state, before the final price is revealed.
+Its output is a small ordered list of inequalities. It may prove
+failure, prove success, or abstain and pay for the price. The
+learner fits the list using accumulated examples. A new input
+requires no archived examples.
+
+A permissible rule supplies a fixed affine lower or upper bound
+on the target for \emph{every real convex response} consistent
+with the observation vector $u$. We only assume integrality when
+applying the test. A lower bound exceeding $K$ certifies failure.
+An upper bound strictly below $K+1$ certifies success. Additional
+tests exploiting the physical equations, parity or a different
+observation menu fall outside this class.
+
+\begin{lemma}\label{lem:mixture}
+Every permissible lower bound is dominated by a convex combination
+of the six lower facets. Every permissible upper bound is dominated
+by a convex combination of the twelve upper facets.
+\end{lemma}
+\begin{proof}
+The zero function forces the lower intercept to be nonpositive.
+Scaling a feasible pair by arbitrarily large positive constants
+shows that the homogeneous part alone is valid. Removing the
+intercept can only strengthen the bound. For this homogeneous
+bound $B$, write the valid inequality $z-B(u)\ge0$ as a nonnegative
+combination of $z-L_i(u)$, $U_j(u)-z$ and $C_k(u)$ by
+Theorem~\ref{th:facets} and Farkas' lemma. Denote the multipliers
+by $\lambda_i,\mu_j,\nu_k$. Matching the coefficient on $z$
+gives $s=\sum_i\lambda_i=1+\sum_j\mu_j$. Put
+$L_*=\sum_i\lambda_i L_i/s$. Then
+\[
+ L_*-B=\sum_j\mu_j(U_j-L_*)+\sum_k\nu_k C_k\ge0
+\]
+on every feasible measurement. Interchanging the two directions
+gives the upper result.
+\end{proof}
+
+Thus we can search finite-dimensional simplices without giving
+up any possible coverage, even relative to rules with irrational
+coefficients. This conclusion relies on universal validity on
+the whole projected cone.
+
+\subsection{Fitting a rule and proving that it cannot do better}
+
+For each example $i$ define a vector of gains on each side,
+\[
+ g_{ij}=L_j(u_i)-K_i
+ \quad\text{or}\quad
+ g_{ij}=K_i+1-U_j(u_i).
+\]
+Clear denominators separately in each vector using a positive
+scale. A mixture $w\ge0$ of unit sum succeeds on its side
+precisely when $g_i^\top w>0$. A nonpositive maximum component
+precludes any proof on that side. A strictly positive minimum
+component makes every choice work.
+
+\lead{Counterexamples to a common rule.}
+On a proposed subset of requirements maximize the least margin
+by a finite zero-sum game. A positive optimum is a simultaneous
+witness. Otherwise the dual gives nonnegative multipliers of
+unit sum satisfying $\sum_i p_i g_{ij}\le0$ for each coordinate
+$j$. At least one example in their support must be missed.
+Collect these conflicts, choose a smallest set hitting every
+support and refit on its complement. A new conflict avoids the
+entire proposed missed set. The loop therefore terminates, and
+the hitting number and feasible mixture then certify the optimum.
+The search can take exponential time. The reader uses integer
+inequalities for the conflicts and a separate dynamic program on
+masks of covered conflicts for the hitting number.
+
+\begin{theorem}\label{th:four}
+The minimum number of permissible rules needed to match the
+full envelope on the 2,160 fixed source trials is four.
+\end{theorem}
+\begin{proof}
+The complete envelope leaves one failure and two successes
+undecided. Beyond these, the best single lower bound misses at
+least one failure. The best single upper bound misses at least
+four successes. The two dual certificates contain one and twelve
+conflicts with hitting numbers one and four, respectively.
+Lemma~\ref{lem:mixture} makes these lower bounds apply to arbitrary
+permissible affine rules. Any collection of three rules has at
+most one on at least one side. Conversely exhaustive selection
+of two facets per side yields a bank resolving exactly the
+same 2,157 examples as the full envelope.
+\end{proof}
+
+The best one-per-side mixture has eight abstentions. It combines
+two lower facets in the ratio $11:21$ and uses a single upper
+facet. Restricting both to single facets gives twelve abstentions.
+
+\subsection{Removing prices from the learning problem}\label{sec:erase}
+
+The preceding fit appears to be learning from success and failure.
+But a positive component of $g_i$ is itself a proof. Positive
+components cannot occur on both sides of a feasible integer
+example. Thus all potentially decidable examples can be partitioned
+into the correct training subsets without their prices. Dropping
+every other example adds a fixed constant to the abstention count,
+independent of the weights. With example indices unchanged this
+gives the identical optimization for the single-mixture pair
+at every stage.
+
+\lead{The tie-breaker matters.}
+Pure-facet selection first maximizes coverage on each side.
+For every example, divide a bound's nonnegative distance to the
+actual price $c$ by $\max(1,c)$, multiply by $10^6$ and round to
+the nearest integer with ties to even. Sum the smallest such
+slack within each group across examples. Break equal totals by
+sparsity, then lexicographic order. Order the chosen rules by
+greedily maximizing additional coverage. This last ordering depends
+only on the input contexts.
+
+For any coverage-tied rival let $A_i(c)$ and $B_i(c)$ be its
+slack and the incumbent's slack on example $i$. Let $I_i$ be the
+integer interval of Theorem~\ref{th:facets}. Under independent
+completions the exact least disadvantage is
+\[
+  \min_{c_i\in I_i}\sum_i\big(A_i(c_i)-B_i(c_i)\big)=
+  \sum_i\min_{c\in I_i}\big(A_i(c)-B_i(c)\big).
+\]
+The equality follows by independently choosing an attaining price
+at each coordinate. This simple calculation avoids a product
+of interval sizes. It includes rounding in both summands.
+
+For the last history 2,006 intervals are singletons. The largest
+contains 3,193 integers. The sum of all interval sizes is 25,833.
+At each of five stages we check group sizes one, two and three
+per side. Fourteen of the fifteen sparse fits are invariant to
+every compatible price vector. These include all five four-rule
+fits. Only the final six-rule fit can change, on its upper side.
+The certificate exhibits a competing group with a six-unit
+advantage at a different compatible price vector.
+
+\subsection{How few prices can matter?}
+
+Return now to the actual price vector. Require all 2,160 pass
+and failure bits to stay unchanged. There are 153 prices with
+another admissible integer on the same side of the threshold.
+
+\begin{proposition}
+With the observations, path schedule and bits fixed, exactly
+eight price changes are necessary and sufficient to alter the
+last six-rule fit in the independent convex response model.
+\end{proposition}
+\begin{proof}
+For each coverage-tied rival and each coordinate, find the largest
+reduction in disadvantage attainable by changing just that price
+within its interval and on the same side of the threshold.
+The sum of the $k$ largest reductions is an upper bound on what
+$k$ edits can accomplish. The two sides have 9 and 30 tied
+groups including their incumbents. Direct integer comparison,
+including the final tie-break, excludes a change with seven edits
+for all these groups. One upper competitor starts eight units
+behind. The following edits each remove one unit of its deficit.
+The subsequent tie-break selects it.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Task and path & Old & New & $K$\\
+\midrule
+\texttt{1-023 / 01010} &115,038&115,040&115,166\\
+\texttt{2-025 / 00000} &5,980&5,981&5,908\\
+\texttt{change-16-07-shift / 110001} &157,706&157,707&158,857\\
+\texttt{missing-16-08-unequal / 1011111} &17,838,419&17,838,420&17,782,395\\
+\texttt{block-05-10-unequal / 0111} &14,528&14,529&14,533\\
+\texttt{change-16-08-unequal / 0000100} &16,841,006&16,841,007&16,846,972\\
+\texttt{cycle-14-06-unequal / 10000} &613,860&613,861&611,771\\
+\texttt{cycle-12-07-shift / 000000} &9,754&9,755&9,771\\
+\bottomrule
+\end{tabular}
+\end{center}
+Positive absolute representations in the certificate realize all
+eight edits simultaneously and satisfy even the real lower bounds.
+\end{proof}
+
+This changes a secondary objective by eight rounded units.
+It does not change coverage on the training set. It is a sensitive
+example of how information can enter training through tie-breaking
+even when no binary decision changes.
+
+\subsection{Path choice as a possible source of supervision}
+
+We use two ablations. First replay only the path identifiers and
+their original stage boundaries. With all prices removed, fit
+the three widths again using the signed offset at $K$ instead
+of slack at the actual price, dividing by $\max(1,K)$. This
+threshold is common to the candidate rules on a given example.
+Fit the continuous pair by the positive-component test above.
+All twenty ordered rule arrays match the original ones. The
+schedule itself came from a policy that used feedback.
+
+To remove that channel, start in an isolated working directory
+with the task specifications and depths but no prices, model
+files or schedule. Select three paths per task by a deterministic
+digest and a fourth on 243 tasks chosen by another digest.
+The balanced sample also has 2,160 examples. The final two-
+and four-rule models match, including the order of their rules.
+The six-rule bank and continuous pair differ.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{paths}{Requests for the exact price. Both lists concern the
+same source tasks. The two path schedules may overlap.}
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Fitted on & Evaluated on & Two & Four & Six & Mixed pair & All 18\\
+\midrule
+Original & Original &12&3&3&8&3\\
+Balanced & Original &12&3&3&13&3\\
+Original & Balanced &5&1&1&5&1\\
+Balanced & Balanced &5&1&1&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+\lead{What this rules out.}
+One can obtain the four learned inequalities without observing a
+single terminal answer, even without the proposer's original path
+selection. This rules out a claim that these coefficients alone
+demonstrate acquisition of a repair principle from failed trials.
+It leaves open the role of exposure to the geometry and partial
+measurements. The two ablations were developed after inspecting
+the source. They do not constitute independent validation.
+
+\lead{What it does not test.}
+The first learner used prices to propose directions, and signs
+of the actual terminal response to score repairs. Holding paths
+fixed does not replace either use. We next examine this first
+learner directly.
+
+\section{Experiments with weight updates}\label{sec:experiments}
+
+We separate development, retrospective analysis and prospective
+testing. The source problems cover differentiation, block sums,
+forecasting, changes, missing samples, cycles and surfaces.
+Development considered 21 alternatives on a previous 462-task
+collection and compared them on 180 previously evaluated problems.
+The later 639-task history removes three repeated specifications.
+The 180 are exposed throughout this work. We make no held-out
+claims about any source task.
+
+\lead{Proposing a direction.}
+The 19-dimensional branch input consists of nine earlier costs,
+nine signed forecasts and an intercept. Priority features consist
+of the same 19 signed by $1-2p_j$, position, remaining decisions,
+reciprocal remaining count, the action and four measurements of
+the failed response. The latter include the change in excess
+noise halfway to reversing the decision, a normalized directional
+derivative and bounded transforms. The sign of a structural zero
+comes from the tested integer response.
+
+For a measured filter define
+$z=(P-CR)/(C\epsilon R)$ and $a=z/(1+z)$. Estimate each child's
+quality by the smallest observed $a$ through it. Use comparisons
+only when both children have a measurement. To train reversals on
+a failed path, group alternatives by their first divergence and
+compare the best observed outcomes between groups. Regenerating
+the suffix may lead to a different result. These comparisons have
+selection bias.
+
+Fit two penalized logistic regressions on feature differences,
+weighting by absolute gap. Divide a reversal's gap by $m-1$ when
+comparing $m$ observed alternative groups. Use unit quadratic
+penalty, 15 Newton iterations from zero, normalize to unit absolute
+sum and round to $10^{-5}$. The model is small enough for the exact
+section search of Section~\ref{sec:partial}. A proposed direction
+need not improve anything. The incumbent is available at $(0,0)$.
+
+\lead{Curriculum.}
+Each of five stages adds tasks and retains the previous observations.
+First challenge the incumbent with the fixed branch and reversal
+alternatives of the reference section. Then make two successive
+learned proposals. Each mixing update minimizes failed attempts
+on the accumulated tasks. On a tie take the lexicographically first
+pair. Branch and repair weight vectors are stored as exact rationals.
+
+\subsection{What the proposer learned on the historical tasks}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{training}{The fifteen updates. Loss is measured on a growing
+set. A rise across rows does not measure forgetting. A change means
+a distinct weight vector after one of the three updates.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Added tasks& Cases & Distinct trials & Loss & Changes\\
+\midrule
+Derivatives&189&514&45&2\\
+Forecasts and sums&249&695&71&0\\
+Changes and gaps&459&1,415&147&3\\
+Cycles&549&1,802&187&2\\
+Surfaces&639&2,160&206&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The last stage leaves the fourth checkpoint unchanged. So does
+the second relative to the first. The final policy has 517 first
+successes and 555 successes within two attempts. Its 206 failures
+refer to deploying the selected weights. The learner priced 2,160
+different paths during fitting. It used 10.18 CPU seconds for this
+run. The separate calculation of minimum depths took 11.95 CPU
+seconds and 40,329 continuous subproblems. An independent replay
+verified 5,345 proof nodes and all fifteen optimal updates, including
+multiplicities.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{controls}{Changing the feedback supplied to proposals.
+Every variant retains an accurate success criterion during fitting.}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Direction proposal & Prices during training & Final failures\\
+\midrule
+Continuous, deployed &2,160&206\\
+Binary &2,397&202\\
+Mixed &2,124&197\\
+Hide four terminal statistics &2,470&206\\
+Reverse preferences &2,517&216\\
+Fixed directions &1,559&216\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+Continuous feedback was chosen on the earlier development exercise.
+The mixed variant achieved lower source loss. We retained the
+prespecified primary checkpoint. Reversing the proposal labels gave
+exactly the weights of the fixed control. These observations rule
+out a simple account in which more terminal measurements imply
+a better selected policy.
+
+\subsection{Attempting to improve the learner by deleting a task}
+
+Let $w$ be the selected optimizer on the last section, $D$ the
+total loss there and $m_i$ the minimum on the same section after
+omitting task $i$. The quantity
+\[
+            g_i=D(w)-d_i(w)-m_i\ge0
+\]
+measures the suboptimality of keeping the same pair. Only three
+source tasks have positive $g_i$. Removing one can also change the
+direction proposals themselves. We therefore retrain without the
+task, restore it, then optimize both mixing weights between the
+old and new policies on the full set. This contains both endpoints.
+An improvement in training loss alone is weak evidence because we
+always allow the original policy.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{survey}{Outcomes for all 639 alternative training histories.
+Direct deployment uses the alternative after restoration. A refit
+optimizes a new section between the original and the alternative.}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Compared with original loss 206 & Direct & Refit\\
+\midrule
+Better &43&85\\
+Equal &503&554\\
+Worse &93&0\\
+Best loss &203&202\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+Among the three positive-gap tasks, omitting \texttt{2-041}
+gives 515 first successes and 560 successes by two attempts.
+The loss of 203 comes at the cost of two fewer first successes.
+The selected procedure charges 2,160 baseline trials, two additional
+observations, 6,544 trials across retrainings and omitted predictions,
+and 17 fresh refit trials. This is 8,723 trials. Surveying all choices
+instead costs 1,379,910 under the same convention, including repeated
+work. The best refit in that survey used \texttt{2-036} and the pair
+$(32319,65535)$. It is a diagnostic only.
+
+The alternative training histories yield 329 distinct policies.
+Caching equal policies saves physical work without changing the
+number charged to each intervention. We developed the gap criterion
+on this history, including knowledge of its good choices. This makes
+a prospective comparison essential.
+
+\subsection{A prospective intervention test}\label{sec:cohort}
+
+We fixed the design at
+\rev{d5eade77ea7d7ba7cb0fe9bfe881b99a8a0397e8}{d5eade77}.
+The first public revision containing the plan and driver seeds
+18 cohorts. Each has 160 training and 70 validation problems.
+Strip noise and tolerance from the source tasks, deduplicate and
+choose disjoint geometries within each cohort. Per family the
+training counts are $(40,10,10,25,25,25,25)$, with validation
+counts $(12,5,5,12,12,12,12)$ in the order used above. Perturb
+noise weights to integers from 9 to 31 and tolerance denominators
+to integers from 40 to 200 using independent deterministic streams.
+Geometries can recur between cohorts. These are perturbations of
+familiar families.
+
+Rank deletions by the section gap, by incumbent failures or by a
+seeded permutation. For the gap method prefer a changed canonical
+optimum on ties, then use the permutation. Give each method three
+complete retrainings. Restore the omitted task and optimize the
+mixture with each alternative separately. Keep the lowest training
+loss, preferring the incumbent on ties. Generate validation problems
+only after all training choices. Each validation policy has two
+attempts at a shared certified depth.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{cohorts}{Total failed attempts on 2,880 training and 1,260
+validation draws. Intervention arms match the number of complete
+retrainings. The number of evaluated programs can differ.}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Training & Validation\\
+\midrule
+Initial rule & --- & 533\\
+Base learner & 1,034 & 525\\
+Gap & 1,021 & 527\\
+High error & 1,032 & 521\\
+Random & 1,031 & 519\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The gap rule improves total training loss over both equal-slot
+controls. The transfer criterion requires lower validation loss
+than all three controls and a one-sided paired sign probability
+below .05 against each, dropping zero cohort differences.
+All three total differences have the wrong sign. No assumption
+about independence of tasks within a cohort is needed to reject
+the registered advantage.
+
+\section{Two applications outside filter construction}\label{sec:external}
+
+We now keep the weights of the inequality learner fixed while
+changing the objective. The first public revision
+\rev{d698878d0670ba2f8efcedc96bbd13b1120e219d}{d698878d}
+fixes the setup. The formats, sizes and numerical scales of two
+public data sets were known. Fourteen pilot lines, constructed
+separately, were used to exercise the protocol. No scored record
+appears in rule training. In these applications a measurement
+is an exact rational average in Table~\ref{tab:menu}.
+
+\subsection{Images and acoustic measurements}
+
+On each of 1,797 test images in the UCI Optical Recognition of
+Handwritten Digits data~\cite{digits}, use the $8\times8$ block
+counts and discard the class. Write $v_i$ for the count at pixel
+$i$, and $d_i$ for its change to the median of the surrounding
+$3\times3$ neighborhood with indices clamped at the boundary.
+For the unordered horizontal and vertical neighbor pairs $E$ use
+\[
+ F(t)=\sum_i|t d_i|+
+      \sum_{\{i,j\}\in E}|v_i-v_j+t(d_i-d_j)|.
+\]
+This is a prescribed move for an absolute fidelity and total
+variation objective. The experiment makes no visual or recognition
+quality claim.
+
+Group the 1,503 records of UCI Airfoil Self-Noise~\cite{airfoil}
+by angle, chord, velocity and displacement thickness. Within each
+of 106 spectra order levels $y_i$ by frequency, preserving input
+order for ties, in thousandths of a decibel. For $i=0,\ldots,n-1$
+put $s_i=2i-n+1$. Let $a$ be the nearest integer mean and $b$
+the nearest integer to $\sum_i s_i y_i/\sum_i s_i^2$, with zero
+for a singleton. Resolve half ties to even. Take
+\[
+ F(t)=\sum_i|y_i-a-t b s_i|.
+\]
+A least squares direction need not improve this absolute objective.
+
+The unit proposal tests $F(1)<F(0)$. A second trial doubles $d$
+or $b$ without clipping. Each test supplies twelve averages and
+$K=F(0)-1$, with no domain labels or raw inputs. Strict decrease
+is equivalent to an endpoint at most $K$. All ties, constant
+spectra and zero moves are kept. Of the image proposals 1,742
+improved at unit step and none improved after doubling. One doubled
+step tied. The acoustic counts were 96 and 81.
+
+\subsection{What transfers when the objective changes?}
+
+We fixed the final four-rule fit as primary. The 23 policies include
+five stages each of the two-, four- and six-rule fits and the mixed
+pair, two secants, the full 18 bounds and a four-rule control learned
+on 2,160 synthetic absolute-value functions. The latter sums one
+through eight terms with integer weights one through four, starting
+points from $-200$ through 200 and displacement 100. The objective
+is strict decrease, as in both applications. Three of the four
+resulting inequalities coincide with the primary ones.
+
+All 87,538 decisions were logged before the direct endpoint pass.
+A second implementation recomputed each objective in its original
+coordinates, evaluated both sides of each fold and checked every
+inference and abstention. There were no erroneous inferences.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{lines}{Direct price requests. Each column includes all inputs
+at the indicated step. The two price-free answers are certified
+acceptance and certified rejection.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Images & Doubled & Spectra & Doubled & Total\\
+\midrule
+Two secants &28&5&0&12&45\\
+Two rules, final &86&0&3&9&98\\
+Mixed pair, final &97&1&3&14&115\\
+Four rules, first &12&0&0&5&17\\
+Four rules, third &12&0&0&6&18\\
+Four rules, final &12&0&0&6&18\\
+Four rules, synthetic &12&0&0&6&18\\
+Six rules, final &9&0&0&5&14\\
+Full envelope &9&0&0&4&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The registered comparisons use the fair one-sided binomial tail
+on unequal request indicators, with a positive difference and
+$p<.05$ required separately in each domain. The primary saves
+16, 5, 0 and 6 requests relative to the secants in table order.
+The respective tails are $1/65536,1/32,1,1/64$. It agrees with
+the synthetic model on every request. Original-step transfer
+requires beating both controls on both data sets. Cumulative
+transfer additionally requires beating stages one and three.
+Extrapolation requires beating both controls on each doubled
+step. None of these three conjunctions holds. Dependence by writer
+or physical setup could invalidate an independent sign model.
+The equal request sets alone exclude all three advantages.
+
+\fig{rule-learning}{.98}{Left, minimum unresolved counts on the
+growing source samples for three proof budgets. Right, the direct
+requests on 3,806 external proposals made by each four-rule fit.
+The growing sample sizes on the left preclude interpreting the
+values as error rates on a common distribution.}
+
+Of 990 sets of two lower and two upper facets, 44 made fewer
+requests on the unit images and 20 on doubled spectra. The
+separate hindsight minima were 9, 0, 0 and 5. No hindsight
+choice was substituted for the deployed rule.
+
+\lead{Cost including acquisition.}
+The primary executed 5,929 tests, the synthetic fit 5,779 and
+the full model 17,876. CPU time for the primary and full decisions
+was 28.33 and 70.68 milliseconds. Computing all endpoints directly
+took 78.58 milliseconds. Rechecking the 18 price requests of the
+primary cost approximately .25 milliseconds in a separate pass.
+Acquiring all the summaries took 3,266 milliseconds.
+The actual computational preference is therefore reversed if
+measurements are collected solely for making this decision. In
+the next experiment we consider the alternative setting of an
+already populated store.
+
+\section{Learning the cost of evidence}\label{sec:orders}
+
+The previous experiment charges one unit for an exact price, even
+when it is cheap to evaluate. A more stringent question is how much
+of an \emph{existing} forecast one must read. A verifier may receive
+a stored array after the generator has run. Can it decide which
+part of the array to examine from earlier experience? A trained
+comparison can now affect the sequence of measurements. Each
+completed certificate must still hold on every compatible response.
+
+\subsection{Rounded measurements and certified decisions}
+
+Let $\mu$ be the real optimum times the gain, $B$ the allowed excess
+at this gain, $K=\lfloor\mu+B\rfloor$ and $f=(F-\mu)/B$.
+Use the centers and radii of Table~\ref{tab:menu} on $f$, now
+indexing the observations from zero, in their printed order.
+The six positive-radius observations centered at zero are stored
+as increments above $f(0)$. Denote the resulting vector by $u$.
+The final branch's two tables contain rounded versions of these
+coordinates. Write $X_i$ for the stored integer in units of
+$1/q$, with $q=10^7$. We require $|X_i-q u_i|\le e$ with $e=10$.
+The allowance is part of the observation model. We verify it against
+rational arithmetic for each observed coordinate.
+
+A valid convex inequality $a^\top u+c f(1)\ge0$ where $c\ne0$
+yields the following stopping test.
+\begin{equation}\label{eq:stop-read}
+ a^\top X+e\|a\|_1+cq\,(K+\ind_{\{c<0\}}-\mu)/B<0.
+\end{equation}
+For $c>0$, any price at most $K$ would violate the inequality.
+For $c<0$, any price at least $K+1$ would do so. The strict sign
+is essential. All threshold arithmetic can be done once per
+problem using rational numbers, leaving an integer comparison.
+
+\begin{proposition}\label{th:thin}
+For at most three of these stored scalars, a catalog of 92 tests
+suffices to recover every decision obtainable by
+\eqref{eq:stop-read} from a homogeneous linear inequality valid for
+all convex curves. Ten tests require two scalars, of which just one
+can certify acceptance.
+\end{proposition}
+\begin{proof}
+Normalize $c$ to either sign of one. Testing constants and linear
+functions gives two affine equations. They have rank two on any
+feasible choice of columns. Increments vanish on both functions,
+and a single remaining center cannot stand in for evaluation at
+one. Two columns therefore give at most one solution. Three give
+a line cut by the inequalities on the internal hinges of the
+convex interpolation cone. This line cannot remain entirely
+feasible. A relation annihilating both affine functions and every
+hinge annihilates arbitrary data on the sites. The observations
+themselves are independent on such data, as each increment and
+each displaced average has a site unique to it, leaving four
+distinct point evaluations.
+
+Along the feasible interval the left side of
+\eqref{eq:stop-read} is affine between consecutive coefficient
+zeros. Thus it suffices to check the finite endpoints and the
+zero crossings, the latter covered on smaller supports. On a
+ray the objective cannot approach minus infinity. Evaluate the
+original valid inequality at one compatible true vector and use
+$a^\top X+e\|a\|_1\ge q a^\top u$. This bounds the objective
+below independently of $a$.
+
+We enumerate all pairs and triples, both signs and all tight
+hinges, reduce to primitive integers and remove duplicates.
+An independent enumeration takes signed minors on absolute
+value functions in place of positive hinges. There are ten pair
+and 82 further triple inequalities. The single pair upper
+bound is
+\[
+ f(1)\le f(.09)+f(1.41)-f(.5)=2u_{11}-u_2.
+\]
+For this last inequality the two interior sites $.5$ and $1$
+are a contraction of the outer pair about its common midpoint.
+\end{proof}
+
+After expressing the full envelope in the new coordinates the
+union has 108 members. We make no completeness claim for all
+larger supports with uncertain inputs. The verifier purchases
+one reading at a time, testing newly eligible inequalities in
+fixed order. It stops at the first certificate and asks for
+the price only if none fires after twelve reads. Changing the
+purchase order preserves the set of direct requests.
+
+\subsection{An exact optimizer with one comparison}
+
+For each historical record $r$ compute the family $\mathcal H_r$
+of supports of all firing proofs. This uses only $X,\mu,B$.
+For a purchased subset $S$ of the $d$ available coordinates put
+\[
+  U(S)=\{r:\ \text{no } H\in\mathcal H_r\text{ satisfies }H\subseteq S\}.
+\]
+A fixed order has a linear cost in the successive sizes of these
+sets. A conditional order may interrupt its common prefix,
+compare any acquired coordinate with an integer threshold and
+continue with one of two complete suffixes. It cannot consult
+an identifier, another path or any unpurchased value.
+
+\begin{proposition}
+Given the supports and $n$ observations, an empirical minimizer
+over this class is computable in
+$O(d n\log(n+1)+n d^2 2^d)$ operations and $O(n2^d)$ working
+cells, plus the cost of reading the support lists. We count
+operations on indices, masks, scalar comparisons and counts.
+\end{proposition}
+\begin{proof}
+The unsettled sets can be obtained by propagating successful
+supports to supersets in $O(nd2^d)$ operations. If $P(S)$ is
+the cheapest common prefix arriving at $S$, then
+\[
+ P(\varnothing)=0,\qquad
+ P(S)=\min_{i\in S}\{P(S\setminus\{i\})+|U(S\setminus\{i\})|\}.
+\]
+Only the unresolved paths pay for its last entry. For a subset
+of examples $T$ and a prefix set $S$, the optimal remaining
+cost is zero at the full set and otherwise
+\[
+  G(S,T)=|T\cap U(S)|+\min_{j\notin S}G(S\cup\{j\},T).
+\]
+The identity of the paths requiring the next read depends on
+the set and the side of the comparison. It does not depend on
+the previous order. For $i\in S$, let $L$ and $R$ be the two
+sides of any threshold in column $i$. Minimize
+$P(S)+G(S,L)+G(S,R)$ over these choices and include the fixed
+order $P(\{0,\ldots,d-1\})$. Every allowed program appears in
+this decomposition. Backtracking attains the minimum.
+
+Sort each column once. For each set, cumulative sums of the
+unresolved indicators in this order give all side counts.
+There are at most $n-1$ distinct nonempty splits. Each suffix
+state examines at most $d$ choices. Processing one column at
+a time gives the stated time and space.
+\end{proof}
+
+We prefer the fixed order in a tie, then a shorter common prefix,
+lexicographic order of that prefix, smaller tested index, earlier
+gap and lexicographic order of the suffixes. Within a gap we
+choose the integer midpoint rounded down. Training stages and
+the balanced schedule are those of Section~\ref{sec:erase}.
+Their union covers 3,975 distinct records. Reconstructing all
+47,700 observations from their rational states gives a maximum
+discrepancy of half a tick.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{read-training}{Scalar accesses on two exposed samples of
+2,160 paths each. The samples share 345 paths. All orders ask for
+three exact prices on the historical sample and one on the balanced
+sample. These counts cannot measure transfer to a new family.}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Order & Historical & Balanced\\
+\midrule
+Listed order &9,846&6,712\\
+Best fixed on historical data &5,479&4,816\\
+First stage &4,694&4,452\\
+Third stage &4,674&4,446\\
+Final stage &4,666&4,444\\
+Balanced training &4,673&4,441\\
+Analytic choice &4,683&4,460\\
+Reset final threshold to $q$ &4,674&4,444\\
+Exchange final branches &7,038&6,667\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The final program reads the half step $X_2$. At or below
+9,841,811 it continues with indices $11,3,0,10,1,5,6,4,7,8,9$.
+Otherwise it uses $3,6,1,10,0,5,4,7,8,9,11$. A direct alternative
+uses threshold $q$, then indices $11,3$ on the lower side and
+$3,11$ on the other, completing with the fixed historical order
+restricted to the unread indices. The first choice tests a
+sufficient upper bound. The second tests the secant through
+$1/2$ and $3/4$. This explains why a hand derivation comes close.
+
+For a separate optimality check, grant each record the cheapest
+successful support including its first purchased coordinate.
+On unresolvable records count twelve. Any first coordinate other
+than 2 forces at least 5,405 reads. Fixing two common coordinates
+forces at least $3\cdot 2160-1139=5341$ since no single pair
+resolves more than 1,139 records. Thus the one comparison must
+follow the first reading of index 2. Solving suffix costs over
+missing coordinates for this column alone identifies the optimal
+gap $[9840324,9843298]$ and cost 4,666. This recovers the
+result without repeating the search over delayed comparisons.
+A preliminary optimizer permitting exits only at two, three and
+twelve readings had cost 4,874. The corresponding fixed rule cost
+5,710.
+
+\subsection{How much could a lookup table save?}\label{sec:memorization}
+
+We now let the router use \emph{any} function of the values
+it has bought on this path. It must start empty, use no task or
+path identifier and leave the stopping rule unchanged. Geometric
+thresholds are used for certification only. The router cannot
+use them to pick a coordinate. This separates empirical fitting
+from information provided by additional test-time context.
+
+\begin{theorem}\label{th:memory}
+On the 2,160 historical paths the empirical minimum over these
+adaptive policies is 4,497 scalar reads. In the subclass in
+which a table of intervals of the first value chooses the entire
+remaining order, the fewest cut points attaining this minimum
+is 218.
+\end{theorem}
+\begin{proof}
+For a set $S$ of readings define
+\[
+ L_r(S)=\min_{H\in\mathcal H_r}|S\cup H|,
+ \qquad \min\varnothing:=12
+\]
+in this formula only. This is a lower bound on total cost if
+the path cannot stop before reading all of $S$. It applies to
+any first pair because no single reading settles a path.
+The lower bound for first indices other than 2 above still applies
+to arbitrary decision trees. With index 2 fixed we have
+$\sum_r L_r(\{2\})=4495$. All examples sharing the same integer
+value $v$ at index 2 must take a common second index. Consequently
+the lower bound is at least
+\[
+ \sum_v b_v,\qquad
+ b_v=\min_{j\ne2}\sum_{r:X_{r2}=v}L_r(\{2,j\}).
+\]
+There are 2,085 distinct values. The sum is 4,497. Two groups
+account for the entire difference. At $v=9845485$ two change
+proposals of the same task cost together at least six instead
+of five. At $v=9213003$ two proposals from one cyclic task
+cost at least seven instead of six. The argument also bounds
+the expected cost of randomized policies by conditioning on
+all random choices.
+
+To attain the bound, require that each interval's common second
+index attain $b_v$ for every value in that interval. For fixed
+second index $j$, the deadline for each example is then
+$L_r(\{2,j\})$. Add remaining indices in order, requiring each
+path with a deadline shorter than twelve to have a proof by
+that deadline. Memoize failures by purchased subset. Feasibility
+of an order is hereditary under removal of entire value groups.
+Scan distinct values from left to right and extend the current
+interval as long as its deadlines can be met. The resulting 219
+intervals and suffixes give total cost 4,497. In general even
+one group can fail this test, in which case the construction
+does not claim optimality.
+
+Adjoin to each interval except the last the first value of the
+next one. No common suffix achieves the sum of the $b_v$ in
+this enlarged interval. Hence its internal gaps require at
+least one cut in any optimal table. The 218 gap sets are disjoint.
+A second program verifies the obstructions using 2,705 expanded
+subset states. It retains the cheapest arrival at a set and
+adds the minimum number of further reads for each path still
+unresolved. It prunes when this optimistic cost already exceeds
+the target. No enlarged interval admits a completion.
+\end{proof}
+
+\lead{A cost of memorization.}
+One comparison attains $813/982$ of the possible improvement
+over the best fixed order. The lookup saves another 169 reads.
+Remove the 345 shared paths from the two evaluation sets after
+fitting. On the 1,815 historical-only paths the historical
+lookup saves 151 reads over the one-comparison fit. On the
+1,815 balanced-only paths it costs 135 more. Reversing the
+training schedule yields the same qualitative pattern. A
+balanced lookup with 76 cuts saves 40 reads on balanced-only
+paths and costs 295 more on historical-only paths. The
+comparison concerns the selected canonical tables. A different
+empirically optimal table might interpolate unseen values
+differently. These are new paths on familiar geometries, not
+an independent test of transfer. This exploratory control has
+no role in the registered selection decisions.
+
+\lead{Matching tasks and varying the cutoffs.}
+Removing overlap changes the mix of tasks. The two remaining
+samples cover 553 and 634 tasks, with 548 in common. On these
+548, average within each task, then weight tasks equally. The
+historical lookup still pays .0716 more reads per balanced path
+than its one-comparison control, with 40 task losses, three wins
+and 505 ties. The balanced lookup pays .1726 more per historical
+path, with 85 losses, six wins and 457 ties. Only task identities
+are matched. The paths within a task can differ.
+
+Condition on the fitted suffixes and training partition. Each
+cut between adjacent distinct training values $a<b$ can be placed
+at any integer from $a$ through $b-1$. As it crosses a group of
+target values, replace their right order cost with their left order
+cost. Taking extrema of the resulting prefix sums in each disjoint
+gap independently gives the exact range. On all 1,815 paths unique
+to the other schedule, historical lookup ranges from 3,769 to 3,963
+against 3,708 for one comparison. In the reverse direction the
+range is 4,129 to 4,394 against 3,936. Both losses therefore
+survive free placement of the fitted cuts. This calculation leaves
+the possibility of other orders or other training partitions.
+
+\subsection{Sharp transfer bounds over all smallest tables}\label{sec:tablerange}
+\label{sec:ranges}
+
+A selection of one solution per training criterion could obscure the
+counterfactual of interest. How different can the transfer results
+be if one keeps \emph{both} the training objective and the number of
+cuts optimal? Consider arbitrary integer cutoffs and suffix orders,
+with the common first index forced by the source certificate.
+The following calculation can see the target sample and is used
+only to measure ambiguity.
+
+\begin{theorem}\label{th:range}
+Suppose the sum of the second-read lower bounds $b_v$ is attained
+by an interval table of minimum size $K$ using a fixed first index.
+On a second sample the least and greatest costs of any such table
+are computable in
+\[
+ O\left(\big(n+K\log(p+1)+E\big)d\,2^{d-1}\right)
+\]
+word operations after sorting and reading the proof lists. Here
+$n$ is the total number of records in the two samples, $p$ the
+number of distinct first values in their union and $E$ the number
+of adjacent-layer candidate edges defined below. Space in words
+is $O(p2^{d-1}+pK)$, excluding the supplied records. The same
+result holds for positive integer weights on the second sample
+when all weighted counts fit.
+\end{theorem}
+\begin{proof}
+Coalesce equal first values across both samples. Each relevant
+threshold is represented by a gap of this merged list. For a subset
+of later purchases and a gap, store for each sample the total
+unresolved weight to the left after those purchases and the common
+first reading. These prefix tables can be built one record at a
+time with the subset propagation used above.
+
+On a candidate interval, subtract two columns of prefix counts.
+Use the suffix recurrence with a triple of values, consisting of
+the minimum source cost and the least and greatest transfer costs
+conditional on that minimum. At each state add the unresolved
+source mass to the first component and the unresolved transfer
+mass to both others. Among the choices minimizing the first
+component take the least second and greatest third component.
+The terminal triple is zero. Include the common first read.
+This computes attained endpoints in $O(d2^{d-1})$ operations.
+One suffix must serve every record in the interval.
+
+An interval is admissible if its best source cost is the sum of
+its $b_v$. Every interval in any optimum must be admissible. No
+other interval can compensate for an excess. Conversely a
+concatenation of admissible intervals can attain the lower bound.
+Admissibility is hereditary under removing complete value groups.
+No interval in a minimum-size optimal table can be empty of source
+records, since merging such an interval into a neighbor would
+preserve the source cost.
+
+Take the longest admissible prefix and repeat. Its $i$th endpoint
+is at least as far to the right as that of every feasible $i$-block
+prefix. Indeed, an extension going farther could be truncated
+on the left to contradict the greedy choice, using the induction
+hypothesis for the preceding endpoint. Applying this argument
+from the right gives the earliest possible positions in a
+$K$-interval table. Binary search finds the two bounding sequences.
+
+Use the intervening gaps as layer $i$ of a directed acyclic graph,
+starting at zero and ending at $p$. There are $E$ candidate edges
+between successive layers before filtering. Retain the increasing
+ones defining admissible intervals with nonzero source mass.
+A source-optimal minimum table induces a path, and every path
+is achievable by independently choosing source-optimal orders for
+its intervals. Shortest and longest path sums using the respective
+conditional edge extrema give the claimed bounds. Storing
+predecessors suffices, since the attaining within-interval orders
+can be recomputed on each chosen path.
+\end{proof}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{ranges}{Transfer ambiguity on 1,815 paths unique to the other
+schedule. Each cell gives the two attained endpoint costs in reads.
+Extremizing on the second sample is a diagnostic use of hindsight.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Training choice left free & Historical fit & Balanced fit\\
+\midrule
+Optimal single-comparison programs &3,706--3,709&3,932--3,956\\
+Cutoffs, fitted grouping and orders fixed &3,769--3,963&4,129--4,394\\
+All optimal minimum-size tables &3,699--4,256&3,927--4,885\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+There are 3,856 distinct first values in the union. The historical
+and balanced problems take 4,156 and 814 edge checks, respectively.
+A second calculation starts with the disjoint forced gap sets from
+Theorem~\ref{th:memory}, raises their left bounds by reverse
+feasibility, and works forward in purchased-set order. It minimizes
+$M c_{\mathrm{source}}\pm c_{\mathrm{other}}$ for $M$ greater than
+the total possible evaluation cost. The two signs recover the two
+endpoints. All four extremal tables also reproduce their actual
+costs when directly executed. For the one-comparison model the
+previous lower bounds leave one possible tested index. The optimal
+source gaps give just two and three distinct partitions of the
+merged samples. Running the recurrence on each gives the first
+row of Table~\ref{tab:ranges}.
+
+The data therefore refute a stronger negative inference from the
+canonical choices. With the same number of cuts and the same
+empirical minimum, there exist tables doing better than \emph{all}
+optimal one-comparison programs on the other sample. Others perform
+substantially worse. Nothing in the training criterion identifies
+which of these tables to choose. We do not use the hindsight
+solution to claim a discovery saving.
+
+\section{Deployment on different measurement equations}\label{sec:fields}
+
+We registered the two-attempt model, the generator and the
+controller comparison at
+\rev{a9835f1b69acbc6c37a9531bc0c77f8c52b756a2}{a9835f1b}.
+Two deterministic generators use the public revision as seed.
+We exercised the implementations on 24 smaller cases, separate
+stress tests and numeric prompt probes. These reveal the domain
+definitions. No scored specification or response was used to fit
+the submitted models.
+
+\subsection{A change in the underlying inverse problem}
+
+Let $v$ denote an arbitrary finite signal or image. In place of
+the response constraints on the source families, the ideal sensor
+values are $(v,Av)$, for an integer matrix $A$ with $s$ rows.
+The target is $t^\top v$. Equating each coefficient shows that
+all integral formulas at gain $g$ exact on all inputs are
+\[
+        (gt-A^\top z,\ z)/g,\qquad z\in\Z^s.
+\]
+Neither construction below assumes polynomial behavior of the
+field. Both still use the conditional rounding chart of the
+trained model.
+
+\lead{Heat.}
+The clean signal is cyclic with 12 through 27 sites in increments
+of three. A redundant sensor samples the field after one to four
+steps of diffusion with stencil $(1,2,1)/4$. At time $j$ multiply
+the measurement and its uncertainty by $4^j$. This produces an
+integral row with binomial weights of order $2j$. Choose one
+site from each of $s$ disjoint arcs before a common rotation.
+The independent verification reconstructs rows by evolving
+impulses.
+
+\lead{Aperture.}
+An image has one of six shapes from $3\times4$ to $6\times6$.
+Each integrated exposure uses an integer mask with entries from
+zero through three. Set one entry fully open and another closed.
+Here each redundant observation can involve the entire image.
+
+For each family use six scales, $s=4,\ldots,9$ and two layouts.
+Each of the resulting 72 instruments supplies three tasks.
+The uniform and unequal error profiles request the sum over a
+specified half of the field at one percent excess above the
+real optimum. The shifted profile requests the difference
+between halves at 0.2 percent excess with the same error bounds
+as the unequal profile. Every case is retained, including
+integer optima. The depth is certified independently of the
+policy search.
+
+\subsection{Matched limits and decision rules}
+
+Each controller may submit at most two full formulas, stopping at
+the first success. A repeated formula incurs another submission.
+A prefix expansion yields observations of both next decisions.
+At most $2h-1$ distinct prefixes may be expanded, where $h=s-1$.
+Unused budget cannot move between cases. All actors receive the
+same real geometry, depth and action convention. A fixed-depth
+policy receives no optimal numerator, smaller-depth exclusion or
+result of another controller. Supplying the depth is a substantial
+piece of information. We also measure its cost below.
+
+The forty numerical controls and fits include the initial rule,
+checkpoints and feedback ablations, reversed and interleaved
+curricula, individual-stage fits, retrospective interventions and
+exact section fits. Search baselines include seven fixed feature
+rules, two distinct random paths, one path each from two fixed
+rules, two width-two beams, five-neighbor retrieval and two-visit
+PUCT and discrepancy search under four priors each. Retrieval uses
+1,423 feature and preferred-direction records derived from the
+2,160 source trials. The priors are uniform, a trained 32-weight
+model, ridge regression and an evolutionary fit. A beam keeps
+the two children of lowest forecast cost over both current parents
+until it submits the two surviving leaves in order. Its second
+candidate is determined before the first price is disclosed.
+
+The last controller is a frozen Qwen3-0.6B model~\cite{qwen}
+using the pinned four-bit release. It compares quantized triples
+of costs under a fixed prompt. For each comparison subtract the
+digit logit margin in reversed order from the original margin.
+After failure a separate prompt compares reversing each decision
+with retaining it. The controller receives no code generation
+or external tools. This is a small-model comparison under an
+explicit interface, with no claim about large autonomous systems.
+A full replay of the neural inference requires the separately
+distributed weights. The independent reader checks logged prompts,
+decisions and proposals from the recorded logits.
+
+\lead{Decision rule.}
+For each opponent let $d_i$ be its failures minus the primary's
+failures, summed over the three profiles of instrument $i$.
+For a shift comparison retain only the shift profile. With $k$
+nonzero differences compute the exact tail
+\[
+ p=2^{-k}\#\{\sigma\in\{-1,1\}^k:
+        \textstyle\sum_i\sigma_i d_i\ge\sum_i d_i\}.
+\]
+This is a polynomial coefficient sum by integer convolution.
+The test assumes independent exchangeable signs under the null.
+The simulated panel is finite. Its exact counts remain meaningful
+without a stochastic interpretation. A positive comparison requires
+strictly lower total failures and a one-sided tail below .05.
+Each registered claim requires \emph{all} its comparisons in each
+domain. We do not promote individual nominal contrasts.
+
+\subsection{Results of the 41-controller trial}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{field}{Selected policies from the registered comparison.
+The middle two columns are successes by each budget on 432 tasks.
+Loss counts failures. The last column counts distinct prefix
+expansions, summed across tasks. The archived tables include every
+controller and subgroup.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Controller & One & Two & Loss & Prefixes\\
+\midrule
+Initial &353&362&149&2,504\\
+Stage one &352&368&144&2,553\\
+Stage three &352&376&136&2,581\\
+Final &351&377&136&2,596\\
+Only branch learned &351&362&151&2,511\\
+Only retry learned &353&378&133&2,594\\
+Selected deletion &350&375&139&2,615\\
+Binary feedback &349&377&138&2,650\\
+Mixed feedback &351&378&135&2,629\\
+Reversed feedback &349&366&149&2,545\\
+Five neighbors &341&364&159&2,560\\
+Discrepancy, evolutionary prior &350&368&146&2,541\\
+PUCT, evolutionary prior &350&353&161&2,395\\
+Frozen language model &313&345&206&2,624\\
+Beam, next forecast &383&383&98&4,320\\
+Beam, damped forecast &381&381&102&4,320\\
+Two random paths &46&83&735&3,790\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The independent replay checked 21,563 proposals, 2,145 distinct
+task/path pairs and 2,160 precision results. The primary lost two
+first successes compared with the untrained forecast. It recovered
+26 tasks on retry compared with nine initially. Replacing only
+the retry weights gives slightly lower loss than using both sets
+of learned weights. Replacing the branch weights alone increases
+loss. These interventions support a narrow interpretation of
+where the improvement arose.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{contrasts}{Paired comparison against initialization. A win
+means lower trained loss. Tails flip whole instrument differences.
+The combined row is descriptive.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Subset & Initial & Final & Wins & Regressions & Tail\\
+\midrule
+Heat &50&48&2&0&.2500\\
+Aperture &99&88&17&4&.0211\\
+Heat contrast &20&20&0&0&1\\
+Aperture contrast &39&39&4&3&.6250\\
+Both families &149&136&19&4&.0091\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+None of the five registered claims passed. The pooled comparison
+looks favorable. Transfer fails because the separate heat result
+does not meet the threshold. Cumulative transfer also requires
+improvement over stages one and three. Stage three and the final
+fit have the same total loss in each family. Shift robustness
+fails on both signed profiles. The two remaining claims require
+beating the search controls and then all alternatives. The next
+forecast beam has loss 44 on heat and 54 on aperture. In contrast,
+the primary improves over the frozen language model in both
+families, with nominal tails .000008 and .000164.
+
+The beam makes 481 submissions against 513 for the primary.
+It uses 1,724 additional prefixes. Its CPU time after setup
+is 2.648 seconds versus 1.714 for the primary and 1.621 for
+initialization. Thus identical caps do not give identical realized
+cost. The frozen model used 6,734 prompts and 258,658 suffix tokens.
+Under high host contention we additionally specified an independent
+reverse batch order for the aperture controller before examining
+scores at \rev{db41949916bf6bfa91ef9f6b02b5d09d39c04cc1}{db419499}.
+All eighteen aperture batches later matched in the two schedules,
+including the unrounded logits. The selected inference cost was
+2,452.06 CPU seconds. The duplicate batches cost an additional
+1,543.41 seconds. Eight model loads cost 30.17 seconds. Service
+interruptions leave these completed calls a lower bound on the
+entire resource expenditure.
+
+\subsection{A test of the representation and the training ties}
+
+After scoring we reconstructed the integer response of every
+one of the 36,288 grammar paths. Of these, 1,905 are acceptable.
+Only 403 tasks admit a successful path and 153 have a unique
+one. Exact unrestricted solutions exist for all 432. Among the
+55 tasks missed by the primary at both budgets, 29 therefore
+cannot be solved by changing only its search weights.
+
+Of 216 heat problems, the next forecast beam solves all 194
+reachable ones. The trained policy misses one of them. On aperture,
+the beam finds 189 of 209 reachable formulas and the primary 184.
+The union of all 41 controllers solves 397 different tasks.
+It would require foresight or a larger budget to choose from this
+union. No second beam proposal changed a miss into a success.
+
+For a separate check we replayed all 23,439 minimizers of the
+historical two-parameter reference fit, or 10,125,648 policy/task
+evaluations. Exactly 3,005 settings have loss 149, 14,424 have 150
+and 6,010 have 151. Their heat losses are identical. None reaches
+136. The 639 full omission retrainings give 58 improvements, 478
+ties and 103 regressions relative to the final 46-weight policy.
+The best has loss 132. This is a hindsight choice. The direction
+of lowest restored training loss gives 138. The diagnostic took
+29.16 CPU seconds by sharing computations between identical
+policies and propagating sets of tied weights down the same tree.
+
+\subsection{When the depth is unknown}
+
+The fixed-depth experiment cannot tell whether one should use
+the model to find the depth itself. In the inactive coordinates,
+let $a_i,b_i$ be the positive distances from the real optimum to
+the allowable boundary in the two directions along axis $i$.
+If the corresponding independent block is $A_0$, the inner
+cross-polytope at unit gain has volume
+\[
+ V=\frac{\prod_i(a_i+b_i)}{s!\,|\det A_0|}.
+\]
+Sum the simplex volumes over all orthants and change coordinates.
+Start at the smallest $d\ge0$ for which $2^{sd}V\ge1$, capped
+at 80. Volume here is only a heuristic. Attempt up to two
+proposals at this guess, completing the feasibility decision by
+exact branching if needed. After success search downward, after
+failure upward. Feasibility persists when numerator and denominator
+are doubled. Terminate on a successful formula and a certificate
+excluding the previous gain, or success at depth zero.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{unknown}{End-to-end depth search on the same 432 tasks,
+after the common real optimization. Every method found all
+depths and met the 20,000-subproblem cap. The proof reader's
+work is separate.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Search & Continuous children & Pivots & Proposals & CPU seconds\\
+\midrule
+Ascending &15,857&41,512&0&8.440\\
+Volume &12,805&20,896&0&4.720\\
+Volume and initial &10,644&18,817&485&6.701\\
+Volume and final &10,642&18,821&486&6.774\\
+Volume and deletion &10,637&18,821&486&6.769\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The estimate is exact on 92 tasks. Each guided method supplies
+the final numerator directly in 80. The trained policy saves
+two continuous subproblems relative to initialization but costs
+four more pivots. The unguided volume rule is faster than all
+three guided methods on this panel. The success of an individual
+proposal should not be credited with an optimum later established
+using a different numerator.
+
+\section{When does the verifier save reads?}\label{sec:reading}
+
+The field study also provides a test of the policy in
+Section~\ref{sec:orders}. Its protocol at
+\rev{91c4df8f25055e5c156a1ad836cac0f194cdeda6}{91c4df8f}
+was fixed after generating the field problems, before scoring
+acquisition costs. We knew the equations, a small pilot and
+progress of the other experiment. We use all paths, including
+ones no controller submitted. We fit no parameter on these
+measurements. This comparison concerns the original 108 proofs.
+
+Each task with $h$ decisions supplies $2^h$ equally weighted
+paths. Give each path mass $256/2^h$ to give tasks equal weight.
+The total mass within a family is 55,296. Each path starts with
+an empty acquisition history. All 435,456 stored readings fall
+within half a tick of exact rational reconstruction. There
+are nine unresolved cases on aperture and none on heat. A direct
+request for a price is recorded separately, and in the same
+library it is independent of the order.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{fieldread}{Reads on every path in both families. The first
+two numeric columns give tasks equal weight. The third uses
+the 36,288 paths with unit weights. The first row allows
+perfect knowledge of the shortest proof on each path. The last
+optimizes a single permutation for each task.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order & Heat & Aperture & Raw total\\
+\midrule
+Shortest proof &110,946&112,973&72,960\\
+Learned, stage 5 &111,433&114,372&73,264\\
+Stage 1 &111,518&114,370&73,285\\
+Stage 3 &111,524&114,469&73,302\\
+Balanced training &111,424&114,453&73,251\\
+Cutoff reset to one &111,331&114,483&73,247\\
+Analytic &111,455&114,903&73,393\\
+Integer midpoint &111,489&114,899&73,395\\
+Fitted fixed &116,855&118,881&74,913\\
+Balanced fixed &116,777&118,480&74,790\\
+Best fixed on each task &116,443&117,529&74,646\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The best fixed permutation for each task is obtained with the
+subset recurrence, allowing hindsight over all paths of that task.
+It cannot branch. The analytic order compares the half-step
+measurement with one and then buys 11 and 3 on the low branch,
+3 and 11 on the high branch. It finishes in the fitted static
+order. The reset retains both fitted suffixes and changes only
+the threshold. The integer midpoint comparison uses the task's
+actual adjacent passing and failing prices.
+
+\lead{Paired test.}
+As in the controller study, combine the three differences on
+each instrument and compute exact one-sided sign probabilities.
+The primary saved 5,422 and 4,509 weighted reads compared with
+the fitted fixed order, and 5,344 and 4,108 compared with the
+balanced fixed order. Against the hindsight fixed order its
+savings were 5,010 and 3,157, or 3.49\% together. On heat 71
+instruments improved and one tied. On aperture the counts were 60
+improvements, four ties and eight losses. The respective tails
+were $2^{-71}$ and approximately $1.22\cdot10^{-9}$. The same
+policy won on 324 tasks, tied on 79 and lost on 29. Thus both
+the prospective fixed-order and hindsight criteria passed.
+
+Three further criteria failed. The stage-one policy beat the
+final one on aperture by two reads, the reset saved 102 on
+heat, and the analytic policy spent 37,085 against 37,125 on
+the heat shift alone. Even the 22-read improvement over the
+analytic policy on all heat tasks gives a tail of .388.
+These results do not support cumulative improvement, specificity
+of the fitted comparison or a consistent advantage on the
+changed targets.
+
+\lead{Could ties change these conclusions?}
+Retrospectively we used the range optimizer of
+Section~\ref{sec:tablerange}. An endpoint assumes that one
+may select among the source ties after seeing the target family.
+Define a lookup tie by the smallest number of intervals that
+attains the lowest unrestricted lookup charge. Even the worst
+one-comparison order beats the best fixed training optimum in
+all four rows below. All four lookup ranges overlap those for
+one comparison. All four also contain costs worse than those
+of every optimal fixed training order.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{fieldranges}{Minimum and maximum target charges within each
+set of source optima. The first two rows use historical training
+and the last two use the balanced source. Each bound is computed
+separately on the indicated target.}
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Source & Target & Fixed & One comparison & Smallest lookup\\
+\midrule
+History & Heat &116,843--116,855&111,433&111,430--119,656\\
+ & Aperture &118,798--118,881&114,334--114,660&113,848--127,778\\
+Balanced & Heat &116,777--116,841&111,418--111,553&111,483--116,946\\
+ & Aperture &118,480&114,332--114,941&114,107--123,297\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+\lead{Compute cost.}
+Constructing the store, including expansions, took 23.56 CPU
+seconds, and preparing the thresholds took .32 seconds. Reading
+it with the learned and fixed policies took .093 and .089 seconds.
+Computing every price directly after the parents were expanded
+took 3.94 seconds. These are separate component measurements.
+Acquisition savings matter when measurements are already produced
+and access is costly. They do not imply an improvement in total
+computation on this implementation.
+
+\subsection{An online lower bound from the verdicts}
+
+For a fixed verifier library, record the masses $P$ and $F$ of
+success and failure proofs, the mass $U$ still unresolved at
+the end, and the number $R$ of purchases. The verdict masses
+are independent of the order. Suppose every proof needs at
+least $r$ readings, and all proofs with the same $r$-element
+support certify the same sign. Then every fixed order with $d$
+readings available costs at least
+\begin{equation}\label{eq:verdict}
+              r(P+F)+dU+\min(P,F).
+\end{equation}
+The first $r$ purchases are common and can decide at most one
+sign. Every resolved example of the other sign pays for at
+least one more purchase. The lower bound is preserved in
+expectation by randomizing independently of the example.
+For several verdicts replace the last term by the total
+resolved mass minus the largest verdict mass. Reset the
+counters for every separate choice of comparator.
+
+In the original library the ten two-reading supports include
+a single successful support $\{2,11\}$. All other supports of
+size two establish failure. With $r=2$, $d=12$, the lower bound
+matches the per-task oracle on 214 heat and 178 aperture tasks.
+Summing the weighted lower bounds gives 116,377 on heat and
+116,919 on aperture. Thus the single deployed order's verdicts
+and bills alone certify 7,491 of the 8,167 saved reads. This is
+a post hoc result. The additional optimization is needed only
+to measure how sharp the bound is.
+
+\lead{A reason for the sign condition.}
+Under convexity alone, the sign restriction holds for this
+measurement design even if one allows every proof based on
+two readings. Consider affine restrictions of the two linear
+measurements. If the restrictions have rank two, subtract an
+affine function from each hinge to set both observations to zero.
+At least one resulting convex function has nonzero value at
+the target. Otherwise target evaluation would be a linear
+combination of the two measurements on every finite-grid vector,
+since affine functions and hinges span these vectors.
+In the given menu, an increment has a negative site not used by
+any other measurement. The two displaced averages have private
+sites as well. Those sites force all corresponding coefficients
+to vanish in any such representation. No remaining direct
+evaluation occurs at the target.
+
+Adding an arbitrary nonnegative multiple of this corrected
+hinge therefore keeps both readings fixed and moves the target
+arbitrarily far in one direction. That direction is the same for
+every compatible input. When the affine restrictions are
+dependent, the two readings can instead be preserved by an
+affine motion changing the target in either direction. Indeed
+an increment annihilates affine functions, and none of the other
+observations is centered at the target. The continuous ray
+crosses arbitrary integer prices in its direction of motion.
+Error intervals containing the original values are respected.
+The corrected hinge may have negative values. Imposing
+nonnegativity changes this conclusion.
+
+\subsection{A sharp factor and the first failure of the threshold}
+\label{sec:balance}
+
+Suppose an order with one comparison always settles the problem
+in two reads. Its first purchase is common and at most two
+measurements can be second. A fixed order with this first
+measurement can try the more frequent second one and then the
+other. Its average is at most $5/2$. A library requiring two
+purchases therefore admits a ratio of at most $5/4$ between the
+best fixed cost and an always-two policy. We give an example
+attaining this upper bound at the \emph{minimum} physical bit depth.
+
+Let $h$ be odd with $1\le h\le99{,}999$, and set
+\[
+ d\ge11,\quad m=2^d,\quad s=h+1,\quad p=h+2,\quad r=64m+2h+1.
+\]
+Here $d$ denotes bits and $r$ denotes a physical coefficient.
+For each unknown $v_j$ observe it directly and through a calibrated
+replica $c_jv_j$, with independent unit error bounds. Take
+$c_j=m$ for $1\le j\le h$ and $c_s=m/2$. The target is
+$r\sum_j v_j$. At gain $g$ every exact integer formula has
+numerators $gr-c_j z_j$ and $z_j$ on each pair. Thus its price is
+\[
+             J_g(z)=\sum_j (|gr-c_jz_j|+|z_j|).
+\]
+At gain $m$ the unique real optimum $z^*=(r,\ldots,r,2r)$
+has price $\mu=pr$. Use relative allowance $B/\mu$ with
+$B=h(m-1)/2$. The first $h$ real optima at gain $m/2$ are
+half-integers. Each costs at least $(m-1)/2$ extra upon integer
+rounding. Their total lower bound $B$ exceeds the allowed $B/2$.
+Doubling preserves feasibility, proving minimality of $d$. This
+construction has an easy explicit solution. Its purpose is to
+separate acquisition costs.
+
+\lead{An exact path calculation.}
+At gain $m$ the two axis radii, their difference and the diagonal
+terms of the covariance are
+\[
+ a_j=\frac{B}{c_j-1},\quad b_j=\frac{B}{c_j+1},\quad
+ D_j=a_j-b_j,\quad T_j=p(a_j^2+b_j^2).
+\]
+The negative segment ends before $z_j^*$ reaches zero. The mean
+is $z^*-D/p$ and the covariance is proportional to
+$\operatorname{diag}(T)-DD^\top$. After fixing $j$ of the
+first $h$ positions, $k$ at $r-1$ and the rest at $r$, the
+remaining mean has entries $z_i^*-D_i\xi$, where
+\[
+ \xi=\frac{1/p-k(m^2-1)/(pB(m^2+1))}
+           {1-2j/(p(m^2+1))}.
+\]
+To check this, take the inverse of the fixed diagonal block
+minus its rank-one correction. Each fixed coordinate contributes
+$D_i/T_i=(m^2-1)/(pB(m^2+1))$ to the numerator correction when
+moved, and $D_i^2/T_i=2/(p(m^2+1))$ to the denominator correction.
+The Schur complement is the remaining diagonal matrix minus
+$DD^\top/(1-2j/(p(m^2+1)))$ on those indices. The last diagonal
+remains largest since $T_s>3T_1$ and the fractional subtraction
+from $T_s$ is less than $1/100$.
+
+Since $k\le h<B$ we have $0<\xi<1.001/p$ and
+$D_s\xi<1.001h(m-1)/(p(c_s^2-1))<1/2$. The minimum-diagonal
+rule thus takes the first $h$ coordinates in order, and the
+integer options at each are $r$ and $r-1$. The last rounds to
+$2r$ on every path. These calculations justify the induction
+hypotheses, including a strictly positive last displacement
+$\eta=D_s\xi$ at $j=h$. The resulting normalized price curve is
+\[
+ f(t)=\frac{2k}{h}+\frac{\eta}{B}
+          \bigl(c_s|1-t|-(1-t)\bigr),\qquad
+ f(1/2)=\frac{2k}{h}+\frac{\xi}{c_s+1}.
+\]
+The sampled replica coefficients remain positive on $[-2,2]$.
+Complementing all bits exchanges pass and fail, with exactly
+half of the $2^h$ paths in each class.
+
+\lead{Accounting for rounded observations.}
+Since $B$ is a half-integer the two adjacent integer barriers in
+normalized units are $1\pm1/(2B)$. A proof normalized to unit
+target coefficient pays at most $20/q$ times the absolute sum of
+the other coefficients for rounding and the guard together.
+For failure the lower bound $2f(3/4)-f(1/2)=2k/h$ uses readings
+2 and 3, with margin at least $1/h$. For success readings 2 and
+11 yield the upper bound $2k/h+0.82c_s\eta/B$, with extra term
+below $0.002/h$. Both tolerate $60/q$. When a passing path
+instead buys 2 and 3, it cannot yet prove success. The trained
+third reading is 6, the increment of radius one. Its ideal value
+vanishes by affinity on $[-1,1]$. The three-reading upper bound
+$2u_3-u_2+2u_6$ therefore has center $2k/h$, with total penalty
+at most $100/q<1/h$.
+
+A fixed order beginning $2,11,3$ attains $5/2$, optimal by
+\eqref{eq:verdict}. Comparing $X_2$ with $q$ always takes the
+correct branch and attains two. The learned cutoff is
+$0.9841811q$. For odd $h\le63$ the highest passing class
+satisfies
+$f(1/2)\le1-(1-1.001/1025)/63$, below the learned cutoff
+even with error. For odd $h\ge65$ that class has value greater
+than $1-1/65$, above the cutoff even after rounding. No failing
+path takes the low branch. With exact nearest-tick observations
+the trained total is therefore
+\[
+  2^{h+1}+\sum_{k=0}^{(h-1)/2}\binom hk
+     \ind\{\operatorname{round}(q f(1/2))>9{,}841{,}811\}.
+\]
+
+At $d=11$, the physical solver reads 9,841,420 for the last
+passing class at $h=63$ and 9,846,299 at $h=65$. Their bills
+are two and three. We ran all paths for $h=1,3,5,7$ and four
+paths each at $h=13,63,65$. The grouped rational calculation
+checks 17 profiles through $h=4095$ using the $h+1$ distinct
+Hamming weights. No floating-point guarantee for arbitrary
+dimension is implicit in the exact formulas.
+
+With increasing tick resolution $q>100h$ and a fixed fractional
+cutoff, the extra charge per path tends to $1/2$ as $h$ grows
+through odd integers. The normalized Hamming weight converges
+in probability to one, while exactly half the paths pass.
+Consequently the probability of using the low branch vanishes.
+The unit cutoff retains the sharp $5/4$ ratio. This limiting
+statement changes the resolution.
+
+\lead{Falsifying an extension.}
+All these comparisons fix the proof library. Let $A=u_{11}$.
+Allowing nonnegativity in addition to convexity gives
+\[
+        (91u_3-50A)/66\le f(1)\le91A/66 .
+\]
+For the upper bound interpolate at 1 between 0.09 and 1.41
+and use the larger coefficient at both nonnegative endpoints.
+For the lower bound interpolate at $3/4$ between 0.09 and 1,
+then use $f(0.09)\le2A$. On the two paths for $h=1,d=11$
+the passing upper bound is below .000595 and the failing lower
+bound above 1.2423 even with the guards. A fixed order starting
+at 11 then 3 spends one and two reads respectively. Thus a
+stronger proof library breaks the two-read premise. A companion
+study examines what happens when the learner itself is refitted
+with these inequalities.
+
+\section{Learning which proposals survive}\label{sec:beam}
+
+Why did the next-forecast beam beat the older learner in
+Section~\ref{sec:fields}? It used more of its prefix allowance
+and compared several partial assignments directly. On heat it
+found a formula on every reachable task. On aperture it still
+missed twenty. We developed a new ranking model using all 1,071
+available tasks, including the 432 field problems. Those problems
+therefore cease to be prospective tests for this model. We
+examined their complete trees during development. The selected
+training algorithm was subsequently run in isolation with only
+problem specifications and the common bit depths.
+
+\subsection{Two scores and a small number of witnesses}
+
+A prefix of length $j$ determines a subtree. At each layer form
+all children of the retained prefixes and keep the two with the
+smallest scores, breaking ties by lexicographic binary path. Use
+one vector $w$ for retention and a second vector $v$ on the final
+layer. Submit the two final survivors in score order, stopping
+on success. The root supplies the first pair. Every following
+layer costs exactly two expansions for the two surviving parents.
+For $h$ decisions the cost is $2h-1$ distinct prefix expansions.
+
+For each child, use the 18 earlier forecasts and 30 observations
+of residual cost, sensitivity, phase and displacement. Round to
+seven decimal places and clip below at zero. For a clipped value
+$u$ use $\operatorname{round}(10^{10}u/(1+u))$, with ties to even.
+The score is an integer dot product. Both initial vectors select
+the next forecast. Raw forecasts are also retained as separate
+controls because the encoding can create ties.
+
+On admission of an example, run the current beam. For every
+contender at every layer, complete its path by choosing the
+lower-scoring of its two children at each step. These are single
+greedy completions. They do not branch into new beams.
+
+\begin{proposition}\label{pr:witness}
+The distinct completions needed for all such comparisons number
+exactly $2h$.
+\end{proposition}
+\begin{proof}
+For $h=1$ there are two leaves. For larger $h$ take the two
+discarded subtrees of each four-way nonterminal competition
+and all four leaves of the final competition. These disjoint
+sets partition the terminal paths. A greedy completion from a
+retained prefix either reaches one of the four leaves, or enters
+a discarded subtree. In the latter case all subsequent choices
+are identical to the greedy completion from its discarded root.
+Conversely every discarded root is itself a contender, and so
+is every final leaf. Their witnesses are distinct because their
+subtrees are disjoint. Thus the count is $2(h-2)+4=2h$.
+\end{proof}
+
+This allows admission feedback about losing branches with linear
+growth in prices, although generating the completions can still
+require quadratically many prefix visits. The targets for the
+selected model are pass and fail bits. For each unordered pair
+at a competition subtract the two observed vectors, divide by
+$10^{10}$ and call the result $x$. Subtract the two failure bits
+in the same order to obtain $\delta$ and write $y=[\delta>0]$.
+Separately for the retention and final scores fit a direction $u$
+to the accumulated comparisons by approximately minimizing
+\[
+  \sum |\delta|\,\left(\log(1+\exp(x^\top u))-y x^\top u\right)
+       +0.005\|u\|_2^2 .
+\]
+Use at most twelve Newton steps from zero, stopping below
+$10^{-7}$ in maximum absolute step. Clip the sigmoid argument
+to $[-32,32]$. Normalize a nonzero direction to absolute sum
+one million, round to integers, and divide out common factors.
+A direction with no informative comparisons uses the initial
+score. The continuous fit supplies a proposal. The subsequent
+selection uses exact arithmetic.
+
+\subsection{An exact update of both vectors}
+
+Interpolate between the old and proposed scores after dividing
+each by its absolute sum. Use distinct integer indices $x,y$ on
+$[0,Q]$ with $Q=65{,}535$ for the early and final scores.
+After clearing denominators, candidate $i$ has score
+$Q A_i+t(B_i-A_i)$ for $t=x$ or $y$. If $i<j$ is the earlier
+path, $i$ beats $j$ in an exact tie. For arbitrary $i,j$ the
+condition to select $i$ first is
+\[
+ Q(A_i-A_j)+t\bigl((B_i-A_i)-(B_j-A_j)\bigr)\le -[i>j].
+\]
+
+At a nonterminal competition every retained child must precede
+every discarded child. Their internal order is immaterial.
+Starting from a retention index, intersect those inequalities
+through all nonterminal layers. Each holds at the current
+index. Only a positive slope can bound the right end. By
+induction the same contenders occur on that entire interval.
+Advance to the first integer after its end and repeat. At a
+fixed retention interval the last competitors are fixed. Apply
+the same calculation to the final score, now also preserving
+the order between the two survivors. This partitions the
+$2^{32}$ weight pairs into disjoint rectangles, each with a
+fixed ordered pair of proposals.
+
+Price each new path once when a rectangle requires it. A first
+success gives zero loss. Otherwise the contribution is one plus
+the second failure indicator. Use a signed rectangle sweep to
+choose the lexicographically first minimizing weight pair for
+the sum of losses on all admitted tasks. For $R$ rectangles the
+work outside computing and storing observations is $O(Rh)$
+fixed-width layer operations and $O(R\log(2+R))$ time for the
+joint sweep with $O(R)$ storage. This is an output-sensitive
+bound. It gives no polynomial guarantee in depth or coefficient
+bit length. Each new training set contains the incumbent policy
+as a feasible choice. This gives monotonic improvement in the
+weak sense on that set alone.
+
+\lead{Training history.}
+The 10,698 admission witnesses required 42 further distinct
+prices for interpolation. Seven stages produced four distinct
+checkpoints. Stages one and two agree, as do four through six.
+A second solver reconstructs physical responses, generates
+all intersections of the score lines within each competition
+and uses compressed coordinates. It checks the winning indices,
+represented rules, ties and incurred prices. The sweep reuses
+information only during training. At deployment the model sees
+no archive of source solutions.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{beamtrain}{Cumulative training for the 96-weight policy.
+Losses refer to the expanding source set at that stage. The
+primary run took 34.40 CPU seconds apart from earlier calibration,
+development and independent replay.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Most recent admission & Tasks & Prices & Expanded prefixes & Failures\\
+\midrule
+Derivative &189&1,453&2,536&28\\
+Block and forecast &249&2,056&3,838&48\\
+Change and missing &459&4,165&8,684&92\\
+Periodic &549&5,071&10,760&113\\
+Surface &639&5,976&12,838&127\\
+Heat &855&8,352&19,035&171\\
+Aperture &1,071&10,740&25,247&219\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+The exploratory enumeration had 25,468 paths on the first
+639 problems and 36,288 on the two field families. Tree
+construction took about 55.72 CPU seconds. The recorded pilot
+fits and sweeps took another 140.3. These are additional to
+the costs of the final algorithm and eight alternative fits.
+They should be included in any estimate of research effort.
+
+\section{A new test on signed operators}\label{sec:signed}
+
+The model and its training record were public at
+\rev{d911ac2cb9c077adb4a2e9f872d55f3eba213c10}{d911ac2c}
+before the next trial. The first revision with the complete
+test protocol, \rev{54dc7d42fd8fb83e364edb9a18610c03c7adedd6}{54dc7d42},
+is also the seed for the new tasks. We disclosed a pilot with
+a separate seed and 24 unscored tasks. The equations and the
+pilot behavior were therefore known. The pilot failed all five
+search criteria. Eight additional source fits were specified
+before scoring. Some finished after registration, using only the
+previous source specifications and bit depths.
+
+\lead{Two new measurement systems.}
+Retain the identity block and exact construction of
+Section~\ref{sec:fields}. In the first system, two independent
+displacement slices on a periodic string at $-1,0$ evolve by
+\[
+ u_{j+1}=2u_j-u_{j-1}+\Delta u_j/4
+\]
+with the unscaled second difference. Channels measure a site at
+time $\tau\in\{1,2,3\}$ with multiplier $4^\tau$. The target is
+the sum of initial velocities over half the ring. Use sizes
+10, 12, 14 and 16. In the second system a spectral channel has
+integer gains obtained by rounding
+$3-12\,\dist((ki+b)/n,\Z)$ on bin $i$, for frequency $k$
+and phase $b$. Use 19, 23, 29 and 31 bins and distinct positive
+frequencies. The target is the difference between contiguous bands.
+
+For each size use six through nine additional channels and four
+layouts. Each of these 64 instruments per family has three
+profiles. The first two vary the noise and permit one percent
+excess. The third changes the target to a contrast of velocities
+or alternating frequency bins and tightens the excess to 0.2
+percent. The audit regenerated the physical equations, checked
+2,267 lower-depth proof nodes and verified all 384 reference
+formulas. No instrument was replaced.
+
+\lead{Matched limits.}
+Use the same cap of two proposals and $2h-1$ prefix expansions
+per agent and task. Each agent sees only the common continuous
+geometry, the certified bit depth, its model and its own permitted
+observations. There are 52 policies. They include the primary,
+initialization, six earlier checkpoints, two individual learned
+scores and eight training alternatives. The latter use mixed,
+continuous, reversed or inverted supervision, direct updates,
+pooled or last-batch training and a shared score. Also use all
+18 raw forecast beams, 15 previous policies and search agents,
+and the same constrained Qwen controller as before.
+
+A win requires positive savings in failed proposals and an exact
+one-sided sign probability below .05 after grouping by instrument.
+Transfer requires separate wins on both families over initialization,
+the next forecast and the damped forecast. Cumulative transfer
+adds all earlier checkpoints. Shift robustness also requires
+winning the three original contrasts on each shift subset.
+Search superiority requires wins over all fixed beams, earlier
+agents and Qwen on each family. Overall superiority requires
+wins over all other policies on each. The two studies on these
+same instruments were closed separately. The companion
+acquisition study did not inspect controller results.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{signed}{The primary model and selected controls. Wave and
+fringe columns count failed submissions on 192 tasks each.
+The shift columns refer to 64 of those tasks per family.
+The last two columns count successes at each budget over the
+whole panel. Identical checkpoints share a row.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Wave & Fringe & Wave shift & Fringe shift & First & By two\\
+\midrule
+Primary &42&69&22&26&328&329\\
+Initialization &40&77&20&30&325&326\\
+After stages 1--2 &43&75&23&29&324&326\\
+After stage 3 &44&72&22&28&326&326\\
+After stages 4--6 &42&68&22&26&329&329\\
+Retention only &42&69&22&26&328&329\\
+Final ranking only &40&77&20&30&325&326\\
+Shared score &49&72&25&28&318&329\\
+Inverted labels &44&77&22&30&323&324\\
+Fixed next &40&77&20&30&325&326\\
+Fixed damped &40&75&20&29&325&328\\
+Older correction &45&107&24&46&296&320\\
+Discrepancy, evolved &47&106&25&43&299&316\\
+Retrieval &46&116&24&47&293&313\\
+Frozen language model &77&142&31&56&256&293\\
+Random pair &332&333&104&103&36&67\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+\lead{No registered search criterion passed.}
+Against initialization the model spent two more failures on
+waves. Only one task changed its loss and that change was
+adverse. On spectra eight tasks improved and four regressed.
+The eight saved failures give an exact tail of $73/512$.
+Against the damped beam the savings were $-2$ and 6, with
+tails 1 and $1873/8192$. Against the sixth checkpoint savings
+were 0 and $-1$. On the shift subsets the initialization
+comparisons give $-2$ and 4 with tails 1 and $5/16$. The primary
+beat the frozen model by 35 and 73 failures, with nominal tails
+$2^{-19}$ and $225/2^{42}$. Nine individual opponents lost on
+both families. Reporting only these would obscure the failure
+against the strong fixed search controls.
+
+\lead{A complete accounting of the misses.}
+After closing both panels we joined the trajectories to the
+independent register of every terminal path. This is exploratory.
+All 552,960 readings agreed with exact rational values within
+half a tick. The verifier requested five direct prices, all
+on fringe. All five formulas passed. Of 23,040 paths in each
+family, 2,104 wave and 1,077 fringe candidates pass. A passing
+path exists on 173 wave and 174 fringe tasks. The primary solves
+171 and 158 respectively. Across the 52 policies only one
+attainable task remained unsolved.
+
+The 111 failed attempts of the primary admit an exact decomposition.
+On 37 tasks no passing formula can be expressed in the allowed
+chart. These require 74 failures. On two wave and 16 fringe tasks
+the policy prunes every winning prefix before reaching the final
+layer, costing another 36. In the remaining case it succeeds on
+its second submission. A perfect ordering of the final contenders
+could therefore save at most one failure with the same earlier
+choices. This conclusion depends on the verified chart and
+retention decisions. All tasks have unrestricted solutions.
+
+\lead{Resources.}
+The 51 local methods together used 210.21 CPU seconds, including
+4.94 for the primary and 4.23 for the next beam. The primary
+used all 4,608 allowed prefixes and 440 submissions. The language
+model used 2,761 prefixes, 512 submissions and 7,212 prompts
+with 278,428 unpadded suffix tokens. Its recorded inference cost
+was 3,179.51 CPU seconds. A second invocation following an
+interrupted session attempted an already completed batch. The
+predictions were identical. A write-once check rejected its
+different timing receipt. Both model loads are recorded, but
+the abandoned inference has no complete timing. The original
+execution produced all 32 scored batches. The independent
+reader checked 24,674 submissions against 2,605 distinct task
+and path pairs, then recomputed all contrasts and decisions.
+These budgets constrain responses and prefix expansions.
+They do not equalize arithmetic, prompting cost or prior training.
+
+\section{Related work and interpretation}\label{sec:prior}
+
+\lead{Algorithm discovery.}
+AlphaTensor~\cite{tensor} and AlphaDev~\cite{dev} learn actions
+in highly structured algorithm spaces. FunSearch~\cite{fun}
+and AlphaEvolve~\cite{evolve} combine generative models with
+program evaluation. Earlier neural synthesis approaches include
+learning program attributes in DeepCoder~\cite{deepcoder}
+and a learned abstraction library in DreamCoder~\cite{dream}.
+The language of our search is much narrower. Correctness of
+a candidate has a short integer witness and an upper bound on
+the effort can sometimes be certified. In return, conclusions
+about our models do not directly transfer to unrestricted code
+or to mathematical discovery with a formal prover.
+
+Evolution Fine-Tuning~\cite{eft} studies training from search
+experience spanning different tasks. MUSEA~\cite{musea} studies
+the efficiency of recursive algorithm synthesis. A recent study
+of auxiliary feedback~\cite{aux} examines how true diagnostic
+information changes exploration. We consider a complementary
+identification question. Given the final search history, how
+much of that history could be omitted while still determining
+a specified counterfactual? The answer depends on what the
+learner is allowed to observe before asking for a trial.
+
+\lead{Learning a search process.}
+The idea of training decisions from their consequences appears
+in learning to search~\cite{chang}. Learning to keep paths in a
+beam is established in structured prediction~\cite{negrinho}.
+Our use of score intersections has a precedent in minimum error
+rate training~\cite{och}. We exploit a specific two-attempt
+interface in which all realized trajectories have rectangular
+parameter regions and partial feedback gives matching lower and
+upper objectives. The $2h$ witnesses and rectangle sweep for
+a width-two beam concern one particular rollout schedule and
+parameterization. The learned numerical directions depend on
+which paths we already tried.
+
+\lead{Alternative explanations of a win.}
+Predictive multiplicity~\cite{marx} and the enumeration of
+near-optimal decision trees~\cite{trees} emphasize variability
+among solutions. In our application two models can certify the
+same physical answer and still have different acquisition costs.
+Stochastic Boolean function evaluation~\cite{sbfe} gives related
+questions about the value of adaptivity. We work with empirical
+measurements and a logically sound option to abstain.
+The comparison against a fixed order is meaningful even when
+the samples are strongly dependent. The interpretation of a
+tail probability for a population needs additional assumptions.
+
+\lead{Limits.}
+The source examples, exploratory runs and pilot outcomes shaped
+the methods. The field and signed trials introduced new equations,
+but the parametrization and verification interface remained
+familiar. The calibrated precision was supplied in the main
+search comparisons. Obtaining it already solves part of the
+design problem. The separate unknown-depth study explicitly
+charges for this step. A strong comparator can fail because of
+its prompt or its representation. The constrained quantized
+language model used here supplies one reference point only.
+The exact measurements and proofs cover the recorded data and
+stated classes. None of the empirical tests justifies extrapolation
+to arbitrary input size, apparatus or learned feature maps.
+
+\lead{Conclusion.}
+We can recover an entire family of counterfactual fits without
+all the original trials. We can also recover a set of useful
+proof rules after removing price feedback. Both statements
+concern information that is sufficient for a specific calculation.
+Neither establishes that search improves cumulatively on unfamiliar
+problems. The two large controller panels failed their joint
+criteria. Even the consistent advantage of a conditional
+measurement order over fixed permutations coexists with a
+specific failure at larger scales. The more informative outcome
+of these experiments is the ability to locate how an advantage
+arises or disappears.
+
+\appendix
+\section{Static minimum with counts and a witness}\label{sec:grid}
+
+We prove Theorem~\ref{th:grid} for an integer grid of width $W$
+and height $H$. Convert inclusive coordinates to half-open
+intervals. A summary of a nonempty finite set is its minimum
+cost, the number of minimizers and the first minimizing point
+in lexicographic order, comparing $x$ before $y$. On disjoint
+sets, keep the cheaper summary or, on equality, add the counts
+and keep the earlier witness. An empty set is neutral. A uniform
+cost shift changes only the minimum. For functions $a(x)+b(y)$
+on a product set, add the two minima, multiply the counts and
+pair the earliest witnesses. These rules preserve exact
+multiplicities when compressed intervals have unequal lengths.
+
+\subsection{A constant-time one-dimensional query}
+
+First consider $s$ summaries of successive disjoint intervals
+of the $x$ axis. We require a minimum summary over any subarray.
+Ordinary range minima after linear preprocessing are classical
+\cite{bender}. We include the count and witness construction.
+
+Partition the array into blocks of
+$\lfloor\log_2 s\rfloor+1$ entries with a possible short end block.
+For every nonempty prefix of each block keep two bit masks.
+The first stores indices of suffix minima including ties. When
+processing an entry, pop strictly greater values from the right
+of a monotone stack and then push the new index. The second
+stack also pops equal values. Each index is pushed and popped
+at most once per stack. Store the current masks after every
+insertion. If the prefix ends at the desired right endpoint,
+mask off indices preceding the desired left endpoint. The
+lowest surviving bit gives the first minimum in the first
+mask and the last minimum in the second.
+
+At a push of $j$ on the first stack, let $P_j$ be the count at
+$j$, plus $P_i$ if the preceding surviving top $i$ has the same
+value. The equal minima remain linked exactly until a strictly
+smaller value intervenes. Thus if $a,b$ are the extreme
+minimizing indices of a query in one block, the mass is
+$P_b-P_a+\mathrm{count}_a$. Earlier equal entries cancel.
+The witness of entry $a$ is the first over the query.
+
+For whole blocks, use a disjoint sparse table on the block
+summaries. At each dyadic division store every suffix summary
+of the left half and every prefix summary of the right half.
+The highest differing bit of two block indices identifies the
+division spanning both. For one complete block use its own summary.
+The number of blocks is $O(s/\log(s+1))$ and the number of
+levels is $O(\log(s+1))$. This is linear preprocessing and space.
+A query merges the summary of the whole blocks with at most
+two partial queries. Handle a singleton array directly. A constant
+number of words suffices for a mask and a word bit scan by the
+assumptions of the theorem.
+
+\subsection{Partition and preprocessing}
+
+Compress the $y$ boundaries of all updates and the two ends of
+the grid. Make a balanced binary tree on the resulting elementary
+intervals. Each update visits the overlapping children of a node
+until its span in $y$ covers the node completely. Assign the
+update at that node and stop descending on that branch. The
+assigned spans for one update are disjoint. There are at most
+two partially intersected spans per level and at most four of
+their children. Thus each update visits $O(\log n)$ nodes.
+
+At a node $v$ put cuts at the two $x$ boundaries of every
+update that \emph{visits} $v$ and at the two domain ends.
+Call a resulting interval a slab. The cuts at a child form a
+subset of its parent's cuts. Over the tree there are
+$O(n\log n)$ slabs. Sort all boundary events in $x$ once.
+Pass them down in order, filtering to the visits at each child.
+A linear scan of each list constructs the sum $D_v(x)$ of
+updates assigned exactly at $v$. An ordered merge at each edge
+records the containing child slab of each parent slab and the
+parent indices of the boundaries of every child slab. The tree
+has bounded degree, so the total cost after sorting is linear
+in the number of slabs and visits.
+
+For $y$ in the span $Y_v$ of $v$, decompose the cost as
+\[
+                       A_v(x)+B_v(x,y).
+\]
+The first function sums updates assigned at strict ancestors
+and is independent of $y$. The second includes $D_v$ and
+all descendants on the path to $y$. Every update contributing
+to the second term visits $v$, so $B_v$ is constant in $x$
+throughout each slab. No analogous statement is required
+for $A_v$.
+
+\lead{Bottom up.}
+For each slab store the vertical summary of $B_v$ on $Y_v$.
+A leaf has uniform value $D_v$ and the whole vertical span
+tied. At an internal node merge the vertical summaries of its
+two children on their containing slabs, and shift by $D_v$.
+
+\lead{Top down.}
+At each node take as input the horizontal summary of $A_v$ on
+each slab. Initially it is the summary of zero over that slab.
+Build two of the one-dimensional indexes. The first stores the
+product of the incoming horizontal summary with the vertical
+summary, hence the full answer over that slab times $Y_v$.
+The second stores the incoming horizontal summary shifted by
+$D_v$. At a child $w$ we have $A_w=A_v+D_v$. Thus a query
+to the second index over the parent slabs comprising each
+child slab produces all child inputs. These passes take linear
+time and space in the total slab count. A stored horizontal
+minimum of a whole slab, however, could lie outside a new
+query when the query cuts the slab.
+
+\subsection{Clipping without a second logarithm}
+
+Locate the two endpoint slabs by binary search at the root.
+Carry two endpoint indices at every visited node,
+along with the summaries of $A_v$ over the
+\emph{included portions} of the endpoint slabs. When both
+endpoints occupy the same slab carry their common intersection
+once. The invariant at the root needs only the included lengths,
+leftmost positions and zero costs.
+
+If the query covers $Y_v$, combine each clipped end with its
+vertical summary and merge with the first index over all
+strictly intermediate slabs. If the query cuts a leaf in $y$,
+the vertical cost is constant. Merge the shifted clipped
+summaries with the second index on the interior and use the
+actual clipped vertical length and first row.
+
+Otherwise descend to an overlapping child. The edge maps give
+the child endpoint slabs and, for each such slab, the interval
+of parent slabs comprising it. Intersect this interval with
+the current parent index range. At most two of these parent
+slabs are clipped. Shift their incoming summaries by their
+respective $D_v$ values. Merge them with the second index on
+the remaining complete slabs. If both endpoints fall in one
+child slab, merge the joint intersection once. This gives the
+exact summaries of $A_w$ on the required portions by the
+identity $A_w=A_v+D_v$. Each edge therefore costs constant
+work with no search below the root.
+
+As for updates, the vertical interval visits $O(\log n)$ nodes,
+including at most two partial leaves. This proves the query
+bound and completes the proof of Theorem~\ref{th:grid}. The
+space and time refer to the static additive problem. A recent
+preprint~\cite{gravina} studies other grid update families,
+including assignments. We do not extend the bound to those
+operations or assert a priority result from a literature search.
+
+\subsection{Practical check}
+
+The preregistered implementation experiment at
+\rev{201f0962bb64309f38ad6ae2b7f281398ddd23af}{201f0962}
+compares three C++20 programs. The first uses a historical
+extremum sweep related to Lemma 8.2 of~\cite{lau}, with its own
+storage and tie handling. A binary-tree variant of the new
+method replaces the constant-time subarray primitive. The
+third is the blocked method just proved. Each returns all
+three fields. Workloads contain random, nested and strip
+updates at $m=128,512,2048,8192$. We ran three fresh processes
+with method order rotated on a shared Apple silicon host
+using Apple Clang 21 with \texttt{-O3 -DNDEBUG}.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\tab{static}{Medians at 8,192 updates and 131,072 queries.
+CPU seconds include construction. Storage measures allocated
+index capacity in MiB. Inputs and temporary arrays contribute
+separately to resident memory.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{CPU seconds}&\multicolumn{3}{c}{Index MiB}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Geometry & Sweep & Binary & Blocked & Sweep & Binary & Blocked\\
+\midrule
+Random &3.703&1.422&1.284&75.5&94.3&102.0\\
+Nested &2.126&1.164&1.075&76.7&97.6&106.0\\
+Strips &.624&.219&.207&20.1&6.8&7.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\smallskip
+
+With $16m$ queries the blocked program has the lowest median
+on 11 of 12 workloads. The binary variant wins on the nested
+case at 2,048 updates. For random updates the blocked index
+is also the largest of these implementations, so there is
+a storage cost. The comparison checked all 522,240 answers
+across implementations and repeats. A separate Python sweep
+clipped the updates to each query before recomputing 12 answers
+per workload. The 144 direct checks are a sample. Additional
+small tests enumerate every grid point, including many ties.
+Timings exclude input generation and output serialization and
+need not predict another machine.
+
+\begin{thebibliography}{99}
+\footnotesize\linespread{1.0}\selectfont\raggedright
+\setlength{\itemsep}{1.25pt}
+\setlength{\parsep}{1pt}
+\bibitem{lau}
+J. Lau and A. Ritossa.
+Algorithms and hardness for multidimensional range updates and queries.
+\emph{ITCS}, 2021. \doi{10.4230/LIPIcs.ITCS.2021.35}.
+Full version, Lemma 8.2, \src{2101.02003}.
+\bibitem{hochbaum}
+D. S. Hochbaum.
+A new---old algorithm for minimum-cut and maximum-flow in closure graphs.
+\emph{Networks} 37, 171--193, 2001. \doi{10.1002/net.1012}.
+\bibitem{goldberg}
+A. V. Goldberg.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/5956.html}{Finding
+a maximum density subgraph}. University of California, Berkeley,
+Technical Report UCB/CSD-84-171, 1984.
+\bibitem{wolsey}
+L. A. Wolsey.
+An analysis of the greedy algorithm for the submodular set covering problem.
+\emph{Combinatorica} 2, 385--393, 1982. \doi{10.1007/BF02579435}.
+\bibitem{digits}
+E. Alpaydin and C. Kaynak.
+Optical recognition of handwritten digits.
+\emph{UCI Machine Learning Repository}, 1998. \doi{10.24432/C50P49}.
+\bibitem{airfoil}
+T. Brooks, D. Pope and M. Marcolini.
+Airfoil self-noise.
+\emph{UCI Machine Learning Repository}, 1989. \doi{10.24432/C5VW2C}.
+\bibitem{qwen}
+A. Yang et al.
+Qwen3 technical report. \src{2505.09388}.
+\bibitem{tensor}
+A. Fawzi et al.
+Discovering faster matrix multiplication algorithms with reinforcement
+learning. \emph{Nature} 610, 47--53, 2022. \doi{10.1038/s41586-022-05172-4}.
+\bibitem{dev}
+D. J. Mankowitz et al.
+Faster sorting algorithms discovered using deep reinforcement learning.
+\emph{Nature} 618, 257--263, 2023. \doi{10.1038/s41586-023-06004-9}.
+\bibitem{fun}
+B. Romera-Paredes et al.
+Mathematical discoveries from program search with large language
+models. \emph{Nature} 625, 468--475, 2024. \doi{10.1038/s41586-023-06924-6}.
+\bibitem{evolve}
+A. Novikov et al.
+AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+\src{2506.13131}.
+\bibitem{deepcoder}
+M. Balog, A. L. Gaunt, M. Brockschmidt, S. Nowozin and D. Tarlow.
+DeepCoder: Learning to write programs. \src{1611.01989}.
+\bibitem{dream}
+K. Ellis et al.
+DreamCoder: Growing generalizable, interpretable knowledge with
+wake-sleep Bayesian program learning. \src{2006.08381}.
+\bibitem{eft}
+Y.-J. Lee et al.
+Evolution fine-tuning: Learning to discover across 371 optimization
+tasks. \src{2606.29082}.
+\bibitem{musea}
+R. Zhang, C. Feng, J. Cui, C. Dai, J. Zhang and H. Zhu.
+MUSEA: Towards sample-efficient recursive self-improvement in
+algorithm synthesis. \src{2612.32345}.
+\bibitem{aux}
+S. Zhang et al.
+Feedback is not a free lunch: The exploration cost of auxiliary
+information in agentic algorithm discovery. \src{2612.36306}.
+\bibitem{chang}
+K.-W. Chang, A. Krishnamurthy, A. Agarwal, H. Daum\'e III and J. Langford.
+\href{https://proceedings.mlr.press/v37/changb15.html}{Learning to search
+better than your teacher}. \emph{ICML}, PMLR 37, 2058--2066, 2015.
+\bibitem{negrinho}
+R. Negrinho, M. R. Gormley and G. J. Gordon.
+Learning beam search policies via imitation learning. \src{1811.00512}.
+\bibitem{och}
+F. J. Och.
+\href{https://aclanthology.org/P03-1021/}{Minimum error rate training
+in statistical machine translation}. \emph{ACL}, 160--167, 2003.
+\bibitem{marx}
+C. Marx, F. Calmon and B. Ustun.
+\href{https://proceedings.mlr.press/v119/marx20a.html}{Predictive multiplicity
+in classification}. \emph{ICML}, PMLR 119, 6765--6774, 2020.
+\bibitem{trees}
+R. Xin, C. Zhong, Z. Chen, T. Takagi, M. Seltzer and C. Rudin.
+Exploring the whole Rashomon set of sparse decision trees.
+\src{2209.08040}.
+\bibitem{sbfe}
+L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter.
+Adaptivity gaps for the stochastic Boolean function evaluation problem.
+\src{2208.03810}.
+\bibitem{bender}
+M. A. Bender and M. Farach-Colton.
+\href{https://www3.cs.stonybrook.edu/~bender/newpub/BenderFa00-lca.pdf}{The
+LCA problem revisited}. \emph{LATIN}, 88--94, 2000.
+\bibitem{gravina}
+F. di Gravina and F. D. Di Gregorio.
+Beyond the quadratic barrier for multidimensional grid range problems.
+\src{2611.41763}.
+\end{thebibliography}
+\end{document}

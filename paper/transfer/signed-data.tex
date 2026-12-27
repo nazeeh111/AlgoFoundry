@@ -1,0 +1,84 @@
+\subsection{Results on the unseen families}
+
+\textbf{Both uniform inequalities hold.} On wave measurements
+even the relaxed cost of a switched optimum exceeds the maximum
+original optimal cost by 7,639 weighted reads. The corresponding
+margin on fringe measurements is 8,443. These penalties are
+about 7.74\% and 8.45\% of the old upper bounds.
+The canonical refit costs 7.78\% and 8.82\% more than leaving
+the original policy in place under the full library.
+
+\tab{signed}{Prospective test at the locked revision. Each column
+has total mass 49,152. The interval in the third row allows all
+optimal cutoff and suffix ties for the old library. The switched
+lower bound gives the competitor perfect information after its
+required initial purchases. Raw counts give every path equal
+weight, increasing the relative weight of larger instruments.}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Order or bound & Wave & Fringe\\
+\midrule
+$a$, either library &98,676&99,920\\
+$b$, full library &106,354&108,733\\
+All original optima, original library &98,676--98,679&99,920--99,970\\
+Lower bound $B'$ &106,318&108,413\\
+\textbf{Certified excess $B'-A'$} &\textbf{7,639}&\textbf{8,443}\\
+\midrule
+Balanced $c$, full library &98,603&99,943\\
+Analytic, full library &98,514&100,588\\
+Best fixed per task, original &103,551&101,709\\
+Best fixed per task, full &100,334&101,367\\
+\midrule
+Raw $a$, full library &46,230&46,651\\
+Raw $b$, full library &50,177&50,747\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On wave, 157 of 192 tasks cost more after refitting, 21 cost
+less and 14 tie. On fringe the counts are 172, 13 and 7.
+Thus the family result allows exceptions even within the same
+measurement equations. At instrument level the positive and
+negative differences are 61 and 3 on wave, 64 and 0 on fringe.
+The exact one-sided probabilities are $259/2^{64}$ and
+$1/2^{64}$. The original algorithm $a$ had exactly the same
+total under the two libraries. Monotonicity and positive masses
+then imply unchanged cost on each path. Consequently the two
+registered contrasts involving $b$ are numerically identical
+here and give no independent replication of one another.
+
+\fig{separation}{.98}{The verified gap survives all trained ties.
+Each left endpoint is the greatest base cost among the old
+training optima. Each right endpoint is a lower bound across
+the switched optima. The distance to the symbol for the actual
+refit shows the slack from that relaxation. Values are plotted
+in reads per path at equal task weight.}
+
+For the comparison of $a$ to the per-task fixed oracle, the
+one-sided probabilities are $2^{-64}$ and approximately
+$1.55\cdot10^{-10}$ under the original library and
+$3.97\cdot10^{-6}$ and $1.59\cdot10^{-8}$ under the full one.
+All four secondary criteria therefore passed. This does not
+mean the fitted cutoff beats the analytic control. On wave
+that control actually used 162 fewer weighted reads.
+
+Independent replay reconstructed 552,960 scalars, 46,080 integer
+formulas and 3,181 successful candidates. The largest discrepancy
+was below half a tick. Both verifiers made zero direct requests
+on wave and five on fringe. The threshold positions for the original
+fit induce four distinct target partitions on wave and one on fringe.
+Even on fringe the free suffixes account for a 50-read variation
+at fixed training cost.
+
+\lead{What was frozen.}
+The choice of the two rules, the comparison class, the trained
+orders, the input generator, the analytical bound, the stopping
+rule, the decision thresholds and the required set of contrasts
+all preceded generation of these 384 tasks. The script that
+recalculates the bound from the proof supports knows its specified
+form. The original response compiler was given the 53-rule library
+and source measurements without the identities of the two critical
+rules. The new tests confirm a mechanism found on two previously
+observed families. They do not estimate its prevalence among
+all numerical design problems.

@@ -180,3 +180,25 @@ as the second argument. `frozen` replays just that model.
 A third argument can supply a projection cache. A single worker
 is the default on replay. Set `WORKERS=2` to reproduce the original
 concurrency. The [measurement audit](signed-reading.md) is separate.
+
+
+## Replica at a different worker count
+
+A later one-worker run from the original public seed regenerated
+**all 32 language batches byte for byte**, including the two digit
+scores in each orientation. The run used the same weight digest and
+read-only projections. The host restarted after three batches.
+We compared those files with the release, checked their receipts,
+then resumed with the remaining 29. No interrupted batch contributes
+a time to the result. The 7,212 prompts, 278,428 unpadded suffix
+tokens and 281,232 padded tokens match. Recorded per-thread inference
+time on the replica sums to 1,188.77 seconds. CPU load, host restarts
+and contention limit comparisons of speed between the runs.
+
+Run `python3 -I verification/signed_reproduction.py` to compare the
+[replica receipts](../results/signed-reproduction.json) with the
+original prediction bytes and token totals. The separately pinned model
+is required to repeat inference. A second clean checkout at
+[b90bc84c](https://github.com/nazeeh111/AlgoFoundry/commit/b90bc84c0c6afead7ca8e6ca227691fbd5ec2044)
+also reconstructed the 384 calibrations, all 51 local actors, scores
+and failure analysis. The five search criteria still fail.

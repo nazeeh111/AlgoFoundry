@@ -1,0 +1,36 @@
+What does a search policy learn from a trial?
+
+Compile evidence.tex with pdfLaTeX three times in the directory
+containing the source file. The vector figures and bibliography
+are included. The smaller arxiv.zip is sufficient for typesetting.
+
+This verification kit concerns Sections 6.3 and 6.4. It includes
+the 1,272 measured vectors, both direct-price witnesses, the
+parity refinement, the adversarial reply analysis and an offline
+interactive illustration. It also includes the numerical records
+used in the figures. The wider training studies, independent data
+panels and C++ implementations are in the full repository.
+
+From the anc directory with Python 3.12 (NumPy 2.5.5, safetensors
+0.8.0), a POSIX shell and Node.js 24, run
+
+    sh tools/check-projection.sh all
+
+This rebuilds the two witnesses, the expanded survey and the
+data for demo/bounds/index.html, checks every certificate in a
+separate implementation and compares the byte streams. Set PYTHON
+to the path of the intended Python executable if needed. To check
+only the mathematical records with Python, use
+
+    python3 -I verification/convex.py results/screen/program.json
+    python3 -I verification/measurement_model.py --out direct.json
+    python3 -I verification/measurement_model.py --parity --out even.json
+    python3 -I verification/replies.py --more results/replies/additional.json --out replies.json
+
+Use fresh output files. The summaries must agree with checked.json
+and parity-checked.json in results/measurement-model and checked.json
+in results/replies. With Matplotlib installed one can regenerate
+the three figures via python3 paper/evidence/figures.py.
+
+Full code and experiment histories
+https://github.com/nazeeh111/AlgoFoundry

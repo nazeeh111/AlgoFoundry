@@ -1,0 +1,37 @@
+When better proofs teach a worse algorithm
+
+Run pdfLaTeX three times on transfer.tex. Keep repair.tex,
+signed-data.tex and the two vector figures beside it. References
+are included. The smaller arxiv.zip suffices for typesetting.
+
+Run from the anc directory with Python 3.12, NumPy 2.5.5,
+safetensors 0.8.0 and a POSIX shell. Set PYTHON to an absolute
+interpreter path when using a virtual environment.
+
+    sh tools/check-proof-map.sh train
+    sh tools/check-teaching-order.sh train
+    sh tools/check-signed-reads.sh train
+
+These commands check the proof menu, source optima and ties, the
+commitment game, the 30-record teaching result and both prospective
+target panels. They rebuild the signed observations and check all
+integer measurement equations against independently reconstructed
+operators. Each command writes to a fresh directory under build.
+Leave out train to run only the independent checks and tests.
+
+For the formal implications and measured integer comparisons,
+install Lean 4.19.0 and run after the source checks
+
+    python3 -I verification/order_lean.py --lean /absolute/path/to/lean
+
+The deliberate failing example uses 28 screened records. The Lean
+proof depends on hypotheses checked by the numerical reader. It
+does not formalize the physical data or the entire optimizer.
+
+To redraw the figures, run python3 paper/transfer/figures.py with
+Matplotlib installed. The earlier heat and aperture summary is a
+figure input. Its full verification, implementation clocks and the
+separate algorithm-search studies are in the complete repository.
+
+Full source and logs
+https://github.com/nazeeh111/AlgoFoundry

@@ -1,0 +1,190 @@
+\section{The smallest repair to the source log}\label{sec:repair}
+
+Once the cost of the switch was known, we asked how much more
+experience could change the decision. We leave the original rules,
+additional proofs, program language and training objective alone.
+We also retain all 2,160 historical examples. The candidate pool
+$P$ consists of the 1,815 distinct records that occur only in the
+balanced log. One can select a subset of $P$. Each chosen example
+has weight one, just like each historical example. The solution
+uses no target measurements. The question and method are
+retrospective.
+
+Let $H$ denote history. We want a single set $S$ of additional records to meet
+the same condition under every proof library.
+\begin{equation}\label{eq:repair}
+ \forall D,\qquad
+ \arg\min_w C_{H\cup S}(w,D)
+       \subseteq \arg\min_w C_H(w,\varnothing).
+\end{equation}
+This is a teaching problem with many acceptable answers. Recovering
+one previously selected order would suffice only if we also knew
+that the tie rule could never change. Condition~\eqref{eq:repair}
+makes no such assumption.
+
+\begin{theorem}[Minimum additional experience]\label{th:repair}
+The minimum in \eqref{eq:repair} is 30 added records. Even
+requiring only that every winner under the full library start
+at reading 2 needs 30. Exactly one record belongs to every
+minimum repair. At least $\binom{267}{29}$ distinct minimum
+repairs exist.
+\end{theorem}
+
+We first derive a general selection bound. In the following
+lemma hold the proof system fixed and write $c_e(w)$ for a
+single unweighted charge. Fix an undesired competitor $b$.
+For a class $W$ of candidate orders and a price $\lambda>0$,
+define
+\begin{align}
+ t_e &=\max\{1,c_e(b)-\lambda\},\nonumber\\
+ G_\lambda(P)&=\min_{w\in W}\left\{C_H(w)-C_H(b)+
+       \sum_{e\in P}\bigl(\min\{c_e(w),t_e\}-t_e\bigr)\right\}.
+       \label{eq:clip}
+\end{align}
+
+\begin{lemma}[Capped acquisition]\label{lem:cap}
+For every $S\subseteq P$ and $w\in W$,
+\[
+ C_{H\cup S}(w)-C_{H\cup S}(b)\ge G_\lambda(P)-\lambda |S|.
+\]
+Moreover, $G_\lambda(P)$ is the exact minimum of the left side
+plus $\lambda |S|$ over both $w$ and $S$.
+\end{lemma}
+\begin{proof}
+At fixed $w$ the best subset for the penalized problem contains
+every record with $c_e(w)+\lambda<c_e(b)$. Each strictly helpful
+record contributes $c_e(w)+\lambda-c_e(b)$. Taking zero for the
+others gives exactly the summands of \eqref{eq:clip}, since every
+charge is at least one. Minimizing over programs finishes the proof.
+\end{proof}
+
+For an integer $\lambda$, solve \eqref{eq:clip} by declaring each
+pool example settled once the number of readings reaches its cap.
+Use the usual subset recurrence on this modified unresolved set,
+then subtract the caps and the historical cost of $b$. Stopping
+at a cap is an operation inside the lower-bound calculation.
+The actual verifier always requires a valid certificate or a
+direct evaluation. This penalized problem need not recover an
+optimal subset of a specified size on arbitrary data.
+
+\begin{proof}[Proof of Theorem~\ref{th:repair}]
+\emph{Necessity.}
+Use the full library, the program $b$ of Section~\ref{sec:switch}
+and all orders that start at 2 and compare immediately. No other
+order beginning at 2 can be an augmented optimum for $|S|\le30$.
+The delayed-test lower bound on history is 4,908. Even charging
+$b$ for its 30 most expensive pool records in addition to history
+costs only 4,752.
+
+Use $\lambda=1$ and permit every cutoff gap on the combined
+observations. The first capped solution has a single positive
+excess $c_e(b)-c_e(w)-1$. It occurs on path \texttt{001101} of
+\texttt{block-17-24-unequal}. Write $e_*$ for that record. We
+delete it from the available pool and repeat the whole optimization.
+
+\tab{capped}{A lower bound on additions. The capped bill includes
+history. Subtract the caps and the historical cost of $b$ to obtain
+the last column. Both optimizations allow different threshold and
+suffix choices.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Available candidates & Minimum bill & Cap sum & $C_H(b)$ & $G_1$\\
+\midrule
+All of $P$ & 6993 & 2330 & 4634 & 29\\
+$P\setminus\{e_*\}$ & 6990 & 2326 & 4634 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If all augmented winners start at 2, some immediate test at
+2 must strictly beat $b$. A tie leaves $b$ a winner as well.
+By Lemma~\ref{lem:cap}, this needs more than 29 records, and
+more than 30 in the absence of $e_*$. Both claims apply already
+under the single full library.
+
+\emph{Construction.}
+On $e_*$ the original $a$ costs three even with the base library.
+Three is also the lower bound of \eqref{eq:forced} for any
+first-2 policy when all proofs are available. For every other
+pool example compute the same full-library bound $L_i(e)$ for
+each of the two first actions $i=2,11$. Keep those satisfying
+\begin{equation}\label{eq:screen}
+ c_e(a,\varnothing)=L_2(e),\qquad
+ c_e(b,\mathrm{full})=L_{11}(e)=L_2(e)+1.
+\end{equation}
+There are 267 such examples, each with $L_2(e)=2$. Take $e_*$
+and \emph{any} 29 of these 267. Under every library the new
+examples cost $a$ exactly $3+29\cdot2=61$. Every other program
+beginning at 2 must pay at least as much on these examples.
+
+It remains to control all possible responses of the optimizer.
+Partition the library cube at changes of the cost of $a$ on $H$.
+At each upper endpoint of these three intervals, minimize the
+historical cost subject to an immediate first-2 test. Among ties
+maximize the original base cost on $H$. We do this by minimizing
+$M C_H(w,D)-C_H(w,\varnothing)$ with $M=12|H|+1$.
+For a separate bound at 11, add $e_*$ to history and refit over
+every immediate first-11 test, including all its suffixes.
+
+\tab{repair}{Upper endpoints for the repair calculation. The
+first three numeric columns charge one common program at a time.
+The last compares the best possible first-11 test with the
+first-2 witness after 29 more screened records. All unmentioned
+bits are free.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Region & Best 2 on $H$ & Worst old tie & Best 11 on $H+e_*$ & Margin\\
+\midrule
+$v=1$             &4664&4666&4639&1\\
+$v=0,\,u=1$       &4665&4666&4640&1\\
+$v=u=0$           &4666&4666&5172&532\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first numeric column equals the cost of $a$ even at the
+lower endpoint. By Theorem~\ref{th:cube} restricted to these
+first-2 programs, every intermediate first-2 optimum is also
+optimal at the upper endpoint. Its base bill on $H$ is therefore
+4,666 by the second column. The additional 61 reads cannot change
+this implication. The program $a$ attains the separate minimum
+on the extra examples. Every program tying it must also minimize
+the original historical term at that library.
+
+For each row the best first-11 cost on $H+e_*$ is a lower
+bound valid throughout the interval. Add at least $29\cdot3=87$
+for the screened records. In the first row, even this lower bound
+is $4639+87=4726$, exceeding $4664+61=4725$. All three margins
+are positive. Every other first action costs at least 4,850
+on history alone, and every delayed comparison costs at least
+4,908. Thus all winners obey \eqref{eq:repair}. The 29 examples
+can be chosen independently of the library. Since any single one
+of them can be left out, only $e_*$ is common to all minimum repairs.
+\end{proof}
+
+\lead{An exact boundary.}
+In the full library, $e_*$ with 28 screened rows gives the tie
+$4664+3+56=4634+5+84=4723$. Thirty screened rows without $e_*$
+give the different tie $4664+60=4634+90=4724$. The lower
+bounds are attained by $a$ and $b$. Choosing one preferred
+optimizer in either experiment could mask the failure.
+
+\lead{What changes on the target?}
+By \eqref{eq:repair}, the upper bound $A'$ from
+Theorem~\ref{th:transfer} applies to every repaired optimum on
+each of the four observed families. Any stronger verifier can only
+reduce that bill. We checked an actual fit on the lexicographically
+first 29 screened task and path pairs plus $e_*$. Unrestricted
+optimization on 2,190 examples needed three solves and returned
+costs 4,725, 4,726 and 4,727. In each case it recovered first
+reading 2 and cutoff 9,841,811.
+
+Selecting the records required inspecting the \emph{whole} pool.
+The 30 are a bound on training changes. They give no guarantee
+of finding the repair by collecting 30 measurements. We used
+1.05 CPU seconds for preparation, 3.17 for selection and 5.06
+for refitting, beyond construction of the source logs and the
+previous optimizations. The minimum is specific to the pool,
+unit weights, absence of repetitions and prescribed program class.

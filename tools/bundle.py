@@ -165,26 +165,36 @@ def experiments(get):
 
 SIGNAL_NETS=("guard","period","section","round","round-joint","marginal")
 SIGNAL_RULES=("scan","scan-expanded","round-short")
+PAPERS={
+    "precision":("precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
+                 "shift.pdf","mixture.pdf","guarantees.pdf"),
+    "evidence":("evidence.tex","responses.pdf","rule-learning.pdf","growth.pdf"),
+    "transfer":("transfer.tex","repair.tex","signed-data.tex","switch.pdf","separation.pdf"),
+}
 
 
-def precision(get,*,lean=False):
-    items=("precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
-           "shift.pdf","mixture.pdf","guarantees.pdf")
-    out={f:get("paper/precision/"+f) for f in items}
+def manuscript(name,get,*,lean=False):
+    prefix="paper/"+name+"/"
+    out={f:get(prefix+f) for f in PAPERS[name]}
     if not lean:
-        names=get("paper/precision/kit.txt").decode("utf8").splitlines()
+        names=get(prefix+"kit.txt").decode("utf8").splitlines()
         if not names or names!=sorted(set(names)):
             raise ValueError("missing or unordered offline inventory")
         for key in names:
             path=Path(key)
-            if (path.is_absolute() or ".." in path.parts or path.as_posix()!=key or
+            if (not key or not path.parts or path.is_absolute() or ".." in path.parts
+                or path.as_posix()!=key or "\\" in key or
                 path.parts[0] not in ("algofoundry","bench","docs","verification","examples",
-                                       "tools","model","results","paper")):
+                                       "tools","model","results","paper","tests","formal","demo")):
                 raise ValueError("unsafe kit entry "+key)
             out["anc/"+key]=get(key)
         out["anc/LICENSE.txt"]=get("LICENSE")
-        out["anc/README.txt"]=get("paper/precision/checks.txt")
+        out["anc/README.txt"]=get(prefix+"checks.txt")
     return archive(out)
+
+
+def precision(get,*,lean=False):
+    return manuscript("precision",get,lean=lean)
 
 
 def git(*argv):
@@ -278,16 +288,19 @@ if __name__=="__main__":
     arg=argparse.ArgumentParser()
     scope=arg.add_mutually_exclusive_group()
     scope.add_argument("--paper-only",action="store_true")
-    scope.add_argument("--precision-only",action="store_true")
-    scope.add_argument("--precision-tex",action="store_true")
+    for name in PAPERS:
+        for suffix in ("only","tex"):
+            scope.add_argument(f"--{name}-{suffix}",dest="study",action="store_const",
+                               const=(name,suffix=="tex"))
     scope.add_argument("--experiments-only",action="store_true")
     scope.add_argument("--transition-only",action="store_true")
     arg.add_argument("--revision",default="HEAD")
     arg.add_argument("--out",type=Path)
     a=arg.parse_args()
-    if a.precision_only or a.precision_tex:
-        dest=Path("paper/precision")/("arxiv.zip" if a.precision_tex else "source.zip")
-        save(a.out or dest,precision(lambda k:Path(k).read_bytes(),lean=a.precision_tex))
+    if a.study:
+        name,lean=a.study
+        dest=Path("paper",name)/("arxiv.zip" if lean else "source.zip")
+        save(a.out or dest,manuscript(name,lambda k:Path(k).read_bytes(),lean=lean))
     elif a.paper_only:
         save(a.out or Path("paper/source.zip"),paper(lambda k:Path(k).read_bytes()))
     elif a.experiments_only:
