@@ -1,6 +1,6 @@
 # Can one synthesis experience change another?
 
-Survey and prior-art check, updated 24 December 2026. This is a targeted account
+Survey and prior-art check, updated 27 December 2026. This is a targeted account
 of public evidence indexed by the search date. Preprints below are
 identified by their arXiv records. Inclusion does not imply independent
 confirmation of their experimental claims. Searches covered algorithm
@@ -55,6 +55,56 @@ examines a different, contextual-decision task with distillation from
 evolving model portfolios. Their mechanisms are useful alternatives.
 We test a much smaller policy without a program archive at inference,
 and expose exactly which external information the later learner uses.
+
+### What persists after removing the archive?
+
+Three recent preprints make different changes to what is available on
+the next attempt. [Rui Zhang et al.](https://arxiv.org/abs/2612.32345)
+use memory of previous branches and update the way proposals are
+reviewed. [Ota, Osa and Harada](https://arxiv.org/abs/2606.28747)
+extract lemmas during proof search and study their usefulness to later
+solvers. [Shuhan Zhang et al.](https://arxiv.org/abs/2612.36306)
+report that extra, accurate diagnostic feedback can sometimes narrow
+exploration. In the last case even a better description of an error can
+be a poor intervention on the subsequent sequence of experiments.
+
+A useful comparison fixes the information returned by an experiment,
+the available algorithm class, the tie rule and the stopping certificate.
+One can then vary only the method that picks the next experiment. The
+[air study](air-results.md) holds these fixed for single purchases. Its
+comparison against adaptive refitting failed. That result motivated a
+different input to the selector, the extent to which **all current
+optimizers would use a particular test**. Introducing that measurement
+is a design change. Isolating learning requires a comparison with the
+fixed measurement alone, followed by tests of the learned interactions.
+
+### What is known about updating many decisions at once?
+
+[Seung, Opper and Sompolinsky](https://doi.org/10.1145/130385.130417)
+use committee disagreement for query selection. Our counted event is
+whether a provisional policy would *use* a particular test. No committee
+member predicts its label. Counts on opposite sides of a cut multiply.
+This is an instance of a longer tradition of sharing work across many
+queries. [Darwiche](https://arxiv.org/abs/1301.3847) computes inference
+quantities through differentiation. [Eisner](https://www.cs.jhu.edu/~jason/papers/eisner.spnlp16.pdf)
+explains the connection between outside quantities and reverse
+differentiation. [Kohli and Torr](https://www.robots.ox.ac.uk/~phst/Papers/ECCV2006/MinMarginals.pdf)
+reuse graph cut calculations to obtain constrained optima, and
+[Lange and Swoboda](https://proceedings.mlr.press/v139/lange21a.html)
+compute conditional costs on decision diagrams.
+
+The [two-level identity](committee.md) concerns a change to the loss
+of a policy, with a specific possible two-unit jump when its retry has
+already failed. Its purpose is to price a counterfactual **exactly** in
+a small finite class. It establishes no optimality guarantee for the
+resulting order of queries. In particular the marginal value of a
+rejection can *increase*. On one row let the legal pairs be $(a,b)$
+and $(b,a)$. Revealing that $a$ fails leaves the minimum zero. If $b$
+has already failed, revealing the same fact raises the minimum from
+zero to two. Thus even the deterministic gain of this objective fails
+diminishing returns. Guarantees based on
+[adaptive submodularity](https://arxiv.org/abs/1003.3967) would need
+separate hypotheses and a specified stochastic objective.
 
 ## Why a graph and a certificate
 
