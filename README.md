@@ -14,6 +14,32 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## A packing rule that can cost a factor of 64
+
+An exact calculation of which tile to double next can give the wrong
+layout. With room for 32,768 slots, a staircase needs 256 dictionary
+entries under the best layout. Greedy can use 16,384. The worst ratio
+on these shapes grows as the square root of the capacity. There is
+an exact search with at most 31 probes at this budget.
+
+[Sharp bounds and examples](docs/dyadic-tiles.md) ·
+[Arithmetic in Lean](formal/Tiles.lean) ·
+[Run the search](algofoundry/dyadic_tiles.py)
+
+This theorem arose while checking a development comparison. The
+mathematical derivation is separate from the learned policies.
+
+## Why first place was insufficient
+
+On 960 unseen filter tasks the trained geometry achieved the lowest
+pooled loss among 54 local methods, 164 versus 166. It lost on each
+family to different competitors. The original transfer test failed.
+Only two of its 83 second attempts succeeded.
+
+[Study and diagnosis](docs/instrument-results.md) ·
+[Before testing](docs/instrument-plan.md) ·
+[All 981 comparison rows](results/instruments/comparisons.csv)
+
 ## What transferred
 
 A model trained on numerical filter searches then chose which lossless

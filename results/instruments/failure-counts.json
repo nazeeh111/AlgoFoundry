@@ -1,0 +1,28 @@
+{
+  "moment": {
+    "attempts": 51,
+    "cheaper": 3,
+    "equal": 1,
+    "more_expensive": 47,
+    "no_local_solution": 16,
+    "one_coordinate": 8,
+    "same_first_as_centroid": 19,
+    "some_other_either": 34,
+    "some_other_first": 34,
+    "successful": 1,
+    "unsolved": 50
+  },
+  "ray": {
+    "attempts": 32,
+    "cheaper": 3,
+    "equal": 2,
+    "more_expensive": 27,
+    "no_local_solution": 13,
+    "one_coordinate": 13,
+    "same_first_as_centroid": 11,
+    "some_other_either": 18,
+    "some_other_first": 18,
+    "successful": 1,
+    "unsolved": 31
+  }
+}
