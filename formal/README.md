@@ -124,3 +124,31 @@ classifier of initial actions and the finite dynamic programs are
 outside the Lean kernel. These are conditional proofs. The
 [numerical verifier](../verification/teaching_order.py) checks
 the finite inputs by an independent computation.
+
+## Exact selection of a Rice parameter
+
+[Rice.lean](Rice.lean) proves the two continuation equivalences used
+in the [streaming study](../docs/rice-space.md). A block has a fixed
+length and symbol width. The Lean parameter `b` denotes the largest
+candidate shift, so the symbol width here is `b+1`. Run
+`python3 -I verification/rice_lean.py --lean path/to/lean` with
+the 4.19.0 toolchain. Use `sh tools/check-rice.sh` separately for the
+state cardinalities, rankers and native checks.
+
+* `correct` shows that the first shift where the gain from raising
+  the parameter no longer exceeds the block length is a minimizer
+  with the smallest shift among all minimizers.
+* `capacity` and `realize` bound and attain each possible amount
+  of suffix information at one comparison. `merge` checks the
+  coordinatewise combination of two clipped summaries given valid
+  block capacities.
+* `leastStates` proves equivalence on every possible suffix if and
+  only if the clipped prefix differences agree. `jointStates` adds
+  observation of the payload length. It requires exactly one more
+  equality, the quotient sum at the zero-padded optimum.
+
+The checker inspects all 24 printed declarations and allows only
+propositional extensionality, classical choice and quotient soundness.
+A negative test must fail for the larger parameter on a price tie.
+The proofs do not verify the Python counting recurrence, asymptotics,
+specific finite counts, native bit packing or timing experiments.
