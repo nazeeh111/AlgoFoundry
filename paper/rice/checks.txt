@@ -1,0 +1,42 @@
+The price of skipping zeros in exact Rice parameter selection
+
+Typeset from the extracted top level using pdflatex rice.tex three
+times. Keep the four PDF figures in the same directory. A separate
+five-file archive contains only the typesetting source and figures.
+
+For the numerical checks, change to anc/. Use Python 3.12 with
+NumPy 2.5.5, a POSIX shell and a C++17 compiler. Set PYTHON to the
+absolute path of an interpreter inside an existing environment if needed.
+
+    python3 -m algofoundry.rice_summary 64 16
+    python3 -m algofoundry.rice_clock 64 16
+    python3 -m algofoundry.rice_stationary 64 16
+    sh tools/check-rice.sh full
+    sh tools/check-rice-sparse.sh full
+
+Both shell scripts write new work under build/. The first tests
+the position-aware summaries and exhaustively checks their IDs.
+The second checks the zero identity, both numberings of the stationary
+representation, the refresh positions, the two radix optimizers,
+native code and archived trials. Use timing instead of full on the
+second script for fresh timing trials. The verification rejects a
+changed answer. It places no constraints on measured speed order.
+The native table sizes in the recorded checks refer to the tested ABI.
+
+The mathematics checker is a separate optional step. Supply Lean 4.19.0.
+
+    python3 -I verification/rice_lean.py --lean /absolute/path/to/lean
+
+It covers least minimization, suffix capacity and observational
+equivalence. It does not cover integer enumeration, the one-bit
+guarantee, scheduling or native code.
+
+Figures were built with Matplotlib. Run from anc/ with a writable
+Matplotlib cache. It creates the four figures under paper/rice/.
+
+    python3 paper/rice/figures.py
+
+The input extract is adapted from S. Chen (2017), Beijing Multi-Site
+Air Quality, UCI Machine Learning Repository, doi:10.24432/C5RK5G.
+The CC BY 4.0 grant and preprocessing are described in data/air/README.md.
+The project code license applies separately from the data license.

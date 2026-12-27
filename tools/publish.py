@@ -133,6 +133,17 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
                  "model/guard.safetensors", "model/period.safetensors", "model/section.safetensors",
                  "model/round.safetensors", "model/round-joint.safetensors", "model/marginal.safetensors",
                  "results/staircase.json", "results/marginal-limit.json",
+                 "model/correction.json", "model/intervention.json", "model/frontier.json",
+                 "model/remaining.json", "model/acquisition.json", "model/centering.json",
+                 "model/screen.json", "model/blend.json", "model/read-order.json",
+                 "results/program-map.json", "results/proof-game.json", "results/teaching-order.json",
+                 "results/centering/models/conditional.json", "results/centering/check.json",
+                 "model/trial-order.json", "results/experiment-order/clock-check.json",
+                 "results/experiment-order/study-check.json", "results/experiment-order/ties-check.json",
+                 "results/rice/clock-check.json","results/rice/unclocked-check.json","results/rice/packed.txt",
+                 "paper/rice/rice.pdf", "paper/rice/source.zip", "paper/rice/arxiv.zip",
+                 "paper/transfer/transfer.pdf", "paper/transfer/source.zip", "paper/transfer/arxiv.zip",
+                 "paper/evidence/evidence.pdf", "paper/evidence/source.zip", "paper/evidence/arxiv.zip",
                  "SHA256SUMS"):
         if name not in files:
             continue

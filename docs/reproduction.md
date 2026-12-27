@@ -1,5 +1,42 @@
 # Reproduction guide
 
+## Recent studies of discovery cost
+
+Use Python 3.12 with the packages pinned in `requirements-verify.txt`,
+a POSIX shell and a C++17 compiler. Set `PYTHON` to the absolute path
+of the interpreter when it is outside the active environment.
+
+```sh
+python3 -I tools/discovery_weights.py
+python3 -I tools/air_lock.py history
+sh tools/check-trial-training.sh train
+sh tools/check-trial-proofs.sh train
+sh tools/check-order.sh source train
+sh tools/check-order.sh pilot train
+sh tools/check-order.sh study train
+sh tools/check-air-certificates.sh train
+sh tools/check-air-ties.sh train
+python3 -I tools/air_summary.py
+```
+
+Leave out `train` to check archived runs. The full order scripts
+rebuild program choices and compare them with the frozen trajectories.
+The registration history command requires Git. In source archives
+use `python3 -I tools/air_lock.py check`. The [study results](air-results.md)
+cover the calendar, decisions, applied thresholds and tie sensitivity.
+
+The companion [Rice paper](../paper/rice/rice.pdf) has a separate
+[offline kit](../paper/rice/source.zip) with data attribution and
+[standalone instructions](../paper/rice/checks.txt). The C++ full
+checks exercise hundreds of millions of state IDs. The last command
+repeats timing on the current host. Clock values are expected to vary.
+
+```sh
+sh tools/check-rice.sh full
+sh tools/check-rice-sparse.sh full
+sh tools/check-rice-sparse.sh timing
+```
+
 ## Environment
 
 The recorded system used Python 3.12.13, NumPy 2.5.5, Safetensors 0.8.0,
@@ -10,7 +47,7 @@ checkout root.
 
     git clone https://github.com/nazeeh111/AlgoFoundry.git
     cd AlgoFoundry
-    git checkout v1.2.0
+    git checkout main    # for historical v1.2.0 reproduction, select that tag instead
     python3 -m venv .venv
     . .venv/bin/activate
     python3 -m pip install -r requirements-verify.txt

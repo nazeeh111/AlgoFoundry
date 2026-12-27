@@ -1,12 +1,94 @@
 # AlgoFoundry
 
-**Can experience on one problem teach a model to invent a better algorithm on another?**
+**Can an algorithm designer get better at deciding what to try?**
 
-AlgoFoundry trains open-weight policies on the outcomes of their own
-program and filter choices. It can generate candidates, test them,
-learn from alternatives and produce independently checkable proofs.
-Some choices transfer. Continued training has repeatedly lost ground
-to earlier checkpoints or simple fixed rules.
+AlgoFoundry trains open-weight programs on the measured outcomes
+of their own searches. An algorithm can change when a proposed
+experiment fails. An outer learner changes how the next experiment
+is chosen. The implementation keeps the weights, trial records,
+candidate algorithms and independent checks separate.
+
+[Open the 22-bit lab](https://nazeeh111.github.io/research/algofoundry/rice/) ·
+[Change the learned geometry](https://nazeeh111.github.io/research/algofoundry/geometry/) ·
+[Inspect the proof reversal](https://nazeeh111.github.io/research/algofoundry/reversal/#repair) ·
+[Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
+[Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
+
+## What transferred
+
+A model trained on numerical filter searches then chose which lossless
+compression programs to test. Its only input was the arrangement of
+anonymous proposals in two search schedules. It needed **1,858 trials**
+on 778 held-out monthly series, compared with 1,918 for a deterministic
+shuffle and 1,927 for a predictor fitted to every historical response.
+The adaptive search agent paid 1,791. One fixed feature paid 1,857.
+**The preregistered test failed.** The measurements support a narrower
+statement about which information matters.
+
+| Result | What can be checked |
+|---|---|
+| [Ordering experiments](docs/air-results.md) | [Four updates](results/experiment-order/train.json), [16 trained integer coefficients](model/trial-order.json), all [45 competing policies](results/experiment-order/comparisons.csv) and [24,896 verified frames](results/experiment-order/study-proof.json). |
+| [Every shared tie order](docs/shared-ties.md) | The adaptive agent saves 65–74 trials regardless of how the two actors break their score ties together. The final checkpoint's small gain over the preceding one can reverse. |
+| [Minimum evidence](docs/trial-certificates.md) | In hindsight 1,550 binary observations are necessary and sufficient on the source groups. The [coding study](results/experiment-order/certificates-check.json) requires 1,601. |
+| [An exact intervention](paper/transfer/transfer.pdf) | Two additional valid proofs force a worse learned experiment order. An exact [30-example repair](docs/teaching-order.md) handles all training ties in the specified class. |
+
+The pricing experiments require each learner to certify the same
+empirical optimum. An ordering changes the work and trajectory. It
+cannot improve the final rate. These experiments have yet to establish
+broad, cumulative algorithmic ingenuity.
+
+## A zero that costs a bit
+
+During work on the coding experiment, we asked how many bits a
+streaming program needs just to select the least optimal Rice parameter
+and report its length. For 64 unsigned 16-bit symbols with public
+position the exact answer is **22**. Insist that the stored ID never
+change when a zero arrives and the answer becomes **23**. Allow a
+single scheduled rewrite on a zero and exactly six timings recover
+22 bits, samples **34 through 39**.
+
+[Read the unbranded paper](paper/rice/rice.pdf) ·
+[LaTeX and figures](paper/rice/arxiv.zip) ·
+[Offline checks](paper/rice/source.zip) ·
+[Formal equivalence proof](formal/Rice.lean) ·
+[Three-byte C++ implementation](src/rice_tile.hpp) ·
+[Native timings](docs/rice-speed.md)
+
+The [interactive counterexample](https://nazeeh111.github.io/research/algofoundry/rice/)
+constructs two prefixes that collide if one bit is discarded, then
+finds a continuation that forces different answers. The [general
+theorem](docs/rice-stationary.md) shows that one extra bit always
+suffices for associative, position-independent merging for any
+announced block length of at least two. The reasoning and the
+[table search](docs/rice-layout.md) are analytic work by the project.
+The trained model did not derive these theorems.
+
+Run these three standalone computations with Python 3.12.
+
+```sh
+python3 -m algofoundry.rice_summary 64 16
+python3 -m algofoundry.rice_clock 64 16
+python3 -m algofoundry.rice_stationary 64 16
+```
+
+To train the experiment selector and reproduce its most important
+test, install the verification requirements in a fresh environment
+with a C++17 compiler available. Use the public checkout's root.
+
+```sh
+python3 -m pip install -r requirements-verify.txt
+python3 -I tools/discovery_weights.py
+sh tools/check-trial-training.sh train
+sh tools/check-order.sh study
+sh tools/check-air-ties.sh train
+```
+
+The controller is small enough to audit every candidate weight update.
+The [air protocol](docs/air-plan.md) was published before the later
+months were priced. The post-study tie search sees the true answers.
+It quantifies sensitivity and supplies no advice to the deployed actor.
+
+## Earlier filters and trained models
 
 [Open the bit lab](https://nazeeh111.github.io/research/algofoundry/width/) ·
 [Run a trained policy](https://nazeeh111.github.io/research/algofoundry/precision/#search) ·
@@ -94,7 +176,7 @@ The one-shot tests give all actors the true minimum depth. They
 measure the cost of finding a formula **at that depth**. The
 [prior-art review](docs/research.md) and [protocols](docs/reproduction.md)
 explain the remaining limits, including the absence of a matched
-general-purpose language-model agent. The original [AF3 policy](#what-happened-to-the-neural-model)
+general-purpose language-model agent in those earlier studies. The original [AF3 policy](#what-happened-to-the-neural-model)
 and its negative result remain available.
 
 ## How much can one experience change?

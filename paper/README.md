@@ -1,5 +1,13 @@
 # Research papers
 
+[The price of skipping zeros in exact Rice parameter selection](rice/rice.pdf)
+derives the 22-bit threshold, the exact cost of skipping every zero
+and the timing of one permitted rewrite. The [verification kit](rice/source.zip)
+includes two independent counts, compilable summaries, the attributed
+data extract, Lean source and the timing panel. The [typesetting ZIP](rice/arxiv.zip)
+contains a single TeX file and four vector figures.
+
+
 | Paper | Main question | Files |
 |---|---|---|
 | [How many bits recover a missing sample?](precision/) | What causes sharp precision jumps, and how much can a learned proposal transfer? | [PDF](precision/precision.pdf) · [TeX](precision/arxiv.zip) · [Proof kit](precision/source.zip) |

@@ -74,5 +74,97 @@
       "role": "Short learned ordering score",
       "sha256": "96ddd0631d7236f912828cab7f419c6e0e88d41bdc4a976a3c1cf87715f24a08"
     }
+  },
+  "discovery_models": {
+    "acquisition": {
+      "role": "Rank prospective failure queries",
+      "selection": [
+        "weights"
+      ],
+      "sha256": "2b02df07b72b99a25ce41b5e54eae5da2f408c115a7009847aa6e33070017b8c",
+      "training": "results/design/plans/fitted.json",
+      "weights": "model/acquisition.json"
+    },
+    "blend": {
+      "role": "Two fitted nonnegative mixtures of proof facets",
+      "selection": [
+        "model"
+      ],
+      "sha256": "a7b01f3e8036812366555485e2719adf91ebd487f9468be2181283cdde1d90d0",
+      "training": "results/blend/stage-5.json",
+      "weights": "model/blend.json"
+    },
+    "centering": {
+      "role": "Select an integer search geometry, origin and displacement",
+      "selection": [
+        "stages",
+        -1,
+        "weights"
+      ],
+      "sha256": "4482a882912926d08c6e09ba0349744bb25638c628fd7207055a9412c115ba22",
+      "training": "results/centering/models/conditional.json",
+      "weights": "model/centering.json"
+    },
+    "correction": {
+      "role": "Two-attempt branch and retry scores",
+      "selection": [],
+      "sha256": "b4f71a9f991a82c4846c650b5f9dc9a5b24edea0f5e2abf1920700ba73134d78",
+      "training": "results/correction/fits/continuous/checkpoint-5.json",
+      "weights": "model/correction.json"
+    },
+    "frontier": {
+      "role": "Two 48-dimensional integer beam scores",
+      "selection": [
+        "stages",
+        -1,
+        "chosen"
+      ],
+      "sha256": "572b0355b29a05fddd3473cc0056a5cd1aa6d46b96c4e77661ecb3b6ddaa12d4",
+      "training": "results/frontier/binary.json",
+      "weights": "model/frontier.json"
+    },
+    "intervention": {
+      "role": "Counterfactual retraining on the changed population",
+      "selection": [],
+      "sha256": "737c681278cd814d6ffa015f9485878866359312c497674a79e880d862607874",
+      "training": "results/intervention/weights.json",
+      "weights": "model/intervention.json"
+    },
+    "read-order": {
+      "role": "Buy forecasts with one conditional branch",
+      "selection": [
+        "adaptive"
+      ],
+      "sha256": "45bd1d1c3a3d7aafe1152e08ba1ffccee3cc1ef1caa5a01272d235fead432176",
+      "training": "results/read-order/stage-5.json",
+      "weights": "model/read-order.json"
+    },
+    "remaining": {
+      "role": "Choose a rounding law by remaining decisions",
+      "selection": [],
+      "sha256": "0e92f57b7976c27718cae903de3239c1f92201d22038f8cee797b9cb8467f6dc",
+      "training": "results/remaining/rules.json",
+      "weights": "model/remaining.json"
+    },
+    "screen": {
+      "role": "Four learned sufficient inequalities",
+      "selection": [
+        "model"
+      ],
+      "sha256": "872ae733ccb1b96422844ff624a1e191a46c4001ceb2b673a82c5070f4b57e1d",
+      "training": "results/screen/fits/stage-5-k2.json",
+      "weights": "model/screen.json"
+    },
+    "trial-order": {
+      "role": "Rank anonymous experiment offers by expected reduction in total certification cost",
+      "selection": [
+        "stages",
+        -1,
+        "weights"
+      ],
+      "sha256": "493c5d4bd400a56edf7ea81abea682295259da511518694b3d120713073c63fd",
+      "training": "results/experiment-order/train.json",
+      "weights": "model/trial-order.json"
+    }
   }
 }

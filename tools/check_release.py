@@ -48,6 +48,17 @@ for model in signals["RUNS"]:
     DIRECT[model+".safetensors"]="model/"+model+".safetensors"
 
 
+discovery=runpy.run_path(str(Path(__file__).with_name("discovery_weights.py")))
+for model in discovery["ROWS"]:
+    DIRECT[model+".json"]="model/"+model+".json"
+for name in ("program-map","proof-game","teaching-order"):
+    DIRECT[name+".json"]="results/"+name+".json"
+for study in ("evidence","transfer","rice"):
+    DIRECT[study+".pdf"]="paper/"+study+"/"+study+".pdf"
+    for kind in ("source.zip","arxiv.zip"):
+        DIRECT[study+"-"+kind]="paper/"+study+"/"+kind
+
+
 def check(ok, message):
     if not ok:
         raise ValueError(message)
@@ -120,10 +131,30 @@ def verify(root, commit):
     anc={k[4:] for k in precision if k.startswith("anc/")}
     kit=set(source["paper/precision/kit.txt"].decode().splitlines())
     check(anc==kit|{"LICENSE.txt","README.txt"},"incomplete verification kit")
+    papers={}
+    for name,required in (
+            ("rice",{"rice.tex","widths.pdf","labels.pdf","refresh.pdf","trade.pdf"}),
+            ("evidence",{"evidence.tex","growth.pdf","responses.pdf","rule-learning.pdf"}),
+            ("transfer",{"transfer.tex","signed-data.tex","repair.tex","switch.pdf","separation.pdf"})):
+        prefix="paper/"+name+"/"
+        archive=manuscript(name+"-source.zip",prefix,name+".tex")
+        mini=members(files[name+"-arxiv.zip"])
+        extra=set(source[prefix+"kit.txt"].decode().splitlines())|{"LICENSE.txt","README.txt"}
+        check(archive["anc/README.txt"]==source[prefix+"checks.txt"],"wrong verification notes "+name)
+        check(set(archive)==required|{"anc/"+p for p in extra},"wrong member inventory "+name)
+        check(set(mini)==required and all(mini[k]==archive[k] for k in required),
+              "different typesetting bundle "+name)
+        papers[name]=dict(offline_members=len(archive),arxiv_members=len(mini),
+                          pdf_sha256=digest(files[name+".pdf"]))
+    devices=discovery["verify"](source.__getitem__)
     weights=signals["verify"](source.__getitem__)
     check(weights==signals["verify"](lambda k:precision["anc/"+k]),"kit weights differ")
     config=json.loads(hub["config.json"])
     check(set(config["signal_models"])==set(weights),"model inventory")
+    check(config["discovery_models"]==devices,"discovery export or source declaration")
+    for name,metadata in devices.items():
+        check(hub[metadata["weights"]]==files[name+".json"] and
+              digest(files[name+".json"])==metadata["sha256"],"model integrity "+name)
     for model,proof in weights.items():
         meta=config["signal_models"][model]
         entry=meta["weights"]
@@ -155,6 +186,7 @@ def verify(root, commit):
     control = json.loads(source["results/aggregate/3-joint.json"])[0]["versions"][-1]
     check(json.loads(files["parity-control.json"])==control, "control mismatch")
     return dict(commit=commit, assets=len(names),hub_members=len(hub),source_members=len(source),
+                discovery_models=devices,papers=papers,
                 precision_members=len(precision),arxiv_members=len(lean),signal_models=weights,
                 precision_sha256=digest(files["precision.pdf"]),
                 paper_members=len(paper),transition_members=len(study),safetensors_sha256=CHECKPOINT,

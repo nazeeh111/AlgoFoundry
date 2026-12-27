@@ -1,0 +1,1068 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.95in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\newcommand{\reading}{\linespread{1.16}\selectfont}
+\newcommand{\charts}{\linespread{1.04}\selectfont}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,graphicx,xcolor}
+\definecolor{links}{RGB}{22,76,120}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,
+ pdftitle={The price of skipping zeros in exact Rice parameter selection},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/rice/}}
+\setlength{\parskip}{2.4pt plus 1pt minus .7pt}
+\setlength{\parindent}{1.1em}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\I}{\mathrm I}
+\newcommand{\J}{\mathrm J}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-7pt}
+\refstepcounter{figure}\label{fig:#1}\noindent{\small\textbf{Figure \thefigure.} #3\par}
+\end{minipage}\par\smallskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.} #2\par}\vspace{2pt}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\jot}{3pt}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The price of skipping zeros in exact\\[4pt]
+Rice parameter selection\par}
+\end{center}
+\begin{abstract}
+A zero residual adds nothing to any Rice quotient sum. Can a streaming
+selector leave its memory unchanged when it receives one?
+For 64 unsigned 16-bit samples, returning both the least minimizing
+parameter and its exact length requires 22 retained bits with a public
+position counter. Skipping every zero raises the minimum to 23 bits.
+A single scheduled opportunity to rewrite the state restores 22 bits
+if and only if it occurs at sample 34 through 39. We prove a phase
+formula for arbitrary fixed-length functions, then count the observable
+states of this selector by a dynamic program. For every block length
+at least two and every symbol width, we construct a position-independent,
+associative summary within one bit of the optimum with a counter.
+The bound is sharp. Implementations expose the price of succinctness.
+One two-table design fits in three bytes per fragment, while a
+larger word combines prepared fragments faster. When the entire input
+is buffered, a three-candidate control is faster still.
+\end{abstract}
+
+\section{A zero that cannot be ignored}
+
+Suppose many sensors share a clock. At each tick a selector updates
+its private state for each stream. After a block it reports a choice
+of code and the number of bits needed. An obvious shortcut skips
+unchanged sensor readings when the predictor is the last reading.
+Each zero prediction residual contributes zero to every quotient
+total. But its arrival removes one opportunity for future data to
+change the choice. A compact state may need to be recoded.
+
+Consider just three two-bit samples and ask for the parameter alone.
+A sample $x\in\{0,1,2,3\}$ contributes $\lceil x/2\rceil$ to a running
+sum. The selector returns one precisely when the final sum exceeds
+three. After one sample the possible sums $0,1,2$ are all
+distinguishable. After two, the sums zero and one are indistinguishable.
+Both must lead to zero on every last sample. The remaining sums
+$2,3,4$ give three more classes. Four labels suffice at any single
+position. If a zero preserves its label, however, the three labels
+already used must survive. Two of them now stand for the same class.
+We need two new labels, five altogether. The difference costs one bit.
+
+\fig{labels}{.77}{Three two-bit samples, with the answer emitted at the last sample.
+Boxes are distinguishable classes. Circles are stored labels. Arrows
+are zero updates. The value below each final box is the clipped
+comparison after two samples. Two labels are trapped in the first box.}
+
+\clearpage
+\section{Setting and results}
+
+The length $n\ge1$ and input width $b\ge1$ are public. Each sample is
+in $\{0,\ldots,2^b-1\}$. At shift $j$, coding the quotient in unary
+and the remainder in $j$ bits costs
+\[
+ Q_j=\sum_i\lfloor x_i/2^j\rfloor,\qquad
+ L_j=n(j+1)+Q_j.
+\]
+We seek either the least minimizer $K$ (index) or $(K,L_K)$ (joint).
+The fixed parameter field would add a constant. Escape modes, subset
+partitioning, prediction and emitting a complete stream are outside
+the problem. For example, the FLAC specification includes additional
+coding decisions \cite{rfc}. The $Q_j$ notation also applies to
+fragments. The price multiplier always remains the announced $n$.
+
+A deterministic selector reads once from left to right and emits the
+answer on the last sample. A bounded-width state contains \emph{all}
+input-dependent information that can survive between arrivals.
+The ordinary model supplies the position for free. Program text,
+input-independent tables, temporary work space, the current symbol
+and the answer are accounted for separately. The caller supplies
+the block boundary. A retained state need not reproduce the symbols.
+The optimum in bits is the ceiling of the binary logarithm of the
+minimum number of labels. Throughout, $\log=\log_2$.
+
+\fig{widths}{.93}{The retained widths for $n=64,b=16$. With public position,
+both outputs peak uniquely at $t=32$. The shaded gap shows the extra
+labels required when every zero keeps its ID in joint mode. There
+is no retained layer at $t=64$.}
+
+The peak widths are $3{,}660{,}362$ (index) and $3{,}988{,}872$ (joint).
+The latter becomes $4{,}320{,}575$ under the identity restriction.
+Sections~\ref{sec:count}--\ref{sec:sparse} prove these statements and
+characterize all timings of one refresh. Section~\ref{sec:stationary}
+constructs summaries independent of position. Sections~\ref{sec:bound}
+and~\ref{sec:words} give the one-bit guarantee and its implementation.
+
+\clearpage
+\reading
+\section{Observable prefix information}\label{sec:observable}
+
+The marginal saving in quotient bits is
+\[
+ R_j=Q_j-Q_{j+1}
+     =\sum_i\left\lfloor\frac{x_i+2^j}{2^{j+1}}\right\rfloor,
+ \qquad L_{j+1}-L_j=n-R_j.
+\]
+The summand equals half the shifted quotient rounded up, so $R_j$
+decreases weakly in $j$. Thus $K$ is the first $j$ for which $R_j\le n$
+and is at most $b-1$. This convexity and a mean-based restriction
+to at most three candidates are classical \cite{kiely}. We need
+to know what can still be observed before the mean is available.
+
+At position $t$, equivalence means agreement on \emph{every} common
+suffix of length $n-t$. For each $j$ put
+\[
+ M_j=(n-t)2^{b-1-j},\qquad B_j=n-M_j,\qquad
+ s_j=\min(n+1,\max(B_j,R_j)).
+\]
+Only coordinates $0\le j<b-1$ need be stored. If $b=1$ the
+signature is empty. Let $l$ be the optimal shift after padding with
+zeros and $h$ the optimal shift after padding with maximal letters.
+
+\begin{theorem}\label{th:equiv}
+For the index, two prefixes of the same length are equivalent
+exactly when all $s_j$ agree. For the joint answer one also needs
+equality of $Q_l$.
+\end{theorem}
+\begin{proof}
+A single remaining symbol can add any integer from zero to
+$2^{b-1-j}$ to $R_j$. For a positive increment $v$ use
+$(2v-1)2^j$, and use zero for zero. Splitting a desired increment
+over the remaining symbols attains every integer through $M_j$.
+For fixed $j$, equal clipped coordinates therefore give the same
+answer to $K>j$ for every suffix. For unequal coordinates use
+$u=n+1-\max(s_j,s'_j)$. It lies in $[0,M_j]$ and reverses one
+decision. Only one coordinate has to be controlled.
+
+The zero suffix reveals $Q_l$ from the joint answer. Moreover $l$
+is the first $j$ with $R_j\le n$ and $h$ the first with
+$R_j\le B_j$. Both endpoints are observable from the index.
+On $l\le j<h$ one has $B_j<R_j\le n$, so the signature gives $R_j$
+exactly. Starting at $Q_l$, subtract successive differences to obtain
+$Q_l,\ldots,Q_h$. The actual answer is in $[l,h]$. Adding the
+suffix quotient at that shift gives its exact price.
+\end{proof}
+
+\lead{Merging.} For two disjoint parts of a common block, the eventual
+optimum is in the intersection of the two live intervals. Add their
+quotient totals on that intersection, then trim with the new extreme
+completions. For the index, any representative in the same equivalence
+class suffices. Symmetry and the common-suffix definition make merging
+well defined on classes with lengths supplied. Specifically, replacing
+one child by an equivalent prefix preserves the answer with the other
+child followed by any completion. Interchanging children gives the
+same conclusion for the other replacement.
+
+\clearpage
+\section{Count the classes without enumerating prefixes}\label{sec:count}
+
+Write $W^\I_t(b)$ and $W^\J_t(b)$ for the two class counts. Any
+correct selector needs at least $W_t$ labels at layer $t$. Conversely
+we can number the classes independently at each layer. Extending
+equivalent prefixes by the same letter preserves equivalence. This
+gives a transition on labels. The ordinary optimum is thus
+$\max_{0\le t<n} W_t$. Excluding the terminal layer matters. For
+$n=b=2$ the joint counts are $1,4,7$ across the three layers.
+The last transition emits one of seven answers from a two-bit state.
+
+\begin{proposition}\label{prop:paths}
+The following finite paths enumerate the joint classes without
+duplication. Choose a top $h$ with $B_h\ge0$. Start at
+$0\le Q_h\le t$ if $h=b-1$ and $0\le Q_h\le2B_h$ otherwise.
+From $Q_j=q$ with $j>0$ a descent to $Q_{j-1}=u$ is allowed when
+\begin{equation}\label{eq:range}
+ \max(2q,q+B_{j-1}+1)\le u\le\min(2q+t,q+n).
+\end{equation}
+One may stop at $j=0$ or at $j>0$ with $q>n-t$. The stopping index
+is $l$.
+\end{proposition}
+\begin{proof}
+The count of set bits in column $j$ is $c_j=Q_j-2Q_{j+1}$.
+Any vector of counts in $[0,t]$ is realizable by placing each bit
+in the first $c_j$ letters. At a nonterminal top,
+$Q_h\le 2R_h\le2B_h$. Every value in the interval occurs by setting
+$c_h=Q_h\bmod 2$, $c_{h+1}=\lfloor Q_h/2\rfloor$, and the higher
+counts to zero. These choices fit since $B_h\le t$ and $t=0$
+permits only zero. The interior bounds express
+$0\le u-2q\le t$ and $B_{j-1}<u-q\le n$. At a positive bottom
+there must be a digit $c_{l-1}\le t$ with $Q_l+c_{l-1}>n$.
+The stopping rule is exactly its existence condition. Set remaining
+lower bits arbitrarily. Monotonicity forces the prescribed endpoints.
+Theorem~\ref{th:equiv} distinguishes the resulting paths.
+\end{proof}
+
+For the index, paths with the same endpoints agree precisely up to
+an additive constant on every quotient. Subtracting one preserves
+interior differences and increases each interior bit count by one.
+Choose the unique lowest representative. It has $Q_h=0$, some full
+interior digit, or a tight positive bottom $Q_l=n+1-t$. These are
+exactly the obstructions to one more subtraction.
+
+\lead{Computation.} For each $j$, tabulate path counts for
+$q=0,\ldots,2n$, with a flag for whether a tight condition has
+already occurred. Add a permitted stop and the sum of the preceding
+row over~\eqref{eq:range}. Only the last possible child $2q+t$
+can newly saturate a digit. Prefix sums give $O(nb)$ integer
+operations per layer and $O(n)$ counters. Keeping all rows supports
+enumerative ranking \cite{cover}. Order starts by $(h,Q_h)$, place
+a stop before children and visit children by increasing $u$. Adding
+the sizes of preceding branches ranks a path. Subtraction inverts it.
+The flag is initialized as satisfied for a joint count, and for
+the index count only at a zero top. An unsatisfied flag allows
+stopping only at a tight positive bottom. This gives two disjoint
+cases even when several equalities hold.
+
+\clearpage
+\section{What zero updates cost}\label{sec:sparse}
+
+Fix any finite alphabet with a distinguished symbol $0$ and any
+function of $n$ letters. Write $W_t$ for the number of equivalence
+classes at $t$. Extension by zero induces a map from classes at
+$t-1$ to classes at $t$. Let $U_t$ be its image size. A phase
+$[a,e]$ consists of retained positions, including its endpoints.
+The label must remain unchanged on a zero transition between
+positions in this phase. The transition \emph{into} $a$ may freely
+rewrite the label. The last sample always permits direct emission.
+
+\begin{theorem}[Phase cost]\label{th:phase}
+The exact number of labels required over this phase is
+\begin{equation}\label{eq:phase}
+ D(a,e)=W_a+\sum_{t=a+1}^e(W_t-U_t).
+\end{equation}
+The lower bound allows position-dependent nonzero transitions.
+For a symmetric function one fixed nonzero transition suffices
+throughout a phase, with the caller signaling boundaries and the end.
+\end{theorem}
+\begin{proof}
+At $a$ at least $W_a$ labels are necessary. At a later position $t$,
+a class outside the zero image cannot use any label that appeared
+at any earlier position of this phase. Otherwise pad the earlier
+prefix by zeros. Its label persists to $t$ in an image class.
+The new class is distinguishable from this padded prefix. Distinct
+new classes require different labels. This proves the lower bound.
+
+Propagate every existing label by zero extension. Assign one fresh
+label to each class that receives none. More than one label can
+now represent the same class. On a nonzero, the current class and
+position determine the next class. Choose any label representing
+it. This meets~\eqref{eq:phase}.
+
+For symmetry, associate a public representative $u$ to each label
+at its allocation length $i$. It represents $u0^{t-i}$ at a later
+length $t$ in this phase. On letter $x\ne0$ choose any label for
+$ux$ at $i+1$. Its meaning at $t+1$ is correct because zeros commute
+with $x$ and equivalence persists under extension. At a refresh,
+pad to the known new length before assigning the next phase's label.
+At the last letter, pad to $n$ and evaluate. These rules require
+only the ID between calls.
+\end{proof}
+
+For fixed public phase boundaries the required capacity is the
+largest phase cost. Labels can be renamed at every boundary. At a
+given capacity the longest feasible initial phase followed by the
+same greedy rule minimizes the number of phases. Indeed trimming
+the right end cannot increase $D$, and
+$D(a,e)-D(a+1,e)=W_a-U_{a+1}\ge0$. Extending a feasible first phase
+can therefore only shorten or remove later phases of a competing
+solution. Induction proves the claim.
+
+
+\lead{Scope.} The requirement applies even to isolated zeros between
+nonzero samples. A run-length interface that reports the length of
+each skipped run to the next call gives additional information.
+Equation~\eqref{eq:phase} presupposes that two equal labels at the
+same position cannot be distinguished by inspecting earlier inputs
+or a private clock.
+\clearpage
+\charts
+\subsection{A single permitted rewrite}
+
+For joint Rice states a class is new at layer $0<t<n$ exactly when
+at least one of the following equalities holds.
+\[
+ \begin{aligned}
+ &l>0\ \text{ and }\ Q_l=n+1-t,\\
+ &Q_j-2Q_{j+1}=t\quad\text{for some }l\le j<h,\\
+ &h=b-1\ \text{ and }\ Q_h=t.
+ \end{aligned}
+\]
+Each event forces all $t$ slots to be available. Conversely, in
+their absence the interior digits and the lower endpoint use at
+most $t-1$ slots. If $h<b-1$ then $B_h\le t-1$ because $n-t\ge1$.
+The top construction in Proposition~\ref{prop:paths} still fits,
+including when $t=1$ and $Q_h=0$. Place each digit in the first
+available slots to make the last symbol zero. This is a member of
+the zero image. The same two-flag recurrence now counts new states,
+with the top flag initialized at $h=b-1,\ Q_h=t$.
+
+\begin{corollary}\label{cor:refresh}
+At $(n,b)=(64,16)$ the exact joint capacity for no rewrite on zeros
+is $4{,}320{,}575$. One rewrite at sample $s$ permits 22 bits exactly
+for $34\le s\le39$. The minimum one-rewrite capacity is $4{,}102{,}431$
+at $s=36$.
+\end{corollary}
+\begin{proof}
+Evaluate the recurrence for $t=0,\ldots,63$ and sum the new states,
+counting one at zero. For each $s$ take the larger of $D(0,s-1)$
+and $D(s,63)$. The first quantity increases weakly, the second
+decreases weakly. The maxima at $s=33,\ldots,40$, in order, are
+\[
+\begin{array}{rrrr}
+4{,}254{,}397&4{,}159{,}058&4{,}103{,}220&4{,}102{,}431\\
+4{,}131{,}740&4{,}157{,}649&4{,}180{,}550&4{,}200{,}773 .
+\end{array}
+\]
+The budget is $2^{22}=4{,}194{,}304$. Monotonicity excludes all
+other positions. Section~\ref{sec:verification} gives an independent
+calculation of both arrays.
+\end{proof}
+
+\fig{refresh}{.87}{The capacity is the larger of the two curves. The
+label budget barely fails at sample 40. A greedy first phase reaches
+position 38, so it uses the last feasible refresh.}
+
+\clearpage
+\reading
+\subsection{Two reusable tables}
+
+The preceding compiler minimizes labels. A simpler native realization
+spends some unused labels within the same 22-bit budget.
+For a phase $[a,e]$, allow at most $e$ occupied positions in
+the prefix and protect every comparison against $64-a$ further
+symbols. Those two extremes need never occur together. Use fixed
+digit bounds based on $e$ and fixed clipping thresholds based on $a$.
+
+For the first phase, $[0,s-1]$, keep every quotient from $l$ to 15.
+For the second, $[s,63]$, the top can be 14 if
+$R_{14}\le 2s-64$. Indeed $64-4(64-s)<0$ for all six choices of
+$s$, so no lower comparison can be discarded at the top. If
+$Q_{15}$ was omitted, fill it with $\lfloor Q_{14}/2\rfloor$.
+This preserves $Q_{14}$ and minimizes $R_{14}$. At the time
+of substitution both the original and substitute comparisons are
+at most $2s-64$. At every later $t$ they are bounded by
+$2s-64+2(t-s)=2t-64$. Neither can ever force a shift to 15.
+Thus the reconstructed column may safely be retained again.
+It is realizable because its count is at most the position at
+substitution and subsequent samples add one column at a time.
+
+\lead{A small upward recurrence.}
+Set $p=e$ and take $u=-1$ in the first phase and $u=2s-64$ in
+the second. Tabulate the number of possible completions above a
+given $Q_j=x$. A positive bottom requires $x\ge65-p$.
+At 15 admit a stop if $x\le p$. At 14 admit one if $x\le2u$.
+A continuation may choose any $Q_{j+1}=v$ with
+\[
+ \max\{0,x-64,\lceil(x-p)/2\rceil\}\le v\le\lfloor x/2\rfloor .
+\]
+When leaving 14 require also $v\le x-u-1$. The bounds follow by
+solving~\eqref{eq:range} in the other direction. Each step at least
+halves the maximum possible quotient. After seven ascents from
+$x\le128$ the quotient is at most one. At that point the remaining
+higher completion is unique. Hence rows zero through seven agree.
+
+\tab{books}{Exact counts of entries admitted by the two books. The
+implementation stores counts of continuations, with no full list of
+the millions of possible IDs.}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Sample & 34&35&36&37&38&39\\
+\midrule
+First &4,032,434&4,071,456&4,106,368&4,137,485&4,165,122&4,189,594\\
+Second&4,166,478&4,107,472&4,070,742&4,047,619&4,032,048&4,020,645\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nine distinct prefix-sum rows per book plus metadata take 9,512
+bytes on the tested ABI. Each ordinary zero returns the original
+ID without a table lookup. The position-aware reference implementation
+uses 545,220 shared bytes and the same logical width per stream.
+Both use a 32-bit carrier.
+
+\clearpage
+
+\section{A position-independent merger}\label{sec:stationary}
+
+A different requirement arises when a receiver combines fragments
+along an arbitrary tree. We want the \emph{same ID} for all orders
+and parenthesizations, even for a completed block. We promise only
+that the combined length is at most $n$. The receiver is never
+given the sizes of the children. Zero is the identity. An external
+signal requests the answer at the end.
+
+\begin{theorem}\label{th:merger}
+Let $n\ge2$, $b\ge1$. For each output there is a commutative,
+associative summary on valid fragments with the properties above
+using at most one more retained bit than the optimal one-pass
+algorithm with public position and direct terminal emission. The
+additive constant one is sharp for each output.
+\end{theorem}
+
+\lead{Construction.} In joint mode store $l$ and all column counts
+$c_l,\ldots,c_{b-1}$. Align children at the larger bottom, add digits
+at equal indices, and remove low digits while the bottom comparison
+exceeds $n$. A discarded comparison can never become relevant after
+addition. Consequently the ID represents exactly the digits one
+would have obtained by scanning the union. The final cost is
+$n(1+l)+\sum_{i\ge0}2^ic_{l+i}$.
+
+Put $w_0=1$, $w_i=2^{i-1}$ for $i>0$, and write
+\[
+ A_m(y)=\#\{v\in\Z_{\ge0}^m:\ \textstyle\sum_{i=0}^{m-1}w_i v_i\le y\}.
+\]
+Take $A_0(y)=1$ for $y\ge0$ and all counts zero for negative arguments.
+The weighted sum on the stored digits is $R_l\le n$. For $l>0$
+exclude the all-zero vector because $R_{l-1}>n$. Every remaining
+vector occurs. All counts fit in $n$ letters, and setting
+$c_{l-1}=n$ at a positive bottom forces $R_{l-1}=n+Q_l>n$.
+The exact number of IDs used is therefore
+\begin{equation}\label{eq:C}
+ C_b=1+\sum_{m=1}^b(A_m(n)-1).
+\end{equation}
+
+In index mode, $l=b-1$ is an absorbing state. Otherwise subtract
+$Q_{b-1}$ from every live quotient. This preserves their differences.
+In digits it adds $c_{b-1}$ to each lower live count and removes
+the top column. These modified digits add on merging, and every
+admissible vector occurs by taking $c_{b-1}=0$. Hence the number
+of IDs is $I_b=C_{b-1}+1$ for $b\ge2$, and $I_1=1$.
+
+\lead{Ranking.} Use $A_m(y)=A_{m-1}(y)+A_m(y-w_{m-1})$.
+At remaining budget $y$ the number of vectors with last digit below
+$v$ is $A_m(y)-A_m(y-w_{m-1}v)$. This ranks a vector one digit
+at a time. Binary search inverts it. Rows are identical once the
+next weight exceeds $n$. At $n=64,b=16$ we obtain
+$I_b=3{,}980{,}441$ and $C_b=4{,}340{,}110$.
+
+\clearpage
+\section{One bit of redundancy suffices}\label{sec:bound}
+
+We show $C_b\le2\max_{t<n}W^\J_t(b)$ and the analogous inequality
+for $I_b$. Let $h=\lfloor n/2\rfloor$ in this section only.
+The case $n=1$ must be excluded because no prefix information need
+survive at all, even for a large alphabet.
+
+\subsection{Joint output}
+
+At $t=n-h$ the stationary digits distinguish exactly the required
+joint classes. All nonterminal lower clipping thresholds are
+nonpositive except possibly $B_{b-2}=1$ when $n$ is odd. There
+$R_{b-2}\le1$ forces $c_{b-2}+c_{b-1}\le1$. The known value
+$Q_{b-2}=c_{b-2}+2c_{b-1}$ uniquely identifies both digits when
+the bottom is at most $b-2$. Otherwise only the last digit is live.
+
+For a tier with $m\ge2$ digits, only the two unit-weight digits can
+exceed $t$. The two exclusions are disjoint and each removes
+$A_m(h-1)$ vectors. For $m=1$ there are $t+1$ choices. At a
+positive bottom we also need $Q_l>h$. Forbidden vectors thus have
+binary-weighted sum at most $h$, so no digit exceeds $t$. There
+are $A_{m+1}(h)-A_{m+1}(h-1)$ such vectors, by using the extra unit
+digit as slack to reach sum $h$. Summation and reindexing give
+\begin{equation}\label{eq:ceiling}
+ W^\J_t(b)=t+1+\sum_{m=2}^b\left[A_m(n)-A_m(h-1)-A_m(h)\right].
+\end{equation}
+
+For fixed $h$, twice this number minus $C_b$ is smallest at $n=2h$.
+There its value is $1+\sum_{m=2}^b D_m$, with
+\[
+ D_m=A_m(2h)-2A_m(h-1)-2A_m(h)+1.
+\]
+Using $A_2(x)=(x+1)(x+2)/2$ and
+$A_3(x)=\sum_{j=0}^{\lfloor x/2\rfloor} A_2(x-2j)$ gives
+$D_2=-h$ and $D_3=\sum_{j=1}^h(j^2-1)\ge h-1$.
+For $m>3$ fix the weighted contribution $z$ after the first
+three digits. The zero tail gives $D_3$. Each nonzero tail has
+$z\ge4$. Double a triple of weight at most $h-z$ and add either
+zero or one independently to its first two digits. All four
+images are disjoint and fit under $2h-z$. Thus each such tail
+contributes nonnegatively. This proves the bound for $b\ge3$ and
+also for $b=1$.
+
+For $b=2$ take $t=h+1$ when $n\ge3$ and put $d=2t-n\in\{1,2\}$.
+The two counts vary from zero through $t$. A sum at most $d$ gives
+$2d+1$ distinct prices. A sum above $n$ gives $d$ possible upper
+digits. Between the two extremes all pairs are distinguishable.
+Removing the two corner triangles and restoring these classes gives
+$W^\J_t(2)=(t+1)^2-d^2+d$. Substitution gives $2W^\J_t(2)\ge C_2$.
+At $n=2$ we have $W^\J_1(2)=4$ and $C_2=8$.
+
+\clearpage
+\subsection{Parameter alone}
+
+For $b=1$ there is one ID. For $b=2$ the comparison at
+$t=\lceil n/2\rceil$ has $n+1$ possible clipped values and
+$I_2=n+2$. For $b=3$ at that same $t$, put $p=c_1+c_2=R_1$.
+For every $2t-n\le p\le t$ set $c_2=0$ and vary $c_0$ from zero
+to $t$. Then $R_0=p+c_0$ gives $t+1$ different clipped values.
+Every $p=t+1,\ldots,2t$ contributes at least one further class.
+Twice this lower bound is at least
+$I_3=(n+1)(n+2)/2+n+1$.
+
+For $b\ge4$ consider $t=h$. A joint state at width $b-1$ injects
+into the index classes at width $b$ by setting $c_{b-1}=0$.
+All lower thresholds on the nonterminal comparisons are nonpositive.
+The live differences determine the live quotients because the new
+top is zero. There is at least one further class with
+$R_{b-2}=2h>h$. This proves the result for even $n$ by the joint
+bound at $t=h$ for widths at least three.
+
+For $n=2h+1$ the floor layer has one fewer slot than in
+\eqref{eq:ceiling}. Here too the lower clipping loses no joint
+digits. At a positive bottom the forbidden $Q_l\le h+1$ vectors
+include exactly one already removed by a slot bound, namely
+$c_l=h+1$ with no higher digits. Hence for $q=b-1\ge3$
+\[
+ W^\J_h(q)=h+1+\sum_{m=2}^q
+ [A_m(n)-A_m(h)-A_m(h+1)+1].
+\]
+Twice this minus $C_q$ is $\sum_{m=2}^q E_m$ where
+\[
+ E_m=A_m(2h+1)-2A_m(h)-2A_m(h+1)+3.
+\]
+The formulas for $A_2$ and $A_3$ give $E_2=-3h-2$,
+$E_3(4)=16$, and $E_3(h)-E_3(h-1)=h^2-3$ for $h\ge2$.
+Here the argument of $E_3$ is $h$. Again $E_m\ge E_3$ for
+$m>3$, by the same doubling injection since
+$2(h+1-z)+2\le2h+1-z$ for $z\ge4$. The result follows for $h\ge4$.
+
+For $n=3,5,7$ use the ceiling layer instead. Starting at $b=4$,
+the differences $2W^\I_{n-h}(b)-I_b$ are respectively
+\[
+ (8,14,20),\quad(14,26,44,62,80),\quad(27,47,91,135,179).
+\]
+These follow by Proposition~\ref{prop:paths} with the lowest
+representative rule and~\eqref{eq:C}. Each row ends one step
+past the start of the affine law proved next, so its positive final
+increment suffices.
+
+Sharpness for the index follows from Figure~\ref{fig:labels}.
+At $n=6,b=3$ the joint widths are $1,8,26,46,59,51$ and the
+new counts are $1,7,18,20,17,11$. Their sum is 74, requiring a
+seventh bit by Theorem~\ref{th:phase}. This completes the proof of
+Theorem~\ref{th:merger}.
+
+\clearpage
+\subsection{Increasing the alphabet width}
+
+For fixed $n$, the exact counts eventually grow linearly in $b$.
+This also makes the small-case computations above finite.
+
+\begin{lemma}\label{lem:affine}
+Set $m=\lfloor\log n\rfloor+1$. For $t<n$ and $b\ge2m+1$, increasing
+$b$ by one adds the same number of states to both outputs, namely
+\[
+ S_t=\#\left\{(c_i)_{i\ge0}:\enspace 0\le c_i\le t,\quad
+ n-t<\sum_{i\ge0}2^ic_i,\quad
+ c_0+\sum_{i\ge1}2^{i-1}c_i\le n\right\},
+\]
+where the digits are integers of finite support.
+\end{lemma}
+\begin{proof}
+Let $H$ be the least $j$ with $B_j\ge0$. It is at least $b-m\ge m+1$
+and moves up by one with $b$. A positive quotient permits at most
+$m$ further descents because it doubles at each step and cannot
+exceed $2n$. A path starting above $H$ must be positive after at
+most one descent, even from a zero start. Such paths and the
+positive starts at $H$ shift up bijectively by one index. None
+can reach shift zero, so no endpoint or tight condition changes.
+
+For a zero start at $H$ insert a new zero top and keep every lower
+index. Below the old $H$ the thresholds remain negative. This
+accounts exactly for the new paths with zero at both $H+1$ and $H$.
+The extra paths have a zero at $H+1$ and positive value at $H$.
+Their bottom is positive. Reading the counts starting at their
+bottom gives the two inequalities in $S_t$, from the stopping
+rule and $R_l\le n$. The remaining comparisons follow by monotonicity
+and the negative thresholds at the enlarged width. Conversely
+each vector has a unique placement with its highest nonzero digit
+at $H$, since its binary-weighted sum is at most $2n$. The zero
+start makes every such path a lowest representative.
+\end{proof}
+
+\lead{Consequences.} For either output an arbitrarily wide layer
+can be counted with $O(n\min\{b,1+\log n\})$ integer operations.
+Compute at two consecutive widths starting where the lemma applies,
+then extrapolate. This bounds the number of arithmetic operations,
+not the bit complexity of the counters.
+
+For $n\ge2$ and sufficiently large $b$, the unique peak among
+retained layers is at $t=n-1$. Indeed $S_t$ increases strictly
+there. The ordinary binary expansion of $n-t$ is newly admissible
+at $t+1$, and earlier vectors remain valid. The finitely many
+intercept differences cannot change the eventual winner. For
+$n=64,b=16$ the observed peak is instead at 32. Checking
+only the midpoint would miss other finite-width peaks,
+including the joint maximum at $t=13$ for $n=24,b=8$.
+
+\clearpage
+\subsection{Uniform growth of the memory requirement}
+
+Theorem~\ref{th:merger} determines the leading information cost at
+all relative scales of $n$ and $b$ without locating the peak.
+
+\begin{corollary}
+Let $m=b$ for the joint answer and $m=b-1$ for the index.
+For $n\ge2$, $m\ge1$ put $d=\min(m,\lfloor\log n\rfloor)$.
+The optimal peak number of bits is
+\begin{equation}\label{eq:uniform}
+ \log(m+1)+\sum_{i=0}^{d-1}\log(1+n/(d2^i))+O(d)
+\end{equation}
+uniformly in $m,n$. In particular, for $m\ge\lfloor\log n\rfloor$
+and $L=\log n$ it is
+\[
+ \log(m+1)+L^2/2-L\log L+O(L).
+\]
+\end{corollary}
+
+\begin{proof}
+It suffices to count the stationary representation to within an
+additive $O(d)$ bits. The largest tier $A_m(n)$ bounds the total
+by $(m+1)A_m(n)$. At least
+$\max(1,m-\lfloor\log n\rfloor-1)$ tiers have this size before
+excluding their zero vectors. Replacing their number by $m+1$
+costs at most $O(\log(d+1))$ bits. For $m$ below the saturation
+width use the largest tier alone. Removing a zero vector changes
+a nonempty tier's estimate by at most one bit.
+
+Independently varying the first $d$ digits from zero through
+$\lfloor n/(d2^i)\rfloor$ gives a lower bound. Each of the $d$
+factors is at least half its counterpart in~\eqref{eq:uniform}.
+For the upper bound, write $J=\{i:0\le i<m,\ w_i\le n\}$.
+All other digits vanish. The inequality
+$\mathbf 1_{\sum_iw_i v_i\le n}\le\exp(d-d\sum_iw_i v_i/n)$
+and a product of geometric sums give
+\[
+ A_m(n)\le e^d\prod_{i\in J}\frac{1}{1-\exp(-dw_i/n)}
+ \le e^d\prod_{i\in J}\left(1+\frac{n}{dw_i}\right).
+\]
+There are at most two further factors beyond the first $d$, each
+bounded by a constant. Replacing $w_i$ by $2^i$ costs at most one
+bit per term. For the last assertion sum the positive parts of
+$L-\log d-i$ with error at most one per summand.
+\end{proof}
+
+The powers of two in the tier count link the growth law to binary
+partitions. The asymptotics of unrestricted binary partitions are
+classical \cite{bruijn}. Here the state comparison needs a bounded
+alphabet, a variable shift and a worst retained layer. A terminal
+output count alone cannot give the result.
+
+\clearpage
+
+\section{Practical mergers}\label{sec:words}
+
+All implementations return the same least shift and length on a
+complete block. The native word and paired-digit versions use a
+common announced $n\le64$. The three-byte books use $n=64$.
+
+\lead{One word.} At the current shift $l$, $Q_l\le2R_l\le128$.
+Thus all nonzero marginal sums at or above $l$ fit into the eight
+positions $l,\ldots,l+7$ and the last is at most one. Use 57 bits
+for these marginal sums in byte order and the upper bits for $l$.
+For a singleton, shift until the quotient is at most $2n$, then
+use a 129-entry table of packed marginal increments. This supports
+unsigned symbols up to 64 bits.
+
+Align two words at the larger shift and add. No byte carry is
+possible, as every sum is at most $2n\le128$. At the aligned shift
+the joint quotient is at most $4n$, so two more shifts always
+suffice. Compare the first two lanes with $n$ and advance by the
+number of strict exceedances. The sum of the surviving lanes
+telescopes to $Q_l$. It fits in one byte. Multiplication by a word
+of repeated byte ones places it in the high byte.
+
+\lead{A buffered shortcut.} For a fragment available twice, compute
+its sum $S$ and take $a=\max(0,\operatorname{bitlength}(S)-8)$.
+If $a>0$ then $S\ge128\cdot2^a$. The comparison $R_{a-1}\le n$
+would imply $Q_{a-1}\le2n$ and hence
+$S\le n(3\cdot2^{a-1}-1)$, a contradiction. All earlier shifts
+can be removed. The numbers $y_i=\lfloor x_i/2^a\rfloor$ sum to
+at most 255. Look up each byte's packed contribution in a 256-entry
+table and add the words. Again no byte can carry. Remove leading
+lanes exceeding $n$. At $n=64$, only the first two can do so,
+because $\lfloor255/4\rfloor=63$. This constructs the same
+word in two local passes. The special case of a complete block
+also supplies a control that evaluates just three prices
+starting at $a$.
+
+\lead{Paired counts.} For 16-bit symbols keep the stationary digits.
+Pair relative positions $(0,6),(1,7),(2,5),(3,4)$. Retaining only
+those terms of the marginal inequality bounds each pair by
+$p+vq\le M$, for $(M,v)$ equal to $(64,32),(64,64),(32,8),(16,2)$,
+respectively. Each pair has at most 128 possibilities. Its rank is
+\[
+ p+q(M+1)-vq(q-1)/2.
+\]
+Four seven-bit fields and the four-bit shift fit in 32 bits.
+The inverse tables require 662 shared bytes. Aligned counts merge by
+addition before the next bottom shift is computed.
+
+
+\lead{A distinction between the representations.} The word and the
+paired counts are both exact under arbitrary partitions. They retain
+different information and use different working arithmetic. In
+particular the fast word merge uses ordinary addition of two aligned
+machine words, whereas the paired representation first inverts the
+four small ranks. The bit count alone does not settle which to use.
+\clearpage
+\subsection{Rank by adding two table entries}
+
+Fix $n=64,b=16$. Split the eight digits as $v_i=r_i q_i+e_i$,
+$0\le e_i<r_i$. Choose one set of positive radices for all shifts.
+Put
+\[
+ P=\prod_i r_i,\qquad
+ H(r)=\#\{q\in\Z_{\ge0}^8:\ \textstyle\sum_i w_i r_i q_i\le64\}.
+\]
+Allocate all $P$ remainder patterns at each of the $H$ coarse
+vectors, including unused boundary points. A full ID is a four-bit
+shift and the integer $P\,\mathrm{rank}(q)+\mathrm{rank}(e)$.
+Rank the remainder rectangle by ordinary mixed-radix arithmetic.
+
+Partition the dimensions into two sets. On each side index the
+digits by dense bases $1+\lfloor64/(w_i r_i)\rfloor$.
+Sort valid left entries by increasing weighted sum with address
+as a tie breaker. The first table maps left address to sorted
+position. Each right entry admits an initial segment of this list.
+The second table gives the total number of compatible pairs in
+all earlier right segments. The sum of the two entries is the rank
+of $q$. One inverse table maps that rank to the packed digits
+$(r_i q_i)_i$. Add the unpacked remainders.
+
+\begin{proposition}\label{prop:balance}
+For any positive weights and budget, among all dyadic radices
+with $P=2^p$, doubling a current minimum $w_i r_i$ at each of $p$
+steps minimizes $H$.
+\end{proposition}
+\begin{proof}
+Consider a completion omitting the current minimum $u$. Move the
+last doubling from some other coordinate to that minimum. The
+two final weights change from $(u,2v)$ to $(2u,v)$ with $u\le v$.
+A feasible pair $(x,y)$ for the latter maps injectively to
+$(2x+(y\bmod2),\lfloor y/2\rfloor)$ for the former at no larger
+weight. Thus the exchange preserves optimality of an optimal
+completion. Induct on the agreed steps.
+\end{proof}
+
+Increasing a radix by an integer factor cannot reduce $PH$, since
+the new tile cover contains the old one. Stop at the last affordable
+doubling for the best dyadic table size $H$. For arbitrary radices
+it suffices to search $1\le r_i\le1+\lfloor64/w_i\rfloor$ since
+larger values do not change the coarse alphabet. Prune partial
+assignments that exceed the slot budget when all free radices
+are one. The same containment argument proves this safe.
+Larger siblings need not cover smaller siblings. Even at weight
+budget five in one dimension, radix four uses eight slots and
+radix six only six.
+
+
+\lead{Search complexity.} A trial layout takes $O(8n)$ integer
+additions to evaluate by the same recurrence as~\eqref{eq:C}, with
+weights $w_i r_i$. The eight-digit implementation checks the 127
+unordered nonempty two-way partitions of the columns. For an arbitrary
+number of columns the radix domain and the partition search can
+both be exponential. The exchange proof avoids a combinatorial
+search for the dyadic inverse table objective.
+\clearpage
+\charts
+\subsection{From a layout to executable code}
+
+At the current bottom, $R_l$ is a weighted sum of eight byte lanes.
+Put the digit with the largest weight in the least significant byte.
+Multiply by a word with low-to-high bytes $(1,1,2,4,8,16,32,64)$.
+The highest two bytes contain $R_l$ and $R_{l+1}$. Each lower
+coefficient is a suffix with weakly decreased weights. Thus even
+after a merge none exceeds 128. Similarly the powers of two recover
+the final quotient. A first implementation reversed this orientation.
+Lower coefficients then carried into the output byte. A low digit of
+64 provides a regression case. The corrected version was used in
+every timing.
+
+\tab{layouts}{Table choices at fixed state width. Only the first four
+radices are shown. The others equal one. The last column includes
+the singleton table and padding on the tested ABI.}
+\begin{center}\small
+\begin{tabular}{rrlrrr}
+\toprule
+Bits &Family&Radices&$H$&Slots per shift&Shared bytes\\
+\midrule
+23&Dyadic&$2,4,2,1$&29,367&469,872&262,288\\
+23&Integer&$5,5,2,1$&10,393&519,650&98,200\\
+24&Dyadic&$8,8,4,2$&2,047&1,048,064&22,248\\
+24&Integer&$8,9,5,3$&964&1,041,120&11,856\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An exhaustive search found 201 feasible normalized radix vectors
+at 23 bits and 14,618 at 24. The inverse table minimum is unique
+at 23 bits, with eight minimizers at 24. The same minimizers attain
+the best table score for these two instances. This score charges
+$8H$ plus two bytes per address in both forward tables, rising to
+four bytes per address for $H>65{,}536$. The minima are 97,678
+and 11,330 bytes. An independent search reversed the
+column order, split the count into two histograms, convolved them
+and matched every minimizing radix assignment. The claim of
+optimality concerns this layout family only.
+
+\fig{trade}{.91}{Measured processor time to merge two prepared
+32-sample states and answer on particulate residuals. A smaller
+logical state can involve larger tables or more arithmetic.
+Panel A expresses fractional bytes as logical bits divided by eight.
+Panel B compares physical table sizes at fixed bit counts.}
+
+\clearpage
+\reading
+\section{Verification and measurements}\label{sec:verification}
+
+\lead{An independent counting algorithm.}
+Start from the high bits. Given the clipped differences seen so
+far, let $[a,d]$ be the interval of attainable $Q_{j+1}$. Initially
+$[0,p]$ represents the last digit, where $p$ denotes the number of
+free prefix slots. Use $p=t$ for $W_t$ and $p=t-1$ for $U_t$.
+In both cases the number of suffix slots is $n-t$.
+
+Set $B=\max(0,B_j)$. For the low clipped observation with
+$a\le B$, put $z=\min(d,B)$. The new interval for $Q_j$ is
+$[2a,z+\min(B,z+p)]$. Indeed a specific $q=Q_{j+1}\le z$ gives
+$[2q,q+\min(B,q+p)]$. These intervals touch or overlap because
+$p\ge1$ and $q<B$ before the last one. For each interior observation
+$B<r\le n$ the new interval is
+\[
+ [r+\max(a,r-p),\ r+\min(d,r)] .
+\]
+Skip empty intervals. At high saturation the zero-padded best shift
+is $j+1$. There is one index class if $d+p>n$, with
+$d-\max(a,n+1-p)+1$ distinct joint prices. No lower coordinate
+remains to be read in this case. At the bottom of the recursion
+count one index class and the number of remaining quotient values
+for the joint answer. The degenerate $p=0$ has a single class.
+Memoization gives both counts without the path or tightness flags.
+At high saturation the reachable values are precisely the
+$Q_{j+1}\in[a,d]$ with $Q_{j+1}+p>n$. This explains the
+multiplicity in the joint recursion. For the zero image the
+lower bound on the observable comparisons uses the actual suffix
+length even though one prefix letter is fixed.
+
+\lead{Proof and adversarial tests.} A Lean 4 development verifies the
+least minimizer, attainable suffix increments, clipped comparison
+equivalence and the extra equality for the joint cost. It checks
+24 declarations, allowing only propositional extensionality, classical
+choice and quotient soundness as axioms. A negative test rejects
+the larger parameter on a price tie. The numeric recurrences, phase
+formula, one-bit theorem, native code and timings are outside the
+formal proof.
+
+For small alphabets the independent checker directly evaluates all
+prefix and suffix multisets. For 64 samples the native layer ranker
+round-trips $182{,}010{,}373$ IDs, including its terminal output
+layer. The two-book implementation inverts every one of
+$49{,}147{,}463$ IDs across the six feasible refresh times and is
+tested on 120,000 whole streams. Each of the four three-byte layouts
+is checked on all $4{,}340{,}110$ stationary states for injectivity,
+inversion, three-byte serialization, zero joins and output. Each also
+handles all 65,536 singleton symbols and 65,536 random and
+adversarial merge trees. Testing every state does not test every
+transition or pair of states. The arguments above supply the
+universal guarantees in the stated model.
+
+\clearpage
+\charts
+\subsection{Where the smaller representation loses}
+
+Use the first six months of the Beijing multi-site air quality
+dataset \cite{chen}. Remove missing observations, scale exact integer
+readings and predict each sample after three warmup readings by the
+previous valid value. Fold signed residuals into unsigned 16-bit
+integers. Keep complete blocks within each series, yielding 775
+particulate and 462 dew point blocks. Another 1,024 stress blocks
+mix random inputs, extrema and powers of two. The first six months
+were exposed during development. The timing experiment has no
+held-out performance claim.
+
+\tab{timing}{Median process CPU nanoseconds per 64-sample block
+on particulate residuals. Read includes returning the answer.
+Join starts from two prepared halves. Dashes denote unmeasured or
+unsupported operations. Each instrumented answer is checked.}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Implementation & Read & Join\\
+\midrule
+Three candidates at the buffered shift &21.46&---\\
+Three candidates from the mean bracket &28.51&---\\
+Packed 64-sample chunk &34.44&---\\
+Sixteen 32-bit quotient sums &49.80&10.79\\
+Four 16-sample chunks &58.70&---\\
+Binary search for the first passing comparison &64.46&---\\
+Packed word, one letter per step &487.40&4.59\\
+Sixteen clipped marginal sums &921.94&21.07\\
+Paired digits &1,745.29&17.55\\
+23-bit dyadic table &1,359.21&17.38\\
+23-bit integer table &1,694.84&26.18\\
+24-bit dyadic table &1,223.69&16.45\\
+24-bit integer table &1,957.28&31.19\\
+One refresh, sample 36 &27,370.32&---\\
+Position-specific enumerative ID &93,009.03&898.85\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final panel used Apple Clang 21.0.0, C++17, \texttt{-O3 -DNDEBUG}
+on an arm64 Darwin host. Each of nine shuffled repetitions cycles
+through a suite for at least 12.5\,ms of process CPU time per method.
+The 729 loops together took 10.721 CPU seconds and 452.619 wall seconds
+on a busy shared machine. Raw trials, earlier panels, table sizes and
+a second calculation of every expected receipt are included. The
+hardware, compiler and cache behavior limit generalization.
+
+The packed word won at the receiver on all three suites.
+The buffered three-price method won on full ingestion on all three.
+Smaller tables at a fixed bit count took more arithmetic in these
+implementations. The measurements exclude table construction,
+input acquisition, optional serialization, sender effort in a
+prepared merge and actual code emission. No compression gain,
+end-to-end acceleration or energy saving follows from them.
+
+\clearpage
+\reading
+\section{Related work and limitations}
+
+Kiely \cite{kiely} gives the convex search criterion and bounds
+using a known sum. Solano Donado \cite{solano} compares algorithms
+for computing the optimal parameter. Those results motivate the
+three-candidate baselines. Here the objective is distinguishability
+of streaming prefixes under all future data. Neither the price
+formula nor its convexity is a contribution of this work.
+
+The use of common suffixes is classical automaton reasoning.
+Cover automata \cite{campeanu} also exploit a finite horizon.
+Our phase constraint fixes the labels on a specified letter inside
+each interval of positions. Symmetric streaming computations can
+be distributed very generally \cite{feldman}. Mergeable summaries
+formalize recovery from smaller summaries \cite{agarwal}. Our
+additional requirement is a fixed ID independent of merge tree,
+without a length argument, compared with the exact optimum with
+a position counter. Enumerating objects to give them compact
+indices is the principle of enumerative coding \cite{cover}.
+The two-lookup layout exploits initial segments under a single
+weighted inequality.
+
+The small state counts apply only to the stated selection task.
+A real compressor may need to retain or replay every residual.
+A synchronized refresh may be inappropriate for independent clocks.
+The exact bit optimum can be a poor choice for throughput, and a
+different machine can change the timing order. It remains open how
+much shared storage can be removed from the two-table scheme while
+keeping the small number of lookups and the sharp 23-bit width.
+No lower bound on that joint resource trade-off is claimed.
+
+\lead{Origin and reproducibility.}
+This work arose while constructing an independent lossless-coding
+test of learned experiment priorities. The theorems are analytic
+derivations. The layout optimizer uses deterministic enumeration.
+No part of the mathematical result is evidence that a trained model
+discovered a proof. The archived
+\href{https://github.com/nazeeh111/AlgoFoundry/tree/fa33959443fd7ec01a8352911ab3f2da4671736f}{implementation and data}
+include the two counters, executable rankers, Lean sources, test
+programs and measured outcomes. The scripts \texttt{check-rice.sh}
+and \texttt{check-rice-sparse.sh} in \texttt{tools/} take a
+\texttt{full} argument to rerun the state checks. The latter accepts
+\texttt{timing} to repeat measurements. All code and figure inputs
+are provided separately from the typesetting archive.
+
+\lead{Conclusion.}
+The future effect of an arriving zero is a change in the set of
+possible continuations. The exact price of keeping its label fixed
+comes from classes born outside the zero image. For optimal Rice
+selection, a single timed rewrite can recover the position-aware
+minimum in the 64-sample example, and giving up one bit always
+permits position-free merging when $n\ge2$.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{agarwal}
+P.~K. Agarwal, G.~Cormode, Z.~Huang, J.~M. Phillips, Z.~Wei, and K.~Yi.
+\newblock Mergeable summaries.
+\newblock In \emph{Proceedings of the 31st ACM Symposium on Principles of
+Database Systems}, 2012. \doi{10.1145/2213556.2213562}.
+
+\bibitem{campeanu}
+C.~C\^ampeanu, N.~S\^antean, and S.~Yu.
+\newblock Minimal cover-automata for finite languages.
+\newblock \emph{Theoretical Computer Science} 267(1--2), 3--16, 2001.
+\doi{10.1016/S0304-3975(00)00292-9}.
+
+\bibitem{chen}
+S.~Chen.
+\newblock Beijing Multi-Site Air Quality.
+\newblock UCI Machine Learning Repository, 2017.
+\doi{10.24432/C5RK5G}. Distributed under CC BY 4.0.
+
+\bibitem{cover}
+T.~M. Cover.
+\newblock Enumerative source encoding.
+\newblock \emph{IEEE Transactions on Information Theory} 19(1), 73--77, 1973.
+\doi{10.1109/TIT.1973.1054929}.
+
+\bibitem{bruijn}
+N.~G. de Bruijn.
+\newblock \href{https://pure.tue.nl/ws/files/4342300/597482.pdf}{On Mahler's partition problem}.
+\newblock \emph{Proceedings of the Section of Sciences of the Koninklijke
+Nederlandse Akademie van Wetenschappen te Amsterdam} 51(6), 659--669, 1948.
+
+\bibitem{feldman}
+J.~Feldman, S.~Muthukrishnan, A.~Sidiropoulos, C.~Stein, and Z.~Svitkina.
+\newblock \href{https://sidiropo.github.io/papers/mud_soda2008.pdf}{On distributing symmetric streaming computations}.
+\newblock In \emph{Proceedings of the Nineteenth Annual ACM--SIAM Symposium
+on Discrete Algorithms}, 710--719, 2008.
+
+\bibitem{kiely}
+A.~Kiely.
+\newblock \href{https://tda.jpl.nasa.gov/progress_report/42-159/159E.pdf}{Selecting the Golomb parameter in Rice coding}.
+\newblock \emph{IPN Progress Report} 42-159, Jet Propulsion Laboratory,
+November 15, 2004.
+
+\bibitem{solano}
+F.~Solano Donado.
+\newblock On the optimal calculation of the Rice coding parameter.
+\newblock \emph{Algorithms} 13(8), 181, 2020. \doi{10.3390/a13080181}.
+
+\bibitem{rfc}
+M.~Q.~C. van Beurden and A.~Weaver.
+\newblock Free Lossless Audio Codec (FLAC).
+\newblock RFC 9639, December 2024. \doi{10.17487/RFC9639}.
+\end{thebibliography}
+\end{document}

@@ -22,6 +22,57 @@ expands the program to input coefficients.
 [Transfer paper](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/transition/transition.pdf) ·
 [AF3 study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/paper.pdf)
 
+## What transferred between experiments?
+
+The additional controllers below are separate fitted programs.
+A coefficient is interpreted by its named algorithm. No model
+accesses a network service or language model when invoked. A
+geometric policy constructs a filter. An experiment-order policy
+chooses which proposal to evaluate while learning such a program.
+
+[Exact integer weights and training references](https://github.com/nazeeh111/AlgoFoundry/blob/main/model/config.json)
+are checked against the selected updates by
+[the deployment reader](https://github.com/nazeeh111/AlgoFoundry/blob/main/tools/discovery_weights.py).
+It also verifies the earlier correction, intervention, beam,
+remaining-depth, acquisition, mixture, screening and measurement
+order models. The JSON representations are the actual deployed
+numbers, including exact integer priorities.
+
+| File under `model/` | What the decisions use | Scope of the evidence |
+|---|---|---|
+| `read-order.json` | One conditional choice of which forecasts to buy. | The [proof-menu study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/transfer/transfer.pdf) identifies two valid optional rules whose combination forces a worse learned first measurement across all ties. |
+| `centering.json` | A threshold on the largest scaled spread selects one of two rounding geometries and an integer offset. | Four updates on 816 exposed tasks used 5,292 disclosures. All 24 family orders ended at the same coefficients with different training costs. |
+| `trial-order.json` | A 16-component integer dot product on anonymous schedules, with four nonzero final coefficients. | In [the registered transfer test](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/air-results.md) this ordering paid 1,858 trials against 1,918 for a shuffle and 1,791 for an adaptive agent. The cumulative-transfer criterion failed. |
+
+The last model was trained on 16,699 numerical outcomes, including
+additional historical audit labels. The 778 air-series measurements
+came from a later-month partition of the Beijing multi-site dataset.
+Every study actor had to recover the same exact policy, so the order
+alone cannot improve its final coding rate. The adaptive competitor
+spent 10,601 additional simulated fits. A post-study sensitivity
+analysis shows it saved 65–74 actual queries under every shared tie
+order. Treat ties between intermediate checkpoints as consequential.
+The [shared-order analysis](https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/shared-ties.md)
+includes orderings reversing their ranking. None of these comparisons
+establishes broad self-improvement.
+
+From the repository root, after installing the verification
+requirements, run
+
+    python3 -I tools/discovery_weights.py
+    sh tools/check-trial-training.sh train
+    sh tools/check-order.sh study
+    sh tools/check-air-certificates.sh
+    sh tools/check-air-ties.sh
+    python3 -I tools/air_summary.py
+
+The numerical and coding panels use Python 3.12, NumPy and a
+C++17 compiler. Independent readers check both the full
+trajectories and the counterfactual lower bounds. Runtime on a
+heavily shared processor can differ substantially from the released
+CPU clocks. For dataset provenance, preprocessing and reuse see
+[the CC BY 4.0 attribution](https://github.com/nazeeh111/AlgoFoundry/blob/main/data/air/README.md).
+
 ## Learn a decision, then certify the result
 
 The [precision study](https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/precision/precision.pdf)

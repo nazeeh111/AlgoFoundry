@@ -165,9 +165,13 @@ def experiments(get):
 
 SIGNAL_NETS=("guard","period","section","round","round-joint","marginal")
 SIGNAL_RULES=("scan","scan-expanded","round-short")
+DISCOVERY_RULES=("correction","intervention","frontier","remaining","acquisition","blend",
+                 "screen","read-order","centering","trial-order")
+DISCOVERY_EVIDENCE=("program-map","proof-game","teaching-order")
 PAPERS={
     "precision":("precision.tex","jumps.pdf","cumulative.pdf","arithmetic.pdf",
                  "shift.pdf","mixture.pdf","guarantees.pdf"),
+    "rice":("rice.tex","widths.pdf","labels.pdf","refresh.pdf","trade.pdf"),
     "evidence":("evidence.tex","responses.pdf","rule-learning.pdf","growth.pdf"),
     "transfer":("transfer.tex","repair.tex","signed-data.tex","switch.pdf","separation.pdf"),
 }
@@ -184,7 +188,7 @@ def manuscript(name,get,*,lean=False):
             path=Path(key)
             if (not key or not path.parts or path.is_absolute() or ".." in path.parts
                 or path.as_posix()!=key or "\\" in key or
-                path.parts[0] not in ("algofoundry","bench","docs","verification","examples",
+                path.parts[0] not in ("src","data","reviews","algofoundry","bench","docs","verification","examples",
                                        "tools","model","results","paper","tests","formal","demo")):
                 raise ValueError("unsafe kit entry "+key)
             out["anc/"+key]=get(key)
@@ -275,7 +279,17 @@ def pack(dest,revision):
              "second-edits.json":base["model/second-edits.json"],
              "compact-edits.json":base["results/mini/selected.json"],
              "SOURCE_REVISION.txt":(commit+"\n").encode()}
-    for name in (*SIGNAL_NETS,*SIGNAL_RULES):
+    for study in ("evidence","transfer","rice"):
+        prefix="paper/"+study+"/"
+        release[study+".pdf"]=base[prefix+study+".pdf"]
+        for small,suffix in ((True,"arxiv.zip"),(False,"source.zip")):
+            raw=manuscript(study,base.__getitem__,lean=small)
+            if raw!=base[prefix+suffix]:
+                raise ValueError(study+" inputs differ from the saved archive")
+            release[study+"-"+suffix]=raw
+    for name in DISCOVERY_EVIDENCE:
+        release[name+".json"]=base["results/"+name+".json"]
+    for name in (*SIGNAL_NETS,*SIGNAL_RULES,*DISCOVERY_RULES):
         release[name+".json"]=base["model/"+name+".json"]
     for name in SIGNAL_NETS:
         release[name+".safetensors"]=base["model/"+name+".safetensors"]
