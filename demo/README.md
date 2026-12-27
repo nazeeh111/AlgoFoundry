@@ -255,3 +255,20 @@ python3 -B -m bench.geometry_demo --out build/geometry.js
 cmp demo/geometry/data.js build/geometry.js
 node tests/geometry.cjs
 ```
+
+## An exact memory bound
+
+Open [How small can memory get?](rice/index.html). Change the block size,
+input precision and required output. Each point counts the histories
+that an online algorithm has to distinguish. The demonstration unpacks
+two IDs that become identical when the first bit is removed. It then
+constructs a common continuation and minimizes both finished payloads
+directly. A button exports the histories, ending and complete costs.
+
+The example using station data folds the first 64 successive changes
+of the first 65 valid particulate readings at Changping. Those readings
+are integral in the original units. See the [source and attribution](../data/air/README.md).
+User input stays in the browser. The numerical checks are in
+`node tests/rice.cjs`. The result concerns retained state for choosing
+an encoding parameter. An encoder still needs access to the signal
+when writing its compressed bits.

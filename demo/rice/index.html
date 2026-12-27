@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How small can memory get? · AlgoFoundry</title>
+  <meta name="description" content="Compute a sharp 22-bit memory bound. Drop a bit, construct a counterexample and test a real stream in your browser.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="bound bar">
+  <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="29" height="29">AlgoFoundry</a>
+  <nav aria-label="Experiment"><a href="#memory" aria-current="page">Memory</a><a href="#example">Lose a bit</a><a href="#stream">Try a stream</a></nav>
+  <a class="source" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/rice-space.md">Read the proof ↗</a>
+</div></header>
+<main class="bound">
+  <section id="memory" aria-labelledby="title">
+    <p class="eyebrow"><span></span> Lossless compression <b>/</b> Live proof</p>
+    <h1 id="title">How small can memory get?</h1>
+    <p class="lead">Read each number once. Choose the shortest Rice code when the last one arrives. How many bits must you remember along the way?</p>
+    <noscript>Enable JavaScript to calculate the bound locally. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/rice-space.md">Read the proof.</a></noscript>
+    <p id="fault" role="alert" hidden></p>
+    <div class="panel">
+      <div class="topline">
+        <div class="param">
+          <label for="n">Samples</label>
+          <select id="n"><option>2</option><option>8</option><option>16</option><option>32</option><option selected>64</option></select>
+          <label for="b">Bits per number</label>
+          <select id="b"><option>2</option><option>4</option><option>8</option><option>12</option><option selected>16</option><option>24</option></select>
+        </div>
+        <div class="switch" role="group" aria-label="Return at the end">
+          <button type="button" id="index" aria-pressed="false">Parameter only</button>
+          <button type="button" id="joint" aria-pressed="true">Parameter + length</button>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="graphic">
+          <div class="row chart-head"><h2>Histories to distinguish</h2><button class="link" id="peak" type="button">Go to peak ↑</button></div>
+          <figure>
+            <svg id="curve" aria-labelledby="curve-title curve-alt" role="img" viewBox="0 0 700 272"><title id="curve-title">Number of distinguishable histories at every split</title><desc id="curve-alt"></desc><g id="lines"></g></svg>
+            <figcaption><span class="count-legend">Required states</span><span class="limit-legend" id="limit-legend"></span></figcaption>
+          </figure>
+          <div class="transport">
+            <button type="button" id="back" aria-label="One fewer sample">←</button>
+            <div><label for="cut" id="split-label">Samples read</label><input id="cut" type="range" min="0" max="63" step="1" value="32"></div>
+            <button type="button" id="next" aria-label="One more sample">→</button>
+          </div>
+        </div>
+        <aside>
+          <div>
+            <p class="mini">Minimum memory</p>
+            <div class="big"><strong id="bits">22</strong> <span>bits</span></div>
+            <p id="meaning"></p>
+          </div>
+          <div id="at-split" aria-live="polite" aria-atomic="true">
+            <div class="line"><span>Read so far</span><b id="seen"></b></div>
+            <div class="line"><span>Required states</span><b id="states"></b></div>
+            <div class="line"><span>Bits at this split</span><b id="here"></b></div>
+          </div>
+          <a href="#example" class="trigger">Remove a bit <span>↓</span></a>
+        </aside>
+      </div>
+      <details class="explainer">
+        <summary>What counts as memory?</summary>
+        <p>Two histories can share a state if every common ending gives the same requested answer. Count the different states after each new sample. An ID for the busiest position determines the memory needed for the whole stream.</p>
+        <p>The block size, position, program and shared tables are known. Only information saved between samples is charged. The final answer can be emitted immediately. Writing the compressed data itself still needs the samples.</p>
+        <p>Rice coding sends a number as a unary quotient and <i>k</i> low bits. A value <i>x</i> takes 1 + <i>k</i> + floor(<i>x</i> / 2<sup><i>k</i></sup>) bits. We choose the smallest <i>k</i> among ties. The optional length is the sum of those prices before headers and padding.</p>
+      </details>
+    </div>
+  </section>
+  <section id="example" aria-labelledby="contrast">
+    <p class="eyebrow"><span></span> One bit less</p>
+    <h2 id="contrast" class="section-title">Which history was it?</h2>
+    <p class="lead" id="why"></p>
+    <div class="panel example">
+      <div class="row prompt"><h3 id="example-head"></h3><button id="another" type="button">Another pair ↻</button></div>
+      <div class="twins">
+        <article>
+          <div class="idhead"><span>History A</span><span id="aid"></span></div>
+          <div class="binary" id="binaryA"></div>
+          <svg id="a-row" role="img" viewBox="0 0 480 90" aria-label="First history followed by the common suffix"></svg>
+          <div class="result"><span>Best answer</span><strong id="ares"></strong></div>
+        </article>
+        <article>
+          <div class="idhead"><span>History B</span><span id="bid"></span></div>
+          <div class="binary" id="binaryB"></div>
+          <svg id="b-row" role="img" viewBox="0 0 480 90" aria-label="Second history followed by the common suffix"></svg>
+          <div class="result"><span>Best answer</span><strong id="bres"></strong></div>
+        </article>
+      </div>
+      <div class="comparison"><div class="legends"><span>Earlier samples</span><span>Same ending</span></div><button type="button" id="remove">Hide the first bit</button></div>
+      <p id="message" aria-live="polite"></p>
+      <details class="arrays">
+        <summary>Show the actual numbers</summary>
+        <h4>First history</h4><p id="xa"></p>
+        <h4>Second history</h4><p id="xb"></p>
+        <h4>Common ending</h4><p id="xs"></p>
+        <button type="button" id="download">Save both sequences ↓</button>
+      </details>
+    </div>
+    <p class="caption">The page builds both examples from their state IDs, then tries every code parameter directly. The general proof shows that any scheme with too few bits must merge some incompatible histories.</p>
+  </section>
+  <section id="stream" aria-labelledby="live">
+    <p class="eyebrow"><span></span> Live calculation</p>
+    <h2 id="live" class="section-title">Try a real stream</h2>
+    <p class="lead">Keep only the first half’s state ID. Reconstruct a possible history from it. Does that substitute give the same answer when the second half arrives?</p>
+    <div class="panel sample">
+      <div>
+        <label for="values">Unsigned 16-bit values <span>2 to 64 numbers</span></label>
+        <textarea rows="4" id="values" spellcheck="false"></textarea>
+        <div class="sample-buttons">
+          <button class="primary" type="button" id="solve">Run locally →</button>
+          <button type="button" id="preset">Station data</button>
+          <button type="button" id="tie">Try a tie</button>
+        </div>
+        <p id="problem" role="alert" hidden></p>
+        <p class="caption">The preset folds 64 hourly PM2.5 changes into nonnegative integers at Changping on 1–3 March 2013. Adapted from <a href="https://doi.org/10.24432/C5RK5G">Chen (2017)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+      <div id="calculation" aria-live="polite">
+        <p id="saved"></p>
+        <div class="line"><span>Original</span><b id="direct"></b></div>
+        <div class="line"><span>Reconstructed</span><b id="substitute"></b></div>
+        <p id="same"></p>
+        <details id="alternate"><summary>Inspect the substitute</summary><p id="recovered"></p></details>
+      </div>
+    </div>
+  </section>
+  <section class="context">
+    <h2>How this was found</h2>
+    <p>While testing whether a learned search strategy transferred to compression, we asked what an exact encoder could discard. The answer came from mathematical analysis. The trained policy chooses experiments. It did not derive this proof.</p>
+    <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/rice-space.md">Mathematical proof ↗</a>
+    <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/formal/Rice.lean">Lean theorems ↗</a>
+    <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/air-plan.md">Transfer test ↗</a>
+  </section>
+</main>
+<footer class="bound"><a href="../index.html">← AlgoFoundry</a><a href="../geometry/index.html">Run the learned filter search →</a></footer>
+</body>
+</html>

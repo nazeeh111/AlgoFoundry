@@ -1,0 +1,6 @@
+word states verified, table bytes 1032 and 662
+ranked n=1 width=32 peak=1 total=33 bytes=648 exhaustive=1
+ranked n=3 width=135 peak=2 total=290 bytes=2320 exhaustive=1
+ranked n=16 width=12475 peak=12 total=128497 bytes=38148 exhaustive=1
+ranked n=64 width=3988872 peak=32 total=182010373 bytes=545220 exhaustive=1
+OK
