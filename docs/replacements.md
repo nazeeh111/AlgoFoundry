@@ -18,8 +18,8 @@ We can recover every replacement together. This calculation gives a
 worst-case saving in work for batches that fit in a machine word.
 **The initial implementation cost more CPU time on the actual inputs.**
 Across eight paired runs it took a median of 1.222 times as much CPU
-as a careful loop over separate replacements. The two implementations
-reproduced the same 4,120 purchases. A second implementation stopped tracking
+as a careful loop over separate replacements. Both routines
+reproduced all 4,120 purchases. A revision stopped tracking
 rows as soon as they attained the previous minimum. Its median ratio
 was 0.999, with four wins and four losses. We have no evidence of a
 practical speed advantage here.
@@ -40,7 +40,8 @@ There are $n$ rows, $s$ legal cuts and $a$ actions in a fixed tie order.
 Choose a constant or a pair of actions on opposite sides of a cut.
 The loss is additive across rows. Prefer a constant on a tie, then
 earlier cuts and earlier actions within the cut. Test IDs are local to a
-row. Each row has two successive attempts. Its charge is the number
+row. Each action selects **two distinct tests** in each row. Its
+charge is the number
 of failed attempts before the first presumed success, or two if both fail.
 
 **Claim.** Given the disclosed failures, we can compute the current
@@ -145,8 +146,10 @@ A state here is one visited set of failures. Its responses include
 offers that were already paid successes. These are masked before
 purchase. Consequently these counts differ from those of the older
 agent which rescores only unpaid offers after every purchase.
-A separate Python check matches **every ordered ID and binary reply**
-to the archived paths, including the stopping loss. These are exposed
+The native trace contains ordered IDs and stopping losses. A Python
+reader reconstructs each reply from the archived inputs and checks
+**every ordered ID, reconstructed reply and final loss** against the
+[historical paths](../results/experiment-order/). These are exposed
 data. This is a regression test of the method, with no claim of
 transfer to a new domain.
 
@@ -158,8 +161,10 @@ several important shortcuts. Each recorded run measures process
 CPU time for all 164 groups, after loading the input and warming the
 joint implementation. We alternate which routine goes first. Both series
 of eight measurements on one busy arm64 machine with Clang and `-O3`
-are descriptive. They exclude calibration, compilation, verification,
-reading the input and training. They do not establish the cause of the
+are descriptive. The timed loop compares the purchase vector and
+stopping loss against the warm run for every group. The full cold
+refit certification, calibration, compilation, input loading and
+training occur outside the timed loop. They do not establish the cause of the
 slowdown or predict elapsed time on other platforms.
 
 ## Reproduce
@@ -182,3 +187,27 @@ The [prior-art discussion](research.md#what-is-known-about-updating-many-decisio
 places the construction among shared calculations for conditional
 optima. Its contribution here is the exact tie-preserving implementation
 for two-attempt policies with cuts. No general priority claim is made.
+
+## Rebuild both versions
+
+A [fresh review](../reviews/replacement-integrity.md) raised questions
+about timing boundaries and build attribution. On a new run, the two
+[pinned builds](../results/committee/version-readback.json) reproduced
+the trace. The median ratios were 1.222 and 1.023 respectively. The
+revised implementation's change from 0.999 to 1.023 on the same data
+is one reason to avoid claiming a speed improvement. The new hashes
+identify the rebuilds. The earlier binary identities were not recorded
+at the time of measurement.
+
+With full project history, the following command reads both versions
+directly from the Git object database. It does not switch branches.
+It checks 216 pinned files in the verification and result directories,
+recomputes the lesson digest, and compares each trace with the published
+record. The field and signed input files used to reconstruct the lessons
+can also be checked against the version used for the rerun.
+
+```sh
+git diff --exit-code 0bbe9e109c1827922edee14b19a95cdc881f4736 -- \
+    results/fields/cases results/signed/reference model/trial-order.json
+python3 -I tools/check_replacements.py --time --out build/rebuild.json
+```

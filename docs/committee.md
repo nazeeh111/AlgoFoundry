@@ -14,7 +14,7 @@ learning. It does not give the complete replacement program.
 
 ## Count the possible replacements
 
-A policy selects two ordered tests on each row. A test ID belongs
+A policy selects two distinct tests in order on each row. A test ID belongs
 to just that row. Let $D$ denote the disclosed failures. We price
 every policy $h$ optimistically, with all other results treated as
 successes. Write its cost as $L_D(h)$, the total number of failures
