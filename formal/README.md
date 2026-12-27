@@ -80,3 +80,47 @@ The six declarations depend only on `propext` and, for five of them,
 640 fits. The [separate reader](../verification/minimum_log.py)
 checks those data, derives the 870 compulsory winning labels and
 verifies the numerical inequalities used in the last theorem.
+
+## When evidence changes a learned measurement order
+
+[TeachingOrder.lean](TeachingOrder.lean) is a separate development
+for [the 30-record intervention](../docs/teaching-order.md). It uses
+the same Lean version and requires only the standard library.
+From the repository root run
+
+```sh
+sh tools/check-proof-map.sh
+sh tools/check-teaching-order.sh
+python3 -I verification/order_lean.py
+```
+
+The first two commands reconstruct the finite numerical evidence.
+The third accepts `--lean /path/to/lean`. It checks eight general
+implications and generates a second module with five arithmetic
+declarations using the released certificates. All thirteen declarations
+use at most `propext` and `Quot.sound`. A negative test replaces
+the 29 accompanying records with 28. Lean must reject the strict
+inequalities because a training tie remains.
+
+* `interval` and `canonical` propagate optimum costs, the inclusion
+  of optimizer sets, and a fixed tie order from the two endpoints
+  of a monotone interval.
+* `oneRow`, `attainable` and `discount` prove the unit-price capped
+  relaxation for a list of candidate examples. `teachingFloor`
+  uses the strict improvement needed to rule out an undesired
+  optimum, even if that optimum only ties.
+* `repaired` takes as hypotheses the three bounds on program
+  classes, tightness on the selected examples, and the old-cost
+  extremum at an upper library. It proves optimality and membership
+  of every retrained winner in the original set. `transfer` carries
+  any common old upper bound over to deployment.
+* [The bridge](../verification/order_lean.py) reads the two independently
+  checked numerical reports. It checks the two lower-bound arithmetic
+  steps and the three regions' strict inequalities at the stated size.
+  It checks the inventory of theorems and axiom dependencies as well.
+
+The physical sensors, proof generation, selected examples, optimizer,
+classifier of initial actions and the finite dynamic programs are
+outside the Lean kernel. These are conditional proofs. The
+[numerical verifier](../verification/teaching_order.py) checks
+the finite inputs by an independent computation.
