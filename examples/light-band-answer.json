@@ -1,0 +1,1 @@
+{"budget":"17189089/343000","features":{"largest":2718299,"mean":1303581,"smallest":575395,"spread":799957},"gain":256,"geometry":"incident","real":"170189/3430","success":true,"tick":17870,"trials":[{"coords":[20,-23,11,-9,6],"cost":12784,"max_error":"799/16","path":"0000","row":[-151,-177,8,-5,55,151,209,1,13,0,1,-1,20,-23,11,-9,6],"success":true}],"unit":32768}
