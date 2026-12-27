@@ -1,0 +1,2 @@
+65536 blocks, 2129920 symbols, 249755 fragments
+98302 boundary blocks and 4194241 sums

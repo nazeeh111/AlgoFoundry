@@ -1,0 +1,10 @@
+23 bits, 262288 bytes, 4340110 distinct states
+65536 letters and 65536 merge trees
+24 bits, 22248 bytes, 4340110 distinct states
+65536 letters and 65536 merge trees
+mixed
+23 bits, 98200 bytes, 4340110 distinct states
+65536 letters and 65536 merge trees
+24 bits, 11856 bytes, 4340110 distinct states
+65536 letters and 65536 merge trees
+OK
