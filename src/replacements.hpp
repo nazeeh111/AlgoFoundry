@@ -43,38 +43,46 @@ struct Masks {
     }
 };
 
-// Records the first action that can realize each of three possible new
-// minimum levels. Even an action originally TWO above optimum can win
-// the new tie. Rows not hit by the old first minimizer can skip the scan.
+// Record strict improvements in priority order. Once the old optimum
+// is reached for a row we can never change it again. At most three
+// improvements are possible for each row.
 struct Choices {
     Min before;
-    std::array<Mask,3> remaining{};
-    std::array<Columns,3> arg{};
-    Mask changed;
+    Mask changed,nonzero,high,unset;
+    Columns choice;
     Choices(Min m,Mask rows,const std::vector<Masks>& flags):before(m),
-        changed(rows&flags[m.id].hit) {remaining.fill(changed);}
-    void put(int level,Mask rows,int j) {
-        Mask add=remaining[level]&rows;
-        remaining[level]^=add;
-        while(add) {
-            int i=population((add&-add)-1);
-            arg[level][i]=j;
-            add&=add-1;
-        }
-    }
+        changed(rows&flags[m.id].hit),nonzero(changed),high(changed),unset(changed) {}
     void visit(int old,const Masks& h,int j) {
         int gap=old-before.cost;
-        if(gap>2) return;
-        put(gap,~h.hit,j);
-        if(gap<2) put(gap+1,h.hit&~h.two,j);
-        if(gap==0) put(2,h.two,j);
+        if(gap>2 || !nonzero)return;
+        // Each row is in exactly one of the local penalty categories.
+        Mask exact=~h.hit;
+        Mask one=h.hit&~h.two;
+        Mask better;
+        if(gap==0) {
+            better=(nonzero&exact)|(high&one)|(unset&h.two);
+            nonzero&=h.hit;
+            high&=h.two;
+            unset=0;
+        } else if(gap==1) {
+            better=(high&exact)|(unset&one);
+            high&=h.hit;
+            unset&=h.two;
+        } else {
+            better=unset&exact;
+            unset&=h.hit;
+        }
+        while(better) {
+            int i=population((better&-better)-1);
+            choice[i]=j;
+            better&=better-1;
+        }
     }
     Min get(int i) const {
         Mask bit=Mask(1)<<i;
         if(!(changed&bit))return before;
-        for(int k=0;k<=2;++k)
-            if(!(remaining[k]&bit))return Min{before.cost+k,arg[k][i]};
-        throw std::logic_error("missing old minimizer");
+        check(!(unset&bit),"missing winner");
+        return Min{before.cost+int((nonzero>>i)&1)+int((high>>i)&1),choice[i]};
     }
 };
 } // namespace detail
@@ -168,7 +176,7 @@ inline Responses replacements(const Input& batch,const std::vector<int>& rejecte
         }
     } else {
         Choices q(first,live,flags);
-        if(q.changed)for(int j=0;j<a;++j)q.visit(whole[j],flags[j],j);
+        for(int j=0;j<a && q.nonzero;++j)q.visit(whole[j],flags[j],j);
         for(int i=0;i<n;++i)if(result.pending[i]>=0) {
             Min t=q.get(i);
             result.after[i]={t.cost,-1,t.id,t.id};
@@ -183,10 +191,10 @@ inline Responses replacements(const Input& batch,const std::vector<int>& rejecte
             if(!useful)continue;
             Mask side=batch.sides[c];
             Choices left(ref.l,side&useful,flags),right(ref.r,~side&useful,flags);
-            if(left.changed || right.changed)for(int j=0;j<a;++j) {
+            for(int j=0;j<a && (left.nonzero || right.nonzero);++j) {
                 int l=flags[j].losses(side);
-                if(left.changed)left.visit(l,flags[j],j);
-                if(right.changed)right.visit(whole[j]-l,flags[j],j);
+                left.visit(l,flags[j],j);
+                right.visit(whole[j]-l,flags[j],j);
             }
             while(useful) {
                 int i=population((useful&-useful)-1);

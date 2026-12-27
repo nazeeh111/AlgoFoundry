@@ -4,7 +4,8 @@
 [Independent comparisons](../bench/replacements.cpp) ·
 [Historical paths](../verification/replacements.py) ·
 [Counts](../results/committee/replacements.json) ·
-[Paired CPU measurements](../results/committee/replacement-times.json)
+[Initial timings](../results/committee/replacement-times.json) ·
+[Revised timings](../results/committee/strict-times.json)
 
 The [two-level test](committee.md) determines the new optimum value
 after each possible failure. The adaptive agent in the
@@ -18,7 +19,10 @@ worst-case saving in work for batches that fit in a machine word.
 **The initial implementation cost more CPU time on the actual inputs.**
 Across eight paired runs it took a median of 1.222 times as much CPU
 as a careful loop over separate replacements. The two implementations
-reproduced the same 4,120 purchases.
+reproduced the same 4,120 purchases. A second implementation stopped tracking
+rows as soon as they attained the previous minimum. Its median ratio
+was 0.999, with four wins and four losses. We have no evidence of a
+practical speed advantage here.
 
 ## Why one more level matters
 
@@ -101,6 +105,24 @@ For $n$ exceeding a machine word the mask operations cost multiple
 word steps. In particular the bound does not assert an asymptotic
 speedup at fixed machine width as $n$ grows without limit.
 
+## Stop as soon as a level is settled
+
+The [first implementation](https://github.com/nazeeh111/AlgoFoundry/blob/1964d6b051390ea8497bc93b47adf315cf184eb6/src/replacements.hpp)
+stores the first action separately for all three levels. The current
+one keeps just the best action so far. For each side it initializes
+three masks to the rows where the old minimizer would be hit. Mask
+$B_k$ means that the best excess above the old minimum among actions
+visited so far is **strictly greater** than $k$. An empty prefix has
+infinite excess.
+
+When the next action would have excess $e$ for a row, update the
+stored action precisely if the row is in $B_e$, for $e=0,1,2$.
+Remove the row from all $B_k$ with $k\ge e$. Larger excesses are
+irrelevant. The bit operations use the three penalty categories
+from the proof. The test is strict, so the earliest action survives
+ties. Once $B_0$ is empty that side is settled. At most three strict
+improvements per row still suffice.
+
 ## Audit and negative result
 
 The synthetic test visits all 56,160 subsets of failures across 48
@@ -134,8 +156,8 @@ running optimum before scanning its actions and skips a rescan when
 its chosen action is unaffected. Thus the baseline already exploits
 several important shortcuts. Each recorded run measures process
 CPU time for all 164 groups, after loading the input and warming the
-joint implementation. We alternate which routine goes first. These
-eight measurements on one busy arm64 machine with Clang and `-O3`
+joint implementation. We alternate which routine goes first. Both series
+of eight measurements on one busy arm64 machine with Clang and `-O3`
 are descriptive. They exclude calibration, compilation, verification,
 reading the input and training. They do not establish the cause of the
 slowdown or predict elapsed time on other platforms.
@@ -144,7 +166,9 @@ slowdown or predict elapsed time on other platforms.
 
 Run from the project root with the verification requirements. The
 comparison against the archived record ignores timing variability.
-The two optional timing files must be new.
+The two optional timing files must be new. To rerun the initial
+version use the [earlier source](https://github.com/nazeeh111/AlgoFoundry/tree/1964d6b051390ea8497bc93b47adf315cf184eb6)
+with the same commands. Both versions reproduce the same trace digest.
 
 ```sh
 mkdir -p build
