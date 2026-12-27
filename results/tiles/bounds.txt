@@ -1,0 +1,3 @@
+witnesses staircase=24 arbitrary=22
+arbitrary-4x4 shapes=65535 budgets=172940 paths=773810 strict=46200 suboptimal=3776 strict_suboptimal=0 sharp=0 max_search_probes=11
+lower-10x10 shapes=184755 budgets=546897 paths=4607065 strict=89577 suboptimal=894 strict_suboptimal=130 sharp=4 max_search_probes=17

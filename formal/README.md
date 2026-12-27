@@ -152,3 +152,21 @@ propositional extensionality, classical choice and quotient soundness.
 A negative test must fail for the larger parameter on a price tie.
 The proofs do not verify the Python counting recurrence, asymptotics,
 specific finite counts, native bit packing or timing experiments.
+
+## Dyadic tiles
+
+[Tiles.lean](Tiles.lean) proves an arithmetic implication used in the
+[layout bound](../docs/dyadic-tiles.md). Successive pairs of columns
+carry their actual and vertically rounded heights. The first lemmas
+prove an alternating sum identity and two padding inequalities.
+The result named `staircase` converts the geometric hypotheses at the
+first departure from an optimum into the integer inequality
+$8G^2\le B J^2$. Here $G$ and $J$ count occupied greedy and optimal
+tiles, and $B$ limits allocated slots.
+
+The interpretation of the column pairs, existence of that departure,
+geometric estimates on row counts and remaining slack, sharper
+odd- and even-bit constants, and the witnesses are written proofs.
+The separate checker verifies the stated dependencies of all eleven
+Lean declarations using version 4.19.0. From the repository root run
+`python3 -I verification/tile_lean.py --lean /path/to/lean`.
