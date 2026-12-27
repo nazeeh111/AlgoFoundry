@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search beyond the old tree · AlgoFoundry</title>
+  <meta name="description" content="Run four real checkpoints in your browser. Construct an exact integer measurement, inspect the search tree and test every legal path.">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="width header">
+    <a href="../index.html" class="brand"><img src="../mark.svg" width="29" height="29" alt="">AlgoFoundry</a>
+    <nav aria-label="Research tools">
+      <a aria-current="page" href="#search">Search lab</a>
+      <a href="../reversal/index.html#repair">Repair lab</a>
+      <a href="../precision/index.html">Precision lab</a>
+    </nav>
+    <a class="read" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/centering.md">How it learns ↗</a>
+  </div>
+</header>
+<main class="width">
+  <section class="intro" id="search">
+    <p class="eyebrow"><i></i> Integer filters <span>/</span> Live inference</p>
+    <h1>Search beyond the old tree</h1>
+    <p>One small change makes a working formula reachable. Run the checkpoints, move the starting point and see which choices survive.</p>
+  </section>
+  <noscript><p>This experiment runs in JavaScript. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/centering.md">Read the results</a>.</p></noscript>
+  <p hidden role="alert" id="fault"></p>
+  <section id="desk" aria-label="Construct a filter">
+    <aside>
+      <label class="head" for="case">Measurement problem</label>
+      <select id="case">
+        <option value="0">Split spectrum</option>
+        <option value="1">Wave velocity</option>
+        <option value="2">A regression</option>
+        <option value="3">A new band</option>
+      </select>
+      <p id="goal" class="help"></p>
+      <h2 id="model-label" class="head">Training history</h2>
+      <div class="choices" role="group" aria-labelledby="model-label">
+        <button type="button" data-stage="0">Initial</button>
+        <button type="button" data-stage="1">1</button>
+        <button type="button" data-stage="2">2</button>
+        <button type="button" data-stage="3">3</button>
+        <button type="button" data-stage="4" aria-pressed="true">4</button>
+      </div>
+      <p id="reason" class="help"></p>
+      <div class="manual">
+        <div class="row"><label class="head" for="shift">Center displacement</label>
+          <output id="factor" for="shift"></output></div>
+        <input type="range" min="0" max="65536" step="1" id="shift" value="59274">
+        <div class="scale"><span>0 · Real optimum</span><span>2 ×</span></div>
+        <div class="metric" role="group" aria-label="Rounding geometry">
+          <button type="button" id="incident">Incident</button>
+          <button type="button" id="dual" aria-pressed="true">Dual</button>
+        </div>
+        <p class="help">At 1 × the search starts at the centroid. The metric controls how later coefficients move.</p>
+        <button id="restore" type="button">Reset to checkpoint 4</button>
+      </div>
+    </aside>
+    <div class="workbench">
+      <div class="row heading"><h2 id="outcome">Calculating…</h2><span id="verdict"></span></div>
+      <div class="meters" aria-live="polite" aria-atomic="true">
+        <div><span>Best submitted</span><strong id="price"></strong></div>
+        <div><span>Noise limit</span><strong id="cap"></strong></div>
+        <div><span id="difference">Margin</span><strong id="gap"></strong></div>
+      </div>
+      <figure>
+        <div class="plot-label"><h3>Which branches survive?</h3><span id="stepText"></span></div>
+        <div id="branches">
+          <svg id="graph" viewBox="0 0 640 232" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">Rounding decisions by layer</title>
+            <desc id="plot-desc"></desc>
+            <g id="paths"></g>
+          </svg>
+        </div>
+        <figcaption><span><i class="dot"></i>Submitted</span><span><i class="dot kept"></i>Retained</span><span><i class="dot removed"></i>Discarded</span></figcaption>
+      </figure>
+      <div class="navigation">
+        <button type="button" id="back" aria-label="Previous depth">←</button>
+        <input id="step" type="range" value="5" min="1" max="5" step="1" aria-label="Show decisions through depth">
+        <button type="button" id="forward" aria-label="Next depth">→</button>
+        <button type="button" id="finish">Last step</button>
+      </div>
+      <p class="note" id="stepNote"></p>
+      <details id="decisions"><summary>Explore the forecasts at this step</summary>
+        <table><thead><tr><th>Path</th><th>Value</th><th>Estimate</th><th>Decision</th></tr></thead>
+        <tbody id="ranked"></tbody></table>
+        <p class="help">Estimates use a partial move toward the next rounded coefficient. Only submitted formulas get an exact price in the search.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="track" aria-labelledby="history-title">
+    <div class="row heading"><h2 id="history-title">Same problem, different checkpoints</h2>
+      <span id="origin"></span></div>
+    <p id="story"></p>
+    <div id="scores" role="group" aria-label="Show the solution for a checkpoint"></div>
+    <p class="help">Each run keeps two paths per step and gets at most two submissions. Costs are worst-case error numerators. Lower is better.</p>
+  </section>
+
+  <section class="check" id="audit">
+    <div>
+      <p class="eyebrow">Independent of the beam</p>
+      <h2>Could a different path have worked?</h2>
+      <p>The diagnostic below enumerates every legal path after the search. The model never sees these extra outcomes. The initial geometry stays fixed on the left. The right follows your settings.</p>
+      <button type="button" class="cta" id="enumerate">Check every path</button>
+    </div>
+    <div id="diagnostic" hidden>
+      <div class="pair">
+        <div><span>Initial</span><strong id="old-pass"></strong></div>
+        <div><span>Selected</span><strong id="new-pass"></strong></div>
+      </div>
+      <div id="matrices"></div>
+      <p class="help" id="audit-note"></p>
+      <label class="head" for="probe">Inspect a path by its binary index</label>
+      <input id="probe" type="range" min="0" max="31" step="1" value="0">
+      <p id="probe-result"></p>
+    </div>
+  </section>
+  <section class="design" id="formula">
+    <div class="row heading"><h2>The integer formula</h2>
+      <button type="button" id="save">Download run ↓</button></div>
+    <p id="description"></p>
+    <div id="coefficients" aria-label="Integer formula in measurement order"></div>
+    <p id="denominator" class="help"></p>
+    <details>
+      <summary>Why the error bound is exact</summary>
+      <p>A raw reading returns one input value. Each extra reading is a weighted sum of inputs. If the extra rows form the matrix <var>C</var>, the target vector is <var>t</var> and the denominator is <var>g</var>, the integer coefficients are <code>(gt − Cᵀz, z)</code>. The two terms containing <var>C</var> cancel on clean data.</p>
+      <p>Each error can vary independently within its bound. Give every error the sign of its coefficient to attain the sum of weighted absolute coefficients. Divide by <var>g</var> to obtain the worst possible error. The calculation uses integers, including the comparison to the allowed budget.</p>
+    </details>
+  </section>
+  <footer>
+    <p>Across 384 previously studied wave and spectrum tasks, the initial tree had no passing branch on 37. The final model solved 16 of those on its first try. These are development results. The cases here illustrate gains and losses.</p>
+    <div><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/model/centering.json">Weights ↗</a>
+      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/centering.md">Training study ↗</a></div>
+  </footer>
+</main>
+</body>
+</html>

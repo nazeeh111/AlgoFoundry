@@ -44,3 +44,44 @@ for(let i=0;i<=106;i++){
 assert.throws(()=>evaluate("history",[1000]),/Unknown proof/);
 assert.throws(()=>risk(-1),/Invalid mixture/);
 console.log("Verified both schedules, the field bills, all critical combinations, 800 single additions and 107 mixtures.");
+
+
+const service=require("../demo/reversal/engine.js").make(data);
+const studies=read("signed-reads/summary").groups;
+for(const [family,row] of Object.entries(studies)){
+  const {scaled,original_range:range}=row;
+  assert.deepEqual(data.certificates[family],[range.worst,scaled.compulsory]);
+  for(const tag of ["base","full"]){
+    const on=tag==="full"?ids:[];
+    for(const sample of ["history","balanced"]){
+      const action=evaluate(sample,on);
+      const first=sample==="history"?"original":"balanced";
+      const second=action.selected==="b"?"refit":first;
+      assert.deepEqual(action.readings[family],[scaled[tag+"/"+first],scaled[tag+"/"+second]]);
+    }
+  }
+}
+const book=read("teaching-order").certificate;
+assert.equal(data.repair.sets,String(545836841683905957162722273443701124800n));
+assert.equal(data.repair.sha256,crypto.createHash("sha256").update(fs.readFileSync("results/teaching-order.json")).digest("hex"));
+assert.deepEqual(data.repair.companions.map(([u,v])=>[u,v]),book.screened);
+assert.deepEqual(data.repair.mandatory.slice(0,2),book.special[0]);
+assert.deepEqual(service.teaching(30,true).rows.map(r=>[r.task,r.path]),book.selected);
+for(let n=1;n<=30;n++){
+  for(const include of [false,true]){
+    for(let j=0;j<267;j++){
+      const e=service.teaching(n,include,j);
+      assert.equal(e.half,4664+2*n+Number(include));
+      assert.equal(e.wide,4634+3*n+2*Number(include));
+      assert.equal(e.protectedChoice,n===30&&include);
+      assert.equal(e.outcome,e.wide===e.half?"tie":e.wide>e.half?"half":"wide");
+      assert.equal(new Set(e.rows.map(r=>[r.task,r.path].join("/"))).size,n);
+    }
+  }
+}
+assert.deepEqual(service.teaching(30,true).margins,[1,1,532]);
+assert.equal(service.teaching(30,false).outcome,"tie");
+assert.equal(service.teaching(29,true).outcome,"tie");
+assert.throws(()=>service.teaching(31,true),/Invalid teaching/);
+assert.throws(()=>service.teaching(1,false,267),/Invalid witness/);
+console.log("Replayed 16,020 teaching selections, all signed endpoints and the exact 30-example boundary.");

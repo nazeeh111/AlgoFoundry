@@ -62,7 +62,7 @@
         el.querySelector(".number").setAttribute("aria-label","Keep "+number(before)+", refit "+number(after));
       }
       const status=result.selected==="b"?
-        "The refit saves 30 training reads. Starting with the wide average costs more in both new domains.":
+        "The refit saves 30 training reads. Starting with the wide average costs more across all four families.":
         (sample==="balanced"?
          "On this sample the best order always starts at the half step. No choice among the 53 proofs changes the selected order.":
          "The order still starts at the half step. Activate both U and L to make it switch to the wide average.");
@@ -75,6 +75,66 @@
     byId("extras-off").onclick=()=>enable(others,false);
     byId("extras-on").onclick=()=>enable(others,true);
     for(const k of ["history","balanced"]) byId(k).onclick=()=>{sample=k;render();};
+    let offset=0;
+    function teaching(){
+      const trial=engine.teaching(Number(byId("take").value),byId("include").checked,offset);
+      const n=trial.count-Number(trial.include);
+      text("taken",trial.count);
+      text("cost-half",number(trial.half));
+      text("cost-wide",number(trial.wide));
+      byId("row-half").classList.toggle("winner",trial.outcome==="half");
+      byId("row-wide").classList.toggle("winner",trial.outcome==="wide");
+      const tiles=byId("tiles");
+      tiles.replaceChildren();
+      for(let j=0;j<30;j++){
+        const tile=document.createElement("span");
+        const special=j===0&&trial.include;
+        if(j<trial.count){
+          tile.className=special?"special":"ordinary";
+          tile.textContent=special?"+2":"+1";
+        }
+        tiles.append(tile);
+      }
+      const initial=trial.include?"One double contribution":"No double contribution";
+      text("gains",initial+" and "+n+" single"+(n===1?"":"s")+
+        ". Closed "+(trial.count+Number(trial.include))+" of 30 reads.");
+      const different=trial.wide-trial.half;
+      text("repair-status",trial.protectedChoice?"The half step wins by one read":
+           trial.outcome==="tie"?"A tie leaves both choices possible":
+           "The wide average still leads by "+number(-different)+(-different===1?" read":" reads"));
+      const why=trial.protectedChoice?
+        "Every optimal order now fits the original objective, for every proof library. Any 29 of the screened examples work with the special one.":
+        trial.outcome==="tie"?
+        (trial.include?"Add one more screened example to force the first move.":
+                       "Thirty ordinary examples only tie. Include the two-read example to rule out the wide average."):
+        (trial.include?"Move toward 30 to close the gap. A tie still permits the old mistake.":
+                       "Each example closes one read. Even 30 of these cannot force the half step.");
+      text("repair-why",why);
+      const body=byId("trials");
+      body.replaceChildren();
+      for(const r of trial.rows){
+        const row=document.createElement("tr");
+        for(const v of [r.task,r.path,r.half,r.wide]){
+          const cell=document.createElement("td");
+          cell.textContent=v;
+          row.append(cell);
+        }
+        body.append(row);
+      }
+      return trial;
+    }
+    byId("take").oninput=teaching;
+    byId("include").onchange=teaching;
+    byId("minimum").onclick=()=>{
+      byId("take").value="30";
+      byId("include").checked=true;
+      teaching();
+    };
+    byId("swap").onclick=()=>{
+      offset=(offset+31)%data.repair.eligible;
+      teaching();
+      byId("records").open=true;
+    };
     function game(){
       const risk=engine.risk(Number(byId("mix").value));
       const percent=(100*risk.m/106).toFixed(2)+"%";
@@ -90,7 +150,10 @@
     byId("save").onclick=()=>{
       const record=engine.evaluate(sample,live());
       const bundle={...record,units:{training:"reads",heat:"reads on 216 equally weighted tasks of mass 256",
-                        aperture:"reads on 216 equally weighted tasks of mass 256"},
+                        aperture:"reads on 216 equally weighted tasks of mass 256",
+                        wave:"reads on 192 equally weighted tasks of mass 256",
+                        fringe:"reads on 192 equally weighted tasks of mass 256"},
+                    allTieBounds:data.certificates,repair:teaching(),
                     columns:["keep","refit"],commitment:engine.risk(Number(byId("mix").value))};
       const blob=new Blob([JSON.stringify(bundle,null,2)+"\n"],{type:"application/json"});
       const link=document.createElement("a");
@@ -101,7 +164,7 @@
       link.remove();
       setTimeout(()=>URL.revokeObjectURL(link.href),1500);
     };
-    render();game();
+    render();game();teaching();
   } catch(e){
     byId("error").hidden=false;
     text("error","The experiment could not open its evidence. Reload the complete page to retry.");

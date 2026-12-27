@@ -25,7 +25,7 @@
       const source=data.game.reductions.map(q=>price([q.base,q.reductions]));
       const readings={training:[initial==="a"?source[0]:loss,loss]};
       if(initial==="a") ensure(loss===Math.min(...source),"Charge disagrees with certificate");
-      for(const family of ["heat","aperture"]){
+      for(const family of ["heat","aperture","wave","fringe"]){
         const costs=data.fields[family];
         readings[family]=[price(costs[initial]),price(costs[selected])];
       }
@@ -42,7 +42,28 @@
       return {m,numerator:worst,denominator:106,regret:worst/106,
         worst:data.game.payoff.filter((row,i)=>lines[i]===worst).map(r=>r.proofs)};
     }
-    return {evaluate,risk,ids};
+    function teaching(count,include,offset=0){
+      const r=data.repair;
+      ensure(Number.isInteger(count)&&count>=1&&count<=r.minimum,"Invalid teaching size");
+      ensure(typeof include==="boolean"&&Number.isInteger(offset)&&offset>=0&&offset<r.eligible,
+             "Invalid witness group");
+      const n=count-Number(include);
+      const companions=Array.from({length:n},(_,i)=>r.companions[(offset+i)%r.eligible]);
+      const records=include?[r.mandatory,...companions]:companions;
+      const half=data.game.reductions[0],wide=data.game.reductions[1];
+      const full=t=>t.base-t.reductions.reduce((sum,term)=>sum+term[1],0);
+      const price=(start,index)=>records.reduce((s,row)=>s+row[index],full(start));
+      const a=price(half,2),b=price(wide,3);
+      ensure(b-a===n+2*Number(include)-30,"Unverified charge");
+      const outcome=a===b?"tie":a<b?"half":"wide";
+      const protectedChoice=outcome==="half"&&count===r.minimum&&include;
+      const margins=include?r.corners.map(c=>c.rival_with_special+3*n-c.best-3-2*n):null;
+      ensure(protectedChoice===!!(margins&&margins.every(t=>t>0)),"Teaching proof mismatch");
+      return {count,include,offset,half:a,wide:b,outcome,protectedChoice,margins,
+              rows:records.map(([task,path,half,wide])=>({task,path,half,wide})),
+              library:"full",certificateSHA256:r.sha256};
+    }
+    return {evaluate,risk,teaching,ids};
   }
   if(typeof module!=="undefined" && module.exports) module.exports={make};
   else root.Reversal={make};

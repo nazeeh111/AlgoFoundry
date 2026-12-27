@@ -16,6 +16,7 @@
   <a href="../index.html" class="identity"><img src="../mark.svg" width="28" height="28" alt="">AlgoFoundry</a>
   <nav aria-label="Transfer lab">
     <a href="#experiment" aria-current="page">Transfer lab</a>
+    <a href="#repair">Repair the order</a>
     <a href="#uncertainty">Unknown rules</a>
     <a href="../reading/index.html">Reading lab</a>
   </nav>
@@ -108,9 +109,24 @@
         <span class="legend">216 tasks · weighted reads</span>
       </article>
     </div>
+    <h3 id="signed-heading">Two new families tested after the prediction</h3>
+    <div class="signed-pair">
+      <article id="wave">
+        <h3>Wave signals</h3>
+        <div class="number"><span class="before"></span><span class="arrow">→</span><strong></strong></div>
+        <p class="diff"></p>
+        <span class="legend">192 tasks · weighted reads</span>
+      </article>
+      <article id="fringe">
+        <h3>Fringe spectra</h3>
+        <div class="number"><span class="before"></span><span class="arrow">→</span><strong></strong></div>
+        <p class="diff"></p>
+        <span class="legend">192 tasks · weighted reads</span>
+      </article>
+    </div>
     <p class="status" role="status" aria-live="polite" id="conclusion"></p>
     <div class="footnote">
-      <p>The two field samples each contain 18,144 filter proposals. Each task has equal weight, normalized to 256 proposals. Compare costs within a column. The measurements are already available here. Computing them also takes work.</p>
+      <p>Heat and aperture each cover 18,144 proposals. Wave and fringe each cover 23,040. Each task has weight 256. Counts measure reads of available data. In a separate timing test, direct batch evaluation was faster.</p>
       <button id="save" type="button">Save this comparison ↓</button>
     </div>
   </section>
@@ -123,6 +139,42 @@
     <div>
       <h2>How we checked every choice</h2>
       <p>There are 2<sup>53</sup> possible libraries. The solver trained on the richest library in a group and tried its winning order on the poorest. Matching costs settled the entire group. Six fits were enough on history and three on balanced data.</p>
+    </div>
+  </section>
+
+  <section class="repair" id="repair" aria-labelledby="repair-title">
+    <div class="lesson">
+      <p class="kicker">A minimum repair</p>
+      <h2 id="repair-title">Can 30 examples undo the switch?</h2>
+      <p>Start with the 2,160 historical trials and all 161 proofs. The wide average leads by 30 reads. Each of 267 screened examples closes that lead by one.</p>
+      <p>One other example closes it by two. Choose how many records to add, then see what happens when you leave that example out.</p>
+      <div class="controls">
+        <label for="take">Added examples <output id="taken" for="take">29</output></label>
+        <input id="take" type="range" min="1" max="30" value="29" step="1">
+        <div class="scale"><span>1</span><span>30</span></div>
+        <label class="check"><input id="include" type="checkbox" checked><span>Include the two-read example<small>block-17-24-unequal · path 001101</small></span></label>
+        <button type="button" id="swap">Choose other examples</button>
+      </div>
+    </div>
+    <div class="counter">
+      <div class="flex"><h3>Training cost</h3><span class="small">All proofs enabled</span></div>
+      <div id="tiles" aria-hidden="true"></div>
+      <p id="gains" class="small"></p>
+      <div class="versus" aria-label="Best read cost by first measurement">
+        <div id="row-half"><span>Half step</span><strong id="cost-half"></strong></div>
+        <div id="row-wide"><span>Wide average</span><strong id="cost-wide"></strong></div>
+      </div>
+      <div role="status" aria-live="polite">
+        <h3 id="repair-status"></h3>
+        <p class="help" id="repair-why"></p>
+      </div>
+      <details id="records"><summary>Inspect the selected trials</summary>
+        <div class="table-wrap">
+        <table><thead><tr><th>Task</th><th>Path</th><th>Half</th><th>Wide</th></tr></thead><tbody id="trials"></tbody></table>
+        </div>
+        <p class="small">Each row gives the two programs’ actual charges with the full library. The selection wraps through a fixed list of distinct eligible records.</p>
+      </details>
+      <div class="tools repair-tools"><button id="minimum" type="button">Show the minimum</button><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/teaching-order.md">Why 30? ↗</a></div>
     </div>
   </section>
 
@@ -142,7 +194,7 @@
       <p class="small" id="adversary" aria-live="polite"></p>
     </div>
   </section>
-  <footer><p>These are retrospective measurements on two specific training samples. The page replays exact saved costs locally. No training service runs in your browser.</p><div><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/stronger-results.md">Transfer evidence ↗</a><a href="../reading/index.html">Try a filter →</a></div></footer>
+  <footer><p>The two training samples and first two families informed the hypothesis. The signed test was registered before generating its cases. This page calculates exact costs from the verified records.</p><div><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/transfer/transfer.pdf">Research paper ↗</a><a href="../reading/index.html">Try a filter →</a></div></footer>
 </main>
 </body>
 </html>

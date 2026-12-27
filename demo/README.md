@@ -208,7 +208,7 @@ The data are a compressed representation of real experiments.
 A fixed order saves one reading if any of the proofs available by
 that prefix can fire. The exporter sums equal sets of proofs across
 all paths. The resulting expressions recover the exact charges
-on both field families for every subset. The program map identifies
+on all four field families for every subset. The program map identifies
 the trained response. No network call or fitting on a test task
 is needed. The [proof](../docs/proof-map.md) describes the restrictions.
 
@@ -217,4 +217,41 @@ mkdir -p build
 python3 -B -m bench.reversal_demo --out build/reversal.js
 cmp demo/reversal/evidence.js build/reversal.js
 node tests/reversal.cjs
+```
+
+The same page now includes the prospective wave and fringe datasets
+and the [smallest training repair](../docs/teaching-order.md).
+Inspect the 30 selected task and path identities. Leave out the
+two-read example, or use only 29 trials with the special example,
+and the two first actions tie. The added-record panel holds the
+full library fixed. An export names each record, the half-step and
+wide-average bills and the certificate digest. The claim for all
+libraries follows from the three lower-bound margins in the proof.
+
+## A live search with the geometry model
+
+Open [Search beyond the old tree](geometry/index.html). This page
+runs the integer search locally. The continuous inputs contain the
+operator, primal and dual certificates, means, diagonal variances
+and rounding directions. The exporter embeds no integer solutions
+or labels. The client verifies primal feasibility and the dual
+objective, selects a geometry from the numerical features, branches
+on the nearest two integers and prices each submitted filter.
+Using the slider changes the starting point. Exact BigInt arithmetic
+determines every branch and comparison. Estimates displayed in the
+table are rounded for readability.
+
+The optional path audit runs a separate exhaustive enumeration on
+demand. Its results cannot enter the two-attempt search. The download
+includes both runs if the audit is open, and only deployment outcomes
+otherwise. Submitted proposals in this browser demonstration are
+recomputed on each change. The four tasks are deliberately selected
+illustrations. The first two show a change in reachability, the third
+a regression and the last a separate 12-bin task. The larger test
+protocol is [public](../docs/instrument-plan.md).
+
+```sh
+python3 -B -m bench.geometry_demo --out build/geometry.js
+cmp demo/geometry/data.js build/geometry.js
+node tests/geometry.cjs
 ```
