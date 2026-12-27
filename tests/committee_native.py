@@ -3,7 +3,6 @@
 Run with sh tools/check-committee.sh smoke. No held-out outcomes are read.
 """
 from argparse import ArgumentParser
-from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 from random import Random
@@ -21,13 +20,14 @@ def test_lesson():
                features=dict(mean=-i,largest=i,smallest=i%2,spread=int(i>0))) for i in range(3)]
     stream=StringIO()
     print(sum(SIZES),file=stream)
-    for t,count in enumerate(SIZES):
-        for j in range(count):
-            print("tiny",j,t,file=stream)
-            items,solver=pack(stream,rows[:3-(j%3)],f"run/{t}/{j}")
-            print(*(rng.randrange(2) for _ in items),file=stream)
-            if (t,j)==(0,0):
-                fit=solver
+    blocks=[(i,j) for i,n in enumerate(SIZES[:5]) for j in range(n)]
+    blocks.extend((i,j) for j in range(SIZES[5]) for i in (6,5))
+    for t,j in blocks:
+        print("tiny",j,t,file=stream)
+        items,solver=pack(stream,rows[:3-(j%3)],f"run/{t}/{j}")
+        print(*(rng.randrange(2) for _ in items),file=stream)
+        if (t,j)==(0,0):
+            fit=solver
     return stream.getvalue().encode(),fit,rows
 
 
@@ -59,7 +59,22 @@ def check_all(driver,replay):
     calls=0
     for mode in MODES:
         output=run([driver,mode],input=data,stdout=-1,stderr=-1,check=True)
-        ledger=selection(output.stdout.decode(),mode,sha256(data).hexdigest())
+        ledger=selection(output.stdout.decode(),mode,data)
+        if mode=="fresh":
+            require(ledger["stages"][5]["episodes"]==list(range(81,164,2)) and
+                    ledger["stages"][6]["episodes"]==list(range(80,164,2)),"mislabelled signal")
+            # Both signals have 42 groups. Giving the right total with
+            # the wrong identities must fail before any pricing work.
+            wrong=ledger["stages"][5]
+            previous=wrong["episodes"]
+            wrong["episodes"]=list(range(80,122))
+            try:
+                audit(ledger,data,replay,stop=6)
+            except (ValueError,AssertionError,RuntimeError) as failure:
+                require("different history" in str(failure),"unexpected roster guard")
+            else:
+                raise AssertionError("missed a misassigned month")
+            wrong["episodes"]=previous
         proof=audit(ledger,data,replay)
         calls+=proof["checks"]
         print(mode,proof["checks"],"exact prices",ledger["stages"][-1]["weights"])

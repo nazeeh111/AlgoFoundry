@@ -182,3 +182,22 @@ reverse family order. The `permuted` mode rearranges labels within
 each group using the tie ranks as indices. This last control preserves
 the number of failures but can couple a label to tie priority. It is
 a sensitivity check, not an exchangeability test.
+
+### Checking interleaved monthly records
+
+The two coding signals share a calendar. In the stream, episode 80
+is the first dew point group and episode 81 is the first particulate
+group. The sequence alternates to the end. Training adds particulate
+groups before dew points even though dew points come first in each
+month. The learner selects records by their source tags.
+
+The first exporter assigned episode IDs from the seven stage sizes
+as though each family occupied a contiguous block. The independent
+purchase replay rejected this assignment on group 80 in the fresh
+control. We corrected the exporter to walk the serialized headers.
+The verifier separately reads the group tags from its own reconstructed
+stream. The change affects the IDs in update six of the growing
+model and updates six and seven of the fresh control. Comparing the
+initial and corrected records shows no change in trial costs, ranking
+or weights. Both the interleaving and an intentionally incorrect
+42-group assignment are exercised by the smoke test.

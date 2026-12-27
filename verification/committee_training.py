@@ -46,7 +46,13 @@ def audit(ledger,lesson,executable,*,first=0,stop=7):
     check(tuple(ledger["features"])==names and ledger["unit"]==10000 and ledger["format"]==1,"feature order")
     check(ledger["sources"]==["heat","aperture","wave","fringe","pilot","pm25","dewpoint"],"sources")
     check(sha256(lesson).hexdigest()==ledger["observations"],"lesson checksum")
-    positions=[t for t,n in enumerate(samples) for _ in range(n)]
+    # Real histories alternate the two study signals by month. Recover
+    # membership from the independent stream, never from stage totals.
+    headers=[line.split() for line in lesson.splitlines() if line[:1].isalpha()]
+    positions=[int(row[-1]) for row in headers]
+    check(Counter(positions)==Counter(dict(enumerate(samples))),"source populations")
+    check(len(headers)==int(lesson.splitlines()[0]) and all(len(r)==3 for r in headers),
+          "episode headers")
     result=[]
     cases=[[] for _ in positions]
     programs=[]

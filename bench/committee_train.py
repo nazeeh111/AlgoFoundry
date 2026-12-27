@@ -37,12 +37,29 @@ def candidates(before,field,mode):
                 yield a,b,m,proposal(before,a,b,m)
 
 
-def selection(log,mode,lesson_hash):
+def source_levels(lessons):
+    """Read the serialized episode headers in the same order as the trainer."""
+    lines=iter(lessons.splitlines())
+    count=int(next(lines))
+    require(count==sum(SIZES),"expected full history")
+    levels=[]
+    for _ in range(count):
+        _,_,index=next(lines).split()
+        levels.append(int(index))
+        _,tests,actions,cuts=map(int,next(lines).split())
+        for _ in range(tests+actions+cuts+1):
+            next(lines)
+    require(not list(lines) and tuple(levels.count(i) for i in range(7))==SIZES,
+            "unrecognized lesson order or size")
+    return levels
+
+
+def selection(log,mode,lessons):
     it=iter(log.splitlines())
     field=0
     before=[]
     stages=[]
-    levels=[i for i,size in enumerate(SIZES) for _ in range(size)]
+    levels=source_levels(lessons)
     if mode=="reversed":
         levels=[6-i for i in levels]
     for t in range(7):
@@ -74,11 +91,11 @@ def selection(log,mode,lesson_hash):
             field=b
     require(next(it)=="OK" and not list(it),"incomplete training record")
     return dict(mode=mode,sources=list(LABELS),features=list(INPUTS),format=1,
-                observations=lesson_hash,unit=10000,stages=stages)
+                observations=sha256(lessons).hexdigest(),unit=10000,stages=stages)
 
 
 def export(lessons,mode,log,clocks,out,timing):
-    record=selection(log.read_text(),mode,sha256(lessons.read_bytes()).hexdigest())
+    record=selection(log.read_text(),mode,lessons.read_bytes())
     elapsed=[]
     for line in clocks.read_text().splitlines():
         if not line.startswith(mode+" "):
