@@ -272,3 +272,17 @@ User input stays in the browser. The numerical checks are in
 `node tests/rice.cjs`. The result concerns retained state for choosing
 an encoding parameter. An encoder still needs access to the signal
 when writing its compressed bits.
+
+## Greedy blocking
+
+[Which way should a tile grow?](tiles/index.html) works offline.
+The slider chooses one of 13 power-of-two slot budgets. The first
+choice can be tied or strict. Follow each route, use the arrow keys
+to examine occupied tiles, and inspect every cell in the size matrix.
+Export the full coordinate runs, tested sizes and search path as JSON.
+
+Run `node tests/tiles.cjs` from the repository root to check 4,108 size
+pairs. The [static example](tiles/preview.svg) uses the same vector
+geometry as the live display. The original
+[mathematical result](../docs/dyadic-tiles.md) came from studying
+a baseline. It is separate from the [learned trial order](../docs/tiles-results.md).

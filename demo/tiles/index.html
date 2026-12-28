@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Experiment with an exact counterexample to greedy packing. Resize the memory, change the first choice and check every layout.">
+  <title>Which way should a tile grow? · AlgoFoundry</title>
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="figure.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap header">
+    <a class="brand" href="../index.html"><img width="29" height="29" src="../mark.svg" alt="">AlgoFoundry</a>
+    <nav aria-label="Sections"><a href="#compare">Compare layouts</a><a href="#proof">Exact search</a></nav>
+    <a class="paper" href="https://github.com/nazeeh111/AlgoFoundry/blob/main/paper/tiles/tiles.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro" id="compare">
+    <div class="kicker"><svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true"><path fill="currentColor" d="M0 0h5v5h5v5h9v6H0z"/></svg> Array layout <span>/</span> Interactive proof</div>
+    <h1>Which way should a tile grow?</h1>
+    <p>Each outlined rectangle costs one dictionary entry. Double the width or the height to use fewer entries. Every empty slot inside a tile still counts against the budget.</p>
+  </div>
+  <noscript>Enable JavaScript for the live calculations. The linked paper includes the worked examples.</noscript>
+  <p id="fault" role="alert" hidden></p>
+  <section class="surface" aria-label="Packing experiment">
+    <div class="tools">
+      <div class="budget">
+        <label for="bits">Slot budget <strong id="budget">128</strong></label>
+        <div class="scrub"><button id="less" aria-label="Halve the slot budget">−</button>
+          <input type="range" id="bits" min="5" max="17" value="7" step="1">
+          <button id="more" aria-label="Double the slot budget">+</button>
+        </div>
+      </div>
+      <div class="mode">
+        <span>First choice</span>
+        <div class="switch" role="group" aria-label="First choice">
+          <button id="strict" aria-pressed="true">Unique</button><button id="tie" aria-pressed="false">Tie</button>
+        </div>
+      </div>
+      <button class="link" id="large">Try the 64× gap <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="scene">
+      <article class="candidate">
+        <div class="side-top">
+          <div><h2>Wider first</h2><p id="left-step" class="sub"></p></div>
+          <div class="amount"><strong id="left-count">62</strong> entries</div>
+        </div>
+        <div id="left-plot" class="plot"></div>
+        <div class="result"><span class="dim" id="left-dim"></span><span id="left-usage"></span></div>
+        <div class="meter"><span id="left-full"></span><i id="left-extra"></i></div>
+      </article>
+      <article class="candidate">
+        <div class="side-top">
+          <div><h2>Taller first</h2><p id="right-step" class="sub"></p></div>
+          <div class="amount"><strong id="right-count">16</strong> entries</div>
+        </div>
+        <div id="right-plot" class="plot"></div>
+        <div class="result"><span class="dim" id="right-dim"></span><span id="right-usage"></span></div>
+        <div class="meter"><span id="right-full"></span><i id="right-extra"></i></div>
+      </article>
+    </div>
+    <div class="under">
+      <div class="legend"><span><i class="fill"></i><span id="occupied"></span></span><span><i class="hatch"></i>Padding</span><span><i class="outline"></i>Tile</span></div>
+      <span id="detail" class="muted" aria-live="polite">Point at a tile to inspect it.</span>
+    </div>
+    <div class="outcome">
+      <div class="gap"><strong id="gap">3.875×</strong><span id="gap-caption">as many entries</span></div>
+      <div class="statement" aria-live="polite" aria-atomic="true"><h3 id="verdict"></h3><p id="why"></p></div>
+      <div class="transport">
+        <button class="ghost" id="previous" aria-label="Previous doubling">←</button>
+        <button class="light" id="advance">First move</button>
+      </div>
+    </div>
+  </section>
+  <div class="after">
+    <span id="route-caption">Follow the vertical route</span>
+    <div id="route" role="group" aria-labelledby="route-caption"></div>
+  </div>
+  <section class="explore" id="proof" aria-labelledby="proof-title">
+    <div class="kicker"><span class="dot"></span> Search the boundary</div>
+    <h2 id="proof-title">How do we know it’s the best?</h2>
+    <p class="introtext">Each square below is a possible tile size. A step right doubles the width. A step up doubles the height. Follow the numbered probes or select any square to check its cost.</p>
+    <div class="surface inspect">
+      <div class="matrix-panel">
+        <div class="axis">Height exponent ↑</div>
+        <div id="grid" role="group" aria-label="Tile size matrix. Arrow keys select a neighbor."></div>
+        <div class="axis horiz">Width exponent →</div>
+        <div class="legend"><span><i class="allowed"></i>Fits</span><span><i class="over"></i>Over budget</span><span><i class="visited"></i>Numbered probes</span></div>
+      </div>
+      <div class="inspect-text">
+        <div class="status"><span id="probe"></span><span id="fit"></span></div>
+        <strong class="size" id="pair"></strong>
+        <dl>
+          <div><dt>Entries</dt><dd id="entries"></dd></div>
+          <div><dt>Slots per entry</dt><dd id="area"></dd></div>
+          <div><dt>Allocated slots</dt><dd id="slots"></dd></div>
+          <div><dt id="balance-name">Remaining</dt><dd id="balance"></dd></div>
+        </dl>
+        <p id="consequence"></p>
+        <div class="inspect-nav"><button id="prev-probe" aria-label="Previous probe">←</button><button id="next-probe">Next probe →</button><button id="best">Best tile</button></div>
+      </div>
+    </div>
+    <div class="notes">
+      <article><h3>Why the walk is enough</h3>
+        <p>Doubling a side merges at most two occupied tiles. The entry count cannot rise, and allocated slots cannot fall. An oversized tile rules out wider ones in the same row. If a tile fits, no shorter one in the same column can have fewer entries.</p>
+        <p id="proof-count"></p>
+        <button id="save">Save this example <span aria-hidden="true">↓</span></button>
+      </article>
+      <article><h3>What the gap measures</h3>
+        <p>The construction maximizes the ratio of greedy to optimal entry counts for these staircase arrays under the chosen tie rule. Widths and heights are powers of two, aligned at the origin. Every occupied block pays for all its slots.</p>
+        <p>This is a mathematical result from investigating a search baseline. The model did not derive this proof. Fewer entries alone do not guarantee a faster kernel.</p>
+        <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/dyadic-tiles.md">See the construction and bounds ↗</a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html">← All experiments</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/algofoundry/dyadic_tiles.py">Python reference ↗</a></footer>
+</body>
+</html>
