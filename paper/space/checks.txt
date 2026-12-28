@@ -1,0 +1,45 @@
+The space cost of dyadic blocking on lower sets
+
+Build the paper with three runs of pdflatex space.tex from the archive
+root. The short archive has the manuscript and four vector figures.
+The longer one adds an anc/ directory. For the remaining commands,
+change into anc/ first.
+
+With Python 3.12, a C++17 compiler and a POSIX shell run
+
+    sh tools/check-space.sh
+
+Set PYTHON and CXX to choose installed executables. The check runs
+offline and uses only the standard libraries. It compiles three temporary
+programs in build/ and removes them on exit. The independent enumeration
+is the slowest part. The recorded CPU times are observations on one host.
+The checks recompute the medians from those records.
+
+Individual checks and examples
+
+    python3 -m algofoundry.space --witness 2
+    python3 -m algofoundry.space --witness 6
+    python3 -IB verification/space_arithmetic.py
+    python3 -IB verification/space_second.py
+    python3 -IB verification/space_layouts.py
+
+The first arithmetic checker also verifies the fixed rational enclosures
+of the logarithms. The second separately computes the finite polynomial
+comparisons. The geometric and infinite arguments are written proofs.
+The quotation of Corollary 2.3 in the paper is an external input.
+
+The solver check reads the case name, radius, capacity and weights from
+results/tiles/integer.csv. It independently reprices both paths and
+checks every dyadic solution using the two directions of optimization.
+It compares the two integer searches and both sides of the slot threshold.
+For a slower pure Python check of paths, dyadic optima and initial volumes
+run python3 -IB verification/space_table.py without arguments. The full
+history of the earlier policy experiment is outside this compact kit.
+The study link on the last page gives its protocol, archive and outcomes.
+
+Optional figure regeneration needs Matplotlib. Run
+
+    python3 paper/space/figures.py
+
+Copy the four PDFs written next to this script to the typesetting root.
+Font and toolchain versions can affect PDF bytes.

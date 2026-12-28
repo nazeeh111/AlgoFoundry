@@ -1,0 +1,950 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.9in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{21,80,93}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={The space cost of dyadic blocking on lower sets},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/space/}}
+\linespread{1.045}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\vol}[1]{\mathop{\rm vol}(#1)}
+\newcommand{\CZ}{\mathcal C}
+\newcommand{\GZ}{\mathcal G}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:#1}\raggedright\small\textbf{Figure \thefigure.}\enspace #3
+\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The space cost of dyadic blocking\\[3pt]on lower sets\par}
+\end{center}
+\begin{abstract}
+Store one directory entry and one dense rectangle for every occupied tile
+of a discrete lower set. Given a power-of-two slot budget, how much extra
+space can be necessary if all side lengths must be powers of two and
+the directory may not grow? We determine the sharp factor for every
+dimension. The first values are $1,3,6,14,28,60,124,252,504$.
+For $d\ge3$ the factor is $2^d(1-1/J)$, where $J$ is the largest
+power of two below the minimum of $\prod_i(1+2^{s_i-1})$ over integer
+partitions of $d$. The optimum partition uses parts of size two and three.
+Rounding each side upward can be worse. The lower construction fills
+a partial Hamming ball with balanced coordinate degrees. A polynomial
+comparison reduces its verification to a small number of exceptional
+profiles and a concentration bound. We give an exact finite arithmetic
+check and a separate search algorithm for implicit supports.
+\end{abstract}
+
+\section{A question about space}
+Consider the union of an $18\times9$ and a $9\times18$ rectangle,
+both anchored at the origin. Its 243 occupied cells fit in 256 slots
+using three $9\times9$ tiles. A single tile would need a bounding
+box of area 324. Two occupied tiles on this staircase also form a
+rectangle. Neither option can fit. The best directory has size three.
+
+\fig{corner}{.97}{The same 243 cells under three layouts. The middle
+choice minimizes directory size at the original budget with dyadic sides.
+The last allows the same entry count as the first. Each outlined block
+uses every slot inside it, including hatched padding.}
+
+Why must the last layout pay so much? With at most three tiles, each
+side is at least 8. A side of 8 needs three blocks in that direction,
+so the other side must be at least 32. Two sides of 16 need three
+blocks. Increasing either to 32 gives at least 1,024 slots. The minimum
+is $3\cdot256$. We will see that a factor of three always suffices in
+the plane, for every finite staircase and every power-of-two budget.
+
+\par At the original cap, $2\times1$ gives 126 entries in 252 slots.
+The next shapes $4\times1$ and $2\times2$ need 288 and 260 slots.
+Their transposes give the same bills. Every further doubling merges
+at most two tiles, so cannot make them affordable again.
+\newpage
+\subsection{Model and main result}
+Write $\N=\{0,1,2,\ldots\}$. A finite nonempty set $S\subset\N^d$
+is lower if $x\in S$ and $0\le y\le x$ coordinatewise imply $y\in S$.
+For a vector $r$ of positive integer side lengths, one and the same
+tile shape is used throughout. The grid is anchored at zero. Put
+\[
+ Q(r)=\{u\in\N^d:(r_1u_1,\ldots,r_du_d)\in S\},\qquad
+ H(r)=|Q(r)|,\quad C(r)=H(r)\vol{r},\quad \vol{r}=\prod_i r_i .
+\]
+Each occupied tile contains its least corner. Thus $H$ counts entries
+in the directory of occupied tiles, and $C$ counts allocated array slots.
+The quotients and remainders recover every occupied index. Entries in
+the directory are counted separately from slots. We allow no partial
+allocation at a boundary.
+
+Let $B\ge |S|$ be a power of two, and let $h_*(S,B)$ be the smallest
+$H(r)$ over $C(r)\le B$. A positive integer or vector is dyadic if
+it is a power of two or has only such coordinates, respectively. Define
+\begin{equation}\label{eq:ratio}
+ R_d=\sup_{S,B}\ \frac{1}{B}
+       \min_{\substack{w\ \mathrm{dyadic}\\H(w)\le h_*(S,B)}} C(w).
+\end{equation}
+The minimization allows a complete redesign of the tile. Although $B$
+is dyadic, the augmented slot count need not be. If it also had to be
+dyadic the resulting rounding would obscure the distinction below.
+
+\begin{theorem}\label{thm:main}
+We have $R_1=1$, $R_2=3$. For $d\ge3$ let
+\[
+ A_d=\min_{\substack{s_1+\cdots+s_m=d\\s_i\ge1}}\prod_{i=1}^m(1+2^{s_i-1}),
+ \qquad J=2^{\floor{\log_2 A_d}}.
+\]
+Then
+\[
+ \boxed{\displaystyle R_d=2^d\left(1-\frac1J\right)}\,,\qquad
+ (A_{3k},A_{3k+1},A_{3k+2})=(5^k,9\cdot5^{k-1},3\cdot5^k)
+ \quad(k\ge1).
+\]
+The supremum is attained. A constructive upper bound takes any
+feasible integer tile to a dyadic one with no more entries and
+slot count at most $R_d B$.
+\end{theorem}
+
+The upper bound uses the original and rounded counts, axis extents
+and, in one low-dimensional case, a missing coordinate pair. The proof of
+attainment combines a general construction with computer-assisted
+integer checks for $4\le d<30{,}000$. The separate argument for all
+larger dimensions uses a standard lower bound for a nonzero linear form
+in three fixed logarithms.
+
+\begin{proposition}\label{prop:naive}
+If the dyadic side vector must also dominate the given feasible
+integer vector coordinatewise, the sharp factor is $2^d-1$ for $d\ge1$.
+\end{proposition}
+
+Since $A_d=\Theta(5^{d/3})$, the gap $2^d-R_d$ has order
+$(8/5)^{d/3}$. The relative improvement on the simple rounding bound
+vanishes, even though the absolute difference is unbounded.
+
+\fig{gaps}{.95}{The optimal extra-space factor and the cost of rounding
+each side up. The right panel uses a logarithmic scale on the vertical
+axis to show the deficit relative to $2^d$.}
+
+\subsection{Context and provenance}
+Sparse blocked formats trade directory size against explicit padding.
+Fill estimation for a given list of shapes is studied in
+\cite{fill}. Optimizing row and column partitions with variable block
+sizes gives a different problem \cite{vbr}. Lower sets arise, for
+example, in adaptive polynomial approximation \cite{lower}. The specific
+question here concerns one origin-aligned global shape and the cost
+of restricting its sides while preserving a hard entry bound.
+The theorem estimates neither total storage in bytes for a particular
+format nor kernel speed.
+
+We arrived at the question while testing policies for choosing
+costly experiments. A frozen learned rule performed well in one
+family of layout searches and lost in another. Examining the candidate
+sets revealed a distinction between the proposals offered to a learner,
+all dyadic shapes and all integer shapes. The mathematical derivation is
+a follow-up to that comparison. The trained rule did not produce this
+proof. Section~\ref{sec:experiments} describes the tests and limitations.
+\section{Rounding and redistribution}\label{sec:upper}
+
+Fix a feasible integer vector $r$. Round each side up to the nearest
+dyadic length $U_i\ge r_i$. Throughout the proof write
+\[
+ q=2^d,\quad P=\vol U,\quad L=qB/P,\quad \alpha_i=U_i/r_i,\quad
+ \CZ=Q(r),\quad \GZ=Q(U),\quad h=|\CZ|,\quad g=|\GZ|.
+\]
+Here $1\le\alpha_i<2$. Hence $g\le h<L$ and $L$ is a power of two,
+necessarily at least two. The ratio attained by $U$ is $qg/L$.
+
+\subsection{How much of the original set can survive rounding?}
+The map $u\mapsto(\floor{\alpha_i u_i})_i$ embeds $\GZ$ into $\CZ$.
+Its coordinatewise downward closure is also contained in $\CZ$.
+If $g>(1-1/J)L$, then
+\begin{equation}\label{eq:alpha}
+ \prod_i\alpha_i \ge Ph/B \ge Pg/B > q(1-1/J),
+ \qquad \alpha_i>2(1-1/J)\quad\text{for all }i.
+\end{equation}
+In particular a poor outcome of rounding forces \emph{every} ratio
+toward two.
+
+\begin{lemma}\label{lem:outside}
+If every $\alpha_i>3/2$, then, with $\Delta=h-g$,
+\[
+ h\ge (3g-q)/2,\qquad
+ |\CZ\setminus\{0,1\}^d|\le 3\Delta .
+\]
+\end{lemma}
+\begin{proof}
+Expand $\GZ$ one axis at a time by the embedding and downward closure.
+An axis fiber of length $a>0$ becomes an initial interval of length
+$1+\floor{\alpha_i(a-1)}$. It gains at least
+$\max(0,a-2)/2$ points. Previous expansions only enlarge the set, so at
+step $i$ the gain is at least half the number of original points whose
+$i$-th coordinate exceeds one. This accounts for every original
+nonbinary point at least once. Thus
+$2\Delta\ge|\GZ\setminus\{0,1\}^d|\ge g-q$.
+The embedding fixes zero and one and maps larger indices to larger
+indices. At most $\Delta$ further points of $\CZ$ can be nonbinary.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:naive}]
+If $L\le q$, use $g\le L-1$. For $d\ge2$ and $L>q$, a violation would
+give $g\ge(1-1/q)L+1$ and the lemma would yield
+$2(h-L)\ge(1-3/q)L+3-q\ge0$. This is impossible. In dimension
+one, dyadic lengths at most $B$ divide $B$ and cannot exceed the
+budget on an interval of length at most $B$.
+
+For equality take $M$ a sufficiently large power of two, $r_i=M+1$,
+$B=qM^d$, and fill the $r$-tiles indexed by the binary cube with its
+maximum element removed. This is a lower set of size $(q-1)(M+1)^d\le B$.
+The rounded sides are $2M$ and the rounded quotient set is still the
+same punctured cube. Thus $C(U)=(q-1)B$. Further dyadic enlargements
+cannot reduce the slots since doubling merges at most two occupied tiles
+into one.
+\end{proof}
+
+For $d=2$ this gives the desired upper bound. For $d=1$ take a full
+interval of length $B$ to get equality. Now suppose $d\ge3$ and take
+$J$ from Theorem~\ref{thm:main}. We need only handle
+$g>(1-1/J)L$. In particular $L\ge 2J$, $\Delta\le L/J-2$ and
+$J\ge4$. Equation~\eqref{eq:alpha} gives $\alpha_i>3/2$ and hence
+$U_i\ge8$. For $J\ge8$ we have $\alpha_i>7/4$.
+
+\subsection{A volume-preserving change of shape}
+A group of two axes can double one side of $U$ and halve the other.
+A group of three can double two and divide the remaining side by four.
+Both keep the volume $P$. For an origin $x$ of a new tile, count the
+original index $\floor{x_i/r_i}$ on each axis. If it is binary, the
+axis has at most one possible new origin when doubled, two when
+unchanged, three when halved and five when quartered, for
+$\alpha_i>7/4$. Indeed the last two counts are at most
+$\ceil{4/\alpha_i}$ and $\ceil{8/\alpha_i}$. Each fixed index has at
+most two preimages after halving and three after quartering.
+Unchanged and doubled axes are injective.
+
+\begin{lemma}\label{lem:groups}
+With $x$ disjoint groups of three and $y$ disjoint groups of two,
+$3x+2y\le d$, the resulting number $g'$ of occupied tiles satisfies
+\[
+ g'\le 5^x3^y 2^{d-3x-2y}+3^x 2^y |\CZ\setminus\{0,1\}^d|.
+\]
+This bound applies for $\alpha_i>7/4$.
+\end{lemma}
+\begin{proof}
+At most the first term comes from binary original indices. The other
+term bounds the total multiplicity of all remaining indices.
+\end{proof}
+
+The least binary upper bound using pairs and triples is $A_d$.
+To see the formula in the theorem, any part $s\ge5$ can be split into
+$3,s-3$, decreasing the product. A four can be split into two twos
+at no cost. Singletons can be combined with another singleton or
+with a two or three, improving the product. Three twos cost 27
+and two threes cost 25. These exchanges leave exactly the stated
+three residue classes.
+
+\subsection{Completing the upper bound}
+It suffices to obtain $g'\le (1-1/J)L$. This is smaller than $g$,
+so it also preserves the entry requirement.
+
+\lead{The first possible scale, $L=2J$.}
+We have $g=h=L-1$, so $\CZ$ is binary. If $d=3$, then $L=8$ and
+all $\alpha_i>7/4$ by $h=7$ and $\prod_i\alpha_i\ge qh/L$.
+For $d\ge4$, $J\ge8$ suffices. Lemma~\ref{lem:groups} gives
+$g'\le A_d\le 2J-2$ except when $A_d=2J-1$.
+The latter case forces $d=5$. In fact $5^k$ and $9\cdot5^{k-1}$
+cannot be $7$ modulo $8$. If $3\cdot5^k=2^u-1$ then $4$ divides $u$
+by reduction modulo $5$. The coprime factors $2^{u/2}\pm1$ split the
+two primes between them, with $3$ dividing the smaller. Hence the
+smaller is $3$, and $u=4$.
+In dimension five, $h=15$. Some coordinate pair never occurs together
+as ones, since the binary lower set containing all pairs already has
+$1+5+10=16$ points. Quarter and halve those two sides, doubling the
+other three. Of the $5\cdot3$ possible origin pairs, $(3,2)$ and
+$(4,2)$ in new tile units would both have positive original indices
+on both axes. At most 13 pairs occur, as needed.
+
+\lead{Scales $L\ge4J$ in dimensions $3,4,5$.}
+For $L\ge2q$, the inequality $g\ge (1-1/J)L+1$ and
+Lemma~\ref{lem:outside} give
+\[
+ 2(h-L)\ge (1-3/J)L+3-q>-2,
+\]
+contradicting $h<L$. This leaves dimension five with $L=q=32$.
+Here $\Delta\le2$. At most two axes have an original index at least
+two, since each such axis forces the missing point $2e_i$ in $\CZ$
+outside the embedding. No original index reaches six, as $2,4,6$
+are all missed on that axis for $7/4<\alpha_i<2$.
+Double two sides including every such axis, and quarter one other.
+A nonbinary original index reached by a new origin must have a three
+on a doubled axis. Indeed the sampled indices there start with
+$0,3$ and then reach at least seven. Replacing the first three by two
+injects these reached nonbinary indices into the missing points of
+$\CZ$. The replacement creates the only two, so is reversible.
+At most two such indices occur. Each has at most three preimages.
+Hence $g'\le5\cdot4+6=26\le28$.
+
+\lead{Dimensions $6,7,9$ at $L\ge4J$.}
+For $L\ge q$ a single triple gives
+\[
+ g'\le 5q/8+9(L/J-2)\le (1-1/J)L.
+\]
+Check the last inequality at $L=q$ with $(q,J)=(64,16),(128,32),
+(512,64)$ and compare slopes. Only $d=9,L=256$ remains.
+Again $\Delta\le2$, so no original index exceeds five. Replace the
+first coordinate above one by the nearest even integer at or below it.
+The image is a missing point, and has at most two preimages. Thus at
+most four nonbinary original points occur. Two triples give
+$g'\le25\cdot8+9\cdot4=236\le252$.
+
+\lead{All other dimensions at $L\ge4J$.}
+Choose the partition attaining $A_d$, with $x$ triples and $y$ pairs.
+Write $M_0=3^x2^y$. Then $3M_0\le J-2$ in dimension eight and every
+dimension at least ten. At $d=8,10,11,12$ the pairs $(M_0,J)$ are
+$(18,64),(36,128),(54,256),(81,512)$. Increasing $d$ by three
+triples $M_0$ and multiplies $J$ by at least four. Therefore
+\[
+ g'\le A_d+3M_0(L/J-2)
+ \le 2J-1+(J-2)(L/J-2)\le (1-1/J)L .
+\]
+This completes the upper bound.
+\section{From binary ideals to lower sets}\label{sec:lower}
+
+Use $J$ as before in dimension at least three and set $J=4$ in the
+plane. Put $h=J-1$. We construct a binary lower set $Q$ of size $h$.
+Replace each of its points by a full cube of side $M+1$, where $M$
+is a power of two. In formulas,
+\[
+ S=\{x\in\N^d:(\floor{x_i/(M+1)})_i\in Q\},\qquad B=JM^d.
+\]
+Taking $M\ge 2dJ$ suffices for feasibility of sides $M+1$, since
+$(1+1/M)^d\le(1-d/M)^{-1}\le J/(J-1)$. For a smaller $M$ we can
+check $h(M+1)^d\le B$ directly. In particular $h_*(S,B)\le h$.
+The dyadic choice with all sides $2M$ has count $h$ and volume $(2M)^d$.
+To prove the lower bound it suffices to show that any dyadic shape with
+count at most $h$ must allocate at least $h(2M)^d$ slots.
+
+Write a trial side as $2M\,2^{t_i}$. We can cap $t_i$ at 1 since
+$4M$ already covers that entire axis. The count of a shape is
+the sum over $x\in Q$ of products of the numbers of possible origins in
+the low ($x_i=0$) and high ($x_i=1$) intervals. The following weights
+are lower bounds for those numbers.
+\begin{equation}\label{eq:weights}
+\begin{array}{c|cc}
+t_i&0\text{ bit}&1\text{ bit}\\ \hline
+ 1&1&0\\
+ 0&1&1\\
+ -k,\ k\ge1&1+2^{k-1}&2^{k-1}
+\end{array}
+\end{equation}
+For shrinking, $M/2^{k-1}$ divides $M$. The low interval contributes
+one origin at $M$ in addition to those before it. The high interval
+contains at least $2^{k-1}$ origins. We use this table only for
+integer side lengths.
+
+Call the exponents \emph{balanced} if $\sum t_i=0$. Except in dimensions
+two and three, we show that every balanced choice other than zero has
+count strictly greater than $h$. This is enough. When $\sum t_i<0$,
+increase some exponents to reach a nonzero balanced choice. If none is
+positive, keep a negative coordinate at $-1$ after raising it if needed,
+set another to 1 and the rest to zero. If some are positive, increase
+only negative coordinates. Coarsening cannot increase the count.
+When $\sum t_i>0$, halve sides until the sum is zero. Splitting each
+occupied tile into at most two cannot increase slots. At zero sum we
+already need at least $h(2M)^d$ slots.
+
+For $d=2,3$ take $Q=\{0,e_1,e_2\}$. At zero sum the table gives a
+minimum count of three, and at sum $-1$ a minimum of five. For clarity,
+the possible nonzero profiles at sum zero are the permutations of
+$(1,-1)$ with zeros appended and, in three dimensions, $(1,1,-2)$.
+At sum $-1$ they are $(-1)$, $(1,-2)$, $(1,-1,-1)$ and $(1,1,-3)$,
+with the same conventions about zeros and dimension. Substitution in
+\eqref{eq:weights} gives the stated minima. Any smaller sum can be
+increased to $-1$. This proves $R_2=3$ and $R_3=6$.
+
+\subsection{A balanced last layer}
+For $d\ge4$ let
+\[
+ V(n,j)=\sum_{i=0}^{j}\binom{n}{i},\qquad
+ V(d,r-1)<h\le V(d,r),\qquad v=V(d,r-1),\quad T=h-v.
+\]
+A negative upper index gives zero. The letter $r$ now denotes a
+Hamming weight. Take all supports of size below $r$, and $T$ supports
+of size $r$ with degrees differing by at most one. In particular, the number
+of selected top supports containing any given coordinate is at most
+$D=\ceil{rT/d}$. Such a selection exists. Minimize the sum of squared
+degrees. If two degrees differ by at least two, there is a selected
+support containing the more frequent coordinate and omitting the other
+whose swap is unselected. Otherwise the swap injects the more frequent
+exclusive supports into the less frequent ones. The swap decreases
+the sum of squares, a contradiction.
+
+In a balanced profile let $c$ be the number of axes at exponent 1.
+These coordinates must be zero in a contributing binary point.
+The negative exponents have magnitudes $k_1,\ldots,k_m$ summing to
+$c$, with $n_i=2^{k_i-1}$. There are $d-c-m$ untouched coordinates.
+Set
+\[
+ K=\max\!\left\{0,\ T-cD,\
+              \binom{d-c}{r}-\binom dr+T\right\}.
+\]
+At least $K$ top supports survive forcing those zeros. The degree
+bound gives one estimate. Counting how many of the $\binom{d-c}{r}$
+available supports could have been left out gives the other.
+
+\lead{Polynomial notation.}
+Write $\mathcal L(F)=\sum_{j=0}^{r-1}[z^j]F(z)$.
+With one part of size $k_i+1$ per shrunken axis and one part of size
+one per untouched axis, the profile gives an integer partition of $d$.
+Define
+\[
+ P_1(z)=1+z,\qquad P_s(z)=1+2^{s-2}(1+z)\quad(s\ge2),
+ \qquad F(z)=\prod_{s\ \text{in the partition}} P_s(z).
+\]
+The product counts the potential origins by Hamming weight, with
+multiplicity from \eqref{eq:weights}. In particular $\mathcal L(F)$
+is a lower bound using only the complete layers of the ideal.
+
+\begin{lemma}\label{lem:small}
+For a balanced profile the occupied count is at least each of
+\begin{align}
+ &\mathcal L(F)+K\prod_{i=1}^m n_i,\label{eq:top}\\
+ &\left(V(d-c,r-1)+K\right)\prod_{i=1}^m(n_i+1/2).\label{eq:pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+Every surviving top support contributes at least the product in
+\eqref{eq:top}. For \eqref{eq:pair}, the surviving set is lower.
+Insert the weights one axis at a time. Before inserting the weights on
+a new axis, the mass of points with bit one there is at most half
+the total, by switching off this bit. Points paired by the switch
+have the same weights so far. The multiplier is therefore at least
+$n_i+1/2$.
+\end{proof}
+
+\section{Reducing the profile search}\label{sec:reduce}
+
+We use Lemma~\ref{lem:small} when $1\le c\le4$. For every $c\ge5$
+we will use just $\mathcal L(F)$. The next reduction is the reason the
+calculation is short.
+
+\begin{lemma}\label{lem:compress}
+Among partitions of $d$ having at most $d-5$ parts, if any, the minimum
+of $\mathcal L(F)$ is attained either with exactly $d-5$ parts or
+with every part equal to two or three.
+\end{lemma}
+\begin{proof}
+A part $s\ge5$ can be replaced by $3,s-3$ without increasing
+$\mathcal L$, provided we have room for one more part.
+Indeed the difference $P_s-P_3P_{s-3}$ has coefficients
+$5t-2,3t-2,-2t$ for $t=2^{s-5}$. Every partial sum is nonnegative.
+This stays true after multiplying by any polynomial with nonnegative
+coefficients. For a four, $P_4-P_2^2=1-z^2$ works the same way.
+
+It remains to consider minimizers with parts in $\{1,2,3\}$ and
+strictly fewer than $d-5$ parts. If no boundary minimizer exists,
+choose one of these with the fewest parts. The three identities
+\begin{equation}\label{eq:exchange}
+ P_1^2-P_2=P_1P_2-P_3=P_1P_3-P_2^2=D_0,
+ \qquad D_0=z^2+z-1
+\end{equation}
+govern its possible changes.
+
+For any product $W$ of the three linear polynomials write $f_i=[z^i]W$
+and
+\[
+ u_i=[z^i]\frac{D_0 W}{1-z}=-f_i+\sum_{j=0}^{i-2} f_j .
+\]
+Take coefficients with negative index to be zero. The $u_i$ are
+nonpositive before they become nonnegative, with no subsequent
+return to negative values. Indeed the positive coefficients of $W$
+are log-concave, so each $f_{i-j}/f_i$ for fixed $j>0$ is nondecreasing
+while $f_i>0$. Log-concavity follows by induction on the factors.
+For coefficients $a f_i+b f_{i-1}$ the mixed term in the log-concavity
+difference is $ab(f_i f_{i-1}-f_{i-2} f_{i+1})\ge0$.
+
+Suppose there are at least two ones. Write the product as
+$P_1^2 P_s W$ for some $s=2$ or $3$. Combining the ones must strictly
+increase cost, or we contradict the choice of minimizer. Thus
+$\mathcal L(D_0P_s W)<0$. At $i=r-1$ this says $a u_i+b u_{i-1}<0$
+with $a\ge b>0$. The sign property implies
+$u_i+2u_{i-1}+u_{i-2}<0$. If $u_i$ is nonnegative, the previous
+coefficient must be strictly less than $-u_i$. Otherwise both earlier
+ones are nonpositive. By \eqref{eq:exchange}, splitting $s$ into
+$1,s-1$ now decreases cost, which is impossible.
+
+With exactly one one and at least one two, write $F=P_1P_2W$.
+Combining them gives $u_{r-1}<0$, so $u_{r-1}+u_{r-2}<0$. Splitting
+the two improves the minimizer, again impossible. With just one one
+and otherwise threes, write $F=P_1P_3W$. Replacing this pair by two
+twos finishes the reduction if $u_{r-1}\ge0$. Otherwise splitting the
+three improves the cost as in the preceding case. All the indicated
+splits are allowed by the strict inequality on the number of parts.
+\end{proof}
+
+\fig{profiles}{.94}{A profile at fixed tile volume groups each shrunken axis
+with the axes whose doublings paid for it. The polynomials count origins
+in the low and high halves of the inflated binary support.}
+\subsection{The profiles with no singletons}\label{sec:nosingles}
+Let $G=(2+z)^a(3+2z)^b$ with $2a+3b=d$. Then $G(1)\ge A_d$.
+The coefficients of $G/G(1)$ are the distribution of a sum $Y$ of
+independent indicators, $a$ with mean $1/3$ and $b$ with mean $2/5$.
+In particular $\mathbb E Y\le d/6$. If $r\ge .227d$, then
+\begin{equation}\label{eq:chernoff}
+ \Pr(Y\ge r)\le (3/4)^r\mathbb E(4/3)^Y
+ \le (3/4)^r\exp(d/18)<2^{-d/80}.
+\end{equation}
+The middle bound multiplies $1+p/3\le\exp(p/3)$ over the indicators
+of mean $p$. Thus $\mathcal L(G)>h$ whenever
+\begin{equation}\label{eq:test}
+ 1000r\ge227d,\qquad (A_d-h)\,2^{\floor{d/80}}>A_d.
+\end{equation}
+This comparison uses the total mass, so it works for every such
+partition at once. The second inequality needs some care because the
+integer $A_d$ could be close to a power of two.
+
+\subsection{Finite verification}\label{sec:finite}
+Here are precise replication instructions for the only finite check
+over a range of dimensions. All calculations in it use integers.
+For $d=4,\ldots,29{,}999$ determine $A_d,J,h,r,v,T,D$ as above.
+The following three tests all pass.
+\begin{enumerate}
+\item For each partition of $c=1,2,3,4$ into $m\le d-c$ positive
+magnitudes, check that the larger of \eqref{eq:top} and
+\eqref{eq:pair} exceeds $h$. This tests 329,941 profiles.
+\item For each partition of $c=5$ with the same length restriction
+check that $\mathcal L(F)>h$. This tests 209,945 profiles.
+\item The test \eqref{eq:test} succeeds in 29,777 dimensions. For each
+of the remaining 219, and each $a,b\ge0$ with $2a+3b=d$ and $a+2b>5$,
+check $\mathcal L(G)>h$ directly. This tests 5,105 profiles.
+\end{enumerate}
+In the first two tests the smallest ratio of the integer bound to $h$
+is $8414/8191$ in dimension 17 for magnitudes $(2,2)$. The integer
+bound rounds the second expression up since counts are integral.
+
+The file \texttt{verification/space\_arithmetic.py} implements these
+checks. For the first two it multiplies at most five linear factors
+and uses $V(d-c-m,r-1-j)$ as multiplier for their coefficient of $z^j$.
+Pascal's rule lets one update the ball size and its boundary together
+as $d$ changes. For the third, coefficients are found successively from
+$G(0)=2^a3^b$ and
+\[
+ (6+7z+2z^2)G'=(3a+4b+2(a+b)z)G .
+\]
+The tests use no floating point comparison. A second checker,
+\texttt{verification/space\_second.py}, uses the identity
+$P_s=1+2^{s-2}P_1$ for $s\ge2$ to sum ordinary ball sizes over
+subsets of free bits. For the final test it evaluates $G$ at
+$D'=2^{d+1}$. Its coefficients sum to less than $D'-1$, so taking
+the low $r$ digits in this base and reducing modulo $D'-1$ gives
+$\mathcal L(G)$ without computing a derivative. The separate estimates
+below remove the need to extrapolate from these checks.
+
+\section{The infinite range}\label{sec:large}
+In this section $d\ge30{,}000$. All terminating decimals in inequalities
+denote exact rationals. Write $\log$ for the natural logarithm.
+
+\subsection{Locating the last layer}
+For $E(x)=-x\log x-(1-x)\log(1-x)$ we use
+\[
+ E(.227)<(\log5)/3-1/2000,\qquad
+ E(.2289)>(\log5)/3+1/1000.
+\]
+For $0<j\le d/2$ and $x=j/d$,
+\[
+ (d+1)^{-1}\exp(dE(x))\le \binom dj\le V(d,j)\le\exp(dE(x)).
+\]
+Indeed $j$ is a mode of the binomial distribution of parameter $x$,
+and every individual subset of size at most $j$ has probability at
+least $\exp(-dE(x))$. The formula for $A_d$ gives
+$5^{d/3}/3<h\le 2\cdot 5^{d/3}$. Hence
+\begin{equation}\label{eq:r}
+ .227d\le r\le .229d .
+\end{equation}
+For the right inequality take $j=\floor{.229d}\ge .2289d$ and use
+$\exp(d/1000)>2(d+1)$. For the left use the upper bound on $V$ at
+$\floor{.227d}$ and monotonicity of $E$ on $[0,1/2]$.
+
+We also need a lower bound on the mass of the complete layers.
+The first six ratios of consecutive binomial coefficients going
+downward from $r$ are at least
+$\rho=(6810-6)/(23190+7)$. Therefore
+\begin{equation}\label{eq:beta}
+ \beta=v/h\ge v/V(d,r)
+ \ge 1-\left(\sum_{j=0}^{6}\rho^j\right)^{-1}>.292 .
+\end{equation}
+
+\subsection{Up to five doubled axes}
+On a uniform point of $Q$, any bit has probability at most
+$r/d+1/h<.23$ of being one. The complete layers are symmetric and
+the rounding of top degrees costs at most one point per coordinate.
+For $1\le c\le3$, at least $(1-.23c)h$ points survive the forced
+zeros. The pairing argument of Lemma~\ref{lem:small} gives a count
+at least
+\[
+ h(1-.23c)\prod_i(n_i+1/2)
+ \ \ge\ h(1-.23c)(3/2)^c>h ,
+\]
+using $2^{k-1}+1/2\ge(3/2)^k$ for $k\ge1$, by induction.
+
+For $c=4,5$, draw instead a uniform point of the complete layers.
+Reveal just the $c+m\le10$ bits on changed axes. Given any feasible
+history the remaining bits are symmetric and have total at most $r$.
+Thus the conditional probability of a one is at most
+$r/(d-10)<.23$. Each forced zero contributes conditional expected
+weight at least $.77$, and each shrunken axis at least $n_i+.77$.
+Iterating the conditional bounds for the nonnegative weights gives
+\[
+ \mathcal L(F)\ge v X,\qquad X=.77^c\prod_i(n_i+.77).
+\]
+For $c=4$ at least $T-4D\ge .08T-4$ top points survive. For $c=5$
+we must prove the bound without any of them. Put $Z=.08\prod n_i$
+in the first case and $Z=0$ in the second. In either case $X\ge Z$.
+The count bound divided by $h$ is at least
+\[
+ \beta X+(1-\beta) Z-32/h \ \ge\ .292 X+.708 Z-32/h>1.
+\]
+Here $4\prod n_i\le32$ when $c=4$. The minimum of $.292 X+.708 Z$
+over the five partitions of four exceeds $1.004$, and over the seven
+of five it exceeds $1.044$. In the latter case the bound already
+holds for $\mathcal L(F)/h$.
+
+\subsection{Separation from a power of two}\label{sec:gap}
+It remains to justify the second inequality of \eqref{eq:test}.
+Write $A_d=5^u3^w$, $J=2^j$. Here $1\le u\le d$, $0\le w\le2$ and
+$1\le j\le d$. Let $\lambda=\log(A_d/J)>0$.
+
+\lead{For $30{,}000\le d\le 10^{30}$.}
+The following integers give a short certificate.
+\[
+\begin{aligned}
+ p&=7590140195168605486833280646640048,\\
+ m&=17623759763295832770930439737537101,\\
+ n&=12030087584558597393771321957452238.
+\end{aligned}
+\]
+They satisfy
+\begin{equation}\label{eq:certificate}
+ 6\cdot10^{-35}<p\log_2 5-m<7\cdot10^{-35},\qquad
+ .47<p\log_2 3-n<.48 .
+\end{equation}
+Hence $p\log_2 A_d$ exceeds the integer $um+wn$ by more than
+$6\cdot10^{-35}$ and less than $.961$. Subtracting $pj$ leaves a
+positive number with this same fractional part. Since $p<10^{34}$
+and $\log 2>2/3$, this gives $\lambda>10^{-70}$.
+
+\lead{For $d\ge10^{30}$.}
+Apply Matveev's estimate \cite[Corollary 2.3]{mat} to
+$u\log5+w\log3-j\log2$. For these three positive rational numbers
+the field degree is one, each of the three height parameters can be
+taken to be two, and the coefficient bound is at most $d$.
+The constant $C_1(3)$ in that corollary is at most $2^{38}$.
+In particular
+\[
+ \log\lambda>-10^{21}\log(ed)>-d/1000 ,
+\]
+where the second inequality holds at $10^{30}$ and persists since
+$\log(ed)/d$ is decreasing.
+
+Combining the two ranges gives
+\[
+ (A_d-h)/A_d>1-e^{-\lambda}
+ \ \ge\ \tfrac12\min(1,\lambda)>2^{-\floor{d/80}} .
+\]
+This proves \eqref{eq:test}. All the fixed logarithmic comparisons,
+including \eqref{eq:certificate} and the exponent in
+\eqref{eq:chernoff}, can be verified over the rationals. For $y>1$
+set $x=(y-1)/(y+1)$ and use
+\[
+ 0<\log y-2\sum_{i=0}^{N-1}\frac{x^{2i+1}}{2i+1}
+ \le\frac{2x^{2N+1}}{(2N+1)(1-x^2)}.
+\]
+The arithmetic checker uses $N=260$ for $2,3,5$, $80$ for the entropy
+terms and $30$ for $4/3$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+In every dimension $d\ge4$, Lemma~\ref{lem:compress} and the preceding
+bounds give strict growth for every nonzero balanced profile.
+The inflated construction of Section~\ref{sec:lower} therefore requires
+at least $h(2M)^d$ slots even if we allow $h\ge h_*(S,B)$ entries.
+Dividing by $JM^d$ gives the claimed lower bound. The small dimensions
+and the constructive upper bound were proved separately.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+On the inflated examples, $h_*=h$ for $d\ge2$. For $d\ge4$ the
+only dyadic minimizer with at most $h$ entries has all sides $2M$.
+\end{corollary}
+\begin{proof}
+Apply the upper bound to an optimal integer shape. The resulting
+dyadic shape must achieve equality in the lower bound.
+Capping any side strictly would reduce slots at the same count.
+A positive exponent sum cannot give equality since $h$ is odd,
+and a negative sum is infeasible. Thus its count is $h$, forcing
+$h_*=h$. In dimensions at least four strict growth leaves only the
+all-zero exponent vector.
+\end{proof}
+
+\section{Exact layouts on implicit sets}\label{sec:experiments}
+
+The theorem concerns a worst case and allows a larger slot bill.
+In ordinary use one may have a fixed bill and want the smallest
+directory instead. This section separates the benefit of changing the
+set of admissible shapes from the cost of finding one.
+
+\subsection{A search with shared counts}
+Consider the following two lower sets with positive integer weights
+$w_i$ and radius $n$. We call them the rotor and the cross, respectively.
+\[
+ \sum_i w_i x_i(x_i+1)/2\le n,\qquad
+ \prod_i(1+w_i x_i)\le n .
+\]
+Write $f_i(x)$ for the individual summand or factor. Use
+$v\ominus a=v-a$ for the sum and $v\ominus a=\floor{v/a}$ for the
+product. Iterated integer division is exact here since
+$\floor{\floor{v/a}/b}=\floor{v/(ab)}$ for positive integer divisors.
+
+Visit axes by decreasing weight. For the sides already fixed,
+let $P(v)$ count the distinct tile-index prefixes leaving allowance $v$.
+At the root there is one prefix leaving $n$. Let $T(u)$ count
+unit-spaced completions on axes after the current one, with zero for
+an inadmissible allowance. Precompute these suffix counts by summing
+over the next original coordinate. On axis $i$ form just one array
+\begin{equation}\label{eq:search}
+ F(x)=\sum_v P(v)T(v\ominus f_i(x)),\qquad
+ H_i(s)=\sum_{j\ge0} F(js).
+\end{equation}
+By the least-corner property, $H_i(s)$ counts entries with current
+width $s$ and remaining widths one. To descend, send each prefix of
+allowance $v$ once to $v\ominus f_i(js)$ for every admissible $j$.
+
+\lead{Feasibility.}
+Resetting a side $s$ to one cuts each tile into at most $s$ occupied
+pieces, so slots cannot increase. An infeasible prefix with remaining
+widths one has no feasible completion. Also $H_i(s)\ge F(0)$, giving
+$s\le B/(M F(0))$ when the fixed widths have product $M$. Trying
+successive widths and stopping on the first failure is unsound.
+An interval of length three needs four slots at width two and three
+at width three. One may stop at a width covering the axis, rounded
+up in the dyadic search.
+
+\lead{Dominance.}
+Larger widths shrink the set of quotient vectors by inclusion. Equal
+counts at two widths imply identical quotient sets while all later
+widths are one. Any common suffix choice applies the same coordinate
+quotients to both sets, preserving equality. Discard the larger width.
+We minimize entries, then slots, then the side vector in input order.
+Identical weights permit sorting those sides. Each nonempty prefix
+also survives at suffix zero, giving a lower bound on the final count.
+
+For $p$ visited prefixes the search takes $O((d+p)n^2)$ arithmetic
+operations and $O(dn)$ auxiliary words. The sums along multiples in
+\eqref{eq:search} use $O(n\log(n+1))$ additions at a prefix. Updating a
+prefix costs $O(n^2)$. The number $p$ can be exponential. In the
+implementation $d\le9$ and $n\le300$. Since both supports lie in
+$\sum x_i\le n$, even the number of original points is at most
+$\binom{309}{9}<2^{56}$. Products with the proposed widths are
+screened by division against the budget.
+
+\subsection{What the unrestricted search changes}
+We re-solved 512 instances exposed in an earlier test, 256 per family.
+Half of each family has four through six axes with distinct weights.
+The other half has seven through nine axes with repeated unit weights.
+The first power of two covering the volume of the set is used as the cap,
+doubled on alternating instances. These are synthetic cases. The analysis
+was designed after the outcomes of the earlier experiment were known.
+
+The first comparison uses every dyadic width vector. The second uses
+the union of two paths. Both start at ones and increment one width
+$s_i$ at a time among axes not yet fully covered. The first increments
+the axis minimizing $f_i(s_i)$, breaking ties toward larger indices.
+The other minimizes $f_i(s_i+1)$, preferring smaller indices. We take
+the best feasible result over every step, including points after an
+infeasible step. The paths end once the product of widths exceeds the
+budget or all axes are covered.
+
+\tab{outcomes}{Numbers of strict reductions in directory entries at the
+same capacity. The last column requires beating both reference classes on
+the same instance.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family & Tasks & Over dyadic & Over paths & Over both\\
+\midrule
+Rotor&256&175&101&87\\
+Cross&256&126&8&8\\
+Total&512&301&109&95\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{savings}{.96}{How many tasks save more than a given fraction of
+the reference entry count? Blue uses the best dyadic shape as reference.
+Dashed orange uses the better of dyadic and both paths. The rightmost
+positive gain over both references is 40\% on rotors and about 16\% on
+crosses.}
+
+On the rotor with $n=112$, $w=(1,3,9,12,14)$ and $B=8192$, the
+2,067 occupied cells use 16 entries on the best path, 15 on the
+best dyadic layout and nine with widths $(8,7,4,2,2)$. The last
+layout uses 8,064 slots. In contrast the better reference already
+attains the integer minimum on 417 of the 512 tasks.
+
+\subsection{Checks and costs}
+A separate enumerator tabulates counts by exact accumulated cost. It
+screens each width alone, then lists feasible labelled shapes by their
+non-unit coordinates without sorting interchangeable sides or cutting
+by the incumbent. It performed 11,146,403 counts and found 2,137,073
+feasible labelled shapes within the extent limits. All selected shapes,
+entry counts and slot bills agree. Further checks cover 386 small and
+boundary cases. A 301-cell interval revealed a development error in the
+dyadic endpoint. The first power of two covering the interval had been
+omitted. Correcting it left the 512 reported answers unchanged.
+
+\tab{timing}{Search work and median process CPU seconds over five
+rotated runs of the full set. The first two rows visit the same search
+tree and differ only in how the counts are computed.}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Mode & Prefixes & Widths tested & Seconds\\
+\midrule
+Shared counts &337,536&1,304,956&0.768\\
+Separate counts &337,536&1,304,956&1.117\\
+Increasing weight order &673,070&1,270,263&0.944\\
+Remove dominance and incumbent cuts &363,361&2,110,586&1.038\\
+Dyadic only &58,830&124,843&0.173\\
+\bottomrule
+\end{tabular}
+\end{center}
+The clock covers construction and search in a single native process
+on arm64 with Apple Clang 21 at optimization level three. The median
+elapsed time for the first row on the busy machine was 27.46 seconds.
+Sharing counts saved about 31\% of process time relative to separate
+pricing. Searching the smaller dyadic class was faster still.
+These timings concern layout selection. They give no measurement of
+memory traffic or of a subsequent numerical kernel.
+
+
+\subsection{How much extra space did the tasks need?}\label{sec:dual}
+
+For the same 512 inputs we also solved the minimization in
+\eqref{eq:ratio} itself. There is a useful relation between the two
+optimization directions. Let $H_b$ be the least number of entries
+among dyadic shapes of volume $2^b$. Then
+\begin{equation}\label{eq:levels}
+ H_b\ge H_{b+1},\qquad 2^bH_b\le 2^{b+1}H_{b+1}.
+\end{equation}
+For the first inequality, double one side of a minimizing shape.
+For the second, halve any non-unit side of a minimizer at the larger
+volume. Each occupied tile splits into at most two.
+
+Given a target $h$, start at the first $b$ with $2^bh\ge|S|$ and
+increase $b$ until $H_b\le h$. Equation~\eqref{eq:levels} proves
+that this first successful level minimizes slots. If fewer entries
+are preferred at equal space, a tie at the next level requires
+$H_{b+1}=H_b/2$. Test this only for even $H_b$ and continue while
+it holds. For instance, on five consecutive cells, two tiles of
+length four tie a single tile of length eight. A width larger than
+the first dyadic cover of its axis cannot occur at the optimum.
+
+\lead{Pruning at a fixed volume.}
+Suppose a prefix of widths leaves $t$ bits of the tile volume for the
+remaining axes. Let $N(v)$ be the number of suffix points at unit
+spacing given residual $v$. The number of entries is bounded below by
+\begin{equation}\label{eq:prefix}
+ \sum_v P(v)\ceil{N(v)/2^t}.
+\end{equation}
+Each prefix index has its own set of occupied suffix tiles. No one
+tile within that set can hold more than $2^t$ of its points.
+The bound is exact when one axis remains, as those points form an
+interval. This gives a second search over distributions of a fixed
+number of bits. Across all tasks it visited 286,816 prefixes and
+pruned 217,942 by the bound. The search is still exponential in
+dimension in the worst case.
+
+\lead{Threshold checks.}
+The target on each task was its integer optimum $h_*$. At every
+computed minimum slot bill $C_*$, solving the budget problem again
+with cap $C_*$ recovered the same dyadic side vector after ties.
+At cap $C_*-1$ it failed to meet the target in all 465 cases in
+which this cap could hold the original points. For the other 47,
+$C_*=|S|$. Direct tests on 687 small target queries included the
+five-cell tie.
+
+Of the 301 cases requiring extra space, the median of $C_*/B$ was
+$1147/1024$. Just 49 exceeded $5/4$, nine exceeded $3/2$ and one
+exceeded two. The maximum was four. On the rotor with $n=64$ and
+weights $(1,5,6,14)$, one tile of widths $(11,5,5,3)$ fits its 274
+cells within $B=1024$. Keeping one entry with dyadic widths requires
+$(16,8,8,4)$, hence 4,096 slots. All observed ratios are below
+the sharp bound even in their respective dimensions.
+
+\subsection{Interpretation and limits}
+\lead{Why learning is a separate question.}
+The earlier experiment fitted a policy for choosing the next
+layout judgment across a batch of eight tasks. A paid answer said whether
+a proposal met the cap and an entry threshold. A rejection could change
+the best program still consistent with the disclosures. All 21 methods
+were required to certify the same optimum in the supplied program
+class. A seven-term score trained on 164 groups from filtering and
+compression, then frozen, needed 3,143 answers on rotors and 4,082 on
+crosses. A single fixed feature, the share of near-optimal programs
+using the proposal, needed 3,209 and 3,666 respectively. The earlier
+checkpoint needed 3,167 and 3,992. The registered requirement for
+transfer on both families failed. Even a uniformly better ordering
+would have left the final program class unchanged. The gain in
+Table~\ref{tab:outcomes} comes from admitting other shapes.
+
+\lead{Reproduction and limits.}
+The accompanying source includes the two finite arithmetic checks,
+direct grid tests, a constructive reblocking algorithm and the 512
+physical specifications with both integer solvers. The independent
+grid tests include 8,787 equal-volume and 15,520 half-volume choices
+through dimension eight. Run \texttt{sh tools/check-space.sh} from
+the ancillary directory. The earlier learning experiment has its own
+\href{https://github.com/nazeeh111/AlgoFoundry/blob/aa9614a8f9255efc32f4b7130ec3f47f77724ca5/docs/tiles-results.md}{protocol and records}.
+The sharp bound assumes a uniform shape and charges for padding,
+including unused slots outside the original extents. It leaves open
+how far the worst case falls for more structured supports or for
+formats that can encode partial boundary blocks.
+
+\begin{thebibliography}{9}
+\bibitem{fill}
+P.~Ahrens, H.~Xu and N.~Schiefer.
+\href{https://people.csail.mit.edu/hjxu/papers/phil-web.pdf}{A fill estimation algorithm for sparse matrices and tensors in blocked formats}.
+IEEE International Parallel and Distributed Processing Symposium, 2018.
+
+\bibitem{vbr}
+W.~Ahrens and E.~G.~Boman.
+\href{https://arxiv.org/abs/2005.12414v2}{On optimal partitioning for sparse matrices in variable block row format}.
+arXiv:2005.12414v2, 2021.
+
+\bibitem{lower}
+A.~Cohen and G.~Migliorati.
+\href{https://arxiv.org/abs/1612.06690}{Multivariate approximation in downward closed polynomial spaces}.
+arXiv:1612.06690, 2016.
+
+\bibitem{mat}
+E.~M.~Matveev.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}.
+\emph{Izvestiya: Mathematics}, 64(6), 1217--1269, 2000.
+\end{thebibliography}
+\end{document}

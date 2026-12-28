@@ -1,6 +1,6 @@
 # Can one synthesis experience change another?
 
-Survey and prior-art check, updated 27 December 2026. This is a targeted account
+Survey and prior-art check, updated 28 December 2026. This is a targeted account
 of public evidence indexed by the search date. Preprints below are
 identified by their arXiv records. Inclusion does not imply independent
 confirmation of their experimental claims. Searches covered algorithm
@@ -105,6 +105,48 @@ zero to two. Thus even the deterministic gain of this objective fails
 diminishing returns. Guarantees based on
 [adaptive submodularity](https://arxiv.org/abs/1003.3967) would need
 separate hypotheses and a specified stochastic objective.
+
+### Tied predictors and changing the training order
+
+[Marx, Calmon and Ustun](https://proceedings.mlr.press/v119/marx20a.html)
+measure how models with similar training performance can disagree at
+prediction time. [ArborEnum](https://arxiv.org/abs/2608.04310) studies
+enumeration of near-optimal decision trees with continuous features.
+[Haghighat, Anahideh and Rudin](https://arxiv.org/abs/2601.09071)
+consider ways of reducing disagreement. These are relevant to the
+[filter analysis](instrument-reach.md), which asks a different question.
+After grouping rules by their held-out failures, can *any* permissible
+ordering of proposals pass a specified test? A shared failure of all
+reachable proposals survives every change in their ordering.
+
+[Yang et al.](https://arxiv.org/abs/2606.25178) study how training on one
+domain affects other domains when choosing the next training examples.
+In the [chronology control](committee.md) we can reverse the apparent
+benefit of an ordering by changing the evaluation population. The
+chronological fit cost less on its exposed history. The mixed ordering
+bought 186 fewer judgments on the [new layouts](tiles-results.md).
+
+[RSI-Compass](https://arxiv.org/abs/2612.18769) treats improvement of a
+research system as an evaluation target.
+[Recursive Autonomous Science](https://arxiv.org/abs/2612.33746)
+changes planning and modeling procedures between campaigns. For our
+experiments this distinction matters. An investigator changing the
+space of allowed programs after observing a failure has added information.
+One must compare the earlier and later weights on the **same** new space
+before attributing any improvement there to the updates.
+
+### Space, padding and lower sets
+
+[Ahrens, Xu and Schiefer](https://people.csail.mit.edu/hjxu/papers/phil-web.pdf)
+estimate fill for candidate blocking choices on sparse matrices and tensors.
+[Ahrens and Boman](https://arxiv.org/abs/2005.12414v2) study optimal
+partitions in a variable-block representation. [Cohen and Migliorati](https://arxiv.org/abs/1612.06690)
+explain the role of lower sets in polynomial approximation. Our
+[space theorem](../paper/space/) concerns one global tile shape on a
+lower set, a hard directory limit and a power-of-two slot budget.
+It quantifies exactly how much extra space an optimal dyadic redesign
+can require. We found no equivalent theorem in this targeted search.
+Priority beyond the sources checked remains open.
 
 ## Why a graph and a certificate
 

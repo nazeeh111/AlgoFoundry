@@ -28,6 +28,23 @@ to locate the reversal.
 [Pre-test protocol](docs/tiles-plan.md) · [Weights](model/committee.json) ·
 [Every comparison](results/tiles/comparisons.csv)
 
+## What does restricting every side to a power of two cost?
+
+A staircase of 243 cells fits in **three** square tiles under a budget
+of 256 slots. With power-of-two sides it needs **126** entries at that
+budget. Keeping just three entries requires **768 slots**.
+
+The [paper](paper/space/space.pdf) gives the sharp space factor in every
+dimension, with an algorithm and examples attaining it. Two independent
+integer computations check the finite part through dimension 29,999.
+A separate argument covers all larger dimensions. On 512 previously
+exposed tasks, only one needed more than twice the original budget.
+This mathematics grew out of investigating the transfer failure.
+
+[Run the construction](paper/space/) · [LaTeX and figures](paper/space/arxiv.zip) ·
+[Small offline kit](paper/space/source.zip) · [Exact slot thresholds](docs/slot-frontier.md) ·
+[Proof review](reviews/space.md)
+
 ## Exact search over all integer tile sizes
 
 Two previously fixed paths missed the global minimum on 109 tasks.
