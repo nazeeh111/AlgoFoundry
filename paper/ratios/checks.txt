@@ -1,0 +1,49 @@
+When exact corrections break a binomial cancellation test
+
+Typesetting
+  Run pdflatex ratios.tex three times in the directory containing
+  ratios.tex and the four vector figures. The manuscript includes its
+  bibliography. No shell escape or external fonts are required.
+  The short archive contains these five files.
+
+Offline verification
+  The longer archive also contains anc/. Change into that directory.
+  Use Python 3.12 and a POSIX shell. No network or package installation
+  is needed for the following commands.
+
+    sh tools/check-ratios.sh
+    python3 -IBu verification/ratio_paper.py
+
+  Set PYTHON for the shell script if needed. The first command checks
+  exact inequalities, both scheduling algorithms, the frozen weights,
+  the 225 first choices, and the separate physical witness.
+  The second repeats both fits, five training schedules, and the
+  complete 256-case draw. It checks the original journal and replays
+  the decisions with a second implementation. It reads the comparison
+  table in ../ratios.tex and checks it against the reconstructed data.
+  Training uses floating point for the 36-parameter network. Deployment
+  and the checks on rounded weights use integer and rational arithmetic.
+
+  The stored seed and registration are evidence of the recorded inputs.
+  An offline copy alone cannot establish when they were published.
+  To verify the protocol against Git history, run sh tools/check-reduction.sh
+  in a full checkout including commit 4a13e98efacd54b010a097960ef21bea1b946a2b.
+  Timing observations are not targets for reproduction.
+
+Examples
+    python3 -B -m algofoundry.ratio_edits 8 1/100
+    python3 -B -m algofoundry.ratio_subsets 8
+    python3 -B -m algofoundry.ratio_schedule 8 1/100 --optimize
+    python3 -B -m algofoundry.ratio_budget 32 --eta 1/1000000
+
+  Leakage is the sum of absolute responses below the final order divided
+  by the positive last weight. For the default amplitude bound two,
+  leakage below one half guarantees a strict win. A tie fails the test.
+  All indices start at zero. In the planner the end of a band is excluded.
+
+Optional figures
+    python3 -B paper/ratios/figures.py
+
+  Regeneration uses Matplotlib. It writes PDFs next to the script.
+  Copy those figures to the typesetting directory to rebuild from them.
+  Toolchain versions may affect PDF bytes. No live experiment is needed.

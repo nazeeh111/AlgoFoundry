@@ -1,0 +1,1376 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.9in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{21,80,93}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={When exact corrections break a binomial cancellation test},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/ratios/}}
+\linespread{1.045}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:#1}\raggedright\small\textbf{Figure \thefigure.}\enspace #3
+\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\smallskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When exact corrections break\\[3pt]a binomial cancellation test\par}
+\end{center}
+\begin{abstract}
+A set of signed measurements is combined with a positive row of weights.
+An exact binomial row isolates one responsive channel. Suppose an
+approximation already selects the right channel on every allowed input.
+Can replacing one adjacent weight ratio by its exact value spoil that
+guarantee? We find the largest possible damage, attained at index
+$\floor{2n/3}$ for order $n\ge5$. We give a sharp finite-error bound
+for any subset of corrections through the first possible failure.
+Even if the order of corrections is chosen after seeing the weights,
+the worst intermediate amplification grows as $3^n/n^{3/2}$. A
+left-to-right pass is asymptotically optimal. For independent ratio
+errors we also determine which positions should be protected. The
+question arose in a transfer experiment where a learned exact program
+beat an approximate network on sparse measurements. Rescaling an
+early checkpoint reproduced the entire apparent gain over that
+checkpoint. The results separate correctness of the learned rule
+from the cost of representing and changing it.
+\end{abstract}
+
+\section{A correction that creates an error}\label{sec:intro}
+Consider weights $\widehat w_i=\binom8i-\binom7i/100$ for
+$i=0,\ldots,8$. Their relative errors range smoothly from one percent
+to zero. On the two local traces
+\[
+ (-2,4,-8,16,-32,64,-124,224,-366)
+ \quad\text{and}\quad (0,0,0,0,0,0,0,0,1),
+\]
+the exact binomial scores are zero and one. The approximate scores
+also favor the second trace. Now set the ratio of weight 6 to weight 5
+to its exact value $3/6$, preserving all other adjacent ratios and
+the last weight. The first trace wins by a factor of
+$51388/19925\simeq 2.58$. All arithmetic here is exact.
+
+\fig{correction}{.99}{On the same initial row, each bar measures the
+largest rival contribution relative to a unit final signal after
+one correction. The right panel shows the certificate as the whole
+row is corrected. Even the best schedule crosses the dashed line.
+The input witnessing failure may depend on the intermediate row.}
+
+A small error can be harmless when its contributions cancel. Making
+one part exact can break the cancellation. We ask how large this
+effect can be when weights are specified by successive ratios. A
+ratio is a natural unit to change when a program generates its next
+weight from the current one. It differs from a single coefficient
+because a ratio change rescales an entire prefix up to common scale.
+
+\lead{Three questions.}
+First, if the ratios can err independently, how much error is safe,
+and which ratios should be exact? Second, if a particular approximation
+already works, how much can a correction cost? Third, can a careful
+ordering make it safe to use every intermediate row? For the first
+question the answer depends on a unimodal sequence of integers.
+The same sequence controls the other two questions, but the extremal
+patterns differ. Correcting every other ratio can cause substantially
+more damage than correcting any single one.
+
+\lead{Origin of the problem.}
+The motivating program learned a classical recurrence from experiments
+that returned only whether two pulses cancelled. It chose useful
+measurements in an unfamiliar representation. A neural model trained
+on the same successful experiments often chose a silent sensor.
+Section~\ref{sec:trial} separates the frozen comparison from the
+subsequent error analysis. The mathematical results are deductions
+prompted by the failures. The models did not produce the proofs.
+
+\lead{Relation to previous work.}
+Componentwise perturbation theory \cite{higham} and structured
+conditioning \cite{structured} distinguish the quantities allowed to
+vary from the operations that use them. This distinction matters for
+Pascal matrices. Stable procedures for multiplying and inverting them
+are known \cite{potter}. Conditioning also depends on the polynomial
+basis \cite{farouki}. Here the output is the identity of a winning
+channel under a specified margin promise. We allow perturbations of
+an exact row while evaluating the final dot products exactly.
+
+At first order, correcting some ratios suppresses coordinates of
+an error vector in a particular basis. The associated operator norm
+is a suppression unconditionality constant in the terminology of
+basis theory \cite{greedy}. Our finite-error problem
+retains products among the surviving terms. We give explicit
+maxima for this decision problem. We make no priority claim for
+binomial inversion, recurrence fitting, or the general observation
+that a componentwise improvement can disrupt a cancellation.
+
+\section{The error model and the sharp thresholds}\label{sec:main}
+Fix $n\ge1$, an amplitude bound $H\ge1$ and at least two channels.
+Write $e_c$ for the unit vector in channel $c$. At each order $j$ choose
+\[
+ y_j=a_j e_{\kappa_j},\qquad 1\le |a_j|\le H,\qquad 0\le j\le n .
+\]
+Repetitions of a channel are allowed. The observed local vectors are
+\begin{equation}\label{eq:inv}
+ z_i=\sum_{j=0}^i(-1)^{i-j}\binom ij y_j,\qquad 0\le i\le n.
+\end{equation}
+Thus the experiment indexed by $c$ has local trace
+$(z_{0,c},\ldots,z_{n,c})$. Binomial inversion gives
+$\sum_{i=0}^n \binom ni z_i=y_n$. The task is to select the unique
+largest absolute component of this sum. The class includes integer
+traces with amplitudes $\pm1,\pm2$ when $H=2$. All worst cases below
+use just the two endpoint magnitudes.
+
+Use positive coefficients $\widehat w_i$ instead of $w_i=\binom ni$.
+All operations on these coefficients and the exact traces are exact.
+We study errors in the weights, without rounding the final dot products.
+Correctness requires a strict win for $\kappa_n$. A tie counts as loss of the guarantee. We call a threshold sharp if every smaller bound works
+for every input and equality permits a tie.
+
+\lead{Local errors.}
+Since a common scale has no effect, a natural specification concerns
+the ratios. Put $\rho=1+\eta$, $\eta\ge0$. On an allowed set of
+indices $I\subseteq\{0,\ldots,n-1\}$ require
+\begin{equation}\label{eq:ratio}
+ \rho^{-1}\ \le\
+ \frac{\widehat w_{i+1}/\widehat w_i}{w_{i+1}/w_i}
+ \ \le\ \rho .
+\end{equation}
+Each allowed step can vary independently. All ratios outside $I$
+are exact. We ask which positions are most sensitive and which to protect.
+
+Define the positive integers
+\begin{equation}\label{eq:influence}
+ W_i=\sum_{j=0}^i \binom nj\binom{n-j-1}{i-j}\quad(0\le i<n),
+ \qquad M_s=\text{sum of the $s$ largest $W_i$}.
+\end{equation}
+The entire row requires just a recurrence,
+\begin{equation}\label{eq:wrec}
+ W_0=1,\qquad W_i=2^i\binom ni-W_{i-1},\qquad
+ \sum_{i=0}^{n-1} W_i=(3^n-1)/2 .
+\end{equation}
+Indeed its generating polynomial is
+$\sum_{j=0}^{n-1}\binom nj x^j(1+x)^{n-j-1}
+=((1+2x)^n-x^n)/(1+x)$.
+
+\begin{theorem}\label{thm:thresholds}
+The following thresholds are sharp.
+\begin{enumerate}
+\item For independent coefficient errors satisfying
+$|\widehat w_i/w_i-1|\le\epsilon$ at every index, the threshold
+is \mbox{$\epsilon_{\rm crit}=\big(1+H(3^n-1)\big)^{-1}$}.
+\item If all ratio distortions in \eqref{eq:ratio} are the same
+number, with $I$ the full index set, the threshold for $\eta$ is
+$(1+1/H)^{1/n}-1$.
+\item If at most $s$ ratios are in error, at arbitrary positions,
+$1\le s\le n$, the threshold for $\eta$ is
+\[
+ \boxed{\displaystyle \eta_s=\frac{1}{H M_s}} .
+\]
+A worst placement is a consecutive band of the $s$ largest weights.
+Set the forward distortion at the rightmost position to
+$\rho^{-1}$ and alternate the two endpoints of \eqref{eq:ratio}
+leftwards on the band.
+\end{enumerate}
+\end{theorem}
+
+Thus all independent ratio errors have threshold $2/(H(3^n-1))$.
+Even one erroneous ratio has threshold of order
+$\sqrt n/(H3^n)$. To see the latter, the identity
+\[
+ W_i=\binom ni 2^i\,\mathbb E\frac{n-i}{n-J},
+ \qquad J\sim\operatorname{Binomial}(i,1/2)
+\]
+follows by expanding \eqref{eq:influence}. Compare with the largest
+mass of a binomial distribution of parameters $n,2/3$, using Stirling's
+formula at a mode. The expectation is at most one and stays bounded
+below by a positive constant there. For a common distortion the tolerance is asymptotic to $\log(1+1/H)/n$ at fixed $H$.
+
+\fig{sensitivity}{.99}{At $H=2$, independent distortions force a
+nearly linear increase in the number of precision bits with order.
+At right, $W_i$ divided by its maximum at order 32. For
+$\eta=2^{-46}$ an optimal protected interval is $16\le i<27$,
+shown in orange.}
+
+\lead{Choosing where to spend precision.}
+Suppose there is a budget to protect $n-t$ ratios, where $1\le t\le n$.
+Every protected ratio is exact. The objective is to maximize the
+guaranteed tolerance of the $t$ unprotected ratios.
+
+\begin{theorem}\label{thm:protect}
+It is optimal to protect the $n-t$ largest weights $W_i$. Either
+choice at a tie is optimal. Leave a prefix and a suffix unprotected, of
+total length $t$. Let their weight sums be $A,B$ respectively and
+let the suffix length be $r$. Set $L=A+B$ and
+\[
+ x=\begin{cases}
+ 0 & AB=0\ \text{or } n-t\text{ is even},\\
+ A & AB>0,\ n-t\text{ odd},\ r\text{ odd},\\
+ -\min(A,B) & \text{otherwise}.
+ \end{cases}
+\]
+The exact threshold is the positive root of
+\begin{equation}\label{eq:protection}
+ \begin{cases}
+ Hx\eta^2+HL\eta-1=0 & x\ge0,\\
+ H(L+x)\eta^2+(HL-1)\eta-1=0 & x<0 .
+ \end{cases}
+\end{equation}
+Both the optimal band and the equation can be obtained in $O(n)$
+arithmetic operations. These operations act on growing integers.
+\end{theorem}
+
+\section{Proof by tracing the effect of each ratio}\label{sec:proof}
+For $b_i=\widehat w_i/w_i$, the coefficient of $y_j$ in the computed
+response is
+\begin{equation}\label{eq:c}
+ c_j=\binom nj\sum_{i=j}^n(-1)^{i-j}\binom{n-j}{i-j}b_i,
+ \qquad c_n=b_n.
+\end{equation}
+Define the leakage $E=\sum_{j<n}|c_j|$. The decision is guaranteed exactly when
+\begin{equation}\label{eq:margin}
+ H E < b_n .
+\end{equation}
+Indeed $y_n$ supplies a winning contribution of at least $b_n$.
+Each earlier vector can reduce the difference between that component
+and any one rival in absolute value by at most $H|c_j|$, since it
+has just one nonzero coordinate. For necessity put $y_n$ of magnitude
+one in one channel and all earlier vectors of magnitude $H$ in another,
+choosing signs so the rival contributions add.
+
+\begin{proof}[First two parts of Theorem~\ref{thm:thresholds}]
+With $|b_i-1|\le\epsilon$, the constant part cancels in every
+$c_j$ for $j<n$. Hence $E\le\epsilon(3^n-1)$ and $b_n\ge1-\epsilon$.
+The choice $b_i=1-(-1)^{n-i}\epsilon$ attains both bounds at once.
+
+For a common distortion $r$, normalize $b_i=r^{i-n}$. The binomial
+theorem gives $c_j=\binom nj(r^{-1}-1)^{n-j}$. Thus
+$E=(1+|r^{-1}-1|)^n-1$, maximized at $r=1/\rho$.
+\end{proof}
+
+\subsection{A two-corner reduction for any fixed support}
+Normalize $b_n=1$ from now on. Write
+$\lambda_i=b_i/b_{i+1}$ for the reciprocal distortion and
+$d_i=b_i-b_{i+1}$. Telescoping in \eqref{eq:c} gives
+\begin{equation}\label{eq:tel}
+ c_j=\sum_{i=j}^{n-1}(-1)^{i-j}A_{ji}d_i,\qquad
+ A_{ji}=\binom nj\binom{n-j-1}{i-j} \quad (j<n).
+\end{equation}
+This uses $\sum_{u=0}^v(-1)^u\binom Nu=(-1)^v\binom{N-1}v$ for
+$v<N$. In particular $E\le\sum_{i\in I}W_i|d_i|$.
+The upper bound is exact if $\operatorname{sign}(d_i)=\sigma(-1)^i$
+for all nonzero differences and a common sign $\sigma$.
+
+\begin{lemma}\label{lem:two}
+Fix a nonempty $I$ of size $t$ and weight sum $L$.
+For $t\ge2$ and $0\le\eta\le 1/(L-1)$, the maximum of $E$ on the
+allowed box is attained at one of the two choices
+\begin{equation}\label{eq:align}
+ \lambda_i=\rho^{\sigma(-1)^i}\quad (i\in I),\qquad
+ \lambda_i=1\quad (i\notin I),\qquad \sigma\in\{-1,1\}.
+\end{equation}
+For one position the maximum is $\eta L$ at every $\eta$.
+\end{lemma}
+
+\begin{proof}
+All $b_i$ are products of subsets of the $\lambda$'s. Consequently $E$
+is convex in each coordinate separately and a maximum occurs at a
+vertex. With just one position, \eqref{eq:tel} gives the claim directly.
+Take $t\ge2$ and $\eta>0$. At a vertex,
+\[
+ |d_i|=\eta\min(b_i,b_{i+1})=\eta\rho^{e_i},\quad
+ -t\le e_i\le t-1 \qquad (i\in I).
+\]
+Here $e_i$ is the sum of the signs of the exponents strictly to the
+right of $i$, minus one if the exponent at $i$ is negative.
+
+Suppose the signs of $(-1)^i d_i$ disagree. Take the rightmost change
+in this sequence over $I$, between $l$ and the next allowed index $u$.
+Let $g$ count the allowed indices at or to the left of $l$.
+In row $j=l$ of \eqref{eq:tel} these two terms oppose each other.
+Both multipliers $A_{ll},A_{lu}$ are at least $\binom nl$.
+Thus the actual $E$ falls below its triangle bound by at least
+\begin{equation}\label{eq:loss}
+ 2\eta\rho^{-t}\binom nl .
+\end{equation}
+
+Change the signs up to and including $l$ to align the entire sequence
+with its unchanged right end. This realizes the new triangle bound.
+Each affected $e_i$ changes by at most $2g-1$. Consecutive powers of
+$\rho$ in the stated exponent range differ by at most
+$\eta\rho^{t-2}$. At least one integer weight lies to the right of
+$l$. Thus the decrease of the triangle bound is at most
+\[
+ (2g-1)\eta^2\rho^{t-2}(L-1)
+ \ \le\ (2g-1)\eta\rho^{t-2}.
+\]
+This is strictly less than \eqref{eq:loss}. Here are the details.
+We have $W_0=1$ and $W_i\ge2n-1$ for $1\le i<n$. For $1\le i\le n-2$ the $j=0$ term is at least $n-1$ and
+the $j=1$ term is at least $n$,
+and $W_{n-1}=2^n-1\ge2n-1$.
+Hence $L-1\ge(t-1)(2n-1)$. For $n\ge3$, Bernoulli's inequality gives
+\[
+ \rho^{2t-2}<\frac{2n-1}{2n-3}.
+\]
+For $l=0$ this is less than two. For $l>0$ we have $l\le n-2$,
+$2g-1\le2n-3$ and $\binom nl\ge n$. For $n=2$ only $l=0$ is possible
+and $\rho^2\le(4/3)^2<2$. In all cases
+$(2g-1)\rho^{2t-2}<2\binom nl$, as required.
+A misaligned vertex therefore cannot maximize $E$.
+\end{proof}
+
+Write $E_I(\eta)$ for the maximum. For both choices
+\eqref{eq:align}, $E=\eta\sum_{i\in I} W_i\rho^{e_i}$.
+Reversing the signs takes $e_i$ to $-1-e_i$. Since the exponents
+are integers, $\rho^{e_i}+\rho^{-1-e_i}\ge1+\rho^{-1}$. Hence
+\begin{equation}\label{eq:avg}
+ E_I(\eta)\ge \eta L(1+\rho^{-1})/2.
+\end{equation}
+For $t\ge2$ this exceeds $1/H$ at $\eta=1/(HL-1)$.
+Up to that point every summand $\eta\rho^{e_i}$ increases strictly,
+since $1+(e_i+1)\eta>0$. The two-corner formula therefore determines
+the sharp threshold for every support. Outside this small interval
+we need only that the allowed boxes are nested. We do not assume that
+the same two corners continue to be extremal.
+
+\subsection{Why the largest weights form the worst band}
+\begin{lemma}\label{lem:concave}
+The $W_i$ are strictly log-concave at interior indices. In fact
+\[
+ \sqrt{W_{i-1}W_{i+1}}\le\frac{n}{n+2}W_i
+ \qquad (1\le i\le n-2).
+\]
+\end{lemma}
+\begin{proof}
+Put $h_i=W_i/(2^i\binom ni)$. From \eqref{eq:influence},
+\[
+ h_i=(n-i)\int_0^1 t^{n-1-i}\left(\frac{1+t}{2}\right)^i\,dt.
+\]
+Equation~\eqref{eq:wrec} yields, with $a(t)=(1+t)/(2t)\ge1$,
+\[
+ 1-h_i=\frac i2\int_0^1 t^{n-1}a(t)^{i-1}\,dt
+\]
+for $i\ge1$, and both sides are zero at $i=0$.
+For each $a\ge1$ the sequence $i a^{i-1}$ is convex on the nonnegative
+integers by taking two differences. Thus $h$ is positive and concave,
+hence log-concave. For the binomial factor, the corresponding
+geometric mean divided by the central term is
+$\sqrt{i(n-i)/((i+1)(n-i+1))}\le n/(n+2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:mode}
+For every $n\ge1$ the unique largest $W_i$ is at $m=\lfloor2n/3\rfloor$.
+\end{lemma}
+\begin{proof}
+The case $n=1$ is immediate. For $m>0$ strict convexity in the
+binomial expectation above gives
+\[
+ h_m>\frac{n-m}{n-m/2}\ge\frac12,\qquad
+ h_m>\frac{n-m}{n-m/2}\ge\frac{n-m}{m+1}.
+\]
+These use $3m\le2n\le3m+2$. By \eqref{eq:wrec} the first inequality
+gives $W_m>W_{m-1}$, and the second gives $W_m>W_{m+1}$ if the latter
+exists. Apply Lemma~\ref{lem:concave}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:thresholds}]
+For a consecutive band of length $s$ the two aligned choices alternate
+at every step within the band. Starting from its right end with the
+factor $\rho$ gives $|d_i|=\eta$ throughout. Starting with $\rho^{-1}$
+gives $\eta/\rho$. Hence by Lemma~\ref{lem:two} a band of sum $L$
+has threshold $1/(HL)$. The $s$ largest weights occupy a consecutive
+band by Lemma~\ref{lem:concave}, allowing a tie at a band endpoint.
+
+We must check that a disconnected support cannot do worse by
+accumulating larger products. It suffices to consider sets of exactly
+$s$ indices since unused factors can be one. For a disconnected set
+of weight $L$, choose a missing index $b$ between two included ones.
+An included endpoint on the side of the smaller neighbor has weight
+at most $\min(W_{b-1},W_{b+1})$ by log-concavity. Hence
+\[
+ M_s-L\ge W_b-\min(W_{b-1},W_{b+1})>2(s-1).
+\]
+For $b=1$ compare with $W_0$ and use $s\le n-1$.
+For $2\le b\le n-2$, the lemma lower bounds the gap by $2W_b/(n+2)$.
+Here $W_b\ge\min(W_2,W_{n-2})=2n(n-2)+1$, using
+$W_{n-2}=2^{n-1}(n-2)+1$ and $n\ge4$.
+The resulting gap exceeds $2(n-2)$.
+
+At $\eta=1/(HM_s)$ we have $\rho^{s-1}<2$ by the same size bound as
+in Lemma~\ref{lem:two}. Since $|d_i|\le\eta\rho^{s-1}$, the possible
+excess over $\eta L$ is at most
+$\eta L(s-1)\eta\rho^{s-2}\le 2\eta(s-1)$.
+The gap just proved more than covers it. Hence the worst support
+reaches $HE=1$ exactly at the claimed threshold. For smaller error
+the band is strictly safe and the disconnected supports remain safe
+by nesting.
+\end{proof}
+
+\subsection{An optimal allocation of exact steps}
+\begin{proof}[Proof of Theorem~\ref{thm:protect}]
+By strict log-concavity the $t$ smallest weights form two end segments,
+possibly with one empty. First evaluate a minimum-sum choice $I$.
+For either aligned corner, the factors alternate within each end
+segment. If the intervening gap has even length, alternation continues
+across it and $E_I=\eta L$. This also holds with just one segment.
+
+With two segments and an odd gap, start on the right with $\rho$.
+The suffix contributes $\eta B$. When $r$ is odd the accumulated
+factor at the gap is $\rho$ and the prefix starts with another $\rho$.
+Its contribution is $\eta\rho A$. The reverse choice decreases both
+contributions. When $r$ is even the accumulated factor is one and
+the prefix starts with $\rho^{-1}$, contributing $\eta A/\rho$.
+The reverse choice gives $\eta(B/\rho+A)$ in total. Thus in the
+interval of Lemma~\ref{lem:two}
+\[
+ E_I(\eta)=\eta\left(L+\eta\max(x,0)+
+                          \eta\min(x,0)/\rho\right).
+\]
+Setting $HE_I=1$ gives \eqref{eq:protection}. For one position the assertion is immediate.
+
+It remains to exclude every higher-sum set. We may assume $t\ge2$
+and $n\ge3$, so $L\ge6$. All weights are odd by \eqref{eq:wrec}, so
+a different sum is at least $L+2$. At the threshold of $I$ we have
+$\eta\le1/(L-1)$ and $E_I\le\eta\rho L$.
+For any higher-sum $J$, \eqref{eq:avg} gives
+\[
+ E_J/\eta\ge(1-1/(2L))(L+2)
+ =L+3/2-1/L>L+1+1/(L-1)\ge\rho L .
+\]
+Thus such a set reaches the loss of strict separation earlier. The
+maximum is continuous since it is the maximum over finitely many
+vertex functions.
+
+For the algorithm generate $W$ by \eqref{eq:wrec}, updating the
+binomial coefficient by the usual adjacent ratio. Repeatedly remove
+the smaller endpoint of the remaining row to select unprotected
+positions. If the endpoints tie then all interior values are strictly
+larger. Either endpoint can be taken. Indeed $W_0$ cannot tie, and
+$W_i\equiv-W_{i-1}\pmod4$ for $i\ge2$ by \eqref{eq:wrec}. Equal
+weights thus have indices of the same parity. Just after taking one
+of two tied endpoints the protected length is even, so either choice
+gives $x=0$ and the same threshold. The next removal, if needed,
+takes the other endpoint.
+This proves the arithmetic bound and completes the proof.
+\end{proof}
+
+\subsection{How many positions need exact arithmetic?}
+\begin{corollary}\label{cor:phase}
+Fix $H$ and $\theta\ge0$. Suppose that each unprotected ratio can
+err independently with $\eta=2^{-\theta n}$. The minimum fraction
+of protected positions tends to the length of the set
+\[
+ \{u\in[0,1]: f(u)>\theta\},\qquad
+ f(u)=-u\log_2 u-(1-u)\log_2(1-u)+u,
+\]
+using $0\log_2 0=0$. The maximum of $f$ is $\log_2 3$ at $2/3$.
+\end{corollary}
+\begin{proof}
+Uniformly in $i$, $\log_2 W_i=n f(i/n)+O(\log(n+1))$.
+Indeed $1/n\le h_i\le1$ by the binomial expectation.
+The probability of $i$ successes in $n$ trials of probability $i/n$
+is a mode, so it lies between $1/(n+1)$ and one. Expanding this
+probability proves the estimate. Every position with
+$f(i/n)>\theta+\varepsilon$ must eventually be protected, since
+one such error already has $H\eta W_i>1$. Conversely, if $\theta>0$
+then all positions with $f(i/n)<\theta-\varepsilon$ can be left free
+simultaneously. Their leakage is at most
+$\eta(1+\eta)^{n-1}\sum_{i\ \mathrm{free}}W_i=o(1)$ by
+\eqref{eq:tel}. For $\theta=0$ the lower bound alone suffices.
+Take the limit and then send $\varepsilon>0$ to zero. Strict
+concavity gives level sets of length zero, and differentiation
+locates the maximum.
+\end{proof}
+
+\section{When correcting a ratio makes the decision worse}\label{sec:repair}
+
+The worst errors in a box and the errors in an actual row are different
+objects. Shrinking a box cannot hurt a guarantee over that box. But
+moving one coordinate of a particular row to its exact value can destroy
+a cancellation between errors. We determine the largest possible effect.
+
+Continue to normalize $b_n=1$. An \emph{edit} at $i$ makes the ratio
+$\widehat w_{i+1}/\widehat w_i$ exact while keeping every other ratio
+fixed. This multiplies the prefix through $i$ by $b_{i+1}/b_i$.
+Multiple edits commute. Denote the new leakage by $E'$.
+Use $W_i(t)$ for the influence at order $t$ and extend it by
+$W_i(i)=1$. In this section $W_i$ without an argument means $W_i(n)$.
+
+\begin{theorem}\label{thm:edit}
+Let $n\ge5$, $m=\lfloor 2n/3\rfloor$ and $0<\delta<1$. Among all
+rows with $E\le\delta$ and all choices of one ratio to correct,
+\begin{equation}\label{eq:edit}
+ \max E'=\delta\left(1+
+ \frac{W_m(n)-\delta W_m(n-1)}{n-\delta(n-m)}\right).
+\end{equation}
+Equality is attained by correcting position $m$ of the row
+$\widehat w_k=\binom nk-\delta\binom{n-1}k$.
+\end{theorem}
+
+This row has $b_k=1-\delta(n-k)/n$. Every ratio error is in the same
+direction and adjacent values of $b$ differ by just $\delta/n$.
+At fixed $0<\delta<1/H$, the original row always gives a strict win,
+yet the largest leakage after one edit grows as
+$\Theta(\delta 3^n/n^{3/2})$. A witness on two channels follows from
+\eqref{eq:margin}. Even exact arithmetic after the edit cannot fix it.
+
+\subsection{Prefix polynomials}
+Let $P(x)=\sum_{k=0}^n\widehat w_k(x-1)^k=x^n+\sum_{t<n} c_t x^t$.
+Use the sum of absolute coefficients in powers of $x$ as the norm.
+Thus $E=\|P-x^n\|_1$. Denote truncation through degree $i$ in powers
+of $x-1$ by $T_i$. For $i<n$ put
+\[
+ a_t=\binom ti\big/\binom ni,\qquad
+ r_t=\frac{n-t}{n-i}a_t\qquad(0\le t<n).
+\]
+A binomial coefficient outside its range is zero. Expanding each
+$x^t$ about one gives
+\begin{align}
+ b_i&=1+\sum_{t<n}a_t c_t,\qquad
+ b_i-b_{i+1}=\sum_{t<n}r_t c_t, \label{eq:diff}\\
+ P'&=P-\frac{b_i-b_{i+1}}{b_i}T_iP,\qquad
+ E'\le E+|b_i-b_{i+1}|\,\frac{\|T_iP\|_1}{b_i}. \label{eq:edittri}
+\end{align}
+In particular $b_i\ge 1-\delta>0$. The prime denotes an edited
+polynomial, never a derivative.
+
+For $t>i$ the coefficient of $x^j$ in $T_i x^t$, $0\le j\le i$, is
+\begin{equation}\label{eq:trunc}
+ (-1)^{i-j}\binom tj\binom{t-j-1}{i-j}
+ =(-1)^{i-j}\binom ti\binom ij\frac{t-i}{t-j}.
+\end{equation}
+This follows by the same partial sum as in \eqref{eq:tel}. At $t=i$
+only the leading term remains. For $t<i$ the polynomial is unchanged.
+Consequently $\|T_i x^t\|_1=W_i(t)$ for $t\ge i$. In each coordinate
+the magnitude for $t<n$ is at most that for $n$, by the first formula
+or because every magnitude for $n$ is a positive integer. Since
+$\sum|c_t|\le\delta<1$, the signs of $T_iP$ are those of $T_i x^n$.
+It follows that
+\begin{equation}\label{eq:norm}
+ \|T_i P\|_1=W_i+\sum_{t<n} v_t c_t,\qquad
+ v_t=\begin{cases}W_i(t)&t\ge i,\\(-1)^{i-t}&t<i.\end{cases}
+\end{equation}
+
+\subsection{Bounding the effect at each position}
+For $i\ge1$ and $0\le u\le1$ write
+\[
+ F_i(u)=\frac{W_i(n)-u W_i(n-1)}{1-u(n-i)/n}.
+\]
+We first bound the last factor in \eqref{eq:edittri}.
+\begin{lemma}\label{lem:prefix}
+For $1\le i<n$ we have $\|T_iP\|_1/b_i\le F_i(1)$.
+For $i\ge(n+1)/2$ we have the sharper bound $F_i(\delta)$.
+\end{lemma}
+\begin{proof}
+Put $D_t=a_t W_i-v_t$. Subtracting $W_i$ from the ratio in question
+gives $-\sum D_t c_t/(1+\sum a_t c_t)$. For $t\ge i$,
+\eqref{eq:trunc} yields
+\begin{equation}\label{eq:defect}
+ D_t=(n-t)\binom ti
+ \sum_{j<i}\binom ij\frac{i-j}{(n-j)(t-j)}\ \ge 0.
+\end{equation}
+The expression includes $t=i$. For $t<i$ we have $|D_t|=1$.
+
+First allow $E\le1$. Since $i\ge1$, each $a_t<1$.
+A ratio of affine functions with positive denominator on a polytope
+takes its maximum at a vertex, since on each segment it lies between
+the endpoint values. For the unit ball in the sum norm, the vertices
+have one coefficient equal to $1$ or $-1$ and all others zero.
+When $t\ge i$ choose $c_t=-1$. The resulting value is
+\[
+ \binom ni\frac{W_i(n)-W_i(t)}{\binom ni-\binom ti}.
+\]
+It is largest at $t=n-1$. In fact the quotient is a weighted average
+over $t<s\le n$ of the successive slopes
+\[
+ \frac{W_i(s)-W_i(s-1)}{\binom si-\binom{s-1}i}
+ =\frac{2W_{i-1}(s-1)}{\binom{s-1}{i-1}}.
+\]
+The identity follows from \eqref{eq:wrec} or Pascal's rule, including
+$s=i+1$. These slopes are nondecreasing by \eqref{eq:trunc}.
+For $t<i$ the vertex value is at most $W_i+1$, also covered since
+the $j=i-1$ term of \eqref{eq:defect} gives
+\[
+ D_{n-1}\ge\binom{n-1}{i-1}/(n-i+1)\ge i/n.
+\]
+This proves the first bound.
+
+Now $i\ge(n+1)/2$. In \eqref{eq:defect}, dividing a term at $t$
+by the corresponding term at $n-1$ gives at most
+\[
+ (n-t)\frac{\binom t{i-1}}{\binom{n-1}{i-1}}\le1 .
+\]
+Indeed $(n-1-j)/(t-j)$ is largest at $j=i-1$. In the product
+$\binom t\ell/\binom{n-1}\ell$ each of the $n-1-t$ factors is at
+most $1/2$ when $\ell\ge(n-1)/2$ and $t\ge\ell$. Use
+$d\le2^{d-1}$ with $d=n-t$. Also $D_{n-1}\ge1$ for $i\ge2$ by the
+preceding binomial bound. Thus $|D_t|\le D_{n-1}$ for all $t<n$,
+while $a_t\le a_{n-1}$. The increase over $W_i$ is at most
+$\delta D_{n-1}/(1-\delta a_{n-1})$, proving the second bound.
+\end{proof}
+
+\begin{lemma}\label{lem:position}
+With $m$ as in Theorem~\ref{thm:edit}, for $1\le i<m$,
+\[
+ n\max_{t<n} r_t\, F_i(1)\le W_{i+1}\le W_m .
+\]
+For $m\le i<n$, $n\max_{t<n} r_t=1$ and $F_i(\delta)\le F_m(\delta)$.
+\end{lemma}
+\begin{proof}
+Since $nr_t=(n-t)\binom ti/\binom{n-1}i$, the product bound in the
+preceding proof gives $nr_t\le1$ for $i\ge(n-1)/2$, with equality
+at $t=n-1$. At any index,
+$(n-t)\binom ti\le\sum_{s=i}^{n-1}\binom si=\binom n{i+1}$, so
+$nr_t\le n/(i+1)$.
+
+For $1\le i<m$, $F_i(1)=2nW_{i-1}(n-1)/i$. In the integral
+representation of Lemma~\ref{lem:concave}, put $a=(1+t)/2$.
+Using $a^2\ge t$ gives
+\[
+ \frac{W_{i+1}}{F_i(1)}
+ = \frac{2(n-i-1)}{i+1}
+ \frac{\int_0^1 t^{n-i-2}a^{i+1}\,dt}
+      {\int_0^1 t^{n-i-1}a^{i-1}\,dt}
+ \ \ge\ \frac{2(n-i-1)}{i+1}.
+\]
+This bound is at least one since $3i\le2n-3$ and at least $n/(i+1)$
+when $2i\le n-2$. The assertion follows by the mode calculation
+above.
+
+For the right side put $u=1-\delta$, $v=\delta/n$,
+$\lambda_i=iv/(u+iv)$. Write $G_i=F_i(\delta)/(2^i\binom ni)$.
+By the formula for $F_i(1)$, $G_i$ mixes $h_i(n)$ and $h_{i-1}(n-1)$
+with weights $1-\lambda_i,\lambda_i$, where
+$h_i(n)=W_i(n)/(2^i\binom ni)$. Thus
+\[
+ G_i=(n-i)\mathbb E(1/X),\qquad
+ X=n-i+\operatorname{Binomial}(i-B,1/2),\qquad
+ \Pr(B=1)=\lambda_i .
+\]
+The binomial variable is drawn conditionally on the bit $B$.
+By \eqref{eq:wrec}, $F_i(\delta)\ge F_{i+1}(\delta)$ is equivalent
+for $i<n-1$ to
+\[
+ G_i\ge \frac{2(n-i)}{2i+2-\lambda_{i+1}}.
+\]
+To check this, set $z=1/\mathbb E(1/X)$. Since $0<X\le n$,
+$\mathbb E X-z=\mathbb E[(X-z)^2/X]\ge\operatorname{Var}(X)/n$.
+Conditional variance gives $\operatorname{Var}(X)\ge(i-1)/4$. Hence
+\[
+ 2z\le 2n-i-\lambda_i-\frac{i-1}{2n}
+     \le 2i+2-\lambda_{i+1}.
+\]
+Here $2n\le3i+2$ for $i\ge m$, and
+$\lambda_{i+1}-\lambda_i=uv/((u+iv)(u+(i+1)v))\le 1/(4i)
+\le(i-1)/(2n)$ since $i\ge3$. Finally $m\ge(n+1)/2$ for $n\ge5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edit}]
+Use \eqref{eq:edittri}, $|b_i-b_{i+1}|\le\delta\max_t r_t$ and the
+two preceding lemmas. We have $F_m(\delta)\ge W_m$ by
+\eqref{eq:defect}. At $i=0$ the last factor of \eqref{eq:edittri}
+is one, so $E'\le2\delta$, already covered since $W_m\ge2n-1$.
+To attain the bound, take $P=x^n-\delta x^{n-1}$ and $i=m$.
+Then $|b_i-b_{i+1}|=\delta/n$ and the last factor is $F_m(\delta)$.
+The changed polynomial terms have degree at most $m\le n-2$, disjoint
+from the previous error at $n-1$, so the triangle bound is exact.
+\end{proof}
+
+\subsection{Any number of corrections}\label{sec:many}
+There is a more damaging intervention. Preserve alternating ratios
+and correct the rest. The next result is exact up to and including
+the first possible loss of the decision guarantee.
+
+\begin{theorem}\label{thm:any}
+For each $n\ge2$, set
+\[
+ C=\frac12+\frac{3^n-1}{4n},\qquad
+ U_*=\{0\le i<n:i\equiv n-1\pmod 2\},\qquad
+ B_j^*=1-\delta(n-j)/n .
+\]
+Jointly maximize over all rows with $E\le\delta$ and all subsets of
+positions to correct, including the empty set. For $0\le\delta\le1/C$,
+\begin{equation}\label{eq:any}
+ \max E' = \frac{\delta}{n}\sum_{i\in U_*} W_i
+                 \prod_{\substack{j>i\\j<n,\ j\notin U_*}}
+                 \frac{B_{j+1}^*}{B_j^*}.
+\end{equation}
+The row $P=x^n-\delta x^{n-1}$ attains the maximum when the unedited
+set is $U_*$. The expression is strictly increasing with derivative
+$C$ at zero. The unique root of $H\max E'=1$ in this interval is
+the sharp initial leakage threshold for safety under every edit set.
+\end{theorem}
+
+In particular arbitrary edits have first-order amplification
+$\Theta(3^n/n)$, a factor of order $\sqrt n$ greater than one edit.
+The threshold is asymptotic to $4n/(H3^n)$ as $n$ increases with fixed
+$H$. The products in \eqref{eq:any} lie between one and
+$1/(1-\delta)$, and a single scan suffices. Starting with zero and scanning from
+left to right, add $W_i$ at each unedited position and multiply the
+running total by $B_{i+1}^*/B_i^*$ at each edited one. Finally
+multiply by $\delta/n$.
+For $n=1$ the options are to leave the error alone or remove it.
+
+\begin{proof}
+The case $\delta=0$ is immediate. Write $N=n-1$. For $t<n$, let
+$a_{it}=\binom ti/\binom ni$ and
+$r_{it}=a_{it}-a_{i+1,t}=(n-t)a_{it}/(n-i)$ for $i<n$. These are
+the quantities in \eqref{eq:diff} with their dependence on $i$ explicit.
+They are nonnegative, with $r_{iN}=1/n$.
+
+\lead{A positive upper bound.}
+For unedited positions $U$, put $v_t=|c_t|$ and define
+\[
+ B_i=1-\sum_{t<n}a_{it}v_t,\qquad
+ Q_i(v)=\prod_{\substack{j>i\\j<n,\ j\notin U}} B_{j+1}/B_j .
+\]
+Here $0<1-\delta\le B_i\le b_i$ and
+$0\le|b_{i+1}-b_i|\le B_{i+1}-B_i$.
+Therefore $b_{j+1}/b_j$ and its reciprocal are at most
+$B_{j+1}/B_j$, by bounding the absolute change divided by the
+smaller value. The edited difference at $i$ vanishes outside $U$.
+On $U$ it is the original difference $\sum_t r_{it} c_t$ times
+the product $q_i$ of $b_{j+1}/b_j$ over the same $j$ as in $Q_i$.
+In particular
+\begin{equation}\label{eq:prod}
+ Q_i(v)^{-1}\le q_i\le Q_i(v)\le 1/B_{i+1}\le
+ 1+\frac{\delta(n-i-1)}{nD}\le 1/D,\quad
+ D=1-\frac{n-1}{n}\delta .
+\end{equation}
+The third inequality uses the full telescoping product and the
+fourth uses $a_{i+1,t}\le (n-i-1)/n$.
+
+Define the absolute column sum
+\[
+ T_t(q)=\sum_{j=0}^t\left|\sum_{\substack{i\in U\\j\le i\le t}}
+ (-1)^{i-j} A_{ji} r_{it} q_i\right|.
+\]
+Equation~\eqref{eq:tel} gives $E'\le\sum_t v_t T_t(q)$ by applying
+the triangle inequality across $t$. For $v=\delta e_N$,
+$c_N=-\delta$ and $U=U_*$ equality holds, $q_i=Q_i(v)$, and the
+result is \eqref{eq:any}. Here $e_N$ is a unit vector indexed by order.
+Write $K$ for the right side of \eqref{eq:any} divided by $\delta$.
+
+\lead{The unweighted columns.}
+Since
+\[
+ A_{ji}r_{it}=\frac{n-t}{n-j}\binom tj\binom{t-j}{i-j},
+\]
+the two parity sums using all positions and $q_i=1$ are equal for
+$j<t$. At $j=t$ the only possible term is one. Thus
+\[
+ T_t(\mathbf1)\le C_t=\frac{1+S_t}{2},\qquad
+ S_t=\sum_i W_i r_{it}
+     =(n-t)\sum_{j=0}^t\frac{\binom tj 2^{t-j}}{n-j}.
+\]
+Keeping the parity of $t$ attains the bound. In particular $C_N=C$
+and $K\ge C$. For arbitrary $q$ from \eqref{eq:prod}, bound each
+absolute difference by the larger parity sum to obtain
+$T_t(q)\le C_t/D$. The sum after $n-t$ in $S_t$ increases by at
+least a factor of three when $t$ increases by one, by Pascal's rule.
+The prefactor decreases by at most half, so $S_{t+1}\ge3S_t/2$.
+
+\lead{Which positions to keep for the top column.}
+The triangle inequality and \eqref{eq:prod} give
+\[
+ T_N(q)-T_N(\mathbf1)\le
+ \frac{\delta}{n^2D}\sum_i(n-i-1)W_i
+ = \frac{\delta(n-1)}{2nD}S_{N-1}<1.
+\]
+Indeed $|q_i-1|\le Q_i(v)-1$ and
+$r_{i,N-1}=2(n-1-i)/(n(n-1))$. For $n\ge3$ use
+$\delta/D\le1/(C-1)$, $S_{N-1}\le2S_N/3$ and $S_N\ge13/3>3$.
+For $n=2$ the bound is at most $1/4$.
+
+If $N$ is omitted the unweighted column loses one at $j=N$.
+If $N$ is kept and any position $1,\ldots,N-1$ disagrees with
+$U_*$, row $j=1$ loses at least one. Its full terms are positive
+integers $\binom{n-2}{i-1}$ before signs. Equality in this row would
+require all of one parity and none of the other, and $N$ fixes
+which parity. Thus in both cases $T_N(q)<C\le K$.
+
+If only position zero differs, changing to $U_*$ does not change
+any $q_i$ and cannot decrease $T_N(q)$. Only row zero is affected.
+Restoring a missing term of the same parity helps. Removing an
+extra opposite term helps too. For $n\ge3$ its magnitude is at most
+$1/(nD)$, and the retained sum is at least $2^{n-2}D/n$, which is
+larger since $D\ge 1-1/C\ge5/8$ and, at $n=3$, $D\ge3/4$.
+For $n=2$ with $N$ kept both products are one.
+
+\lead{Why the last error coefficient suffices.}
+Let $h=\sum_{t<N}v_t$ and $\beta=(n-2)/n$. For the parity pattern,
+the top column is at most $\sum_{i\in U_*} W_i Q_i(v)/n$.
+The logarithmic derivative of $Q_i$ with respect to $v_t$ is a sum
+over the edited $j>i$ of
+\[
+ \frac{a_{jt}}{B_j}-\frac{a_{j+1,t}}{B_{j+1}}\ge0 .
+\]
+For $t<N$ its sum is at most $a_{i+1,t}/B_{i+1}\le\beta/D$ by
+telescoping over all $j>i$. Starting with $v_N$ alone and adding
+the other coordinates therefore gives
+$Q_i(v)\le Q_i(\delta e_N)\exp(\beta h/D)$.
+Together with the preceding cases this proves
+$T_N(q)\le K\exp(\beta h/D)$ for every mask.
+
+We claim
+\begin{equation}\label{eq:gap}
+ C_{N-1}\le C(D-\beta\delta).
+\end{equation}
+For $n\ge5$, $C\ge 12$ and
+$C_{N-1}\le2C/3+1/6\le C-2$ suffice. For $n=2,3,4$ respectively
+the pairs $(C_{N-1},C)$ are
+$(1,3/2),(5/3,8/3),(10/3,11/2)$, which give the claim directly at
+$\delta=1/C$ and hence below. Now
+\[
+ E'\le (\delta-h)K\exp(\beta h/D)+h C_{N-1}/D\le\delta K .
+\]
+For the last inequality the derivative of
+$(\delta-h)\exp(\beta h/D)$ is at most $-(1-\beta\delta/D)$ on
+$[0,\delta]$ by \eqref{eq:gap}. This proves equality in
+\eqref{eq:any}. Each factor in that formula equals one at zero and
+increases with $\delta$. Thus the derivative at zero is $C$, and
+the maximum reaches at least one at $\delta=1/C$. A tie at the
+unique threshold persists as an allowed example for any larger
+initial bound.
+\end{proof}
+
+\subsection{Can changing the order of the edits avoid the problem?}
+The preceding maximum allows a malicious choice of positions.
+Now suppose a procedure is free to choose a good order after seeing
+the entire row. It makes one ratio exact at a time and preserves all others,
+eventually making every ratio exact. Count
+the initial and final states when measuring the largest leakage along
+the path. A ratio that is already exact may be marked corrected at
+any time.
+
+\begin{theorem}\label{thm:path}
+For $n\ge2$ put $V_{-1}=0$ and $V_i=W_i-V_{i-1}$ for
+$0\le i\le n-2$. The increasing order $0,1,\ldots,n-1$ has exact
+worst peak $\delta(1+\max_i V_i/n)$ over rows with $E\le\delta<1$.
+Fix $0<\delta_0<1$. For $0<\delta\le\delta_0$ and $m=\floor{2n/3}$,
+\[
+ \max_{E\le\delta}\ \min_{\text{orders}}\ \max_{\text{states}} E'
+ = (1+o(1))\frac{\delta W_m}{2n},\qquad n\to\infty ,
+\]
+uniformly in $\delta$. Correcting ratios in order $0,1,\ldots,n-1$
+attains this bound asymptotically, even if the order must be fixed in
+advance. The particular row $P=x^n-\delta x^{n-1}$ forces the lower
+bound for every order.
+\end{theorem}
+
+Thus a suitable order reduces the largest amplification by a factor
+of order $\sqrt n$ compared with adversarial choice near zero.
+Even an optimal schedule cannot remove the exponential amplification
+in this model. Publishing a finished exact row in a single operation
+avoids exposing the intervening states.
+
+\begin{proof}
+For the lower bound let $D_i$ be the column with entries
+$(-1)^{i-j}A_{ji}$ for $0\le j\le i$ and zero above index $i$.
+It has sum norm $W_i$. On the stated input, the vector of coefficients
+below $n$ at any state equals
+$-(\delta/n)\sum_{i\in U}q_iD_i$ in the notation of the preceding
+proof. The product identity only requires positive weights, so it
+continues to hold here beyond the interval of Theorem~\ref{thm:any}.
+The products satisfy $1\le q_i\le1/(1-\delta_0)$.
+When position $m$ is corrected its term disappears. Products for
+$i>m$ are unchanged and the remaining products for $i<m$ increase
+by a factor $1+\delta/(n B_m^*)$. Thus the sum norm of the change
+is at least
+\[
+ \frac{\delta}{n}\left(W_m-
+ \frac{\delta}{n(1-\delta_0)^2}\sum_{i<m}W_i\right)
+ = (1-o(1))\frac{\delta W_m}{n}.
+\]
+Here $\sum W_i=O(3^n)$ and $W_m=\Theta(3^n/\sqrt n)$.
+At least one of the two adjacent states has at least half this norm.
+
+For the upper bound, suppose that the prefix through index $\ell$
+has been corrected. All remaining products $q_i$ are one. Thus
+the transformation of the input coefficients is exactly linear.
+For a column $t\le\ell$ its output is zero. For $t>\ell$ its
+absolute column sum equals
+\begin{equation}\label{eq:path}
+ 1+(n-t)\binom t\ell\sum_{j=0}^\ell
+ \binom\ell j\frac{t-\ell}{(n-j)(t-j)} .
+\end{equation}
+Indeed the order-$t$ term stays one. All rows strictly between $\ell$
+and $t$ vanish by cancellation. For $j\le\ell$ take the complementary
+partial alternating sum of $\binom{t-j}{i-j}$ in the preceding proof,
+of absolute value $\binom{t-j-1}{\ell-j}$.
+
+In fact the maximum over all $(t,\ell)$ is attained at $t=n-1$.
+To see this, write the extra term in \eqref{eq:path} as
+\[
+ D(t,\ell)=(n-t)\sum_{j=0}^{\ell}
+ \frac{\binom tj\binom{t-j-1}{\ell-j}}{n-j}.
+\]
+For $t<n-1$ we have
+$D(t+1,\ell+1)\ge 2(n-t-1)D(t,\ell)/(n-t)\ge D(t,\ell)$.
+Indeed, split $\binom{t+1}j$ by Pascal's rule. The first part
+dominates the old sum without its prefactor since
+$\binom{t-j}{\ell+1-j}\ge\binom{t-j-1}{\ell-j}$ for $j\le\ell$.
+In the second part shift the index, which gives the old terms with
+denominators $n-j-1$ instead of $n-j$.
+
+Now $V_\ell=nD(n-1,\ell)=
+\sum_{j=0}^\ell\binom nj\binom{n-j-2}{\ell-j}$,
+since these sums satisfy $V_\ell+V_{\ell-1}=W_\ell$ by Pascal's
+rule. Thus the largest column sum is $1+\max_\ell V_\ell/n$,
+attained on the same input as the lower bound. This proves the exact
+peak, computable with one additional subtraction per index.
+For the asymptotic estimate write
+\[
+ V_\ell=2^\ell\binom n\ell
+ \mathbb E\!\left[\frac{(n-\ell)(n-1-\ell)}{(n-J)(n-1-J)}\right],
+ \qquad J\sim\operatorname{Binomial}(\ell,1/2) .
+\]
+Only $\ell\le n-2$ occurs. The expectation is bounded by one.
+For any sequence $\ell/n\to 2/3$ it tends to $1/4$ by concentration
+of $J/n$ about $1/3$ and boundedness. Along the same sequence
+$W_\ell/(2^\ell\binom n\ell)\to1/2$. Thus $V_\ell\le (1+o(1))W_m/2$. Along sequences where $\ell/n$ tends to any
+other limit the term is negligible, by the strict maximum of $f$
+in Corollary~\ref{cor:phase}. Taking subsequences of maximizing
+indices proves the uniform bound. Multiply by the input sum norm,
+at most $\delta$. The initial and final states also satisfy the
+bound, completing the proof.
+\end{proof}
+
+\lead{Exact schedules on small rows.}
+For an individual row let $L(S)$ denote the leakage after correcting
+positions $S$. The smallest peak on a path to $S$ obeys
+\[
+ F(\varnothing)=E,\qquad F(S)=\max\{L(S),\min_{i\in S} F(S\setminus\{i\})\}.
+\]
+Indeed each path has one last edit and all earlier states are
+covered by the preceding optimum. This takes $2^n$ states.
+For the order-eight example in Figure~\ref{fig:correction} the
+smallest peak is $515/797$ and increasing order gives $53/80$.
+Both exceed $1/2$. An independent search found no path to the
+complete set with a strictly smaller peak than $515/797$.
+
+\fig{scaling}{.99}{The left panel compares optimal allocations with
+Corollary~\ref{cor:phase}. The right panel divides the first-order
+amplification of an arbitrary subset or a single correction by the
+worst peak factor for increasing order. Both denominators and
+numerators are computed from the formulas in the text.}
+
+\section{A frozen experiment in signed reduction}\label{sec:trial}
+This section describes why we studied these particular perturbations.
+The training histories, model weights and exact deployment code are
+included with the source. The comparison used a recorded protocol
+and a new draw after fitting. The error certificates, the analysis
+of which orders failed, all correction experiments and the motivating
+example were developed after inspecting these results.
+
+\subsection{What the learner receives}
+Give a procedure $n+1$ integer sites and two positive integer
+settings $p,q$. In one laboratory repeatedly replace each consecutive
+pair $u,v$ by $pu+qv$ until one entry remains. In the other, enumerate
+words of length $n$ over $p$ low and $q$ high letters. A word with
+$i$ high letters contributes the value at site $i$. A measurement
+reports just whether the final entry or total contribution is zero.
+The two laboratories realize the same linear functional. This can
+be proved by choosing the steps that read the right neighbor, or
+the positions of the high letters.
+
+An experiment places $a,-b$ on sites $i,i+1$, with $a,b>0$, and
+zeros elsewhere. A learned program proposes the ratio of successive
+coefficients as $P/Q$ with $P,Q$ polynomials in $(n,i,p,q)$.
+Here $P,Q$ are model parameters in polynomial form, unrelated to
+the error polynomial of Section~\ref{sec:repair}. A positive answer
+adds the homogeneous constraint $bP-aQ=0$. The learner maintains
+integer elimination tables for degrees zero through three. It tries
+the lowest viable degree, preferring sparse primitive coefficient
+vectors among a kernel basis and their sum. A deterministic search
+along a polynomial curve through the basis covers vanishing
+denominators. There is no general sparsity optimization.
+
+At a new context the learner first tests its own predicted cancelling
+pair, if defined. On failure it enumerates coprime pairs by increasing
+total amplitude through $2n\max(p,q)$, skipping a paid prediction.
+It refits on the successful observations. No response magnitude,
+factorial, binomial coefficient, array instance or curve instance is
+an input to fitting. The local ratio format, features, search order
+and the two laboratory mechanisms were supplied by the investigators.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tab{training}{One chronological run. The rank is cumulative at
+degree two. A change replaces the selected integer program.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Settings $(p,q)$ & Contexts & Queries & Changes & Rank\\
+\midrule
+Field $(2,1),(1,2)$ &28&70&7&16\\
+Words $(3,1),(2,3)$ &18&36&3&24\\
+Words $(1,4),(3,2),(4,3)$ &27&27&0&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+There are 15 monomials through degree two, so rank 29 leaves just
+one line of parameter vectors. The first stage sees every adjacent
+position for $n=2,\ldots,5$, the other two for $n=2,3,4$. The
+program selected after the second stage, unchanged in the third, has
+four nonzero entries in its 30 integers and generates
+\begin{equation}\label{eq:learned}
+ \frac{w_{i+1}}{w_i}=\frac{q(n-i)}{p(i+1)},\qquad
+ w_i\propto\binom ni p^{n-i}q^i .
+\end{equation}
+The full run costs 133 binary experiments. Reversing the blocks
+costs 282, omitting predicted queries costs 1,346 and training on
+the last block alone costs 236. All select the same rule. The last
+block alone has rank 21. Selecting this formula and ruling out the
+other degree-two parameter directions are different accomplishments.
+
+The neural model has 12 hidden units and 36 real parameters.
+Its inputs are \mbox{$(n-2i-1)/(n+1)$} and $(q-p)/(p+q)$. It uses
+the activation $x\sqrt{1+x^2}$. We fit the log ratio by 960 deterministic batch
+updates on the same 73 successful pairs. Mean squared log error
+before the first and last updates was 2.770 and $1.226\times10^{-4}$.
+Weights are stored in millionths. The deployment computes a
+fixed-point approximation to a logistic probability $u$ and uses
+$u/(1-u)$. A second version rounds $u$ to a rational with denominator
+at most $2n\max(p,q)$ and clips it away from zero and one. On the
+training pairs the two implementations cancel exactly 0 and 67 times,
+respectively. These outcomes concern this particular network and
+integer deployment.
+
+\subsection{From a sensor choice to a layout}
+A constructed array has $d$ binary axes, two additional coordinates
+and an unknown set $D$ of $m$ marked axes. Let $k=d-m$. A probe
+doubles the axes in a pool $A$ of size $j$ and samples one of six
+sensor widths $v\in\{3,5,7,11,13,17\}$. After a known baseline is
+subtracted, the measured tile count changes by
+\begin{equation}\label{eq:instrument}
+ [A\cap D=\varnothing]\sum_{i=0}^{k-j}\binom{k-j}i z_{i,v}
+ \quad (j\le k).
+\end{equation}
+Here brackets denote an indicator. The sensor's public trace lists
+local signed changes. A responsive sensor makes this a group test
+\cite{group}. A silent sensor gives a false impression that a pool
+contains a mark.
+
+The counts can be realized by row lengths of a finite lower set.
+For a binary support $X$ containing $D$, change the lengths of
+selected rows by one cell according to $z_{|X|-m,v}$. Reserve distinct
+odd row numbers divisible by $v$ and no other sensor width.
+Increasing and decreasing changes use disjoint reservations. Decrease
+the base lengths by four at each row or binary step so that unit
+changes preserve the lower property. A residual group invisible to
+all six sensors ensures that the combined change is $-(-1)^{|X|-m}$.
+A zero-anchored probe sees only supports disjoint from $A$. Among
+these, those containing $D$ have $i$ extra axes in $\binom{k-j}i$
+ways if $A$ misses $D$, proving \eqref{eq:instrument}.
+
+The ordinary storage width samples all groups. With $R$ the last
+reserved row and $q_0$ a sufficiently large power of two, two long
+arms give storage capacity $q_0 2^d$ and entry count
+\[
+ 2^{d-j}\big(q_0+2R(j-k)\big)+1-[A=D^c].
+\]
+Storage charges $2^j$ slots per entry. Only $D^c$ fits among
+$k$-sets. Each smaller set fits but needs more entries. Each larger
+set exceeds capacity. The two arms make a nonunit payload width
+infeasible for storage. The supplied construction note gives the
+lengths, padding inequalities and tie conventions. This is a
+synthetic measurement interface. The large arrays are implicit.
+
+The learned program uses \eqref{eq:learned} at $p=q=1$ to rank
+sensors by absolute response. A fixed controller takes pools of at
+most $\ceil{d/m}$ axes and bisects positive pools until it identifies
+$m$ marks. It reuses the sensor for a given pool size and pays for
+a final verification. A failed candidate yields a known feasible
+fallback with $k-1$ doubled axes. A second procedure first pays for
+control measurements on a matched reference with known marks until
+a sensor responds, and then uses it on the target. All competing
+methods have the same allowances within each procedure.
+
+\subsection{What transferred and what failed}\label{sec:outcomes}
+A protocol fixed the methods, cases, resource accounting and
+criteria before the scored draw. The identifier of its first public
+revision seeded the draw. This seed is author-controlled. Complete
+inputs were checked against the disclosed development sets. The
+first-attempt journal records all input and result digests. The design
+was informed by the common algebra of the families and cannot exclude
+prior exposure to the mathematics itself.
+
+There were 64 cases in each of four families. The sparse arrays used
+\eqref{eq:inv} with $H=2$. Diffuse arrays used random local changes
+in $\{-2,-1,0,1,2\}$ with a safeguard against blank panels. In the
+first half of each array family $m$ was 2 or 4 and $k$ was 7 or 8.
+In the second half $m$ was 4 or 6 and $k$ was 10 or 11.
+
+On each polynomial curve we chose the largest absolute change among
+six components of a B\'ezier curve at $q/(p+q)$. The Bernstein weights
+are proportional to \eqref{eq:learned}. For rational curves the changes
+also require multiplication by positive control weights. The denominator
+is shared. The raw condition omits that input transformation. Orders
+increased from 7--12 to 24--32, with changed settings. Each curve
+choice was final and ties were accepted. These tasks test another
+use of the reduction, outside the sparse promise of the theorems.
+
+\lead{An exact control for representation.}
+The first checkpoint learned $(n-i)(3-p)/(p(i+1))$ on the scale
+$p+q=3$. It abstains for $p\ge3$ and selects the first component
+by the tie rule. On polynomial curves it picked 6 of 32 applicable
+cases correctly and 8 of 32 abstentions happened to be optimal.
+Supply instead $p'=3p/(p+q)$ and $q'=3q/(p+q)$. Then
+$(3-p')/p'=q/p$ for every positive input.
+This transformation reproduces every final choice, including all
+mistakes. The change in the selected parameters is real, yet an
+earlier rule with a different representation explains the same gains.
+Table~\ref{tab:panel} also records a loss to the neural model on raw rational inputs.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tab{panel}{Exact direct choices out of 64 for sparse and diffuse
+layouts, polynomial curves, and rational curves with raw or weighted
+inputs. The last column counts sparse readings with paid controls,
+when all methods recovered all optima.}
+\begin{center}\small\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Sparse & Diffuse & Poly. & Raw & Weighted & Paid\\
+\midrule
+Initial &3&64&26&14&13&1,568\\
+First checkpoint &4&64&14&19&18&1,489\\
+Neural &7&64&59&46&59&1,442\\
+Rounded neural &22&64&59&46&59&1,382\\
+Nearest saved ratio &3&64&48&37&41&1,531\\
+Shift coefficients by one &3&64&41&35&41&1,559\\
+Unsigned magnitude &2&64&10&14&14&1,582\\
+Adaptive feedback &2&64&10&14&14&1,594\\
+Seeded shuffle &3&61&7&16&16&1,660\\
+\midrule
+Final program &64&64&64&44&64&1,102\\
+Rescaled first checkpoint &64&64&64&44&64&1,102\\
+Classical reduction &64&64&64&44&64&1,102\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+The second checkpoint, both word blocks together, last block alone,
+reversed blocks and training without predictions also matched the
+final program, accounting for all 17 methods. The independent replay
+compared actual choices and paths. The four registered criteria for
+reuse, improvement over early fits, paid cost and loss under the
+representation shift passed. The stronger criterion for cumulative
+superiority failed, as anticipated from the exact classical baseline.
+
+\lead{Cost.}
+On sparse layouts, the direct final, first and neural procedures
+spent 877, 618 and 610 target readings respectively. Errors can
+shorten a search. With paid calibration the same 877 target readings
+were used by every method, so the difference in Table~\ref{tab:panel}
+is entirely control cost. A solver that knows the physical law can
+dispense with the controls. Across all cases, replay checked 8,704
+decisions and 68,583 array readings. The original run took 2.06
+process seconds and 63.78 elapsed seconds on a busy host. Fitting
+the five exact schedules took about 1.13 process seconds and fitting
+the network about 0.51 user seconds. These are single-host costs,
+without a claim about hardware throughput or general agent efficiency.
+
+A separate timing experiment rotated the method order three times,
+giving each method an initially empty coefficient cache on each run.
+For 900 array rankings and 256 curve rankings, the median process
+times of the final program were 13.89 and 29.30 milliseconds.
+Repeated adjacent summation took 29.88 and 71.21 milliseconds.
+The latter computation is quadratic in the order. A hand-written
+binomial recurrence can reuse coefficients just as the fitted program
+does. This comparison measures two implementations of the same rule.
+
+\subsection{From measured failures to a sharp test}
+For each sparse task and each distinct pool size on its paid path,
+we compared the first proposed sensor with the unique responsive one.
+Of 225 such pairs, the first checkpoint chose correctly 58 times,
+the neural and rounded versions 90 and 122 times, and the final
+program 225 times. These observations are paired within tasks.
+
+\fig{learned}{.99}{At left the 225 first choices are grouped by
+order. At right the vertical axis is $2E/b_n$ before normalizing.
+Nonzero values below one certify every sparse input. At order five
+the neural row succeeds on 19 of 24 measured pairs despite losing its
+universal guarantee. The rounded row is exact through order six.}
+
+For orders 1 through 32, the neural row was certified precisely at
+orders 1--4, the rounded row at 1--6. Giving the rounded row its true
+last ratio extended this to 1--11. At order 12 its corrected indicator
+exceeded 1,222. We then enumerated every subset of true ratios to
+supply at each order through 10 for both models. Of 18,434 directed
+edges between the 4,092 subsets, seven corrections took a certified
+row to an uncertified one. All seven occurred in the unrounded network
+at order eight. Correcting indices 5, 6 and 7 gave $2E=0.9663$ after
+normalization. Also correcting index 2 raised it to $1.1716$.
+These interventions use the exact recurrence. They diagnose the
+weights and do not supply a method for learning unknown ratios.
+
+For a direct test outside the recorded panel we constructed a two-channel
+witness from the network at order five, following \eqref{eq:margin}.
+The two traces at widths 3 and 5 are
+$(-2,4,-8,16,-32,62,-114)$ and $(0,0,0,0,0,1,-5)$, with four other
+traces zero. On the first six terms the network favors the silent
+channel by a factor of 2.3534. With $d=8$ and marks at zero-based
+indices 6 and 7, the direct neural search falls back to 2,147,452,785
+entries. The exact and rounded procedures reach 1,073,741,824.
+A separate computation constructed the row lengths, summed the
+sampled rows, checked all 256 binary masks and replayed every price.
+The long constant tail was counted by its length.
+
+The example distinguishes a classification error from its cost
+downstream. The rival score is nonzero even though its physical
+response vanishes. Using that sensor for a disjoint singleton makes
+the search discard an unmarked axis. Verification prevents the
+resulting guess from being used for storage, but the fallback still
+has almost twice as many entries.
+
+\clearpage
+\section{Checks, scope and open questions}\label{sec:checks}
+
+\lead{Independent arithmetic.}
+Finite tests use a second implementation. It translates polynomials
+by Horner evaluation and computes the norm from their coefficients.
+For $1\le n\le9$ and $H=1,2$ it examines every nonempty support.
+For each size it evaluates all endpoint signs at the proposed
+worst threshold, at the upper endpoint of a protection bracket
+of width $2^{-80}$ and at the edge of the two-corner interval.
+It evaluates the lower endpoint on the selected support. These
+are 181,136 vertex evaluations over 2,026 support and amplitude pairs,
+plus 4,088 independent coefficient rows. Repeated evaluations at
+different radii are counted separately.
+
+For one correction we compared 49,004 edits on 6,340 signed coefficient
+vectors with Theorem~\ref{thm:edit}. For arbitrary subsets we tested
+134,168 combinations. At each order from two through eight we used the
+radii $1/C,1/(2C)$. At each radius we enumerated every integral error
+vector of sum norm at most three through order five and at most two
+thereafter, scaled to fill the radius. We also bracketed 27 thresholds
+through order 128 and directly evaluated the parity example on both
+sides. For increasing schedules we checked 5,200 pairs of a column
+and a prefix length through order 24. These checks supplement the
+proofs. They do not discretize the continuous maxima in the statements.
+
+\lead{What is learned.}
+Guessing recurrences from data is a classical task in experimental
+mathematics \cite{guess}. Related approaches fit implicit sparse
+equations \cite{implicit} or actively select data for symbolic
+regression \cite{active}. In the present setting a successful test
+adds a linear equation, and learning determines the numerator and
+denominator of a supplied transition format. The exact procedure
+is small enough to replay every update. Larger systems use execution
+feedback for model-guided program evolution \cite{evolve} and train
+across optimization tasks \cite{eft}. We make no performance
+comparison with those systems. The chosen representation, known
+equivalence of the training laboratories and exact control limit
+what this experiment can establish about open-ended discovery.
+
+\lead{Limitations.}
+The bounds concern signed measurements with just one active channel
+per order. Bounds on the individual trace entries, noise on the
+measurements or several simultaneous responses would change the
+set of admissible witnesses. Bit complexity matters when $n$ is
+large. The integer recurrence for the influence row uses $O(n)$
+operations on $O(n)$-bit integers, while rational products can grow
+further. The arithmetic resource being protected is an exact local
+ratio. We assume no particular cost for supplying it in hardware.
+
+The formula for arbitrary corrections stops at the interval needed
+for the first failure. We do not know the sharp maximum throughout
+the remaining range. An exact minimax schedule at finite order, or
+a path with fewer than exponentially many states that is provably
+optimal on a given row, would narrow a second gap. A stronger learning
+experiment would require inference of the representation itself
+and a fresh family on which rescaling earlier weights no longer
+suffices.
+
+\lead{Reproduction.}
+The accompanying source includes an offline verification kit.
+From its \texttt{anc} directory run \texttt{sh tools/check-ratios.sh}
+with Python 3.12. The kit also gives separate training and archive
+replay commands. The
+\href{https://github.com/nazeeh111/AlgoFoundry/tree/66d006e185bb3f0772cafdc29771b71036b551ea}{versioned implementation}
+includes the
+\href{https://github.com/nazeeh111/AlgoFoundry/blob/4a13e98efacd54b010a097960ef21bea1b946a2b/docs/reduction-plan.md}{original protocol}
+and the
+\href{https://github.com/nazeeh111/AlgoFoundry/tree/73dc17949e49bb6efbabcd473a28fa2686b4c1c1/results/reduction}{recorded comparison}.
+Full history is required to check the first public revision.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{12}
+\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{greedy}
+F.~Albiac, J.~L.~Ansorena, O.~Blasco, H.~V.~Chu and T.~Oikhberg.
+\href{https://arxiv.org/abs/2304.05888}{Counterexamples in isometric theory of symmetric and greedy bases}.
+arXiv:2304.05888, 2023.
+
+\bibitem{group}
+M.~Aldridge, O.~Johnson and J.~Scarlett.
+\href{https://arxiv.org/abs/1902.06002}{Group testing: An information theory perspective}.
+arXiv:1902.06002, 2019.
+
+\bibitem{farouki}
+R.~T.~Farouki.
+\href{https://doi.org/10.1016/j.cagd.2012.03.001}{The Bernstein polynomial basis: A centennial retrospective}.
+\emph{Computer Aided Geometric Design} 29, 379--419, 2012.
+
+\bibitem{structured}
+D.~J.~Higham and N.~J.~Higham.
+\href{https://eprints.maths.manchester.ac.uk/343/}{Structured backward error and condition of generalized eigenvalue problems}.
+\emph{SIAM Journal on Matrix Analysis and Applications} 20, 493--512, 1998.
+
+\bibitem{higham}
+N.~J.~Higham.
+\href{https://eprints.maths.manchester.ac.uk/651/}{A survey of componentwise perturbation theory}.
+\emph{Proceedings of Symposia in Applied Mathematics} 48, 49--77, 1994.
+
+\bibitem{implicit}
+K.~Kaheman, J.~N.~Kutz and S.~L.~Brunton.
+\href{https://arxiv.org/abs/2004.02322}{SINDy-PI: A robust algorithm for parallel implicit sparse identification of nonlinear dynamics}.
+arXiv:2004.02322, 2020.
+
+\bibitem{guess}
+M.~Kauers and C.~Koutschan.
+\href{https://arxiv.org/abs/2202.07966}{Guessing with little data}.
+\emph{Proceedings of ISSAC}, 83--90, 2022.
+
+\bibitem{eft}
+Y.-J.~Lee et al.
+\href{https://arxiv.org/abs/2606.29082}{Evolution fine-tuning: Learning to discover across 371 optimization tasks}.
+arXiv:2606.29082, 2026.
+
+\bibitem{active}
+J.~Medina and A.~D.~White.
+\href{https://arxiv.org/abs/2305.10379}{Active learning in symbolic regression with physical constraints}.
+arXiv:2305.10379, 2023.
+
+\bibitem{evolve}
+A.~Novikov et al.
+\href{https://arxiv.org/abs/2506.13131}{AlphaEvolve: A coding agent for scientific and algorithmic discovery}.
+arXiv:2506.13131, 2025.
+
+\bibitem{potter}
+S.~F.~Potter and R.~Duraiswami.
+\href{https://arxiv.org/abs/1711.08453}{Fast and stable Pascal matrix algorithms}.
+arXiv:1711.08453, 2017.
+\end{thebibliography}\endgroup
+\end{document}

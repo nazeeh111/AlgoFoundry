@@ -34,6 +34,18 @@ experiment shows how much a change in representation can explain.
 [Protocol](docs/reduction-plan.md) · [Full results](docs/reduction-results.md) ·
 [How one measurement breaks a search lower bound](docs/probe-layouts.md)
 
+### What happens if you correct just one ratio?
+
+A silent sensor can outscore the true one by **2.58 to 1** after a
+single exact correction. Even the best order for installing all eight
+corrections passes through a state where a wrong decision is possible.
+A mathematical follow-up to the trial gives sharp safety limits and
+an algorithm for choosing which positions to keep exact.
+
+[Read the paper](paper/ratios/ratios.pdf) ·
+[Reproduce the failure](docs/ratio-study.md) ·
+[Offline kit](paper/ratios/source.zip) · [LaTeX](paper/ratios/arxiv.zip)
+
 ## One family won, one family lost
 
 A seven-term policy trained on filters and compression decided which
