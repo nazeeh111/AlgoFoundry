@@ -46,6 +46,13 @@ an algorithm for choosing which positions to keep exact.
 [Reproduce the failure](docs/ratio-study.md) ·
 [Offline kit](paper/ratios/source.zip) · [LaTeX](paper/ratios/arxiv.zip)
 
+For bounded **integer** responses there is another option.
+[Two reads can identify the sensor](docs/endpoint.md) even when a
+full sum uses 636 positions and the best exact linear residue
+calculation needs six. The proof gives an infinite family and a
+counterexample at the boundary. This analytical follow-up needs a
+precomputed table of differences.
+
 ## One family won, one family lost
 
 A seven-term policy trained on filters and compression decided which
