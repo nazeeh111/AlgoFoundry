@@ -28,6 +28,18 @@ to locate the reversal.
 [Pre-test protocol](docs/tiles-plan.md) · [Weights](model/committee.json) ·
 [Every comparison](results/tiles/comparisons.csv)
 
+## Exact search over all integer tile sizes
+
+Two previously fixed paths missed the global minimum on 109 tasks.
+Allowing all integer sides beat both those paths and exhaustive
+power-of-two tiling on **95 of 512**. The independent enumeration
+found 2,137,073 feasible layouts and agreed on every selected shape.
+This follow-up is a mathematical search algorithm, separate from the
+learned selector.
+
+[Method and example](docs/integer-tiles.md) ·
+[Standalone C++](src/mixed_tiles.hpp) · [All solutions](results/tiles/integer.csv)
+
 ## A packing rule that can cost a factor of 64
 
 An exact calculation of which tile to double next can give the wrong

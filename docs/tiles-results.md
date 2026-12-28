@@ -102,6 +102,11 @@ eight tasks and stopping at the first success. It need not choose
 the smallest passing entry count. This experiment does not establish
 optimality over all integer tile shapes or a runtime advantage.
 
+The [subsequent exact search](integer-tiles.md) found 95 cases on
+which even the better of these two reference classes missed a feasible
+layout with a smaller dictionary. It uses all integer side lengths
+and retains the original verdicts and decisions here.
+
 ## What failed in the score?
 
 **Post-study diagnostic.** We deleted terms without changing the remaining
