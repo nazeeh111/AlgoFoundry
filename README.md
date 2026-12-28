@@ -14,6 +14,20 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## One family won, one family lost
+
+A seven-term policy trained on filters and compression decided which
+array layouts to try. Across 512 new tasks it needed **7,225** judgments
+to certify the same designs as the other 20 methods. A fixed shuffle
+needed 9,680. A single structural feature needed 6,875. The trained rule
+ranked first on one family and missed the registered transfer criterion
+on the other. All 128 subsets of the learned terms were then tested
+to locate the reversal.
+
+[Results and failure analysis](docs/tiles-results.md) ·
+[Pre-test protocol](docs/tiles-plan.md) · [Weights](model/committee.json) ·
+[Every comparison](results/tiles/comparisons.csv)
+
 ## A packing rule that can cost a factor of 64
 
 An exact calculation of which tile to double next can give the wrong

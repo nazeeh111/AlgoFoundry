@@ -1,0 +1,89 @@
+{
+  "archive": "bc6cc590fb361e9279a05744f987afff0c88b82ddc4ede1f2f5772bfff877963",
+  "duplicates": [
+    [
+      [
+        "rotor-02",
+        1
+      ],
+      [
+        "rotor-15",
+        5
+      ]
+    ]
+  ],
+  "excluded_batches": [
+    "rotor-02",
+    "rotor-15",
+    "rotor-28"
+  ],
+  "retained": {
+    "cross": {
+      "costs": {
+        "direct": 5936,
+        "first-both": 5714,
+        "forced": 5876,
+        "hash": 5894,
+        "hybrid": 3710,
+        "impact": 4358,
+        "learned": 4082,
+        "linear": 4631,
+        "memory": 5979,
+        "mixed": 3809,
+        "near": 3666,
+        "permuted": 3980,
+        "predicted": 6776,
+        "remove-products": 3868,
+        "support": 3720,
+        "uncertainty": 3822,
+        "update-2": 4235,
+        "update-3": 4239,
+        "update-4": 4188,
+        "update-5": 3917,
+        "update-6": 3992
+      },
+      "n": 32
+    },
+    "rotor": {
+      "costs": {
+        "direct": 3387,
+        "first-both": 3390,
+        "forced": 3441,
+        "hash": 3438,
+        "hybrid": 2903,
+        "impact": 3342,
+        "learned": 2837,
+        "linear": 2879,
+        "memory": 3400,
+        "mixed": 2928,
+        "near": 2912,
+        "permuted": 3038,
+        "predicted": 3499,
+        "remove-products": 2898,
+        "support": 2931,
+        "uncertainty": 3039,
+        "update-2": 2942,
+        "update-3": 2894,
+        "update-4": 2881,
+        "update-5": 2913,
+        "update-6": 2861
+      },
+      "n": 29
+    }
+  },
+  "reused": [
+    [
+      "rotor-02",
+      1
+    ],
+    [
+      "rotor-15",
+      5
+    ],
+    [
+      "rotor-28",
+      3
+    ]
+  ],
+  "seed": "7319c4d09c0cf98466a17e8e55849cbb44766f89"
+}
