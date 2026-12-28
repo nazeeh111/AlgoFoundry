@@ -147,6 +147,45 @@ rows sampled by each sensor, enumerates all 256 binary masks and
 replays the complete searches. The constant tail is counted by length.
 These are simulated arrays. No billion-entry allocation is needed.
 
+## Can we safely install the corrections one at a time?
+
+There are two ways to ask this question. One has to tolerate **every**
+subset. The other gets to choose an order and must tolerate **each
+intermediate row** in that order. Both tests include the original row.
+The leakage $E$ is the indicator divided by $H$.
+
+```sh
+python3 -B -m algofoundry.ratio_subsets 8
+python3 -B -m algofoundry.ratio_schedule 8 1/100 --optimize
+```
+
+* **Arbitrary subsets.** At order eight with $H=2$ the sharp threshold
+  for initial leakage is about 0.002432. The first command brackets it
+  with exact rationals. Below the threshold all corrections are safe
+  on every row with at most that initial leakage. The first failure
+  can be realized by the smooth row above with corresponding initial
+  leakage and edits at positions 0, 2, 4 and 6. The [implementation](../algofoundry/ratio_subsets.py)
+  evaluates the extremal formula only on its proved interval.
+* **Choosing an order.** For the example with initial leakage 0.01,
+  the increasing order peaks at $53/80$. Even the best sequence peaks
+  at $515/797$. Both are above the limit $1/2$. Every possible order
+  therefore has an intermediate row for which some input can fail.
+  The input witnessing a failure may depend on the order.
+* **Scaling up.** The [schedule calculator](../algofoundry/ratio_schedule.py)
+  computes the exact worst peak for a left-to-right update with a
+  linear number of integer operations. This order is asymptotically
+  optimal in the worst case. The optional search on one particular
+  row visits every subset and is limited to 16 ratios.
+
+If intermediate states must be used, certify each one. Where possible,
+assemble the full exact row first and switch to it in one operation.
+
+The [subset check](../verification/ratio_subsets.py) independently
+examines 134,168 finite edits and brackets 27 thresholds through order
+128. The [schedule check](../verification/ratio_schedule.py) tests
+5,200 combinations of a column and a state, then checks small optimal
+paths by trying to reach the completed row under a strictly better cap.
+
 ## Reproduce
 
 ```sh
