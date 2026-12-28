@@ -14,6 +14,23 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## A rule learned from two opposing signals
+
+A program trained with yes-or-no experiments chose which physical
+measurements to make. On 64 constructed arrays where most signals
+cancel, it recovered every optimal layout. The first checkpoint
+recovered four. A 36-parameter neural network recovered seven.
+The first and final checkpoints tied on all 64 arrays with diffuse signals.
+
+**What changed?** The later program learned a familiar binomial rule.
+Rescaling the first checkpoint's inputs gives exactly the same choices.
+So does a model trained from scratch on just the last block. The
+experiment shows how much a change in representation can explain.
+
+[Learned rule](docs/cancellation.md) · [Weights](model/cancellation.json) ·
+[Protocol](docs/reduction-plan.md) · [Full results](docs/reduction-results.md) ·
+[How one measurement breaks a search lower bound](docs/probe-layouts.md)
+
 ## One family won, one family lost
 
 A seven-term policy trained on filters and compression decided which
