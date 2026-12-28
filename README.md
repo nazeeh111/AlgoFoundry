@@ -27,6 +27,9 @@ Rescaling the first checkpoint's inputs gives exactly the same choices.
 So does a model trained from scratch on just the last block. The
 experiment shows how much a change in representation can explain.
 
+[![Two measurements on the first sparse array](demo/sensors/preview.svg)](demo/sensors/)
+
+[Try the offline experiment](demo/sensors/) · [Why a single edit can fail](docs/reduction-repairs.md) ·
 [Learned rule](docs/cancellation.md) · [Weights](model/cancellation.json) ·
 [Protocol](docs/reduction-plan.md) · [Full results](docs/reduction-results.md) ·
 [How one measurement breaks a search lower bound](docs/probe-layouts.md)

@@ -1,5 +1,10 @@
 # Local laboratory
 
+[The silent sensor](sensors/) runs the actual checkpoint comparison
+on four implicit arrays. A single rule change can repair two different
+steps of the search. Open [sensors/index.html](sensors/index.html)
+from your checkout.
+
 Open index.html directly or serve this directory with any static web
 server. No external request is needed for computation, data, fonts or
 scripts. The coastline lab runs the actual floating-point checkpoint

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run a trained integer program, change one measurement and see which sparse layout survives verification.">
+  <title>The silent sensor · AlgoFoundry</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="examples.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="graph.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="home" href="../index.html"><img src="../mark.svg" alt="" width="27" height="27"> AlgoFoundry</a>
+    <nav aria-label="Supporting evidence">
+      <a href="../../docs/reduction-results.md">Results</a>
+      <a href="../../model/cancellation.json">Weights</a>
+      <a href="#explanation">How it works</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>This offline experiment uses JavaScript. The <a href="../../docs/reduction-results.md">results</a> are also available as text.</noscript>
+  <div class="intro">
+    <div>
+      <h1>The silent sensor</h1>
+      <p>Large signals can cancel. Try a different measurement and see whether the search finds the smallest directory.</p>
+    </div>
+    <label class="sample">Recorded array
+      <select id="case">
+        <option value="0">Sparse 00 · 9 axes</option>
+        <option value="1">Sparse 32</option>
+        <option value="2">Diffuse 00</option>
+        <option value="3">Diffuse 32</option>
+      </select>
+    </label>
+  </div>
+  <section class="lab" aria-label="Measurement choice">
+    <div class="tools">
+      <div class="switch" role="group" aria-label="Model checkpoint">
+        <button type="button" id="field" aria-pressed="true">First fit</button>
+        <button type="button" id="learned" aria-pressed="false">Final fit</button>
+        <button type="button" id="normalized" aria-pressed="false">Rescaled first</button>
+      </div>
+      <div class="steps">
+        <button type="button" id="prev" aria-label="Previous measurement">←</button>
+        <span id="progress"></span>
+        <button type="button" id="next" aria-label="Next measurement">→</button>
+      </div>
+    </div>
+    <div id="task">
+      <div class="bar">
+        <div><h2 id="pool">Axes under test</h2>
+          <p id="pool-note"></p></div>
+        <div class="axes" id="axes" aria-label="Binary axes"></div>
+      </div>
+      <div class="columns">
+        <section class="chooser" aria-labelledby="sensor-heading">
+          <div class="colhead"><h3 id="sensor-heading">Choose a sensor</h3><button type="button" id="undo">Clear edits</button></div>
+          <p>Each row shows a signed local signal. Select a row to rerun the search from here.</p>
+          <div class="ruler" aria-hidden="true"><span>Width</span><span>Signal</span><span>Predicted</span></div>
+          <div id="options" role="group" aria-label="Override this measurement"></div>
+        </section>
+        <section class="visual" aria-labelledby="chart-heading">
+          <div class="colhead"><h3 id="chart-heading">Actual response</h3><span id="recommendation"></span></div>
+          <p id="question"></p>
+          <div class="scroll"><div id="chart"></div></div>
+          <div id="caption"></div>
+          <p id="reading"></p>
+          <button type="button" id="reuse" hidden>Reuse this choice</button>
+        </section>
+      </div>
+    </div>
+    <aside class="repair" id="repair">
+      <b>Try repairing the first fit</b>
+      <span id="guide"></span>
+    </aside>
+    <div class="outcome" aria-live="polite" aria-atomic="true">
+      <div><span id="result-tag"></span><strong id="verdict"></strong><div id="why"></div></div>
+      <div class="entry-count"><span>Directory entries</span><strong id="entries"></strong><div id="ratio"></div></div>
+    </div>
+  </section>
+  <div class="after">
+    <button id="reset" type="button">Restore example</button>
+    <span id="record"></span>
+  </div>
+  <section class="proof" id="explanation">
+    <div>
+      <h2>What did the program learn?</h2>
+      <p id="mechanism"></p>
+      <p>Training asked only whether two opposing pulses cancelled. The final four nonzero weights rediscovered the ratio between successive binomial coefficients. The mapping from arrays to signals was supplied.</p>
+      <p><b>Try rescaling the first fit.</b> It makes exactly the same choices as the final weights on this study. The last training block alone also reached them.</p>
+      <p><a href="../../docs/cancellation.md">Read the training record ↗</a></p>
+    </div>
+    <div>
+      <h2>Why can silence mislead?</h2>
+      <p>A probe asks whether a set of axes contains a hidden mark. If the pool is clear, it returns the signed response. A mark makes the reading equal its baseline. A sensor whose response always sums to zero gives the same reading on a clear pool.</p>
+      <p>The search treats a zero difference as a hit. It checks its final guess against the actual array. A rejected layout is replaced by a larger, guaranteed feasible directory.</p>
+      <p>Numbers here are exact counts on implicit arrays. No large array is allocated. The examples reuse the frozen inputs. Edit one probe or reuse its sensor at every pool of the same size. Editing an earlier probe replaces later single edits. The search repeats all subsequent decisions.</p>
+      <p><a href="../../docs/calibrated-layouts.md">Inspect the construction ↗</a></p>
+    </div>
+  </section>
+  <details id="ledger">
+    <summary>Audit the entire search <span id="calls"></span></summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Step</th><th>Axes</th><th>Width</th><th>Baseline</th><th>Observed</th><th>Change</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+    <p id="ground"></p>
+    <button type="button" id="download">Save this run as JSON</button>
+  </details>
+</main>
+<footer class="wrap"><a href="../../README.md">Project</a><a href="../../docs/reduction-plan.md">Frozen protocol</a><a href="../../results/reduction/comparison.csv">All 17 methods</a></footer>
+</body>
+</html>
