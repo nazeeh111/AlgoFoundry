@@ -13,6 +13,8 @@ ROWS = {
     "blend":("blend/stage-5",("model",),"Two fitted nonnegative mixtures of proof facets"),
     "screen":("screen/fits/stage-5-k2",("model",),"Four learned sufficient inequalities"),
     "read-order":("read-order/stage-5",("adaptive",),"Buy forecasts with one conditional branch"),
+    "committee":("committee/growing",("stages",-1,"weights"),
+                 "Choose one anonymous experiment using support and two-level cost information"),
     "trial-order":("experiment-order/train",("stages",-1,"weights"),
                    "Rank anonymous experiment offers by expected reduction in total certification cost"),
     "centering":("centering/models/conditional",("stages",-1,"weights"),
@@ -38,6 +40,23 @@ def verify(get):
             check(len(new)==19,"unexpected acquisition size")
             new = dict(intercept=new[0],coefficients=new[1:],scale=1000000)
         check(json.loads(blob)==new,"frozen export mismatch "+name)
+        if name=="committee":
+            ledger=get(source)
+            record=json.loads(ledger)
+            audit=json.loads(get("results/committee/growing-check.json"))
+            clock=json.loads(get("results/committee/growing-clock.json"))
+            check(sha256(ledger).hexdigest()==audit["source"]==clock["summary"]
+                  and record["observations"]==audit["observations"]==
+                  "c8d834932d23a650c159f19d8f47f66d70b40758f02479db594d104b57b3da64"
+                  and audit["mode"]==record["mode"]=="growing" and "curriculum" not in record
+                  and audit["checks"]==319140 and record["unit"]==10000
+                  and [t["terms"] for t in audit["stages"]]==[t["weights"] for t in record["stages"]]
+                  and [t["episodes"] for t in audit["stages"]]==[18,36,52,68,80,122,164]
+                  and audit["stages"][-1]["queries"]==3785,"unverified committee history")
+            check(len(new)==7 and all(len(t)==3 and all(type(v) is int for v in t)
+                  and 0<=t[0]<=t[1]<26 and t[2]!=0 for t in new)
+                  and (json.dumps(new,separators=(",",":"))+"\n").encode()==blob,
+                  "noncanonical committee parameters")
         if name=="trial-order":
             audit=json.loads(get("results/experiment-order/clock-check.json"))
             study=json.loads(get("results/experiment-order/study.json"))

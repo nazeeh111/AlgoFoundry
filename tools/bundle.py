@@ -166,7 +166,7 @@ def experiments(get):
 SIGNAL_NETS=("guard","period","section","round","round-joint","marginal")
 SIGNAL_RULES=("scan","scan-expanded","round-short")
 DISCOVERY_RULES=("correction","intervention","frontier","remaining","acquisition","blend",
-                 "screen","read-order","centering","trial-order")
+                 "screen","read-order","centering","trial-order","committee")
 DISCOVERY_EVIDENCE=("program-map","proof-game","teaching-order")
 PAPERS={
     "tiles":("tiles.tex","fork.pdf","parity.pdf","ratios.pdf"),

@@ -21,6 +21,33 @@ class NumericalRelease(TestCase):
             with self.assertRaisesRegex(ValueError,"frozen export mismatch"):
                 discovery_weights.verify(lambda p:b"{}" if p==entry["weights"] else get(p))
 
+    def test_committee_deployment_on_actual_filter_searches(self):
+        from algofoundry.committee import run
+        from bench.committee_data import lessons
+        weights=json.loads(Path("model/committee.json").read_bytes())
+        log=json.loads(Path("results/committee/growing.json").read_bytes())["stages"][-1]
+        part,_,_,rows,answers,salt=next(lessons())
+        self.assertEqual(part,"numerical")
+        purchases=[]
+        def measure(i,j):
+            self.assertNotIn([i,j],purchases)
+            purchases.append([i,j])
+            return bool(answers[i][j])
+        outcome=run(rows,weights,measure,salt)
+        self.assertEqual(outcome["queries"],log["trials"][log["trial"]][3][0])
+        self.assertEqual(purchases,[a["query"] for a in outcome["history"]])
+        self.assertEqual(outcome["fits"],outcome["rejections"]+1)
+
+    def test_committee_source_binding(self):
+        def get(name):
+            return Path(name).read_bytes()
+        p="results/committee/growing.json"
+        with self.assertRaisesRegex(ValueError,"unverified committee history"):
+            discovery_weights.verify(lambda k:get(k)+b" " if k==p else get(k))
+        p="model/committee.json"
+        with self.assertRaisesRegex(ValueError,"noncanonical committee"):
+            discovery_weights.verify(lambda k:get(k).replace(b"[0,",b"[false,",1) if k==p else get(k))
+
     def test_manuscripts_and_kit_selection(self):
         for study in ("transfer","evidence","rice","tiles"):
             root=Path("paper",study)

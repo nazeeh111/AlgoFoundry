@@ -105,6 +105,17 @@
       "training": "results/centering/models/conditional.json",
       "weights": "model/centering.json"
     },
+    "committee": {
+      "role": "Choose one anonymous experiment using support and two-level cost information",
+      "selection": [
+        "stages",
+        -1,
+        "weights"
+      ],
+      "sha256": "f293cce615e28132b10878162c38a38bef5b8214ac148db782c29f2c70686795",
+      "training": "results/committee/growing.json",
+      "weights": "model/committee.json"
+    },
     "correction": {
       "role": "Two-attempt branch and retry scores",
       "selection": [],

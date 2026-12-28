@@ -201,3 +201,56 @@ model and updates six and seven of the fresh control. Comparing the
 initial and corrected records shows no change in trial costs, ranking
 or weights. Both the interleaving and an intentionally incorrect
 42-group assignment are exercised by the smoke test.
+
+## The seven learned updates
+
+[Released weights](../model/committee.json) ·
+[Complete simulated charges](../results/committee/growing.json) ·
+[Independent receipt](../results/committee/growing-check.json) ·
+[Native process clocks](../results/committee/growing-clock.json)
+
+On the final 164 training groups, the learned rule paid 3,785
+experiments. Training afresh with one update on any single family
+selected the same rule, prioritizing support alone. This cost 3,879
+across the seven separate family fits. The reduction of 94 is measured
+on the data used to choose terms. It cannot establish transfer.
+
+| New evidence | Groups so far | Before the update | After the update |
+|---|---:|---:|---:|
+| Heat | 18 | 675 | 541 |
+| Aperture | 36 | 890 | 867 |
+| Wave | 52 | 1,542 | 1,518 |
+| Fringe | 68 | 1,836 | 1,827 |
+| Coding pilot | 80 | 2,069 | 2,060 |
+| Particulate series | 122 | 3,337 | 3,308 |
+| Dew point series | 164 | 3,791 | 3,785 |
+
+Each row holds the available evidence fixed while comparing consecutive
+programs. Rows have different numbers of groups. The native trainer
+priced 3,907 candidate updates on 319,140 group and rule combinations.
+Their simulated purchases sum to 8,654,358. Reusing disclosed training
+outcomes makes this possible without buying that many distinct labels.
+The native update clocks sum to 184.93 CPU seconds, excluding input
+construction, independent verification and the original measurement
+campaigns. The independent replay checks all losing candidates too.
+
+A triple `[i,j,w]` contributes `w * floor(x[i] * x[j] / 10000)` to the
+priority, where `x[0] = 10000`. The [ordered inputs](../algofoundry/committee.py)
+and the [original 16 fields](../algofoundry/trial_priority.py) define
+the indices. The greater score wins. The final terms reward support
+among current minimizers, support including the next cost level and
+use on a retry. They penalize a long uninterrupted stretch of first
+positions in a chart. When a first test would expose a known failed
+retry, the interaction with near support becomes more important and the
+interaction with first-position frequency subtracts priority.
+These are descriptions of the coefficients. They do not establish
+a causal mechanism for out-of-sample improvement.
+
+To fit the policy again and compare the complete deterministic log,
+use `sh tools/check-committee.sh train growing`. To replay the existing
+training data, use `sh tools/check-committee.sh check growing`. For
+deployment, pass the decoded JSON triples, schedules, a verdict callback
+and a tie seed to `algofoundry.committee.run(rows, terms, buy, seed)`.
+A callback returns a Boolean, true on failure. The output includes the
+chosen design, final loss, price and full path. Only one label per
+callback is consumed.

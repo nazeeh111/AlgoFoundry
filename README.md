@@ -61,6 +61,7 @@ statement about which information matters.
 
 | Result | What can be checked |
 |---|---|
+| [Seven cumulative updates](docs/committee.md) | [Seven learned terms](model/committee.json) saved 94 purchases over one feature on 164 exposed groups. An [independent replay](results/committee/growing-check.json) checked 319,140 prices. |
 | [Ordering experiments](docs/air-results.md) | [Four updates](results/experiment-order/train.json), [16 trained integer coefficients](model/trial-order.json), all [45 competing policies](results/experiment-order/comparisons.csv) and [24,896 verified frames](results/experiment-order/study-proof.json). |
 | [Every shared tie order](docs/shared-ties.md) | The adaptive agent saves 65–74 trials regardless of how the two actors break their score ties together. The final checkpoint's small gain over the preceding one can reverse. |
 | [Minimum evidence](docs/trial-certificates.md) | In hindsight 1,550 binary observations are necessary and sufficient on the source groups. The [coding study](results/experiment-order/certificates-check.json) requires 1,601. |

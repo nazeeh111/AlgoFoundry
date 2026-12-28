@@ -138,6 +138,8 @@ def release(api, client, files, revision, *, publish=False, public=None, cache=P
                  "model/screen.json", "model/blend.json", "model/read-order.json",
                  "results/program-map.json", "results/proof-game.json", "results/teaching-order.json",
                  "results/centering/models/conditional.json", "results/centering/check.json",
+                 "model/committee.json","results/committee/growing.json",
+                 "results/committee/growing-clock.json","results/committee/growing-check.json",
                  "model/trial-order.json", "results/experiment-order/clock-check.json",
                  "results/experiment-order/study-check.json", "results/experiment-order/ties-check.json",
                  "results/rice/clock-check.json","results/rice/unclocked-check.json","results/rice/packed.txt",
