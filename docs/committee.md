@@ -254,3 +254,73 @@ and a tie seed to `algofoundry.committee.run(rows, terms, buy, seed)`.
 A callback returns a Boolean, true on failure. The output includes the
 chosen design, final loss, price and full path. Only one label per
 callback is consumed.
+
+## Same-history comparison
+
+Every candidate in the following table was frozen and run on **the same
+164 exposed groups**, with the same unmodified outcomes and deterministic
+tie order. An early checkpoint had not trained on all these rows when it
+was formed. This retrospective comparison cannot turn any of them into a
+prospective test. The particulate and dew point columns group by source,
+even though the files alternate in calendar order.
+
+| Rule | Heat | Aperture | Wave | Fringe | Pilot | Particulate | Dew point | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| No weights | 675 | 367 | 888 | 365 | 250 | 1,379 | 539 | 4,463 |
+| Support, update 1 | 541 | 349 | 705 | 319 | 232 | 1,241 | 492 | 3,879 |
+| Update 2 | 524 | 343 | 675 | 321 | 233 | 1,262 | 485 | 3,843 |
+| Update 3 | 521 | 342 | 655 | 318 | 238 | 1,266 | 488 | 3,828 |
+| Update 4 | 517 | 341 | 651 | 318 | 242 | 1,284 | 487 | 3,840 |
+| Update 5 | 516 | 340 | 650 | 318 | 236 | 1,277 | 485 | 3,822 |
+| Update 6 | 518 | 338 | 649 | 321 | 233 | 1,249 | 483 | 3,791 |
+| Update 7 | 515 | 338 | 652 | 319 | 233 | 1,245 | 483 | 3,785 |
+| Mixed batch order | 525 | 342 | 660 | 321 | 237 | 1,240 | 485 | 3,810 |
+| Linear fit | 523 | 339 | 661 | 323 | 237 | 1,248 | 484 | 3,815 |
+| Delete all products | 522 | 341 | 665 | 321 | 236 | 1,271 | 487 | 3,843 |
+| Permuted labels | 542 | 355 | 713 | 328 | 236 | 1,249 | 494 | 3,917 |
+| Earlier trial order | 550 | 351 | 734 | 335 | 255 | 1,347 | 511 | 4,083 |
+
+There are measurable reversals. Update four saved nine purchases on
+its training prefix but cost twelve extra across the complete history.
+Update seven improved the overall count by six without improving the
+newly added dew point column. Removing products cost 58 purchases.
+Allowing a separate linear fit recovered 28 of these.
+
+The [mixed control](../bench/committee_order.py) assigns whole groups to
+the original seven cohort sizes in a deterministic permutation of their
+indices. Only the entry stage changes. The labels, tie ranks and final
+roster are identical. Both growing and mixed used 3,907 proposed updates
+and 319,140 individual prices. They required 8,654,358 and 7,023,306
+simulated purchases respectively. Their training clocks cover 184.93
+and 68.81 CPU seconds. A matched number of prices permits different
+amounts of work. This one permutation cannot identify an optimal order.
+
+[All group prices](../results/committee/historical.json) ·
+[Mixed audit](../results/committee/mixed-check.json) ·
+[Linear audit](../results/committee/linear-check.json) ·
+[Permuted audit](../results/committee/permuted-check.json)
+
+The first release of the cumulative model was
+[retrained from clean tracked inputs](https://github.com/nazeeh111/AlgoFoundry/tree/f4eb5fb7178194fbd3e55d673302892929e4a71e).
+Rebuilding both executables and recalculating the 3,418,080-byte
+training stream reproduced the deterministic training history,
+seven coefficient triples, all charges and replay digest
+`f28bf72ac9530941883ea963c5f78aeb7819b64ab9941a87c6146d709c6cd011`.
+Timing was measured anew. The exported file has SHA-256
+`f293cce615e28132b10878162c38a38bef5b8214ac148db782c29f2c70686795`.
+
+After building `build/learn` and `build/replay` as above, run the
+following in a fresh output folder. The matrix includes the permuted
+model deployed on the original labels. Its own optimization prices are
+on the permuted stream and need not agree.
+
+```sh
+python3 -B -m bench.committee_data --out build/order-stream.txt
+python3 -B -m bench.committee_order --driver build/learn \
+    --stream build/order-stream.txt --folder build/order-fit
+cmp build/order-fit/mixed.json results/committee/mixed.json
+python3 -IB verification/committee_order.py --executable build/replay \
+    --folder build/order-fit --out build/order-check.json
+cmp build/order-check.json results/committee/mixed-check.json
+python3 -IB verification/committee_matrix.py --executable build/replay
+```
