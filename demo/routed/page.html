@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Where did signal A go? · AlgoFoundry</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="https://github.com/nazeeh111/AlgoFoundry"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24"><g stroke="currentColor" stroke-width="2.5" fill="white"><path d="M6 6H26V26H6ZM6 6L26 26"/><circle cx="6" cy="6" r="3.2" fill="currentColor"/><circle cx="26" cy="26" r="3.2" fill="currentColor"/><circle cx="26" cy="6" r="3.2"/><circle cx="6" cy="26" r="3.2"/></g></svg>AlgoFoundry</a>
+  <nav><a href="#fit">Training history</a><a href="#verify">Verification</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/routed.md">Proof ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Where did signal A go?</h1>
+      <p>Three signals collide. Remove one earlier lesson and watch a trained decoder rank silence above a real signal.</p>
+    </div>
+    <label class="select">Experiment
+      <select id="example">
+        <option value="0">Signed addition</option>
+        <option value="1" selected>58-step simulation</option>
+        <option value="2">86-step simulation</option>
+      </select>
+    </label>
+  </div>
+  <noscript>Open this file in a browser with JavaScript and BigInt enabled to retrain the decoder.</noscript>
+  <section class="lab" aria-label="Interactive experiment">
+    <div class="pane">
+      <div class="row">
+        <h2>Follow the signals</h2>
+        <button id="shuffle" class="small">New routing <span aria-hidden="true">↻</span></button>
+      </div>
+      <div id="diagram"></div>
+      <p id="scenario"></p>
+      <div class="routing" id="routing"></div>
+      <div class="actions">
+        <button class="text" id="restore">Restore example</button>
+        <span id="reference"></span>
+      </div>
+    </div>
+    <div class="learn">
+      <h2>Replay the lesson</h2>
+      <p class="light">Would you keep the earlier example where three signed values add up to one?</p>
+      <div class="lesson" aria-label="Three minus one minus one equals one">3 − 1 − 1 = 1</div>
+      <div class="switch" role="group" aria-label="Choose the final training set">
+        <button id="skip">Leave it out</button>
+        <button id="keep">Replay it</button>
+      </div>
+      <p id="protocol" class="light"></p>
+      <div class="bars">
+        <div><span>Quiet weight</span><b id="silence"></b></div>
+        <div><span>Rules tried</span><b id="attempts"></b></div>
+        <div><span>Updates</span><b id="updates"></b></div>
+      </div>
+      <div class="answer" aria-live="polite" aria-atomic="true">
+        <p id="verdict"></p>
+        <h3 id="winner"></h3>
+        <p id="cause"></p>
+      </div>
+      <a class="certificate" href="#verify" id="coverage"></a>
+    </div>
+  </section>
+  <div class="under">
+    <span id="trained"></span>
+    <button class="text" id="download">Save this run ↓</button>
+  </div>
+  <section id="fit" aria-labelledby="fit-name">
+    <div class="row">
+      <div><h2 id="fit-name">Inspect the weight updates</h2></div>
+      <label class="select">Training run
+        <select id="stage">
+          <option value="no_replay">Final block only, warm start</option>
+          <option value="restored" selected>Final block + one lesson</option>
+          <option value="final">Full replay · released model</option>
+          <option value="pooled">All examples from scratch</option>
+          <option value="three">Second checkpoint</option>
+          <option value="two">First checkpoint</option>
+          <option value="dense">All eight features</option>
+        </select>
+      </label>
+    </div>
+    <p id="training"></p>
+    <div class="timeline">
+      <button id="prev" aria-label="Previous update">←</button>
+      <input type="range" id="step" aria-label="Weight update">
+      <button id="next" aria-label="Next update">→</button>
+      <output id="number" for="step"></output>
+      <button id="end">Last update</button>
+    </div>
+    <div class="weights" id="weights"></div>
+    <p id="failure"></p>
+    <details>
+      <summary>How the score is computed</summary>
+      <p>Each weight belongs to one possible cause of a reading. A cause can be silence, a single pulse or a combination. Add a weight if its cause could produce the symbol at that channel. The largest score wins. A tie fails the strict test.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Score calculation">
+        <table>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Reading</th><th scope="col">Possible causes</th><th scope="col">Active terms</th><th scope="col">Score</th></tr></thead>
+          <tbody id="math"></tbody>
+        </table>
+      </div>
+      <p>The learner checks subsets of eight tests in order of size. It rejects contradictory rankings. For each surviving subset it adjusts integer weights when the correct answer ties or loses. The graph comparison and the simulator are separate checks.</p>
+    </details>
+  </section>
+  <section id="verify" aria-labelledby="verify-name">
+    <h2 id="verify-name">Check the claim</h2>
+    <div class="notes">
+      <div>
+        <h3>A finite certificate</h3>
+        <p id="census"></p>
+        <p>Each pair is possible on some instrument. The comparison set includes the training pairs. It gives a correctness check across the stated three-event model, with no independent statistical estimate.</p>
+        <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/model/routed.md">Read the model card ↗</a>
+      </div>
+      <div>
+        <h3 id="check-title"></h3>
+        <p id="interpretation"></p>
+        <p>Full replay and pooled training produce the same final weights. This example isolates the value of a particular observation. It gives no advantage to the chronological order of the training blocks.</p>
+        <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/docs/weighted-edge.md">Read the simulation analysis ↗</a>
+      </div>
+    </div>
+    <details id="integers">
+      <summary>Inspect the exact site values</summary>
+      <p id="measured"></p>
+      <div id="exact"></div>
+      <p>Each local update adds the right neighbor, a multiple of the center and a multiple of the left neighbor. The missing left neighbor is zero. The simulator recovers a legal input from the chosen pulses. It then recomputes every step and checks the two-site answer.</p>
+    </details>
+  </section>
+  <footer>
+    <button class="text" id="reset">Reset the lab</button>
+    <a href="https://github.com/nazeeh111/AlgoFoundry/blob/main/model/routed.json">Released weights ↗</a>
+    <span>Training and simulation run offline.</span>
+  </footer>
+</main>
+<script>/* CORE */</script>
+<script>/* GRAPHIC */</script>
+<script>/* VIEW */</script>
+</body>
+</html>

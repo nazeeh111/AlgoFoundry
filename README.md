@@ -27,7 +27,10 @@ Training on the pooled examples from scratch gives the same final
 weights. This isolates the value of a remembered comparison and
 limits the claim about learning from the order of experience.
 
-[Run the model](model/routed.md) · [Weights](model/routed.json) ·
+[![One lesson changes the score of silence](demo/routed/preview.svg)](demo/routed/)
+
+[Download the offline lab](https://github.com/nazeeh111/AlgoFoundry/raw/refs/heads/main/demo/routed/index.html) ·
+[How to use it](demo/routed/) · [Run the model](model/routed.md) · [Weights](model/routed.json) ·
 [Proof and counterexample](docs/routed.md) ·
 [Training history](results/routed/training.zlib) ·
 [Remove individual lessons](results/routed/interventions.json)
