@@ -14,6 +14,20 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## Two sites predict a boundary signal 20 steps later
+
+A 47-weight policy chooses an earlier measurement. Its compiler turns
+that observation into a short program. On an integer diffusion problem
+the policy asked about step 7, then selected just **sites 18 and 20**
+from the initial state. That is the smallest possible number of reads.
+
+The first checkpoint found this program too. A separate proof explains
+why the two-site rule works, extends it to an infinite family, and
+gives an example where the guarantee fails.
+
+[Run the example](docs/boundary-signal.md) · [Model card](model/response.md) ·
+[Weights](model/response.json) · [Training and search history](results/response/training.zlib)
+
 ## A rule learned from two opposing signals
 
 A program trained with yes-or-no experiments chose which physical

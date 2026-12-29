@@ -1,6 +1,6 @@
 # Can one synthesis experience change another?
 
-Survey and prior-art check, updated 28 December 2026. This is a targeted account
+Survey and prior-art check, updated 29 December 2026. This is a targeted account
 of public evidence indexed by the search date. Preprints below are
 identified by their arXiv records. Inclusion does not imply independent
 confirmation of their experimental claims. Searches covered algorithm
@@ -55,6 +55,41 @@ examines a different, contextual-decision task with distillation from
 evolving model portfolios. Their mechanisms are useful alternatives.
 We test a much smaller policy without a program archive at inference,
 and expose exactly which external information the later learner uses.
+
+### What would count as learning to improve?
+
+A preprint by [Surina et al.](https://arxiv.org/abs/2612.06167) makes
+a useful distinction between the system being changed and the system
+choosing the change. In their study, improvements to a harness did not
+consistently transfer to making better edits to common targets. They
+also report sensitivity to a prompt control. For our experiment this
+suggests pairing all checkpoints on the same public terminal row, with
+the same cost for purchasing another observation. The deployed program
+can be excellent even when the next discovery is no easier.
+
+[PACEvolve++](https://arxiv.org/abs/2605.07039) studies how to train
+an advisor within a search. [MetaEvolve](https://arxiv.org/abs/2607.21971)
+uses coding trajectories with measured feedback to train multi-round
+improvement behavior. [AgenticEvolve](https://arxiv.org/abs/2610.31326)
+gives persistent agents room to run their own experiments, including
+a comparison disabling this analysis. These alternatives motivate
+separate costs for fitting a policy, adapting on one instance and
+executing the synthesized algorithm. A small policy that selects a
+measurement from known alternatives cannot establish results for
+unrestricted program editing or general-purpose scientific agents.
+
+For the signed sensor problem, the
+[Pascal transform algorithms of Potter and Duraiswami](https://arxiv.org/abs/1711.08453)
+address stable multiplication and inversion. Our
+[ratio study](ratio-study.md) concerns the identity of the winner under
+coefficient changes with exact subsequent arithmetic. The
+[two-read result](endpoint.md) relies on classical divisibility and
+digit counts, covered by [Rowland](https://arxiv.org/abs/1001.1783).
+[Bhandari, Krahmer and Raskar](https://arxiv.org/abs/1905.03901)
+address reconstruction from folded observations in a different signal
+model. Our narrower question is when a pair of observed vectors suffices
+to identify one active coordinate, even when the other terms of a
+bounded integer signal have not been reconstructed.
 
 ### What persists after removing the archive?
 
