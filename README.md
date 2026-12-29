@@ -35,6 +35,10 @@ limits the claim about learning from the order of experience.
 [Training history](results/routed/training.zlib) ·
 [Remove individual lessons](results/routed/interventions.json)
 
+[Can the weights replace the example?](docs/routed-transfer.md)
+One preference from an earlier checkpoint restores the same program
+in a fresh fit. A simple rule that puts silence last does it too.
+
 ### An 86-step prediction from two sites
 
 The earlier search policy picked step 43 and produced a program
