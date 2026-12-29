@@ -32,6 +32,21 @@ limits the claim about learning from the order of experience.
 [Training history](results/routed/training.zlib) ·
 [Remove individual lessons](results/routed/interventions.json)
 
+### An 86-step prediction from two sites
+
+The earlier search policy picked step 43 and produced a program
+that reads three initial sites. The learned scoring rule certifies
+that the program can drop site zero. Reading sites 84 and 86 is
+optimal for this evolution. Every two-site rule that ranks a single
+linear measurement by distance to a multiple of 43 can fail.
+
+A different 58-step example pinpoints why the replayed observation
+matters. Both examples are follow-ups to the original transfer test.
+
+[Proof and measurements](docs/weighted-edge.md) ·
+[Run both models](algofoundry/weighted_edge.py) ·
+[All 41 checks](results/routed/physical.json)
+
 ## Two sites predict a boundary signal 20 steps later
 
 A 47-weight policy chooses an earlier measurement. Its compiler turns
