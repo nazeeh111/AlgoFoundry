@@ -14,6 +14,24 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## One earlier example changes the answer
+
+Three signals collide. Which site received the marked one? A trained
+96-byte model finds it whenever any decoder can, under the
+[three-event assumptions](docs/routed.md). The proof checks all
+752 possible comparisons across arbitrary alphabets.
+
+The key example is **3 − 1 − 1 = 1**. Without it the model can rank
+that unit below silence. Replaying it fixes all four failures.
+Training on the pooled examples from scratch gives the same final
+weights. This isolates the value of a remembered comparison and
+limits the claim about learning from the order of experience.
+
+[Run the model](model/routed.md) · [Weights](model/routed.json) ·
+[Proof and counterexample](docs/routed.md) ·
+[Training history](results/routed/training.zlib) ·
+[Remove individual lessons](results/routed/interventions.json)
+
 ## Two sites predict a boundary signal 20 steps later
 
 A 47-weight policy chooses an earlier measurement. Its compiler turns
