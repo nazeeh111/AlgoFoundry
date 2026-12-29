@@ -50,6 +50,23 @@ after every task by keeping its weights whenever they still work.
 With unequal strengths, two histories can leave identical weights
 yet require different decisions on the very next task.
 
+### How much memory is missing?
+
+Fix the five selected features and replay every earlier comparison
+when an example arrives. Ten different histories leave the same
+weights. Two independent probes distinguish all ten. **Four extra bits**
+alongside the five weights are necessary and sufficient for exact
+replay on any stream of solvable signed triples. A shared 117-state
+program can also encode the weights and memory together in seven
+bits per stream. Its static tables are separate.
+
+[Model and usage](model/routed-replay.md) ·
+[Memory proof](docs/routed-replay.md) ·
+[Identify the state in four trials](docs/routed-probes.md) ·
+[Ten witnesses](results/routed/replay-witnesses.json)
+
+### More than three signals
+
 With **four signals**, even a perfect local score can fail. For
 additive readings, [one table of subset sums](docs/routed-sum.md)
 handles any number of signals of fixed magnitudes with independent
