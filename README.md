@@ -25,6 +25,9 @@ The first checkpoint found this program too. A separate proof explains
 why the two-site rule works, extends it to an infinite family, and
 gives an example where the guarantee fails.
 
+[![Two selected initial sites and the resulting channel scores](demo/boundary/preview.svg)](demo/boundary/)
+
+[Try the offline experiment](demo/boundary/) ·
 [Run the example](docs/boundary-signal.md) · [Model card](model/response.md) ·
 [Weights](model/response.json) · [Training and search history](results/response/training.zlib)
 
@@ -38,6 +41,20 @@ Only 51 instruments had a shorter program available.
 
 [What went wrong](docs/response-results.md) · [Protocol](docs/response-plan.md) ·
 [22 policies](results/response-test/comparison.csv) · [All searches](results/response-test/panel.zlib)
+
+### How often should the model be overruled?
+
+Changing one hidden row can make **one** site enough while leaving
+every measurement the model sees unchanged. An exact algorithm finds
+the smallest change to the model’s choices that meets a limit on
+worst-case expected loss. In the 20-step example, choosing step 7
+two-thirds of the time and step 19 the rest of the time matches the
+best deterministic limit.
+
+[Try the counterexample](demo/boundary/) ·
+[Exact cost intervals](docs/response-regret.md) ·
+[Closest policy and post hoc comparison](docs/response-projection.md) ·
+[Certificate archive](results/response/projection.zlib)
 
 ## A rule learned from two opposing signals
 

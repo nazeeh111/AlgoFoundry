@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Which signal reaches the edge? · AlgoFoundry</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="weights.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="twins.js"></script>\n  <script defer src="view.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="home" href="../index.html"><img src="../mark.svg" width="23" height="23" alt="">AlgoFoundry</a>
+    <nav><a href="#explain">How it works</a><a href="#twins">Counterexample</a><a href="../../model/response.md">Model card</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Which signal reaches the edge?</h1>
+      <p>Three signals spread along a line. A learned search picks one calibration. See how few initial sites its program needs to predict the final channel.</p>
+    </div>
+    <div class="inputs">
+      <label>Time horizon<select id="horizon" aria-label="Time horizon"></select></label>
+      <button id="fresh">New input <span aria-hidden="true">↻</span></button>
+    </div>
+  </div>
+  <noscript>This experiment needs JavaScript with integer support. The proof and model card are available above.</noscript>
+  <div class="lab">
+    <section class="visual" aria-labelledby="simulation">
+      <div class="hed"><h2 id="simulation">Direct simulation</h2><span id="sample"></span></div>
+      <div id="chart"></div>
+      <div class="timebar">
+        <button id="play" aria-label="Play simulation">Play</button>
+        <input id="cursor" type="range" min="0" max="20" value="7" aria-label="Inspect simulation step">
+        <output id="step" for="cursor"></output>
+      </div>
+      <p class="guide" id="guide">The outlined sites are the only ones read. Each cell shows the strongest channel by magnitude. The dot marks the calibration time.</p>
+    </section>
+    <section class="policy" aria-labelledby="learn">
+      <div class="hed"><h2 id="learn">Choose a checkpoint</h2><span id="training"></span></div>
+      <div class="tabs" role="group" aria-label="Policy checkpoint">
+        <button id="initial">Untrained</button>
+        <button id="counts">First</button>
+        <button id="paths">Second</button>
+        <button id="final">Final</button>
+      </div>
+      <div class="pick">
+        <label for="measure">Calibrate at</label>
+        <select id="measure"></select>
+        <button id="undo">Use model</button>
+      </div>
+      <p class="guide" id="choice"></p>
+      <div class="answer" aria-live="polite" aria-atomic="true">
+        <span id="cost"></span>
+        <h3 id="sites"></h3>
+        <p id="formula"></p>
+        <div id="score-label"></div>
+        <div id="scores"></div>
+        <strong id="winner"></strong>
+        <p id="truth"></p>
+      </div>
+    </section>
+  </div>
+  <div class="under">
+    <button id="reset">Reset example</button>
+    <a href="#values">Inspect the arithmetic ↓</a>
+    <button id="save">Save this run ↓</button>
+  </div>
+  <section id="explain" class="notes" aria-label="About the experiment">
+    <div>
+      <h2>One calibration, many predictions</h2>
+      <p>At each step, an interior site adds both neighbors to twice its own value. The left edge adds its right neighbor to its own value. Exactly one channel at the edge must be ±1 or ±2. The others must be zero.</p>
+      <p>The model sees how initial sites contribute to the final edge. It requests those <em>coefficients</em> at one earlier step. It never sees this input during design. Try a new input to run the same program again.</p>
+    </div>
+    <div>
+      <h2>Why the shortcut works</h2>
+      <p id="reason"></p>
+      <p>The <a href="../../docs/boundary-signal.md">proof</a> covers this diffusion rule. The six examples come from development. The first fitted checkpoint already finds the two-site rule on each. This shows a real synthesized program. The <a href="../../docs/response-results.md">separate transfer test</a> asks what later training added.</p>
+    </div>
+  </section>
+  <section id="values" aria-labelledby="arithmetic">
+    <h2 id="arithmetic">Follow the arithmetic</h2>
+    <p id="steps"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Exact integer arithmetic by channel">
+      <table>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+        <tbody id="values-body"></tbody>
+      </table>
+    </div>
+    <p>All sums use exact integers. Colors show the channel with the largest absolute value, breaking ties in A, B, C order. Gray means all zero. Darker cells indicate longer binary representations. The edge and selected row are shown at full strength.</p>
+  </section>
+  <section id="twins" aria-labelledby="twin-title">
+    <div class="hed">
+      <h2 id="twin-title">Same final coefficients, different shortcut</h2>
+      <span>Separate test · 20 steps</span>
+    </div>
+    <p>Keep the final row fixed. Replace one or two earlier rows with different coefficients. These alternatives obey the signal promise but have different dynamics. The final policy always asks about step 7. Try step 19 to find the hidden shortcut.</p>
+    <div class="decision">
+      <div class="tabs" role="group" aria-label="Choose a row for the separate comparison">
+        <button id="at7">Step 7</button>
+        <button id="at18">Step 18</button>
+        <button id="at19">Step 19</button>
+      </div>
+      <span id="twin-policy"></span>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Program costs on three instruments">
+      <table>
+        <thead><tr><th scope="col">Instrument</th><th scope="col">Sites read</th><th scope="col">Cost</th><th scope="col">Best</th><th scope="col">Extra</th></tr></thead>
+        <tbody id="price-body"></tbody>
+      </table>
+    </div>
+    <p id="surprise" aria-live="polite"></p>
+    <p>Best means the fewest site reads over all choices of calibration in this compiler. On the original diffusion problem, two reads are optimal even outside that class. <a href="../../docs/response-regret.md">Read the proof and the worst-case guarantee</a>.</p>
+  </section>
+  <section id="limit" aria-labelledby="limit-title">
+    <div>
+      <h2 id="limit-title">How often should the model get its way?</h2>
+      <p>Let the model choose step 7 as often as possible. Set a limit on the expected extra reads compared with the best program, even if someone changes the hidden rows before the draw.</p>
+      <div class="hed"><label for="budget">Maximum expected gap</label><output id="budget-label" for="budget"></output></div>
+      <input id="budget" type="range" min="18" max="36" value="24" aria-label="Maximum expected extra reads">
+      <div class="ends"><span>1.5 · Most cautious</span><span>3 · Always step 7</span></div>
+    </div>
+    <div class="mixture">
+      <h3>One draw per instrument</h3>
+      <div id="shares"></div>
+      <p id="expect"></p>
+      <a href="../../docs/response-projection.md">Why this mix is optimal</a>
+    </div>
+  </section>
+  <footer><a href="../../model/response.json">47 weights</a><a href="engine.js">Simulator</a><a href="README.md">Reproduce</a><span>Runs entirely on this device</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+"use strict";
+const fs=require("node:fs"), assert=require("node:assert/strict");
+const path=require("node:path").join(__dirname,"preview.svg");
+require("./weights.js");
+require("./engine.js");
+require("./chart.js");
+const data=BoundaryChart.preview();
+if(process.argv[2]==="--create")fs.writeFileSync(path,data,{flag:"wx"});
+assert.equal(fs.readFileSync(path,"utf8"),data);
+console.log("Verified preview",Buffer.byteLength(data),"bytes");
