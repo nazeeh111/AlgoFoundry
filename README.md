@@ -28,6 +28,17 @@ gives an example where the guarantee fails.
 [Run the example](docs/boundary-signal.md) · [Model card](model/response.md) ·
 [Weights](model/response.json) · [Training and search history](results/response/training.zlib)
 
+### Did the later training help?
+
+On 256 fresh instruments, the final model used **2,924 site reads**
+after one calibration. The untrained rule needed 3,034. The preceding
+checkpoint needed 2,893 and a fit using paths alone needed 2,890.
+The final model failed the registered test of cumulative improvement.
+Only 51 instruments had a shorter program available.
+
+[What went wrong](docs/response-results.md) · [Protocol](docs/response-plan.md) ·
+[22 policies](results/response-test/comparison.csv) · [All searches](results/response-test/panel.zlib)
+
 ## A rule learned from two opposing signals
 
 A program trained with yes-or-no experiments chose which physical
