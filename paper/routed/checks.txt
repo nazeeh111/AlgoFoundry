@@ -1,0 +1,68 @@
+What one example teaches a signal decoder
+
+Build the manuscript
+  With a current pdfLaTeX installation, run pdflatex routed.tex three
+  times alongside the five supplied vector figures. The references
+  are included. No shell escape or external font files are needed.
+  The smaller archive contains only these six typesetting inputs.
+
+Reproduce the results
+  The full source archive adds anc/. From that directory, run
+
+    python3 -IBu verification/routed_paper.py
+    sh tools/check-routed-paper.sh
+
+  Use Python 3.12 and a POSIX shell. The first command checks the
+  protocol receipt, all 21 registered files, the original journal,
+  ten manuscript tables and their mathematical or empirical inputs.
+  The second runs the complete reconstruction. For that command the
+  selected interpreter also needs NumPy. Training was checked with
+  Python 3.12.13 and NumPy 2.5.5 using a single BLAS thread. Set
+  PYTHON to the absolute path of another interpreter if needed.
+  Network access and Git are unnecessary in this directory. The panel
+  tests use disposable journal fixtures in the working directory.
+
+  This program reads the original data and never registers a new
+  attempt. It retrains the selector and its controls, reruns the
+  panel, independently verifies the matrices, programs and choices,
+  checks all reported tables and rejects changed findings. The
+  selector uses floating-point optimization and rounded deployment
+  weights. Numerical library versions may affect reproducibility.
+
+  To verify chronology with the original Git history available, run
+  sh tools/check-response-panel.sh from the repository root. The
+  history must include training commit 9587099ae411497550946f9781941c83469c2f3d,
+  protocol 5040929c354093c0a98b852b6dcc2f77d178df34, registration
+  a5dbc3ddfa73d0cb061124525213a264cd338ecb and results
+  fbb03ae19c0357bd59d2f2013089b27176a78c0d. A copy of the archive
+  does not independently establish publication dates.
+
+Focused checks without NumPy
+    sh tools/check-routed.sh
+    sh tools/check-routed-transfer.sh
+    sh tools/check-routed-stream.sh
+    sh tools/check-routed-sum.sh
+    sh tools/check-weighted-edge.sh
+
+  These reproduce the signed course, intervention and advice fits,
+  arbitrary-symbol proof, additive extensions and boundary program
+  measurements. Stored CPU observations are validated against the
+  workload and medians. To time the prepared kernels on your machine
+  without changing those observations, use
+
+    python3 -IBu bench/weighted_prepared.py --measure
+
+  The standalone demo is demo/routed/index.html. Open the file locally.
+  The program in bench/routed_student.py emits the student's weights.
+  Its six-file reproduction needs only the two bench scripts
+  routed_train.py and routed_student.py, the three algofoundry files
+  __init__.py, routed.py and routed_transfer.py, and
+  model/routed-teacher.json. Run it from their common root.
+
+Optional figure regeneration
+    python3 -B paper/routed/figures.py
+
+  This uses Matplotlib. The figures are written beside the script
+  under anc/paper/routed. Copy them to the typesetting directory if
+  rebuilding the manuscript with them. Different toolchains can give
+  different PDF bytes. The supplied figures need no regeneration.

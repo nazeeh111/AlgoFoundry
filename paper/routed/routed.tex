@@ -1,0 +1,1545 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=.97in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{21,80,93}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={What one example teaches a signal decoder},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/routed/}}
+\linespread{1.094}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:#1}\raggedright\small\textbf{Figure \thefigure.}\enspace #3
+\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\medskip\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What one example teaches a signal decoder\par}
+\end{center}
+\begin{abstract}
+Can we identify exactly what a learned algorithm carries from one problem
+to another? We study how to locate one marked event after three events
+reach arbitrary channels and their readings merge. Five integer weights
+learned from small signed sums solve every solvable instance, even with
+arbitrary symbol sets. For the selected representation, five comparisons
+are necessary and sufficient to force this guarantee. Omitting one
+arithmetic task leaves one ordering undecided. A preference from an
+earlier checkpoint restores the exact program, as does a simple rule
+that ranks silence last. For equal nuisance magnitudes we prove that
+a learner retaining only its fitted parameters can match replay
+after each task. We show where
+local scoring fails,
+give an exact extension for additive signals, and derive a two-read
+algorithm for a weighted evolution that defeats every scaled distance
+rule of the same form. A separate prospective comparison of 22 search
+policies on 256 instruments failed its criterion for cumulative learning.
+The positive result identifies a transferable constraint under a specified
+representation. It leaves an advantage for sequential discovery unproved.
+\end{abstract}
+
+\section{The value of remembering a comparison}
+Three pulses land in one channel. The marked pulse contributes $+3$,
+the other two $-1$ each. The channel shows a single unit. A unit
+could also come from either nuisance alone. Can a decoder trained
+on other collisions tell that the unit must beat a quiet channel?
+
+\fig{lesson}{.96}{The unit and a residue from a 58-step evolution have
+different full signatures (blue numbers). On the five tests the learned
+program uses, each matches B and C alone. Replaying one earlier task
+lowers the score of silence by two. Both decisions change.}
+
+For these tasks, the uncertainty is precise. All other comparisons that
+matter already follow from the final training block. The missing
+comparison can be transmitted by the earlier weights without sending
+old examples to the new fit. We determine exactly when that works,
+what it costs and which simpler alternatives explain the same success.
+
+\clearpage
+\section{What kind of improvement is at issue?}
+A search can improve its best program, its way of looking for a
+program, or the information it transfers to a new search. Each
+requires different evidence. Measuring the first alone leaves open
+whether the next problem will be any easier.
+
+\lead{Search and representation.}
+Reinforcement learning has produced matrix multiplication and sorting
+algorithms \cite{tensor,dev}. FunSearch and AlphaEvolve evaluate
+generated programs and use promising ones in further search
+\cite{fun,evolve,explore}. Verified mathematical reasoning also
+permits a solver to learn against a precise criterion \cite{proof}.
+DeepCoder learns predictions that guide synthesis. DreamCoder
+learns both search guidance and a reusable library \cite{deep,dream}.
+These examples suggest two separable interventions, changing a
+search policy while holding its compiler fixed, and changing the
+class of programs the compiler can express.
+
+\lead{Transfer.}
+Research on agents that revise their own code and on training across
+optimization tasks makes this distinction material
+\cite{darwin,hyper,evolution,waiting}. For instance, one may train
+on algorithms retained from a population \cite{self}, or keep a
+memory of previous proposals during tree search \cite{musea}.
+These mechanisms make different predictions about what persists
+when the archive is removed. Even if later systems win,
+a change in memory, access to evaluations or the task distribution
+can explain the gain. We ask a narrower question. With the new
+observations and search procedure fixed, can one isolate a past
+constraint in the weights, reverse its effect and prove the full
+extent of the resulting change? Our setting allows exact comparison
+with experience replay \cite{replay}, retention through earlier
+outputs \cite{forget} and minimal teaching sets \cite{teach}.
+
+\lead{Order of events.}
+We first trained a selector to purchase informative observations.
+This resembles learning to choose labels \cite{active}, except that
+the action reveals coefficients for synthesizing a short program.
+Its prospective test failed. Inspection of the returned programs
+suggested a different question. Could a better decoder tolerate an
+extra interfering pulse in exchange for reading one fewer site?
+We developed the three-event learner, its representation, the proofs
+and the following interventions after that inspection.
+
+\lead{Evidential boundary.}
+Sections~\ref{sec:model}--\ref{sec:transfer} present the mechanism
+first. The arithmetic tasks are exposed. A finite certificate extends
+their implications to arbitrary alphabets. Section~\ref{sec:prior}
+reports the earlier prospective result separately. The applications
+after it are mathematical follow-ups on exposed examples. All
+learning uses supplied primitives. The new proofs, adversarial
+families and extensions of the compiler are analytical work.
+
+\clearpage
+\section{When one local score solves the whole problem}\label{sec:model}
+Let each of A, B, C independently choose one of $r\ge3$ channels.
+A is marked. For every subset $I$ of events the same nonempty set
+$E_I$ of symbols applies at each channel. If $I$ is exactly the set
+of arrivals there, any symbol of $E_I$ may be emitted. All joint
+choices are allowed given the routing. The empty set emits one
+fixed symbol called silence. Call the eight sets a \emph{book}.
+A book is solvable if every legal observation identifies the channel
+of A. The decoder knows the book. This is a zero-error requirement
+in the sense of ruling out confusable answers \cite{shannon}. In related signature coding problems
+one designs codewords to reconstruct active subsets from a sum
+\cite{signatures}. Here the emissions are given and only one
+event's destination matters.
+
+Use subset numbers $0,\dots,7$ in the order
+$\varnothing,\mathrm A,\mathrm B,\mathrm{AB},\mathrm C,\mathrm{AC},
+\mathrm{BC},\mathrm{ABC}$, and write $m_i(x)=1$ if $x\in E_i$, zero otherwise.
+Memberships may overlap. The fitted score is
+\begin{equation}\label{eq:score}
+ f(x)=-6m_0(x)+3m_1(x)-3m_2(x)+2m_3(x)-2m_4(x).
+\end{equation}
+The unique highest score wins. No order on the symbols is needed.
+
+\begin{theorem}\label{thm:book}
+A book is solvable if and only if both conditions hold.
+\begin{enumerate}
+\item For disjoint $I,J$ with A in $I$, one has $E_I\cap E_J=\varnothing$.
+\item At least one of $E_2\cap E_3$ and $E_4\cap E_5$ is empty.
+\end{enumerate}
+On every such book the score~\eqref{eq:score} succeeds. So does
+any score with the same five terms and respective coefficients
+$(a,b,c,d,e)$ satisfying
+\begin{equation}\label{eq:margins}
+ c+e>a,\qquad 0>c+d,\qquad e>c,\qquad c+d>e,\qquad b>d.
+\end{equation}
+\end{theorem}
+\begin{proof}
+If condition 1 fails, place $I,J$ at two channels with a common
+emission and route all remaining events to a third. Interchanging
+the first two groups moves A invisibly. If condition 2 fails,
+$(\mathrm{AB},\mathrm C)$ and $(\mathrm B,\mathrm{AC})$ can look alike.
+
+For sufficiency, $a<c+e<c<e<c+d<0<d<b$. By condition 1,
+silence scores at most $a$. A alone scores at least $b$, while
+every rival scores at most $d$. AB scores at least $c+d$, and
+its rival at most $e$. ABC scores at least $c+e$ against silence.
+For AC, if the symbol is outside $E_4$ it scores at least zero and a
+rival B scores at most $c+d<0$. Otherwise it scores at least $e$,
+and condition 2 forces B outside $E_3$, hence down to at most $c$.
+The displayed integers meet all five inequalities.
+\end{proof}
+
+\clearpage
+\subsection{The smallest set of lessons}\label{sec:teach}
+Give A, B and C positive integer magnitudes $T,U,V$ and independent
+signs. A channel reports its sum. A \emph{task} specifies one such
+triple with all signs and routings. Encode a symbol by its signature
+$\sum_{i=0}^7 2^i m_i(x)$. Keeping only the low five bits gives the
+projected signature. For instance $20=4+16$ means that B alone and C
+alone can each produce the symbol, while silence, A alone and AB cannot.
+
+\begin{theorem}\label{thm:teach}
+Fix the five linear features of~\eqref{eq:score}. Exactly five
+individual comparisons, or three signed tasks, are necessary and
+sufficient to force correctness on every solvable book. Among integer
+solutions the five fitted coefficients form the unique solution
+minimizing every absolute coordinate simultaneously.
+\end{theorem}
+
+\tab{lessons}{Five witnesses. Each row requires the left reading to
+beat the right one. The middle column of pairs uses projected signatures.}
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(T,U,V)$ & Readings & Signature pair & Required margin\\
+\midrule
+$(3,1,1)$ & $3-1-1$ vs.\ $0$ & $(20,1)$ & $c+e-a$\\
+$(2,1,4)$ & $2+4$ vs.\ $1$ & $(0,12)$ & $-c-d$\\
+$(2,4,1)$ & $2-1$ vs.\ $4$ & $(16,4)$ & $e-c$\\
+$(2,1,4)$ & $2-1$ vs.\ $4$ & $(12,16)$ & $c+d-e$\\
+$(3,1,1)$ & $3$ vs.\ $1+1$ & $(2,8)$ & $b-d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+All three tasks satisfy Theorem~\ref{thm:book}, so the five margins
+$g_i$ in the table must be positive. Inverting gives
+\[
+ \begin{split}
+ d&=g_3+g_4,\qquad b=d+g_5,\qquad c=-g_2-d,\\
+ e&=-g_2-g_4,\qquad a=c+e-g_1.
+ \end{split}
+\]
+Thus each absolute coordinate has nonnegative integer coefficients
+in the margins. Setting all $g_i=1$ gives~\eqref{eq:score}. Any
+required difference is linear and strictly positive throughout the
+positive orthant, hence has nonnegative margin coefficients with
+at least one positive. Setting one margin to zero and the others to
+one can violate only a positive multiple of that margin. A feature
+difference has entries in $\{-1,0,1\}$, so the multiple must be one.
+
+The comparison lower bound follows. To finish the task lower
+bound, it remains to show that no solvable task can supply two
+of the directions in rows 1, 3 and 4. We do this in the following
+characterization, which uses only the comparison result.
+\end{proof}
+
+\clearpage
+\subsection{Which arithmetic courses force transfer?}
+\begin{corollary}\label{cor:course}
+Among solvable signed tasks with arbitrary positive magnitudes,
+a course forces universal correctness in the selected linear
+class exactly when it includes each of the following types.
+\[
+ (T,U,V)=(3s,s,s)\ \ (s>0),\qquad T=2U,\qquad T=2V.
+\]
+The three types must be represented by different tasks.
+\end{corollary}
+\begin{proof}
+The required differences in rows 1, 3 and 4 cannot hide shared
+bits in a zero coordinate. A winner cannot match silence. A rival
+cannot match A alone. AB and C can never both emit the same
+symbol in a solvable book, so any possible shared AB bit in
+these rows is also excluded. Thus their projected pairs must be
+$(20,1),(16,4),(12,16)$ respectively.
+
+For the first pair the winner has to be ABC and match both
+B and C. This requires $U=V$ and $T=3U$, as $T=U$ is ambiguous.
+In the other two pairs the rival cannot be quiet. The winner must
+be AC matching C in row 3 and AB matching B in row 4, forcing
+$T=2V$ and $T=2U$ respectively. The first type excludes the other two. The last two
+together would give $T=U+V$, so A could imitate BC.
+
+Conversely, the first type supplies rows 1 and 5 by scaling.
+When $T=2U$, solvability excludes $V=U,2U,3U$. Comparing
+$T+V$ with $U$ and $T-U$ with $V$ gives rows 2 and 4.
+For $T=2V$ the symmetric exclusions on $U$ show that comparing
+$T-V$ with $U$ gives row 3. Thus the five margins are enforced.
+\end{proof}
+
+\lead{Independent check on arbitrary magnitudes.}
+Every symbol comes from a coefficient vector in $\{-1,0,1\}^3$.
+Differences of two such vectors give 30 distinct equality planes
+meeting the strictly positive region, after identifying proportional
+normals. A positive triple lies on no plane, on one, or on one of
+82 positive rays obtained by intersecting two planes. Each pattern
+of equalities fixes all symbol memberships and all confusable
+observations. The checker finds a witness for every one of these
+113 patterns among triples with entries at most eight. Exactly 29
+are ambiguous. The rest yield 63 distinct sets of comparisons with
+143 distinct edges in total. This includes magnitudes outside the
+training range by the plane argument. No sampling assumption
+about positive triples is needed.
+
+\lead{An obstruction to learning by scale alone.}
+The final block's score $(-4,3,-3,2,-2)$ passes every solvable
+signed task except multiples of $(3,1,1)$. Its only realizable
+arithmetic error is $(148,65)$, as the enumeration verifies.
+Arbitrarily many other magnitude triples can therefore leave the
+same comparison unresolved.
+
+\clearpage
+\subsection{A finite certificate across arbitrary alphabets}\label{sec:cert}
+Consider the directed graph whose vertices are signatures. Include
+$x\to y$ if, in some solvable book, a marked channel with signature
+$x$ can face another channel with signature $y$. Each edge needs its
+own witness. In particular $(2,1)$ and $(2,5)$ cannot share a book
+because the fixed quiet symbol would have to have two signatures.
+
+\lead{How to reconstruct the graph.}
+Try all ordered pairs of distinct nonzero eight-bit strings. Place
+two distinct symbols in exactly the indicated sets. Fill each still
+empty set with its own private symbol. Reject multiple quiet symbols.
+Try the nine placements with A at the first channel against the nine
+with A at the second, assigning B and C freely among three channels.
+Reject a pair if any two such placements have intersecting symbol
+sets at all three channels. Finally require a placement realizing
+the two symbols in order on channels one and two.
+
+This test is exact. A passing construction is itself a witness by
+Theorem~\ref{thm:book}, since every obstruction there uses at most
+three channels. Conversely, removing all other symbols and adding
+private fillers creates no new overlap between distinct causes.
+Any remaining events of a realized comparison can be put at the
+third channel. The enumeration yields 752 edges, 409 distinct full
+differences and 41 differences on the selected features.
+
+\fig{coverage}{.93}{A. Rows and columns list signatures in increasing
+order with gaps between unused integers removed. The arithmetic
+course observes 103 edges. Red points mark the four errors of the
+fit without replay and take precedence over blue. B. Among 256
+subsets of the eight tests, 32 admit a strict scoring table. Bar
+segments count subsets by the minimum number of score levels.}
+
+The certificate expands all 41 differences as nonzero nonnegative
+integer combinations of the margins in Table~\ref{tab:lessons}.
+In particular the 649 edges absent from arithmetic training give
+no further linear restrictions on these five features. Treating
+them as independent held-out tests would misstate the evidence.
+
+\clearpage
+\subsection{How many membership questions are necessary?}
+A \emph{fixed} choice of memberships projects every signature by
+zeroing unselected bits. A scoring table may be any function of
+the remaining bits, shared across books. No linearity is required.
+
+\begin{proposition}\label{prop:levels}
+Five fixed tests suffice and fewer are impossible. Every feasible
+five-test choice needs six score levels. Six tests permit the
+global minimum of five levels. Allowing questions to depend on
+earlier answers lowers the minimum worst-case depth to four.
+\end{proposition}
+\begin{proof}
+Project the graph of Section~\ref{sec:cert}. A directed cycle,
+including a self-loop, forbids a strict ranking. Otherwise assign
+rank zero to sinks, delete them and repeat with progressively
+higher ranks. Each vertex gets the length in edges of a longest
+path starting there. The number of levels is optimal since the
+vertices of any directed path need distinct scores.
+
+Encode a set of tests by the sum of their bit values $2^i$.
+Across the 256 projections the smallest feasible masks are
+$31,47,55,59,93,117,174,186$, each with five bits and six levels.
+Mask 63 allows five levels. Figure~\ref{fig:coverage} gives the
+complete counts. Even a single signed task $(4,2,1)$ forces five
+levels. Its necessary chain $4>3>2>1>0$ follows by comparing
+$4$ with $2+1$, $4-1$ with $2$, $4-2$ with $1$, and $4-2-1$
+with silence.
+
+For mask 31 the following decision tree computes the graph ranks
+on all realized symbols. Ask each condition only when reached.
+\[
+\begin{array}{ll}
+ \text{If }m_0=1, &\text{return }0.\\
+ \text{Otherwise, if }m_1=1, &\text{return }5.\\
+ \text{Otherwise, if }m_2=1, &\text{return }1+2m_3.\\
+ \text{Otherwise} &\text{return }4-2m_4.
+\end{array}
+\]
+This uses at most four tests. For necessity, give every subset a
+different private symbol. Each of the four disjoint complementary
+pairs of causes requires different scores, since either pair can
+occupy two channels. Follow the branch answering no throughout.
+Three questions leave both symbols in some pair untouched. They
+would receive identical answers and equal scores.
+\end{proof}
+
+\lead{Preparation and use.}
+Certification may inspect all eight sets. Given solvability, compiling
+the linear score accesses just five. For finite sets, accumulate one
+dictionary entry per distinct selected symbol, with absent entries
+scoring zero. Under usual hashing assumptions preparation is linear
+in total selected cardinality. Decoding needs one lookup per channel
+and constant extra space. This cost differs from querying memberships
+on demand. The input must obey the signal promise.
+
+\clearpage
+\section{Learning a local program}\label{sec:fit}
+For each positive magnitude triple in $\{1,2,3,4\}^3$, the trainer
+runs all 27 placements on three channels with all eight sign patterns.
+It records the eight symbol sets and the marked index for each
+observation. If one observation has two correct answers it saves the
+collision and discards that task. Of 64 tasks, 42 are ambiguous.
+For each of the other 22, it saves a witness for every required
+signature comparison. Deduplication leaves 103 pairs.
+
+\lead{Hypothesis search.}
+Try masks by increasing population count, breaking ties by numeric
+value. Reject each cyclic projection with a concrete directed cycle.
+Acyclicity guarantees a table, but may still leave no linear fit.
+For each surviving mask, restrict the incoming weights to the
+selected bits, zero all others and form the distinct masked
+winner-minus-rival vectors $v$. Choose the lexicographically least
+pair $(w\cdot v,v)$. Accept if the first entry is positive. Otherwise
+make the perceptron update $w\gets w+v$ and repeat \cite{novikoff}.
+If 256 updates failed to fit the examples, the search would try
+the next mask. No fit here reached that cap. The cycle check
+and fit use only the source comparisons. The universal graph
+enters the later audit.
+
+\tab{training}{Checkpoints and alternative fits. A failure includes a tie.
+The last two columns count failures on the same sets of 103 observed
+and 752 possible pairs. Rows after the rule are separate controls.}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fit & Mask & Masks tried & Updates & Observed & Possible\\
+\midrule
+Untrained & 0 & 0 & 0 & 103 & 752\\
+Through 2 & 128 & 9 & 1 & 49 & 460\\
+Through 3 & 7 & 38 & 5 & 15 & 96\\
+Through 4 & 31 & 164 & 44 & 0 & 0\\
+\midrule
+Last block alone & 31 & 164 & 38 & 1 & 4\\
+Warm, last only & 31 & 164 & 28 & 1 & 4\\
+Pooled from zero & 31 & 164 & 57 & 0 & 0\\
+Eight features & 255 & 1 & 34 & 0 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first block contains triples of maximum at most two. The next
+two add those of maximum three and four. Each chronological fit
+starts at the preceding weights and includes all earlier tasks.
+There were 13,824 simulated histories, 211 masks tried and 50
+updates across these fits. In one run the arithmetic training and
+controls cost 0.0635 process seconds, excluding startup, serialization
+and downstream checks. Because mask trials and scans have different
+costs, the seven fewer updates than a pooled fit are insufficient
+evidence for an efficiency advantage.
+
+\clearpage
+\subsection{An omission that survives warm initialization}
+The final block alone contains 37 tasks, of which 17 are solvable.
+Among its 97 distinct observed pairs, the edge $(148,65)$ is
+absent. This edge comes from the triple $(3,1,1)$, where the unit
+can be emitted by B, C or ABC. Silence can come from no event
+or from BC. On the five selected tests, these signatures become
+20 and 1.
+
+Both fitting from zero and continuing from the preceding checkpoint
+on the final block alone give $(-4,3,-3,2,-2)$. The unit scores $-5$.
+Silence scores $-4$. Replaying the middle block changes the quiet
+coefficient to $-6$ with all others fixed. Exactly four edges change
+from failures to successes, namely
+\[
+       \{148,212\}\ \times\ \{1,65\}.
+\]
+Their common projection is $(20,1)$. Signature 212 also allows BC.
+It will occur on an actual evolution in Section~\ref{sec:example}.
+
+\fig{updates}{.96}{Two fits from the same earlier checkpoint.
+The diagnostic margin starts positive but changes sign several
+times. Without replay it ends negative after 28 updates. With
+replay, all 752 comparisons hold after 44 updates. The right
+panel uses the full certificate only for diagnosis.}
+
+\lead{Isolating the example.}
+Keep the incoming checkpoint fixed and remove each of the 22
+solvable tasks in turn from the last fit. Only removing $(3,1,1)$
+causes failures. Add each of the five earlier solvable tasks alone
+to the final block. Only that same triple repairs all four
+comparisons. Finally, with mask 31 fixed and weights initialized
+to zero, omit each of the 103 distinct edges in turn. Only omitting
+$(148,65)$ produces errors. These 130 refits isolate the contribution
+of one example for this particular learning algorithm. They do not
+make the other four necessary directions in Table~\ref{tab:lessons}
+redundant. A fit can satisfy a direction even when the retained
+comparisons no longer force it.
+
+\clearpage
+\section{Can weights replace the example?}\label{sec:transfer}
+A new fit sees only the final block. Its first acyclic mask is 31,
+chosen before consulting a teacher. The 97 pairs project to 24
+different pairs. Exactly two observed signatures never win, 1 and
+20. The constraints leave their relative order unknown.
+
+\begin{proposition}\label{prop:advice}
+In the selected linear class, the last block forces every required
+comparison except the four projecting to $(20,1)$. Adding that one
+direction gives precisely the constraints of full replay. Every
+strict fit through magnitude three on mask 7 supplies the direction.
+\end{proposition}
+\begin{proof}
+The last block enforces the last four margins of Table~\ref{tab:lessons}
+and $c-a>0$ in place of $c+e-a>0$. For a reproducible equivalence
+check, invert the five margins as in the proof of
+Theorem~\ref{thm:teach}, replacing $a=c+e-g_1$ with $a=c-g_1$.
+All five margins occur and all 24 differences expand with nonnegative
+coefficients. Repeating on the universal graph gives exactly the four
+stated exceptions. With $(b,c,d,e)=(3,-3,2,-2)$, the choices
+$a=-4,-5,-6$ respectively reverse, tie and satisfy the missing
+order, while fitting the entire block. Projecting all 103 observed
+edges adds just $(20,1)$. On the earlier mask, $(148,65)$ becomes
+$(4,1)$, exactly what remains of $(20,1)$.
+\end{proof}
+
+\tab{advice}{The student asks for a comparison between the two sinks,
+using zeros on omitted inputs. A tie adds nothing. Only the warm
+fit starts at nonzero weights. Errors use all 752 pairs.}
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Condition & Advice & Updates & Margins tested & Errors\\
+\midrule
+Zero teacher & Tie & 38 & 936 & 4\\
+First teacher & Tie & 38 & 936 & 4\\
+Second teacher & $20>1$ & 57 & 1450 & 0\\
+Silence last & $20>1$ & 57 & 1450 & 0\\
+Negated second & $1>20$ & 36 & 925 & 4\\
+Warm start & None & 28 & 696 & 4\\
+Replay from zero & Archive & 57 & 1450 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $>$ denotes a required score comparison. The second teacher
+has weights $(-2,1,-1)$ on silence, A and B. It assigns $-1$ to
+20 and $-2$ to 1. Of its 336 distinct permutations over eight
+positions, 112 give the desired order, 152 reverse it and 72 tie.
+These counts cover all outcomes of the advice interface.
+
+\clearpage
+\subsection{What the intervention identifies}
+The student process reads a complete earlier model, 94 bytes. Only
+a strict preference, or an abstention, reaches its objective. In an
+isolated directory with just that teacher and five program files,
+the student regenerated the final 96 bytes. Neither the earlier
+examples nor the universal certificate were present. The equality
+has a deterministic explanation. The successful cold fits start at zero
+with the same 25 distinct differences, visit the same tie breaks
+and therefore make the same updates.
+
+\lead{Cost.}
+Each condition uses 7,992 histories and 164 mask trials on the
+current block. Each full scan over distinct differences counts
+towards a cap of 1,500 margin evaluations, including the last scan.
+The cap was chosen after pilot runs. For the successful teacher the
+bill is $25(57+1)=1{,}450$. The unsuccessful zero teacher needs
+only $24(38+1)=936$. These counts exclude generating the teacher,
+mask search, reading old data for the replay control and auditing
+the result. The advice saves access to prior training data at fit
+time. There is no saving in measured student evaluations over full
+replay.
+
+\lead{What if the representation changes?}
+Fitting all eight features from zero satisfies every arithmetic
+constraint but fails on nine universal edges. For nonlinear scoring
+tables, the arithmetic graph eliminates exactly the same 224 masks
+as the universal graph. Yet it understates the necessary number of
+levels on masks 221, 223, 245 and 247. Even at mask 31, compiling
+a minimum-depth tree from the arithmetic ranks and applying it to
+the full domain gives 16 failures. A table from the certified ranks
+has none. Separability on the source tasks by itself does not
+identify the desired extension.
+
+\lead{How much experience was necessary?}
+Retaining just the middle and final blocks suffices. A pooled fit
+from scratch finds the same weights. A teacher assigning weight
+$-1$ to the quiet test and zero to everything else also supplies
+the missing direction. Consequently a learned preference is a
+sufficient explanation of this transfer, alongside a very simple
+prior. The experiment cannot establish that learning the teacher
+was necessary or that the three-stage order was beneficial.
+
+\lead{Scope of discovery.}
+The generator, feature dictionary, mask priority, update and
+choice of two sinks were supplied. The search selected a
+representation and fitted its coefficients using mistakes.
+The update rule never queried the universal graph. Prior pilots
+explored other curricula and representation choices. We next ask whether the earlier teacher itself
+needs to retain its examples. We then give a boundary where no
+amount of local training suffices.
+
+\clearpage
+\subsection{When the teacher can discard its own examples}
+Until now the teacher itself could replay earlier tasks. We next
+give it just the current mask and weights. Each new solvable task
+supplies all its observations. If the present score passes all its
+comparisons, keep it. Otherwise perform the original search on
+that task alone, with the present weights as initialization. Call
+the check before fitting a \emph{guard}. The reference learner
+refits after every task on the union of all comparisons so far.
+
+\begin{theorem}\label{thm:stream}
+Starting from zero, the guarded learner without stored examples
+returns the same mask and weights as the reference after every
+prefix of any stream of solvable signed tasks with $U=V$. Across
+the stream it makes at most four searches, tries at most 112 masks
+and makes at most eight updates. Each bound is sharp separately.
+\end{theorem}
+\begin{proof}
+Normalize $U=V=1$. An equality of signed partial sums that varies
+with $T$ has the form $jT=k$, with $1\le j\le2$ and $1\le k\le4$
+integers. Ratios 1 and 2 are ambiguous. The four remaining special
+ratios and the common pattern at all ordinary ratios give five input
+types. The following table describes the fitted states. Coordinates
+are in subset order, including zeros.
+\begin{center}
+\begin{tabular}{@{}clrl@{}}
+\toprule
+Level & Arriving ratio & Mask & Weights\\
+\midrule
+0 & Empty history & 0 & $(0,0,0,0,0,0,0,0)$\\
+1 & $1/2$ & 128 & $(0,0,0,0,0,0,0,1)$\\
+2 & $3/2$ or ordinary & 68 & $(0,0,-1,0,0,0,-1,0)$\\
+3 & $4$ & 7 & $(-1,1,-1,0,0,0,0,0)$\\
+4 & $3$ & 7 & $(-2,1,-1,0,0,0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fit every subset of input types from zero. Its state is the highest
+level present. For each of $32\cdot5=160$ possible arrivals from
+these fits, replay returns the maximum of the current and arriving
+levels. The 25 guarded transitions give the same maximum.
+The independent checker verifies every rejected mask and every
+weight correction. No guarded transition reaches the update cap. Induction proves equality at every prefix,
+including repetitions. Only strict level increases require search.
+Summing the candidate counts $9+27+38+38$ gives 112. The update
+costs into levels 1 through 4 from zero are $1,2,3,5$. They stay
+the same from lower states except for $2\to3$ and $3\to4$, both
+costing two. The path $0\to1\to2\to4$ attains eight updates.
+\end{proof}
+
+\clearpage
+\subsection{What survives a change in the order of experience}
+There are five solvable tasks in the original course through
+magnitude three. Training the teacher from zero on each nonempty
+subset, all 16 containing $(3,1,1)$ supply the correct advice.
+Of the 15 others, 14 reverse the preference and one ties. In fact
+$(-1,1,-2)$ on mask 7 strictly fits all four other early tasks
+and reverses the advice. Training only through magnitude two
+cannot guarantee the desired comparison on that mask.
+
+\tab{streams}{All orders of the five tasks, 1,080 signed placements
+per order. A success means that the resulting teacher lets a fresh
+student recover the released weights. Teacher costs are totals over
+the 120 orders, excluding guard checks and subsequent student fits.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Teacher policy & Successes & Mask trials & Updates\\
+\midrule
+Latest task only & 24 & 15360 & 1080\\
+Replay each step & 120 & 19728 & 804\\
+Guard, latest task & 120 & 7206 & 804\\
+Guard, replay & 120 & 7206 & 804\\
+\bottomrule
+\end{tabular}
+\end{center}
+Always fitting only the arriving task succeeds exactly when the
+decisive one arrives last. In the last control, keep all tasks but
+use the same guard as in Theorem~\ref{thm:stream}. The count of
+mask trials falls just as far. The guard explains the savings in
+search. On this domain discarding the stored observations costs
+nothing in the reported metrics. Checking incoming tasks still
+takes work on every arrival. No wall-clock advantage is implied.
+
+\lead{Where exact reproduction becomes impossible.}
+Consider two one-task histories, $(1,2,2)$ and $(1,2,4)$. Both
+give the identical mask 128 and coefficient vector. Now present
+$(3,1,1)$ to both. Full replay gives mask 7 after the first
+history and mask 35 after the second. No deterministic procedure
+given only that initial model and the new task can return both
+answers. The guarded rule gives mask 7 and forgets the comparison
+$(168,16)$ on the second history. This separates exact replay
+from a weights-only update when the two nuisance magnitudes
+may differ. It places no restriction on an alternative encoding
+of the history or a learner that begins with a universal score.
+
+For the arithmetic counterexample, take the earlier task
+$(1,2,4)$. Put A together with B on one channel, both positive,
+and C on a second. The marked reading 3 can also be produced
+by AC or ABC. Reading 4 is a C symbol. At mask 7 neither passes
+any selected test. The resulting tie is a genuine failure.
+
+Even if \emph{all} tasks have unequal nuisance magnitudes, the same
+obstruction occurs. Start with either $(2,1,4)$ or $(2,3,4)$.
+Both produce mask 160 with weights 2 on AC and 1 on ABC.
+Present $(4,1,2)$ next. Replay gives masks 85 and 15 respectively.
+The guarded rule gives 15 in both cases and loses $(32,140)$
+and $(140,16)$ on the first history.
+
+\clearpage
+\subsection{Why an extra task can save fitting work}
+There is a separate effect of examples on representation search.
+Train from zero on the three tasks in Table~\ref{tab:lessons}.
+These suffice to force the correct score on the selected features.
+But the search also tries smaller representations. Three masks
+pass the cycle test yet have no linear solution. At each, the
+original routine spends the full 256 updates.
+
+\tab{obstruction}{For each mask the listed observed signature
+pairs have projected differences summing to zero. The first row lists a
+repeated pair. A strictly positive score gap on
+every pair would have a strictly positive sum.}
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Mask & Comparisons with multiplicities\\
+\midrule
+170 & $(8,176),(32,140),(192,1),(192,1)$\\
+172 & $(10,1),(34,192),(130,104)$\\
+184 & $(10,4),(34,192),(130,104)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Now add task $(4,2,1)$. It creates cycles on these three masks.
+Every mask before 31 can now be rejected without fitting a single
+weight. The final mask still receives the same 21 distinct
+difference vectors. It therefore learns exactly the same
+coefficients through the same sequence of 57 updates.
+
+\tab{work}{Cost of a cold search with and without the extra task.
+The last column counts distinct margins tested at each scan,
+summed over all scans and all masks.}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Tasks & Histories & Pairs & Mask trials & Updates & Margins\\
+\midrule
+3 & 648 & 33 & 164 & 825 & 15096\\
+4 & 864 & 44 & 164 & 57 & 1218\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra 216 simulated inputs contribute no new constraints to
+the eventual fit. They change how quickly the wrong hypotheses
+can be dismissed. The example was chosen after testing alternatives.
+A feasibility check exploiting the zero sums in
+Table~\ref{tab:obstruction} could avoid the stalled fits even
+without the extra task. The reduction counts specific operations
+and depends on a finite update cap. We have no evidence that a
+policy would select the example efficiently on a fresh domain.
+
+\clearpage
+\section{When local ranking fails}\label{sec:many}
+A fourth event changes the problem. Take independent signs with a
+target of magnitude 10 and nuisances of magnitudes 1, 5 and 8.
+The observation $(1,5,0)$ requires ranking 1 above 5, since
+$10-1-8=1$. But $(1,5,8)$ requires ranking 5 above 1, since
+$10-5=5$. No strict local score can work. We now show that the
+entire task is solvable and derive a control for arbitrarily many
+events. This section assumes addition, unlike Theorem~\ref{thm:book}.
+
+\lead{A general decision procedure.}
+Let each event choose a channel and an amplitude from its own
+nonempty finite set independently. Observations are sums over
+$\mathbb Z$ or $\mathbb Z/m\mathbb Z$ for any $m\ge2$. Use at
+least two channels. Let $D$ contain every attainable pair of
+readings on two channels when the marked event goes to the first.
+Start with $(h,0)$ for each possible marked amplitude $h$. For
+each nuisance add each of its allowed values in turn to either
+coordinate of each current pair and take the union.
+
+\begin{proposition}\label{prop:fold}
+The marked channel can be recovered on every input if and only if
+$D$ is disjoint from its transpose. Given total $q$, the marked
+channel is then the unique one whose value $x$ has $(x,q-x)\in D$.
+\end{proposition}
+\begin{proof}
+A common pair gives indistinguishable assignments on two channels.
+Leave all others empty. Conversely, merge all channels except
+the candidate into one. This produces a legal pair in $D$ if the
+candidate is marked and in its transpose otherwise.
+\end{proof}
+
+\lead{A smaller representation for signed magnitudes.}
+Let the marked amplitudes be $\pm t$ and let the others be
+$\pm b_1,\ldots,\pm b_{n-1}$. Write $B=\sum_i b_i$, let $A$
+be the set of subset sums of the $b_i$, including zero, and let
+$K=A-A$. Thus $K$ consists of sums with coefficients in
+$\{-1,0,1\}$. For independent signs,
+\begin{equation}\label{eq:fold}
+ D=\{(h+B-k-l,l-k)\mid h\in\{t,-t\},\ k,l\in A\}.
+\end{equation}
+Indeed a nuisance excluded from both subset sums contributes
+$+b_i$ to the first channel. Including it in both gives $-b_i$
+there. Including it in exactly one gives either sign on the other
+channel. All combinations are legal. This independence allows
+the use of a one-dimensional table even if many subsets have
+the same sum.
+
+\clearpage
+\subsection{Ambiguity at even periods}
+\begin{theorem}\label{thm:sums}
+For signed magnitudes, recovery is impossible exactly when some
+$r$ satisfies $2r=0$, $r\in K$ and $t-r\in K$. With $s=|A|$,
+a decoder can be compiled in $O(ns)$ expected set operations and
+$O(s)$ entries, using a constant number of lookups per channel.
+\end{theorem}
+\begin{proof}
+The differences of any two nuisance contributions in
+\eqref{eq:fold} are exactly $(u+v,u-v)$ for independent
+$u,v\in K$. Swapping the marked location gives an identical pair
+precisely when one of those differences equals $(t,\pm t)$,
+allowing overall negation. This forces either $2u=0$ or $2v=0$
+and also $u+v=t$. Conversely $u=r$, $v=t-r$ gives $(t,-t)$.
+
+Form $A$ by starting at $\{0\}$ and adjoining a translate of the
+current set by each new magnitude. To test $z\in K$, scan $A$ for
+an $a$ with $a+z\in A$. There are at most two candidates for $r$.
+To decode a total $q$, retain every $k\in A$ with $2k=h+B-q$
+for either sign $h$, at most four in all. A reading $x$ wins when
+$k+q-x\in A$ for a retained $k$, by~\eqref{eq:fold}. These
+bounds count group and expected dictionary operations. They
+assume the observations can be scanned again.
+\end{proof}
+
+Over the integers or at odd periods $r$ can only be zero. The
+four-event example is therefore solvable, since the nuisance
+magnitudes cannot make 10 with coefficients in $\{-1,0,1\}$.
+At period ten, with $t=2$ and nuisances 1 and 4, $2\notin K$
+but $5=1+4$ and $2-5=1-4$ are in $K$. The pair $(1,6)$ can
+be either $(2-1,-4)$ or $(1,2+4)$. Discarding the second half
+of zero would make a false certification.
+
+\lead{Table size.}
+At odd periods $(x,y)\mapsto(x+y,x-y)$ is invertible. For
+fixed $h$ this maps~\eqref{eq:fold} onto the Cartesian square of
+$h+B-2A$. Solvability separates the two sets of totals since an
+overlap forces $t\in K$. Thus $|D|=2s^2$. At period $2s+1$
+take target $s$ and $s-1$ unit nuisances. Then
+$A=\{0,\ldots,s-1\}$, $s\notin K$ and the two tables use
+$2s^2$ and $s$ entries. This compares the explicit tables.
+Over the integers even $s$ can be exponential.
+
+\lead{Check.}
+Direct enumeration generated 354,564 histories, reused across
+periods for 2,321,616 evaluations. Exactly 1,307 of 1,696 signed
+cases and 461 of 480 other cases were ambiguous. The compilers
+matched every ambiguity and every legal answer in their domains.
+
+\clearpage
+\section{The earlier test of cumulative search}\label{sec:prior}
+We report the motivation for the decoder study here to separate a
+prospective test from its mathematical follow-up. During design,
+a search policy observes the last row $B_n$ of an unknown unit
+lower triangular integer matrix and can pay to see earlier rows
+$B_t$. At execution time, initial sites hold vectors $Z_0,\ldots,Z_n$.
+For each $t$, the response
+\[
+ Y_t=\sum_{i=0}^t B_{ti} Z_i
+\]
+has one active coordinate with amplitude in $\{-2,-1,1,2\}$.
+The goal is to identify the last active coordinate using few initial
+vectors. Every response history satisfying the promise is possible.
+Solve recursively for $Z_t$ since $B_{tt}=1$. One purchased row
+during design and one site read during execution are different costs.
+
+\lead{Compiler.}
+Start by reducing $B_n$ modulo four or an odd prime through 59.
+Keep the sparsest result. The primary panel gives $B_0$ for
+free. For each known earlier row, try $u B_n+B_t$ modulo an allowed
+odd prime $p$. Read only sites with nonzero resulting coefficients.
+Choose the coordinate of $uY_n+Y_t$ farthest from a multiple of $p$.
+The distances of $u$ and $2u$ must both exceed two. This suffices
+because the earlier pulse reduces any lead by at most two. Conversely,
+if either distance is at most two for nonzero $u$, the corresponding
+scaled target can itself be an earlier amplitude modulo $p$.
+Interchanging equal contributions on two channels changes the answer
+invisibly. Once a row is known the compiler checks all improving
+periods and optimizes the scale by counting cancellations.
+
+\lead{Learning to choose a row.}
+Scores are dot products on 47 supplied features of time, period,
+support, lower bounds and shifted prefix and suffix agreement.
+Each time takes the best score over its viable periods. On 1,178
+development inputs of orders 7--44, exhaustive feedback cost 11,683
+row purchases and covered 77,629 period and time pairs. Here even
+inspecting time zero was charged. For each improvable case the
+positive reductions in reads, normalized to sum to one, give a
+target distribution. Fit by regularized softmax cross entropy, 120
+full-batch updates on all data so far per block. The blocks use
+counting sequences, weighted paths and products or recurrences.
+Weights are rounded to multiples of $10^{-4}$ between blocks.
+No test-time fitting or cross-case memory is permitted.
+
+\clearpage
+\subsection{The prospective comparison}
+The trained models, decision rules and generators preceded the
+public seed registration. The first recorded draw completed. Each
+of four mechanisms gave 64 distinct inputs of orders 45--76, all
+accepted at the first nonce. They use power series substitution,
+divided differences at quadratic nodes, alternating layered walks
+and mixtures of three translations. The exact terminal rows differ
+from each other and from the exposed wall examples. These changes
+preserve shared algebraic structure. The researcher controlled the commit
+that supplied the seed. The record cannot certify independent
+randomness or exclude all prior exposure.
+
+\lead{Matched information.}
+The same compiler prunes a proposed $(p,t)$ if the suffix after
+$t$ plus any unavoidable diagonal term rules out an improvement.
+Every policy makes exactly 214 first purchases. The other 42
+instruments have no viable purchase. Of 256, only 51 can improve
+on the free starting total of 3,123 reads. Exhaustive pricing places
+the optimum in the registered class at 2,846.
+
+\fig{earlier}{.96}{First-purchase excess over the optimum for eight
+of the 22 policies. Smaller is better. The second checkpoint's
+47 excess reads grow to 78 after the last block. The four family
+totals on the right add to each value on the left.}
+
+\lead{Outcome.}
+The primary rule required strictly beating every other policy.
+The final fit used 2,924 reads, saving 110 over its untrained
+starting point but losing 31 to its preceding checkpoint. Of 55
+first choices changed by the last block, two saved four reads
+in total and seven lost 35. The rest changed no cost. Against
+the fixed shift rule the final fit won on 16 cases and lost on
+seven, yet saved only 28 reads while losing 35. Counting wins
+would reverse the result. The final fit reached the optimum on
+32 of the 51 improvable cases. The 205 inert cases inflate the
+raw hit count of every method.
+
+\clearpage
+\subsection{All controls and the cost of a certificate}
+\tab{panel}{Total reads after at most one or four purchases, numbers
+of cases attaining the optimum, purchases in the four-purchase search
+and purchases to certify in a separate search. The final column gives
+first-purchase wins, ties and losses of the final policy against each
+row. Lower reads and lower purchase counts are better.}
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Policy & One & Four & Hits 1 & Hits 4 & Paid & Proof & W / T / L\\
+\midrule
+Paths only & 2890 & 2879 & 242 & 248 & 761 & 5609 & 1 / 248 / 7\\
+Second & 2893 & 2873 & 241 & 249 & 762 & 5609 & 2 / 247 / 7\\
+No time & 2907 & 2871 & 241 & 247 & 762 & 5609 & 3 / 246 / 7\\
+Shift & 2917 & 2888 & 232 & 237 & 759 & 5608 & 16 / 233 / 7\\
+Final & 2924 & 2882 & 237 & 247 & 763 & 5609 & ---\\
+Pooled & 2924 & 2882 & 237 & 247 & 763 & 5609 & 0 / 256 / 0\\
+Reverse & 2924 & 2881 & 237 & 247 & 763 & 5609 & 0 / 256 / 0\\
+Hybrid & 2929 & 2900 & 229 & 236 & 760 & 5609 & 16 / 236 / 4\\
+Products only & 2932 & 2877 & 235 & 248 & 765 & 5609 & 3 / 253 / 0\\
+Forecast & 2943 & 2917 & 229 & 236 & 760 & 5608 & 17 / 232 / 7\\
+Adaptive & 2943 & 2929 & 229 & 234 & 760 & 5608 & 17 / 232 / 7\\
+First & 2959 & 2882 & 233 & 245 & 766 & 5613 & 7 / 246 / 3\\
+Counts only & 2969 & 2882 & 233 & 245 & 763 & 5611 & 7 / 246 / 3\\
+No shift & 2993 & 2913 & 231 & 243 & 771 & 5610 & 9 / 245 / 2\\
+Network & 3008 & 2941 & 226 & 237 & 769 & 5610 & 18 / 237 / 1\\
+Bound & 3028 & 2886 & 228 & 242 & 760 & 5609 & 16 / 235 / 5\\
+Strict bound & 3028 & 2886 & 228 & 242 & 761 & 5610 & 16 / 235 / 5\\
+Untrained & 3034 & 2915 & 226 & 238 & 760 & 5608 & 19 / 230 / 7\\
+Retrieval & 3046 & 2927 & 223 & 242 & 762 & 5608 & 20 / 231 / 5\\
+Permuted & 3047 & 2963 & 212 & 224 & 779 & 5611 & 33 / 217 / 6\\
+Period & 3054 & 2963 & 214 & 231 & 769 & 5609 & 30 / 225 / 1\\
+Shuffle & 3095 & 3026 & 208 & 215 & 780 & 5610 & 37 / 219 / 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Certification must cover arbitrary unit triangular completions of
+all unseen rows, even those outside the named generators. Any row
+used for an improvement must be known. Each time with bound below
+the optimum must be opened, since its free prefix can attain the bound.
+If none of these rows or the free choices attains the optimum, one
+more purchase is needed. This gives a floor of 5,608, including 5,601
+mandatory purchases. It leaves little room to separate policies.
+
+All eight registered criteria failed, covering the primary win,
+attribution against controls, monotonicity, refits, four purchases,
+certification, family wins and higher-order shifts. At orders
+61--76, raising the period cap to 97 reuses the same 128 inputs.
+The final fit loses in total at both caps. None of the
+controls is a general-purpose language agent.
+
+\clearpage
+\section{From a failed search test to a shorter program}\label{sec:example}
+A row purchase sometimes produced a three-read decision with one
+read at the origin. Suppose $t>0$, set $W=uB_n+B_t$, and delete
+the first coefficient $W_0$. Since $Z_0=Y_0$, the remaining sites
+give a measurement of
+\begin{equation}\label{eq:remove}
+ uY_n+Y_t-W_0Y_0\pmod p .
+\end{equation}
+There are three independent events, routed to channels by their
+active coordinates. For each subset form the set of sums of its
+allowed scaled pulses. Use Theorem~\ref{thm:book} to detect
+ambiguity. Accept the deletion only if every legal comparison of
+the trained score is strict. This requires no further purchase.
+
+\lead{Post hoc intervention.}
+We tried this on the first returned program of every policy on
+every primary input. The final policy produced 17 eligible programs
+and four successful deletions. Each lowered the old optimum by one
+read. Across all policies there were 78 successes on 12 distinct
+inputs. The paths-only fit alone allowed seven deletions. The final
+total of 2,924 would become 2,920 under this enlarged compiler. The
+registered results remain as reported in Table~\ref{tab:panel}.
+
+\tab{repaired}{All successes for the final policy. The old compiler
+was optimal in its own class in each row.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Purchased time & Period & Before & After\\
+\midrule
+Nodes 01 & 44 & 43 & 13 & 12\\
+Nodes 34 & 61 & 59 & 20 & 19\\
+Layers 02 & 23 & 23 & 3 & 2\\
+Layers 34 & 31 & 31 & 3 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two cases have terminal time $2p$ and purchased time $p$.
+They suggest a direct algebraic question. When can two initial
+sites of a weighted evolution isolate exactly the three pulses
+in~\eqref{eq:remove}? The method below uses linearity in the
+spirit of fast prediction for additive cellular automata \cite{moore}.
+The boundary, weights and signal promise matter. We will obtain
+a two-read rule, prove a uniqueness result for the measurement
+and separate learned scores from the distance rule used by the
+earlier compiler. The algebra was derived after examining the
+programs. The fitted models did not supply the proof.
+
+\clearpage
+\subsection{A two-site identity at twice a prime}
+For vector-valued data on the half-line, define
+\[
+ (LZ)_i= Z_{i+1}+d_i Z_i+cZ_{i-1},\qquad
+ Z_{-1}=0,\qquad d_{2j}=a,\quad d_{2j+1}=b .
+\]
+Here $a,b,c$ denote any integer medium parameters, independent of
+the earlier score notation. Write $Y_t=(L^t Z)_0$ for the left
+boundary at time $t$. This gives the unit triangular system of
+Section~\ref{sec:prior}, since only one path from site $t$ can reach
+zero in $t$ steps. The inputs need not be small, even when the
+boundary at every time is a signed pulse.
+
+\begin{theorem}\label{thm:two}
+For every odd prime $p$,
+\begin{equation}\label{eq:two}
+ Z_{2p}-c Z_{2p-2}
+ \equiv Y_{2p}-(a+b)Y_p+(ab-2c)Y_0\pmod p .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $K=(L-aI)(L-bI)$. The terms moving by one site cancel.
+On the even sites $V_j=Z_{2j}$ the induced operator sends $V_j$
+to $V_{j+1}+2cV_j+c^2V_{j-1}$ for $j>0$. At the boundary it
+gives $V_1+cV_0$. Write $e_j$ for evaluation at index $j$ on
+this shorter line. Define
+\[
+ R_0=1,\qquad R_1=x-c,\qquad
+ R_{j+1}=(x-2c)R_j-c^2R_{j-1}\quad (j\ge1).
+\]
+By induction $e_j=e_0R_j(K)$. Put $x=2c+z+w$, where $w=c^2/z$.
+The difference $R_j-cR_{j-1}$ equals $z^j+w^j$ for $j\ge1$.
+Indeed the first two values are $z+w$ and $(z+w)^2-2c^2$,
+and the sequences obey the same recurrence. In characteristic $p$,
+\[
+ R_p-cR_{p-1}=z^p+w^p=(x-2c)^p.
+\]
+The substitution is injective by the leading power of $z$.
+Evaluating at $K$ and using commutation gives
+$(K-2cI)^p=L^{2p}-(a+b)L^p+(ab-2c)I$ modulo $p$, proving
+the identity even when $c=0$.
+\end{proof}
+
+This identity is independent of the pulse promise. Identifying the
+marked channel from its right side is a separate inference problem.
+The two systems below distinguish the effect of the enlarged
+decoder class from the effect of retaining an example.
+
+\clearpage
+\subsection{Two distinct tests of the decoder}
+\lead{Where the distance rule fails.}
+Take $a=b=2$, $c=9$ and $p>38$. The measurement
+\begin{equation}\label{eq:weighted}
+ W=Z_{2p}-9Z_{2p-2}\equiv Y_{2p}-4Y_p-14Y_0\pmod p
+\end{equation}
+has target magnitudes 1 and 2 and nuisance magnitudes 4 or 8 and
+14 or 28. A collision in condition 1 of Theorem~\ref{thm:book}
+would require a signed target to cancel at most one term of each
+nuisance type. This cannot happen over the integers and the
+absolute sum is at most 38. Also adding a target to a B pulse
+of size 4 or 8 cannot yield another such pulse. The differences
+of B pulses are multiples of four of magnitude at most 16. This
+gives condition 2. The learned score works. At $p=43$ the residues
+$(1,35,29)$ have distances $(1,8,14)$ from a multiple of 43.
+The scores are $(3,-3,-2)$ and the first channel is correct.
+Even the fit without replay succeeds on this family.
+
+\lead{Where the omitted example matters.}
+For $p\ge29$ prime set $s=5^{-1}$ modulo $p$ and take
+$a=2$, $b=s-2$, $c=(3s-4)/2$ using integer representatives.
+Equation~\eqref{eq:two} gives
+\[
+ -5(Z_{2p}-cZ_{2p-2})\equiv -5Y_{2p}+Y_p+Y_0 .
+\]
+The amplified target has distance at least five and together the
+other pulses can reduce its lead by at most four. Thus distance
+works here. Place amplitudes $1,1,2$ respectively on one channel.
+The result is $-2$ and the other channels are quiet, giving
+signatures 212 and 65. Figure~\ref{fig:lesson} explains the reversal.
+A certifying compiler rejects the unreplayed final fit. Both the
+second checkpoint and pooled fit also succeed on this family.
+
+\lead{Which programs did the selector actually find?}
+At step 86 the policy requested time 43 and returned site and weight
+pairs $(0,18),(84,13),(86,32)$ modulo 43. The deletion leaves $32W$.
+At step 58, with $(a,b,c)=(2,4,7)$, it requested time 29 and returned
+$(0,28),(56,6),(58,24)$ modulo 29. Again the first term can go.
+Across primes 41--127 in the first family and 29--127 in the second,
+the one-purchase search enabled deletion on only 2 of 19 and 8 of
+22 cases. This development search charges time zero and can spend
+its budget there. The formula targets time $p$ directly and covers
+both families throughout their stated ranges.
+
+\clearpage
+\subsection{Optimal read counts and a uniqueness theorem}
+Fix the first medium $(2,2,9)$ and write $n=2p$ for $p>38$ prime.
+All histories have at least three channels. A \emph{projection} here
+produces one vector by applying the same linear combination modulo
+$p$ to every channel of the chosen sites. The decoder sees that
+vector and knows the program. It may use any decision rule.
+
+\begin{theorem}\label{thm:unique}
+Every universally correct projection using at most two initial sites
+is a nonzero multiple of~\eqref{eq:weighted}. If $p\equiv1\pmod3$,
+two reads are also optimal among all deterministic algorithms given
+the unreduced integer vectors.
+\end{theorem}
+\begin{proof}
+A site below $n$ alone leaves $Y_n$ free, and sites beyond $n$ are
+unrestricted. If $p\equiv1\pmod3$, take $Z_i=3^i h_i$ in one channel,
+where $h_i$ repeats $1,-1,0$. Substitution gives $LZ=-Z$. Thus
+$Y_t=(-1)^t$ in that channel, yet $Z_n=0$ since $n\equiv2\pmod3$.
+Changing channels gives the same raw vector at $n$ and a different
+answer. Only the prefix through $n$ is needed. This proves the
+unrestricted assertion.
+
+For projections, any nonzero coefficient beyond $n$ lets the free
+tail mask the whole vector. Omitting $n$ leaves the answer free.
+Normalize its coefficient to one and define
+\[
+ P_0=1,\quad P_1=x-2,\quad
+ P_{j+1}=(x-2)P_j-9P_{j-1}.
+\]
+Then $Z_j=(P_j(L)Z)_0$. Hence the candidate has response polynomial
+$D=P_n+vP_i$ for some $0\le i<n$, allowing $v=0$. A coefficient
+of $x^j$ in $D$ multiplies the independently selectable $Y_j$.
+
+\lead{Two dense ranges.}
+We show that the coefficients of $P_n$ at indices $1,\ldots,p-2$
+and $p+1,\ldots,2p-2$ have no adjacent zeros within either range
+modulo $p$. Put $x-2=z+w$, $w=9/z$. The recurrence gives
+$P_j=(z^{j+1}-w^{j+1})/(z-w)$ and therefore
+$P_{2p-1}\equiv(x^p-2)P_{p-1}$. Adding the relations for
+$P_n+9P_{n-2}$ and $P_n-9P_{n-2}$ gives
+\[
+ 2P_n\equiv (x-2)(x^p-2)P_{p-1}+x^{2p}-4x^p-14 .
+\]
+The coefficients just below the leading one in $P_j$ are $-2j$
+and $4\binom j2-9(j-1)$ by induction. In $P_{p-1}$ they reduce to
+2 and 22. The two right endpoints in $P_n$ are thus $-18$ and 9.
+
+\clearpage
+\noindent
+The rescaling $P_j=3^j U_j((x-2)/6)$ of the Chebyshev polynomial
+of the second kind gives \cite{cheb}
+\[
+ \mathcal L P_j=j(j+2)P_j,\qquad
+ \mathcal L=((x-2)^2-36)\partial_x^2+3(x-2)\partial_x .
+\]
+This is an integer polynomial identity. Modulo $p$ we have
+$\mathcal L P_n=0$. In the equation at degree $k$, the coefficient
+multiplying the term of degree $k+2$ in $P_n$ is $-32(k+1)(k+2)$.
+It is invertible for any three consecutive indices in either range.
+Since no lower index than $k$ enters the equation, adjacent zeros
+propagate forward, contradicting the nonzero endpoint.
+
+\lead{Every competing projection has many earlier terms.}
+If $i\le p$ the upper range is unchanged. If $i=n-2$, the identity
+for $W$ shows that this range is multiplied by $1+v/9$. Thus
+unless $i=n-2$ and $v=-9$, these cases give at least
+$\lfloor(p-2)/2\rfloor$ nonzero earlier coefficients. For the
+remaining $p<i<n$ the value $\lambda=i(i+2)$ is nonzero modulo
+$p$. We have $P_n=D-\mathcal L D/\lambda$. Four consecutive zeros
+of $D$ inside either range would give two consecutive zeros of
+$P_n$. Hence at least $2\lfloor(p-2)/4\rfloor$ earlier coefficients
+are nonzero. Each bound is at least $(p-1)/3$ for $p>38$.
+
+\lead{An exact ambiguity.}
+Put every response in a common channel. Each of the $m$ nonzero
+earlier coefficients offers four possible residues in that channel.
+The Cauchy--Davenport bound \cite{sumset} gives at least
+$\min(p,1+3m)=p$ choices of their sum. Choose it to cancel the
+last pulse. The resulting zero vector is possible on any channel.
+The triangular inverse makes each response history legal over
+the integers. This excludes every rival projection. The surviving
+one works by the decoder proof above.
+\end{proof}
+
+To clarify the strength of the counting argument, let $p=43$.
+The two ranges each contain 41 positions. Losing three out of
+every four terms would still leave at least 20 nonzero earlier
+coefficients across them. Only 14 are needed to guarantee the
+cancellation. The chosen measurement has just two, at times zero
+and 43. The argument uses independence of pulse choices across
+time, even though the corresponding initial vectors need not be
+independent.
+
+The two conclusions have different quantifiers. When $p\equiv2
+\pmod3$ the argument still excludes a one-site projection modulo
+$p$. We leave open whether one raw integer vector could suffice
+at those periods. At $p=43$ even a deterministic procedure without
+a linearity restriction needs two sites. The unrestricted bound
+holds for infinitely many primes. Indeed, for any finite list of
+primes congruent to one modulo three, take $a$ to be three times
+their product. A prime divisor of $a^2+a+1$ lies outside the list,
+differs from three and gives $a$ multiplicative order three.
+
+\clearpage
+\subsection{Why rescaling cannot repair the distance rule}
+A radial decision selects the coordinate of strictly largest
+distance to a multiple of $p$. The projection may choose any
+sites and coefficients, at the same fixed period as above.
+\begin{theorem}\label{thm:radial}
+A radial decision from one shared projection requires exactly
+three sites on the medium $(2,2,9)$ for every prime $p>38$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:unique} leaves only multiples of $W$ for two sites.
+Write $\dist{x}$ for distance to the nearest integer. Reflect the
+multiplier divided by $p$ into $\theta\in[0,1/2]$ and set
+\[
+ F=\min(\dist{\theta},\dist{2\theta}),\qquad
+ G(x)=\max(\dist{x},\dist{2x}).
+\]
+Separate the three pulses. Success requires $F$ to exceed both
+$G(4\theta)$ and $G(14\theta)$. Now put the first nuisance on the
+weakest target with opposing sign. The other can still be on a
+rival. Thus $F>G(4\theta)+G(14\theta)$ is necessary.
+
+Since $F\le1/3$, both terms must be below $1/3$. For $G(x)<1/3$
+we have $\dist{x}<1/6$ and $G(x)=2\dist{x}$. Hence $\theta$ is
+within $1/24$ of $0,1/4$ or $1/2$. Near the endpoints
+$G(4\theta)\ge F$. Otherwise set $h=|\theta-1/4|$. Then
+$G(4\theta)=8h$ and $F\le1/4+h$, so $h<1/28$. The condition
+$G(14\theta)<1/3$ implies $h>1/42$. Thus $G(14\theta)=1-28h$
+and the sum is $1-20h\ge1/4+h$, a contradiction.
+
+Add $14Z_0$ to $W$ and multiply by $(-4)^{-1}$. The earlier pulse
+has size at most two. The target has distance at least $(p-2)/4>2$.
+The radial comparison now works.
+\end{proof}
+
+\fig{limits}{.93}{A. Even a continuous scale cannot make the target
+curve exceed the nuisance sum. B. Minimum number of earlier terms
+among competing projections, computed at 21 primes. The dashed
+threshold suffices for an exact cancellation. The proof covers
+every prime in the stated range.}
+
+\clearpage
+\section{Execution, verification and practical limits}\label{sec:cost}
+The two-site measurement and a table of scores take linear time in
+the channel count. With the pulse sizes fixed, the sparse dictionary
+has a bounded number of entries independent of $p$. In contrast,
+evaluating all intermediate sites of the half-line evolution for
+$2p$ steps takes quadratically many vector updates. The latter is
+unnecessary even for recovering the full last vector modulo $p$.
+Indeed the Laurent substitution in Theorem~\ref{thm:unique} gives
+$Y_p\equiv Z_p-9Z_{p-2}+2Z_0$ and hence
+\[
+ Y_{2p}\equiv W+4(Z_p-9Z_{p-2})+22 Z_0\pmod p .
+\]
+All these costs count arithmetic operations. Exact integer inputs
+can grow, so a constant read count need not give constant time.
+
+\tab{cost}{Median process microseconds per input for prepared Python
+programs. Each of nine batches repeated four constructed inputs
+256 times. The order of methods rotated. All four use dense residue
+tables and the same maximum operation on legal inputs.}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Steps & Channels & Two, fitted & Two, graph & Three, radial & Five, exact\\
+\midrule
+86 & 3 & 1.148 & 1.150 & 1.213 & 1.839\\
+86 & 16 & 3.884 & 3.840 & 4.555 & 7.233\\
+194 & 3 & 1.379 & 1.374 & 1.575 & 2.098\\
+194 & 16 & 4.656 & 4.711 & 5.548 & 8.556\\
+502 & 3 & 2.036 & 1.997 & 2.335 & 3.064\\
+502 & 16 & 8.298 & 8.325 & 9.418 & 13.977\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The graph method computes a ranking for this instrument by sorting
+its comparisons. It has no fitted weights. The two-site loops are
+identical and show no clear speed difference. An initial timing
+comparison at 86 steps and three channels gave 1.205 against 1.857
+microseconds for two versus three reads. Only the former used a
+lookup. Matching lookups reduced the gap to 0.065 microseconds.
+
+At that setting median preparation times in column order were
+62.234, 92.562, 11.266 and 0.359 microseconds using batches of
+64 preparations. At the displayed rates it takes about 784 uses
+to repay the fitted table's extra setup versus the radial one.
+The dense tables use $O(p)$ storage. These shared-CPU observations
+exclude discovery and input generation and provide no portable speed
+guarantee.
+
+A separate implementation reconstructed 41 measurements, checked
+70,848 signed placements and 164 complete integer trajectories, and
+counted earlier terms for 469,472 normalized alternatives across
+21 primes. The finite checks complement the infinite-family proofs.
+
+\clearpage
+\section{What the evidence supports}
+\lead{One exact mechanism.}
+Within a selected representation, the earlier example imposes a
+previously free direction on a score. We can recover a teacher's
+choice, remove the evidence that forced it, reverse the choice,
+observe the changed coefficients and list \emph{all} consequences
+on solvable books. This is stronger attribution than a difference
+of aggregate test scores. It also explains why increasing the number
+of features need not improve extrapolation. The proof uses the
+constraints tied together by the representation.
+
+\lead{Two ways to falsify a stronger reading.}
+First, a rule that always puts the quiet test last conveys exactly
+the same advice to the student. Second, the examples requiring a
+better decoder and those requiring retention are different.
+Distance succeeds on the 58-step family, while the last-block fit
+without replay succeeds on the 86-step family. It would be
+incorrect to attribute the two-versus-three read separation to the
+replayed example. A table derived from the comparison graph also
+achieves the two-read result without fitting.
+
+\lead{The exact role of memory.}
+The equal-nuisance stream has a sufficient state among the learned
+weights and mask. The same representation loses information on
+unequal nuisances. Knowing the final scores alone cannot reveal
+whether this failure occurred. A prefix-by-prefix comparison with
+a learner that retains its data exposes it directly.
+
+\lead{What remains unresolved.}
+The prospective test showed a gain over a zero policy and a loss
+against several inexpensive controls. The exact study after it
+cannot replace an independent test. We lack matched comparisons
+to general frozen language models and general autonomous agents.
+The evidence supplies no scaling law and no empirical reason to
+increase parameter count. The selection space, pulse constraints,
+noise-free arithmetic and exact access to emission sets are strong
+restrictions. The signal examples are constructed systems. The
+read count measures an information requirement, with no claim
+about field measurements or end-to-end simulation speed.
+
+\lead{Conclusion.}
+Here an earlier experience can be reduced to a strict comparison.
+In this representation that comparison predicts the precise
+change to a decision at another horizon. One practical
+test of a proposed transfer mechanism is whether a simpler
+source of the same information can be substituted. In this case
+it can. Identifying the constraint gives a working decoder, a
+test of its limits and a specific reason to withhold a broader
+claim of cumulative algorithmic ingenuity.
+
+\clearpage
+\appendix
+\section{Reconstruction and resource accounting}
+\lead{Materials.}
+The supplementary archive includes the parameters, arithmetic
+observations, rejected masks, optimization histories, controls,
+certificates, full panel and code. The primary decoder occupies
+96 bytes including the mask and feature order. Its SHA-256 digest is
+\begin{center}
+\code{cc40f70da87f4c078ec9993cb1b29be02d1d79eb3e6748c66da44d9626a5152b}.
+\end{center}
+From the archive's \code{anc} directory the following commands
+rebuild the decoder, check transfer and retention, verify the additive extension
+and reproduce the two-site applications, respectively.
+\begin{quote}\small\ttfamily
+sh tools/check-routed.sh\\
+sh tools/check-routed-transfer.sh\\
+sh tools/check-routed-stream.sh\\
+sh tools/check-routed-sum.sh\\
+sh tools/check-weighted-edge.sh
+\end{quote}
+These checks use Python 3.12 and its standard library.
+The full reconstruction, including the earlier selector training,
+also uses NumPy (tested with 2.5.5). For the full replay run
+\mbox{\code{sh tools/check-routed-paper.sh}}.
+The manuscript can be compiled separately using pdf\LaTeX{} with
+the included vector figures.
+
+\lead{Integrity and scope.}
+The selector weights, protocol, registration and panel
+results correspond to repository revisions
+\code{9587099ae411}, \code{5040929c3540}, \code{a5dbc3ddfa73}
+and \code{fbb03ae19c03}, respectively. The protocol determines
+the seed, family draws, rejections, compiler, tie rules and
+outcomes. The offline checker verifies the supplied manifest and
+journal, replays the first panel and reconstructs its matrices,
+programs, purchases and decisions independently. Only the
+full-history check can confirm revision ancestry. Neither check
+establishes independent custody of the draw.
+
+\lead{Work outside deployment.}
+The 47-weight selector and controls used 5.70 process seconds in
+the original training run. The panel took 18.661 process seconds,
+including shared preparation and recording. Of these, ranking
+and both schedules used 0.445 for the final fit, 0.142 for the shift
+rule and 5.295 for the 392-parameter network. A separate
+reconstruction used 50.48 user and 1.58 system seconds. Across
+384 input and cap settings it checked 8,448 policy runs, 217,007
+purchases and 579 program specifications counted within settings.
+Compute, training and manual development costs differ. The records
+do not support a total cost for all exploratory research.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{6pt plus 1pt}
+\bibitem{tensor}
+A. Fawzi et al.
+\href{https://doi.org/10.1038/s41586-022-05172-4}{Discovering faster
+matrix multiplication algorithms with reinforcement learning}.
+\emph{Nature} 610, 47--53, 2022.
+\bibitem{dev}
+D. J. Mankowitz et al.
+\href{https://doi.org/10.1038/s41586-023-06004-9}{Faster sorting
+algorithms discovered using deep reinforcement learning}.
+\emph{Nature} 618, 257--263, 2023.
+\bibitem{fun}
+B. Romera-Paredes et al.
+\href{https://doi.org/10.1038/s41586-023-06924-6}{Mathematical
+discoveries from program search with large language models}.
+\emph{Nature} 625, 468--475, 2024.
+\bibitem{evolve}
+A. Novikov et al.
+\href{https://arxiv.org/abs/2506.13131}{AlphaEvolve: A coding agent
+for scientific and algorithmic discovery}. arXiv:2506.13131, 2025.
+\bibitem{explore}
+B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner.
+\href{https://arxiv.org/abs/2511.02864}{Mathematical exploration
+and discovery at scale}. arXiv:2511.02864, 2025.
+\bibitem{proof}
+T. Hubert et al.
+\href{https://doi.org/10.1038/s41586-025-09833-y}{Olympiad-level
+formal mathematical reasoning with reinforcement learning}.
+\emph{Nature}, online publication, 2025.
+\bibitem{deep}
+M. Balog, A. L. Gaunt, M. Brockschmidt, S. Nowozin and D. Tarlow.
+\href{https://arxiv.org/abs/1611.01989}{DeepCoder: Learning to
+write programs}. arXiv:1611.01989, 2016.
+\bibitem{dream}
+K. Ellis et al.
+\href{https://arxiv.org/abs/2006.08381}{DreamCoder: Growing
+generalizable, interpretable knowledge with wake-sleep Bayesian
+program learning}. arXiv:2006.08381, 2020.
+\bibitem{darwin}
+J. Zhang, S. Hu, C. Lu, R. Lange and J. Clune.
+\href{https://arxiv.org/abs/2505.22954}{Darwin Godel Machine:
+Open-ended evolution of self-improving agents}.
+arXiv:2505.22954, 2025.
+\bibitem{hyper}
+J. Zhang et al.
+\href{https://arxiv.org/abs/2603.19461}{Hyperagents}.
+arXiv:2603.19461, 2026.
+\bibitem{evolution}
+Y.-J. Lee et al.
+\href{https://arxiv.org/abs/2606.29082}{Evolution fine-tuning:
+Learning to discover across 371 optimization tasks}.
+arXiv:2606.29082, 2026.
+\bibitem{waiting}
+A. Surina, T. Foster, L. Kirsch and E. Hughes.
+\href{https://arxiv.org/abs/2612.06167}{Waiting for G\"odel:
+Do self-improving agents improve at improving?}
+arXiv:2612.06167, 2026.
+
+\clearpage
+\bibitem{self}
+C. Lu, K. Xue, S. Xu, M. Yuan and C. Qian.
+\href{https://arxiv.org/abs/2609.38757}{Self-evolving algorithm-design
+agents: Escaping in-context evolutionary stagnation via population-curated
+policy optimization}. arXiv:2609.38757, 2026.
+\bibitem{musea}
+R. Zhang et al.
+\href{https://arxiv.org/abs/2612.32345}{MUSEA: Towards sample-efficient
+recursive self-improvement in algorithm synthesis}.
+arXiv:2612.32345, 2026.
+\bibitem{replay}
+D. Rolnick et al.
+\href{https://arxiv.org/abs/1811.11682}{Experience replay for
+continual learning}. \emph{NeurIPS}, 2019.
+\bibitem{forget}
+Z. Li and D. Hoiem.
+\href{https://arxiv.org/abs/1606.09282}{Learning without forgetting}.
+arXiv:1606.09282, 2016.
+\bibitem{teach}
+D. S. Brown and S. Niekum.
+\href{https://arxiv.org/abs/1805.07687}{Machine teaching for
+inverse reinforcement learning: Algorithms and applications}.
+arXiv:1805.07687, 2018.
+\bibitem{active}
+K. Konyushkova, R. Sznitman and P. Fua.
+\href{https://arxiv.org/abs/1703.03365}{Learning active learning
+from data}. arXiv:1703.03365, 2017.
+\bibitem{shannon}
+C. E. Shannon.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error
+capacity of a noisy channel}. \emph{IRE Transactions on Information
+Theory}, 1956.
+\bibitem{signatures}
+G. Erdo\u{g}an, G. Maringer and N. Polyanskii.
+\href{https://arxiv.org/abs/2206.10735}{Signature codes for a noisy
+adder multiple access channel}. arXiv:2206.10735, 2022.
+\bibitem{novikoff}
+A. Novikoff.
+\href{https://cs.uwaterloo.ca/~y328yu/classics/novikoff.pdf}{On
+convergence proofs for perceptrons}. \emph{Symposium on the
+Mathematical Theory of Automata}, 1962.
+\bibitem{moore}
+C. Moore.
+\href{https://arxiv.org/abs/adap-org/9701001}{Quasi-linear cellular
+automata}. arXiv:adap-org/9701001, 1997.
+\bibitem{cheb}
+F. W. J. Olver et al., editors.
+\href{https://dlmf.nist.gov/18.8}{Differential equations},
+\S18.8 in the \emph{NIST Digital Library of Mathematical Functions}.
+\bibitem{sumset}
+N. Alon, M. B. Nathanson and I. Z. Ruzsa.
+\href{https://web.math.princeton.edu/~nalon/PDFS/anrf3.pdf}{The
+polynomial method and restricted sums of congruence classes}.
+\emph{Journal of Number Theory} 56, 404--417, 1996.
+\end{thebibliography}
+\end{document}

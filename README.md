@@ -16,6 +16,11 @@ candidate algorithms and independent checks separate.
 
 ## One earlier example changes the answer
 
+**[Read the paper](paper/routed/routed.pdf)** ·
+[LaTeX and figures](paper/routed/arxiv.zip) ·
+[Offline experiments](paper/routed/source.zip) ·
+[Reproduction instructions](paper/routed/)
+
 Three signals collide. Which site received the marked one? A trained
 96-byte model finds it whenever any decoder can, under the
 [three-event assumptions](docs/routed.md). The proof checks all
@@ -38,6 +43,18 @@ limits the claim about learning from the order of experience.
 [Can the weights replace the example?](docs/routed-transfer.md)
 One preference from an earlier checkpoint restores the same program
 in a fresh fit. A simple rule that puts silence last does it too.
+
+[Can the teacher discard its own examples?](docs/routed-stream.md)
+With equally strong nuisance signals, it can match full replay
+after every task by keeping its weights whenever they still work.
+With unequal strengths, two histories can leave identical weights
+yet require different decisions on the very next task.
+
+With **four signals**, even a perfect local score can fail. For
+additive readings, [one table of subset sums](docs/routed-sum.md)
+handles any number of signals of fixed magnitudes with independent
+signs. The 64-event example uses 64 entries in place of 8,192 pairs.
+This extension came from analyzing the failure of local scoring.
 
 ### An 86-step prediction from two sites
 
