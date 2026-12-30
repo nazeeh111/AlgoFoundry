@@ -86,6 +86,22 @@ handles any number of signals of fixed magnitudes with independent
 signs. The 64-event example uses 64 entries in place of 8,192 pairs.
 This extension came from analyzing the failure of local scoring.
 
+### How much do we need to know about silence?
+
+An empty site reads as quiet. A collision can look quiet too.
+A [48-byte model](model/routed-quiet.md) trained on small signed
+sums lets a decoder ignore many possible causes of silence, even
+with arbitrary symbol emissions and more events than it trained on.
+For example, with 64 events and 62 nonquiet sites, it needs **no
+queries about silence**. With 61 nonquiet sites, asking only about
+individual events suffices. Both cutoffs are optimal under the
+[instrument assumptions](docs/routed-quiet.md).
+
+[Why the cutoff is exact](docs/routed-quiet.md) ·
+[Weights](model/routed-quiet.json) ·
+[Training trace](results/routed/quiet-fit.zlib) ·
+[Run the checks](tools/check-routed-quiet.sh)
+
 ### An 86-step prediction from two sites
 
 The earlier search policy picked step 43 and produced a program
