@@ -65,6 +65,19 @@ bits per stream. Its static tables are separate.
 [Identify the state in four trials](docs/routed-probes.md) ·
 [Ten witnesses](results/routed/replay-witnesses.json)
 
+### Does experience reduce the work on the next task?
+
+With the published replay rule, the minimum worst-case number of
+comparisons falls on 1,101 of 2,925 transitions and stays level on
+the rest. A single change to how training breaks ties can reverse
+the result. In one case the number of possible successors drops
+from 18 to 12 while the comparisons needed rise from six to seven.
+The bound applies to comparisons of signed partial sums.
+
+[Try the decision trees](docs/routed-signs.md) ·
+[Compiled model](model/routed-signs.json) ·
+[Run the checks](tools/check-routed-signs.sh)
+
 ### More than three signals
 
 With **four signals**, even a perfect local score can fail. For
