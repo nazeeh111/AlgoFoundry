@@ -1,0 +1,1567 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=.97in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{link}{RGB}{16,83,93}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={The value of a counterexample in signal decoder synthesis},pdfauthor={}]{hyperref}
+\graphicspath{{./}{paper/seven/}}
+\linespread{1.085}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:#1}\raggedright\small\textbf{Figure \thefigure.}\enspace #3
+\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\refstepcounter{table}\label{tab:#1}\noindent{\small\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\round}{\operatorname{round}}
+\clubpenalty=10000
+\widowpenalty=10000
+\postdisplaypenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The value of a counterexample\\[3pt] in signal decoder synthesis\par}
+\end{center}
+\begin{abstract}
+A verifier tests a proposed decoder and reveals one comparison it
+fails. How much experimentation can that answer save? For a class of
+instruments with arbitrarily many events and a library of 14,896
+integer programs, the exact worst case is seven adaptive proposals
+or 75 proposals chosen in advance. Both counts include acceptance.
+The upper bound replaces unbounded instruments by 75 sets of
+possible comparisons. Explicit four-event instruments certify both
+lower bounds, even with a fixed hidden order of mistakes.
+In a separately registered trial, a learned ranking reduced total
+cost from 291 to 64 across checkpoints on 42 distinct feasible
+tasks. Simple success counts achieved 62 and beat the final
+ranking under every feedback order. After seeing these tasks we
+prove that 53 is optimal and achievable while preserving the
+seven-proposal guarantee. The separation identifies what feedback
+can buy and how much of that opportunity the learner missed.
+\end{abstract}
+
+\section{One failure can make the next program worse}
+Four signals reach four sites. One signal carries a mark. Several
+combinations can produce the same reading. We want a short program
+that always gives the marked site the highest score. A first attempt
+fails on 216 histories. Two corrections later it fails on 300.
+Is the search learning anything?
+
+\fig{path}{.97}{One seven-step search on a single instrument. Before
+each submission the number of possible sets in our upper bound falls.
+The number of histories without a unique correct maximum can rise.
+Only the verifier sees the test set. The counts at right are an audit.}
+
+The search is eliminating possible explanations of the instrument.
+A correction need only make the remaining problem easier. This
+distinction gives an exact worst-case guarantee, and a way to
+measure the separate contribution of experience.
+
+\clearpage
+\section{What is being learned?}
+A familiar answer to a failed test is to revise the program.
+A second possibility is to revise the procedure that chooses the
+next program. To distinguish them, we study a small enough problem
+to price an optimal search, run a registered comparison and then ask
+how much improvement was still possible.
+
+\lead{Search and proof.}
+AlphaTensor and AlphaDev use reinforcement learning to find
+algorithms for matrix multiplication and sorting \cite{tensor,dev}.
+FunSearch and AlphaEvolve use program evaluation to guide further
+generation \cite{fun,evolve}. Formal proof systems make the
+acceptance condition particularly clear in mathematical reasoning
+\cite{proof}. An important open issue for this study is attribution.
+The cost of a later success can change because the weights learned
+a useful preference, a library grew, or the verifier disclosed more.
+
+\lead{Learning across tasks.}
+DeepCoder learns predictions to guide synthesis and DreamCoder
+learns reusable programs as well as search guidance \cite{deep,dream}.
+The Darwin G\"odel Machine and Hyperagents explore changes to agents
+and their improvement procedures \cite{darwin,hyper}. Recent work
+studies transfer by fine-tuning on many optimization tasks, recursive
+improvement in synthesis, and how to measure an improving rate of
+improvement \cite{evolution,musea,waiting}. We ask a narrow question
+that permits exact controls. With representation and inference rules
+held fixed, does learning the value of a successful guess outperform
+learning just its frequency?
+
+\lead{What the verifier reveals.}
+Counterexample-guided synthesis alternates candidate generation and
+verification \cite{sketch,jha,neural}. Here a program must satisfy
+an unknown set of strict inequalities. The oracle can give a missing
+inequality but cannot object that a proposal satisfies \emph{more}
+inequalities than necessary. Many programs can be correct. This is
+a one-sided covering problem, different from identifying a concept
+exactly by equivalence queries \cite{chase,braverman}. A fixed
+priority order also induces dependences absent from fresh random
+counterexamples \cite{angluin}. Recent studies of reasoning agents
+and feedback in algorithm discovery further motivate controlling
+both cost and information \cite{liu,feedback}.
+
+\lead{Our contribution.}
+For one precise family we give matching upper and lower bounds,
+a verifier-independent comparison of the two training objectives
+over all priority orders, and exact optima on the exposed panel.
+The mechanism linking synthesis to decoding is an improvement in
+the largest hidden event group that ever needs to be checked.
+We supply the construction, finite certificates and replayable
+measurements. We make no priority claim for the search paradigm.
+
+\section{An instrument and its verifier}\label{sec:instrument}
+Let $n\ge4$ distinguishable events, including a marked event A, each
+choose one of $m\ge n$ sites. Every routing is legal. If a site
+receives subset $I$, it emits a symbol from a nonempty finite set
+$E_I$. Choices at different sites are independent conditional on
+the routing. Only the quiet symbol is available at an empty site.
+Other sites can sometimes be quiet. A \emph{history} specifies both
+the routing and the emissions.
+
+An instrument is \emph{solvable} if identical observation vectors
+always place A at the same site. We assume solvability. For synthesis
+we additionally require that every nonempty $I$ has some private
+nonquiet symbol, available only from $I$. Any number of other
+symbols may be shared. We call a subset capable of emitting a symbol
+one of its \emph{causes}. Juxtaposition denotes a subset, so AB
+contains A and B.
+
+For a nonquiet symbol $s$ let $M_i(s)$ and $N_i(s)$ indicate the
+existence of a size-$i$ cause containing A and excluding A,
+respectively. Both indicators may be one. Set
+\[
+ x(s)=(M_1,N_1,M_2,N_2,M_3,N_3)(s).
+\]
+A program $w$ assigns $s$ the score $w\cdot x(s)$. Consider disjoint
+nonempty causes $I,J$ with $\mathrm{A}\in I$, $|I|+|J|\le4$.
+For every nonquiet $s\in E_I,t\in E_J$ require
+$w\cdot(x(s)-x(t))>0$. Write $D$ for the set of distinct required
+differences. Any such pair occurs together in a history, since all
+other events can go to other sites.
+
+\fig{readings}{.94}{Two actual readings in Figure~\ref{fig:path}.
+The causes AB and C can coexist, leaving D alone. The alternative
+BC and AC cannot coexist. The old universal score and the final
+specialized score both pick $x$. The first specialized proposal
+scores both readings $-1$ and fails.}
+
+The failed comparison here is $(0,-1,0,1,0,0)$. A useful feature
+of the oracle is how little else the learner sees. In particular,
+it receives neither the lists of causes in the figure nor the
+identities of the two symbols.
+
+\subsection{What counts as a discovery?}
+Let $\W$ be the nonzero primitive integer vectors in $[-2,2]^6$.
+Primitive means that the greatest common divisor of the absolute
+coordinates is one. This cube requires a coordinate of absolute
+value one, giving $5^6-3^6=14{,}896$ choices. A target is
+\emph{feasible} if some $w\in\W$ passes all of $D$. Solvability of
+the instrument alone does not imply feasibility.
+
+One paid proposal of $w\in\W$ returns acceptance, or any
+$\delta\in D$ for which $w\cdot\delta\le0$. A deterministic solver
+must obtain acceptance on a feasible target or correctly certify
+infeasibility. Between calls it has unlimited computation and only
+the preceding replies as information about this target. We also
+consider a verifier that always selects the first failed comparison
+in a fixed, unknown order. A fixed list may stop on acceptance,
+but may neither reorder nor skip proposals using feedback.
+
+\begin{theorem}\label{thm:main}
+For every $m\ge n\ge4$, the minimum worst-case number of proposals
+is seven with adaptation and 75 with a fixed list. Both values
+hold for arbitrary truthful failures and for fixed unknown priority.
+The same lower bounds hold if feasibility is promised.
+\end{theorem}
+
+\lead{Why four events?}
+Let $k$ be the number of nonquiet sites. The marked site cannot be
+quiet. Otherwise a marked cause could be exchanged with an empty
+site while routing any remaining events to a third site. This
+contradicts solvability. Similarly a marked and a disjoint unmarked
+cause cannot share a symbol. We use this exchange argument repeatedly.
+
+A universal rule learned on arithmetic instruments is
+\[
+                         2M_1-N_1+M_2.
+\]
+It always orders a marked site above a nonquiet rival when the two
+account for at most three events (Appendix~\ref{sec:universal}).
+With $k\ge2$, the number of events at two visible sites is at most
+$n-k+2$, since each of the other $k-2$ sites needs one. Thus the
+universal score suffices if $n-k\le1$. Passing $D$ extends this
+fast decision to $n-k\le2$ on the instrument in question. The
+appendix gives the exact fallback and its query cost for lower
+occupancies. Synthesis calls and questions about silence have
+different meanings throughout.
+
+\section{A finite cover for arbitrarily large instruments}
+Write $w=(a,b,c,d,e,f)$ in profile order. For every pair of
+positive sizes $i,j$ with $i+j\le4$, there exist disjoint causes
+of those sizes with A in the first. Their private symbols force
+\begin{equation}\label{eq:private}
+ a>\max(b,d,f),\qquad c>\max(b,d),\qquad e>b.
+\end{equation}
+Call the 644 programs obeying these six comparisons $P$. Programs
+outside $P$ can always be rejected by a common comparison.
+
+\subsection{An envelope for one successful program}
+For each $w\in P$ construct $F(w)$ as follows. Start with all
+$64^2$ ordered pairs of binary profiles $x,y$. Retain $x-y$ whenever
+all four conditions below hold. Write $u_i,v_i$ for the unit vectors
+in marked and unmarked coordinates of size $i$.
+
+\begin{enumerate}
+\item Some $i,j$ with $i+j\le4$ have $x_{M_i}=y_{N_j}=1$, and
+$w\cdot(x-y)>0$.
+\item $y_{M_1}=0$. In either profile a marked singleton excludes
+all unmarked flags.
+\item The pair does not have both $x_{N_1}=1$ and $y_{M_2}=1$.
+\item For each $z\in\{x,y\}$ and each compatible $i,j$ with
+$i+j\le4$, the flag $z_{M_i}$ forces $w\cdot z>w\cdot v_j$,
+and the flag $z_{N_j}$ forces $w\cdot z<w\cdot u_i$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:envelope}
+If $w$ passes $D$, then $D\subseteq F(w)$. Moreover $w$ passes
+every difference in $F(w)$.
+\end{lemma}
+\begin{proof}
+The first condition follows from the specification. The second
+follows from the exchange argument. For the third, suppose B alone
+can cause the first symbol and AC can cause the second. In an
+actual witnessing pair $I,J$ the event B must lie in $I$, or its
+singleton could exchange with $I$. Likewise C must be in $J$.
+Thus B and C are distinct. B and AC could be routed together,
+requiring the reverse strict comparison. Finally, for any flagged
+cause we can choose a disjoint private cause of each compatible
+size because $n\ge4$. This gives the last condition. Strict
+positivity was imposed in constructing the envelope.
+\end{proof}
+
+\subsection{Counting without enumerating instruments}
+Take the distinct inclusion-maximal envelopes $\F=\{F_1,\ldots,F_s\}$.
+Every feasible $D$ lies inside \emph{one} such envelope, by the
+lemma applied to a single passing program. This joint containment
+is stronger than covering its comparisons individually. An envelope
+may contain comparisons that cannot be realized simultaneously.
+We will use the relaxation only in the direction it proves.
+
+\tab{universe}{Finite enumeration from Section~\ref{sec:instrument}.
+The last line counts different ternary differences in the union.}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Object & Count\\
+\midrule
+Primitive scoring programs & 14,896\\
+Pass all mandatory private comparisons & 644\\
+Distinct envelopes & 347\\
+Maximal envelopes & 75\\
+Comparisons in maximal envelopes & 197\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\lead{Reproducible enumeration.}
+The compiler attaches a 644-bit mask of eligible programs to each
+profile by testing all private opponents. For each surviving ordered
+pair it intersects the two masks and the mask for a positive margin.
+It inserts the difference into the envelope of every program left.
+Finally it scans sets in decreasing cardinality and drops subsets
+of sets kept so far.
+
+A separate checker fixes a program and iterates through the 63
+nonzero profiles. It needs only the smallest marked and unmarked
+sizes present, since they impose all private comparisons required
+by larger sizes on that side. It crosses possible winners with
+possible rivals, constructs the differences and compares all
+envelopes directly for strict containment. The zero profile cannot
+participate. Both methods give Table~\ref{tab:universe}.
+
+\lead{Upper bound for a fixed list.}
+For each maximal envelope choose a program that produced it.
+One of these 75 programs passes any feasible target. If all fail,
+no program could have passed, yielding a certificate of infeasibility.
+This bound allows the 75 representatives to be tried in any
+predetermined order. A matching lower bound requires genuine
+instruments, which we construct in Section~\ref{sec:lower}.
+
+\section{Adaptive synthesis}
+For each possible reply $\delta$, let
+$V_\delta=\{j:\delta\in F_j\}$. A state $S$ records the indices of
+envelopes containing every reply so far. Start with all 75 indices.
+After a rejection move to $S\cap V_\delta$. If this is empty,
+no solution remains. A difference outside the 197 in the union
+gives immediate refutation.
+
+Write $Y_\delta=\{w\in P:w\cdot\delta>0\}$. Let $A_b(S)$ be the
+safe first moves in $P$ for remaining budget $b$ in the game where any
+envelope may itself be the hidden specification.
+
+\noindent Use the conventions
+$A_b(\varnothing)=P$ and $A_0(S)=\varnothing$ for $S\ne\varnothing$.
+For positive budget and nonempty state,
+\begin{equation}\label{eq:game}
+  A_b(S)=\bigcap_{\delta:\ A_{b-1}(S\cap V_\delta)=\varnothing}
+              Y_\delta ,
+\end{equation}
+where the empty intersection is $P$.
+
+\begin{lemma}\label{lem:game}
+Equation~\eqref{eq:game} is exact for the envelope game with
+arbitrary truthful rejections. Any strategy it certifies also
+solves the original problem within budget, including infeasible
+instances.
+\end{lemma}
+\begin{proof}
+A program violating a comparison in the intersection could be
+rejected by an envelope in the corresponding nonempty child.
+Induction says the remaining budget there is insufficient.
+Conversely all possible rejections of a program in the intersection
+either empty the state or leave a winning continuation. The assertion
+at budget zero holds because acceptance costs one proposal. On a
+real target, a nonempty state need only be a conservative description.
+If it ever becomes empty, Lemma~\ref{lem:envelope} rules out a solution.
+Otherwise the decreasing budget eventually forces acceptance or
+refutation. A program outside $P$ cannot improve a guarantee, as
+a mandatory rejection supplies no information.
+\end{proof}
+
+\lead{Implementation.}
+Memoize by $(S,b)$, representing $S$ by 75 bits. Skip a comparison
+when all remaining proposals pass it. At budget one, intersect
+the solution masks of all envelopes in $S$. A direct implementation
+uses up to $197$ mask tests per state and budget, with a crude
+bound of $8\cdot2^{75}$ state-budget pairs. The actual proof can
+be checked without repeating that search.
+
+\subsection{Compiling a checkable policy}\label{sec:policy}
+At the root the numbers of safe actions for budgets one through
+seven are
+\[
+                         0,\ 0,\ 0,\ 0,\ 0,\ 0,\ 44 .
+\]
+At a reachable state use the smallest feasible remaining depth and
+choose the highest-ranked safe action there. We compile three
+priority orders, one learned from estimated savings, one learned by
+counting successes, and a fixed simplicity order. Their construction
+is given in Section~\ref{sec:learning}.
+
+\tab{compiled}{Reachable nonempty states and transitions indexed by
+a failed comparison. States can have several incoming paths.}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{7}{c}{States by certified remaining depth} & & Nonempty\\
+\cmidrule(lr){2-8}
+Priority & 1 & 2 & 3 & 4 & 5 & 6 & 7 & Total & transitions\\
+\midrule
+Value &74&405&465&176&40&8&1&1,169&13,286\\
+Frequency &74&371&435&181&39&8&1&1,109&12,954\\
+Simplicity &75&595&1,089&455&99&10&1&2,324&35,052\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\lead{Certificate.}
+Each entry stores a state, a height and a proposed vector.
+Reconstruct all $V_\delta$ from the mathematical definition. Check
+that the initial height is seven, all heights lie between one and
+seven, and all proposed vectors belong to $P$. For each vector
+and every comparison it fails, intersect the state with the
+comparison's support. Every nonempty successor must have an
+entry with strictly smaller height. Check reachability of all
+entries from the root. These local checks prove termination and
+correctness by induction without trusting the priorities, the
+compiler or its optimality calculation.
+
+\lead{What the certificate omits.}
+Proposing a high-scoring action among safe moves need not minimize
+average cost. The three tables share the bound while prescribing
+different experiments. More importantly, the six zeroes at the
+root do not prove a lower bound on \emph{real} instruments.
+An adversary able to choose unrealizable envelopes might make a
+solver work harder. The next construction closes this gap with
+a separate set of witnesses.
+
+\section{Lower bounds on real instruments}\label{sec:lower}
+Use four events A, B, C and D. Give every nonempty subset a private
+symbol. Only the empty subset can emit quiet. A list of subsets
+specifies one extra shared symbol. For instance $(3,6)$ means AB or
+BC, using event bits $1,2,4,8$ in alphabetical order. For a book of
+such lists reconstruct its comparison set by placing four events
+at four sites in all $4^4$ ways. Cross the available profiles on the
+marked site with those at each occupied rival and take the union
+of all resulting differences.
+
+\lead{Validation.}
+Intersect the positive program masks of these comparisons inside
+$P$. Every book we use has a nonempty solution mask. This is a
+certificate of global solvability. On four events every pair of
+occupied sites meets the size condition and the marked site is
+never quiet. A solution therefore strictly separates the true site
+from every occupied rival in every history.
+
+\lead{Finding witnesses.}
+In one construction, shared symbols on the left have possible
+causes drawn from B, AB, BC, ABD and BCD. Those on the right use
+C, AC, CD, ABC and BCD. A side shares a common event and cannot
+compete with itself. Omit B on the left or AC on the right to
+exclude all comparisons in which the right side carries A and
+the left side is its rival. For each proposed solution, require
+the private comparisons and try cutoffs for scores of right
+symbols with minimum unmarked size one and two. Keep left
+symbols beating all compatible cutoffs. Reconstruct and check the
+resulting books. Retain the 212 distinct inclusion-maximal
+comparison sets within this construction.
+
+For four missing fixed-list witnesses we use a second search.
+Form vertices from prospective shared symbols with at most one
+cause per flag. Reject internal exchanges and violations against
+private symbols. Connect two vertices when a chosen program passes
+every possible cross-comparison. Search for a clique leaving the
+desired program mask and remove redundant symbols. These searches
+need only provide examples. No lower bound assumes they exhaust
+the possible instruments.
+
+\lead{Fixed list.}
+Among the 216 books, 75 have pairwise disjoint nonempty solution
+masks. Of these, 74 have a unique solution and one has two. No
+proposal can solve two of the selected books. Thus any fixed
+list needs 75 entries, even if it stops immediately on a hit.
+
+\subsection{Six rejections before acceptance}
+An adversary must defeat every possible next proposal while keeping
+at least one instrument consistent with its previous replies. We
+give a finite proof as a directed acyclic graph. A leaf contains
+a feasible book. An internal node lists pairs $(\delta,j)$ consisting
+of a reply and a child. Two local checks suffice.
+\begin{enumerate}
+\item Every descendant book of $j$ contains $\delta$.
+\item No program in $P$ passes all replies listed at the node.
+\end{enumerate}
+The first check uses intersections of the children's common
+comparisons. The second intersects positive program masks. A node's
+height is one plus the minimum child height, with zero for leaves.
+The 314 internal nodes give a root of height six. The graph expands
+to 2,573 paths to leaves, counting paths to the same book separately.
+
+\fig{root}{.97}{First adversarial choice. Test rows from top to
+bottom. The three rows reject disjoint groups of 406, 187 and 51
+programs when the first applicable reply is used. The leaves are
+distinct reachable instruments per child. Depth counts further
+rejections the child can force.}
+
+\lead{A hand check of the root.}
+Passing all three rows would require $e+f>0$, $-d-e-f>0$ and
+$d-b>0$. Integrality forces $e+f\ge1$, then $d\le-2$, then
+$b\le-3$. Such a coefficient lies outside the cube. The three
+replies need not coexist in one book. Each must occur in all
+books under \emph{its own} edge. The same local test at every node
+lets the adversary answer any proposal from $P$ and descend.
+For a proposal outside $P$, give a mandatory private comparison
+and stay at the same node.
+
+After six failed submissions there is still a feasible book, so a
+solver cannot yet report infeasibility. Even a solver that has
+deduced a correct vector needs a seventh submission to obtain
+acceptance.
+
+\subsection{One fixed instrument and one fixed order}
+Maintain a list of earlier replies in order of first appearance.
+If a proposed vector fails an earlier reply, return the earliest
+such reply and stay at the current node. Otherwise use the graph
+or a mandatory comparison as above, appending the new reply.
+Every reply already recorded is common to all remaining leaves.
+The remaining height decreases by at most one on a failure.
+
+After six submissions choose a descendant leaf and append all its
+other comparisons to the list in arbitrary order. The first failed
+comparison for each earlier proposal is exactly the one returned
+at the time. In particular, any new reply was preceded only by
+comparisons that the proposal passed. By determinism this one book
+and order reproduce the whole transcript. This argument allows
+the solver to infer priority constraints from feedback.
+
+\lead{Lifting the witnesses.}
+For $n>4$, give each subset containing an added event only a
+private symbol. Keep all old symbols and allow additional sites.
+Every old comparison remains possible. A new comparison involving
+a new private symbol duplicates a comparison with a private symbol
+already possible at four events. Indeed, for an old cause of size
+$i$ there are enough unused original events to form its disjoint
+private opponent of any required size $j\le4-i$, with the
+appropriate marked status. Private versus private comparisons
+are precisely \eqref{eq:private}.
+
+Private symbols fix their event sets in any two histories with
+identical readings. If the mark changes sites, both changed sites
+must therefore display old shared symbols. Their causes in a
+single history use only original events, at most four in total.
+A passing program would have to prefer each site strictly to the
+other. Also, the mark cannot be quiet. Hence all lifted books are
+solvable and preserve their exact solution masks and possible
+replies. Adding empty sites changes none of the comparisons.
+This proves Theorem~\ref{thm:main}.
+
+\lead{Limits of the claim.}
+Different coefficient ranges, access to the codebook during
+synthesis, or free reports of an untested answer give different
+problems. The lower bound does not price the time to check a
+program, or imply that seven is optimal under an average-case
+loss. We next examine a separate experiment in which a typical
+case takes far fewer calls.
+
+\section{Learning which program to try}\label{sec:learning}
+The experiment predates the seven-step strategy. It tests transfer
+from signed arithmetic to unfamiliar symbolic instruments.
+The fixed ranking supplies a prior over proposals. At inference
+each failure removes all candidates it contradicts. Weights are
+frozen, and the live candidate mask is reset between instruments.
+
+\lead{Source course.}
+An arithmetic instrument has one positive integer magnitude per
+event. A site can emit any sum of its magnitudes with independent
+signs. Zero is quiet. Exhaust all ordered tuples with two magnitudes
+through three, three through four, and four through six. Test
+solvability by comparing complete observations. The 254 solvable
+instruments supply training problems. These sources need not
+have private symbols. We use each one's actual comparison set,
+including repetitions across instruments.
+
+\lead{A value objective.}
+Let $L=|\W|$ and $G$ be the number of programs passing a source
+problem. If the first guess misses and $G>0$, trying the remaining
+programs in random order without replacement takes $L/(G+1)$
+additional calls in expectation. Indeed the $L-1-G$ other misses
+are divided symmetrically among $G+1$ gaps before, between and
+after the hits. Add one to the expected first gap. For $G=L$ there
+is no possible miss and any equal update has no effect on order.
+
+Start at zero. For every passing program add
+\mbox{$\round(256L/(G+1))$} to its weight, rounding halves up. Skip
+infeasible objectives. The frequency control increments by one.
+These are actual parameter updates. The value calculation prices
+a uniform completion policy. It leaves out the information gained
+from a failed comparison, which the deployed search does use.
+
+\tab{source}{Source course. Solvable refers to localizing the mark.
+Feasible also requires a vector satisfying every comparison.
+The last columns count distinct cumulative value weights and hits
+by the final first proposal on each block.}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Events & Tuples & Solvable & Feasible & Levels & Hits\\
+\midrule
+2&9&6&6&4&6\\
+3&64&22&22&99&19\\
+4&1,296&226&220&1,086&214\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+There are 61 distinct source sets and 106 distinct differences.
+The final value and frequency heads nominate the same first vector,
+$(2,-2,1,-2,1,0)$, solving 239 of 254 sources. All four arrays
+together occupy 23,510 compressed bytes.
+
+\subsection{A prospective comparison}\label{sec:trial}
+A protocol and trained weights were committed before registration
+of a deterministic seed and the digests of 33 inputs. The seed
+was the protocol revision identifier. A separate commit records
+the first complete journal. The checks enforce this chronology
+in a full checkout. Public seeds make the draws reproducible.
+They cannot establish what a designer knew privately.
+
+\lead{Task generation.}
+For each of four families, each $n=5,6,7,8$ and eight draws in
+order, give each nonempty subset a private reading. Allow one
+additional quiet cause of zero to three nuisances, with zero
+meaning absent. Request one to four extra shared readings,
+using causes of size at most three. Each count is requested twice
+per family and $n$.
+\begin{itemize}
+\item \emph{Drop} combines a marked cause with nested unmarked
+subgroups.
+\item \emph{Exchange} overlaps marked and unmarked causes on a
+nuisance and changes other members.
+\item \emph{Triangle} uses three causes and allows pairwise
+intersections without a common nuisance.
+\item \emph{Bucket} groups causes by a shared nuisance and a bin
+of an integer load function.
+\end{itemize}
+Reject duplicate groups, groups lacking either marked or unmarked
+causes, and extensions admitting conflicting histories. Retain six
+underfilled books after a limit of 96 attempts per book. No book
+was discarded for its performance. A development example that
+separates the final and last-block policies influenced the choice
+of nested groups. Its comparisons are on the exclusion list.
+
+\lead{What is new?}
+The 128 books give 61 distinct sets $D$. None equals a signed
+training set. Eight match a broader inventory of 521 sets including
+fixtures, earlier arithmetic sweeps and theoretical examples.
+Of the remaining 53, eleven are infeasible by exhaustive enumeration.
+The first occurrence of each of the other 42 is primary. Only
+six of these include a difference absent from the entire inventory.
+The comparison therefore tests mostly new combinations of familiar
+constraints in new instrument families. Generators were known,
+and the representation and oracle were supplied.
+
+\subsection{Controls, budget and decision rule}
+Each search sees only the replies to its own submissions. No
+identifier, seed, family, site count, corpus label or feasibility
+flag is provided. Each book has one seeded shuffle of its distinct
+comparisons, reused across methods. A submission tests the complete
+specification and reveals acceptance or the first failure in that
+order. Each method has eight submissions. Charge the first hit
+number or nine if none arrives. Nine is a penalty. The experiment
+matches verification calls, with computation and memory recorded
+separately. Source code in a common process implements this
+interface without a separate isolation boundary.
+
+\lead{Priority rules.}
+Order $\W$ by increasing sum of absolute coefficients and then
+lexicographically by $(-a,b,-c,d,-e,f)$. Use zero-based indices
+in this order for program identifiers and use the order to break
+ties throughout. The initial model uses this order alone. Two,
+Three and Four use cumulative value weights after each course
+block. Last uses the final block alone. Frequency counts all
+training hits. Rotated looks up the value of $(b,c,d,e,f,a)$.
+Two distance controls minimize the sum of absolute coordinate
+differences to $(2,-1,1,0,0,0)$ and $(1,-1,1,-1,1,-1)$.
+Random uses one fixed permutation with seed 192831. Blind uses
+the first eight entries of Four without elimination.
+
+\lead{Feedback and memory.}
+Retrieval selects a feasible training set sharing the most
+observed failures, subject to positive overlap and a surviving
+solution. Prefer fewer source solutions, then the earliest
+surviving one. Fall back to frequency. One-step minimax minimizes
+the largest number of survivors after a single failed comparison,
+considering all $3^6$ ternary differences. To guarantee a cap,
+pass every comparison leaving more survivors than the cap.
+Ties use either simplicity or frequency. Informed minimax starts
+with $P$ and uses simplicity. All other methods start with $\W$.
+All except Blind discard every contradicted program. Search stops
+on a hit, an empty mask or budget exhaustion.
+
+\lead{Registered criterion.}
+Every family must contribute a primary case. Total cost must fall
+strictly at every checkpoint and Four must strictly beat every
+control. Ties fail. There is no significance threshold or population
+sampling claim. The game policies, analysis of all reply orders
+and exposed-panel optima were developed after this comparison.
+
+\section{Results of the registered experiment}\label{sec:results}
+The first two conditions held. The third failed. The final value
+ordering cost 64, losing to frequency and retrieval at 62 each.
+The last block alone cost 65.
+
+\tab{trial}{All 15 policies. The first four columns of numbers
+refer to the 42 primary tasks. The last two give cumulative process
+milliseconds across all 128 searches for that method and logical
+policy storage in bytes. Actual calls exclude the penalty for no hit.}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Hit first & Solved & Cost & Calls & ms & Bytes\\
+\midrule
+Initial &0&32&291&281&9.49&1,862\\
+Two &0&34&277&269&6.86&7,448\\
+Three &13&42&95&95&4.02&184,338\\
+Four &27&42&64&64&5.17&2,022,132\\
+\midrule
+Frequency &27&42&62&62&3.32&396,606\\
+Last &27&42&65&65&3.50&539,980\\
+Rotated &0&23&340&321&633.62&2,022,132\\
+Local distance &13&42&104&104&3.79&29,792\\
+Alternating distance &14&42&120&120&3.43&33,516\\
+Random &0&32&304&294&116.81&27,736,352\\
+Blind &27&39&86&83&4.70&2,022,132\\
+One-step minimax &0&41&224&223&798.41&1,862\\
+Minimax, frequency ties &27&42&110&110&389.74&396,606\\
+Retrieval &27&42&62&62&17.06&507,968\\
+Informed minimax &27&42&76&76&349.47&1,862\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\fig{trial}{.96}{Each column is one eligible task in journal order.
+The initial ranking and Two have no first hits but allow corrections
+during inference. The final four-event course and training on that
+block alone give nearly identical behavior.}
+
+\subsection{Where the extra calls went}
+Four and frequency both start at program 8444. They follow different
+proposal sequences on all 15 tasks where this misses. Ten differences
+leave cost unchanged. Five determine the result.
+
+\tab{difference}{All cost differences between Four and frequency.
+The index is the one-based instrument number in the journal.}
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Index & Family & Four & Frequency & Difference\\
+\midrule
+8 &Drop&3&2&$+1$\\
+13 &Drop&3&2&$+1$\\
+65 &Triangle&2&3&$-1$\\
+66 &Triangle&2&3&$-1$\\
+77 &Triangle&5&3&$+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+After the same first correction on the two Drop cases, Four tries
+11324. Frequency chooses 11316, solving both. On case 77 only two
+programs pass. Both methods reach 5175, after four misses for
+Four and two for frequency. Last and Four differ on only two
+proposal sequences. Only case 8 changes cost, by one call.
+
+\tab{families}{Cost by cohort. The last two rows overlap the four
+families. The final row includes repeats and previously exposed sets.}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Cohort & Size & Initial & Two & Three & Four & Last & Freq. & Retr. & Inf.\\
+\midrule
+Drop&5&34&34&13&10&11&8&8&11\\
+Exchange&11&72&69&21&13&13&13&13&13\\
+Triangle&7&53&53&22&16&16&16&16&23\\
+Bucket&19&132&121&39&25&25&25&25&29\\
+\midrule
+New direction&6&46&41&17&9&9&9&9&6\\
+All feasible&110&705&666&219&155&159&153&152&182\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+Informed minimax solves all six new-direction cases immediately.
+Four refutes all 18 infeasible books, including 11 previously unseen
+distinct sets. It uses 25 calls on those 11. The rule is to exhaust
+the consistent library. A refutation concerns only the specified
+program class. All these instruments still have a well-defined
+marked location.
+
+\section{Could feedback order reverse the result?}\label{sec:order}
+The following analysis reuses the exposed panel. Give each
+instrument an arbitrary ordering of its comparisons, shared by
+methods on that instrument. Every transcript of truthful failures
+is possible for the eight policies in Table~\ref{tab:orders}.
+Each new proposal passes all earlier failures. For the compiled
+policies, failing an earlier comparison would leave the envelope
+state unchanged, contradicting strict height decrease. Put the
+observed failures first, in order of occurrence, and append all
+other comparisons. This realizes the transcript.
+
+\lead{Exact probabilities.}
+For a proposed vector let $B$ be the comparisons it fails. Receiving
+$\delta$ requires $\delta$ first within $B$. For one uniformly
+random permutation reused throughout, consider the earliest element
+in the union of the still relevant sets $B$. It is uniform in that
+union and must be the specified first element of every such set
+containing it. Discard those sets and recurse. Relative order on
+the remainder is still uniform. A separate implementation adds
+precedence edges from each reply to every other member of its $B$.
+It counts linear extensions by removing minimal vertices, dividing
+by the factorial of the number of involved comparisons. Isolated
+vertices cancel. Distinct deterministic paths are disjoint. Positive
+masses summing to one establish coverage.
+
+\tab{orders}{Complete paths across 42 tasks. The Vary column counts tasks with
+variable cost. Totals use separate orders per task. Means use uniform
+permutations. The final three rows are post-trial policies.}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Paths & Hit first & Vary & Best & Mean & Worst\\
+\midrule
+Three &74&13&11&91&$581/6$&104\\
+Four &47&27&0&64&64&64\\
+Last &47&27&1&65&$131/2$&66\\
+Frequency &46&27&1&62&$187/3$&63\\
+Retrieval &56&27&1&62&$507/8$&64\\
+\midrule
+Seven, value &47&27&0&64&64&64\\
+Seven, frequency &46&27&0&62&62&62\\
+Seven, simplicity &87&7&7&86&$25237/280$&94\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+All 450 paths end in acceptance. Frequency always beats Four,
+even under the least favorable ordering for frequency. In the
+compiled game, choosing by frequency makes the total invariant
+at 62.
+
+\subsection{Every registered competitor}
+It is unnecessary to enumerate every path of every method.
+A first hit costs one. After a miss, try every legal first reply
+and reconstruct the next proposal. Charge a lower bound of two
+if any such proposal passes, three otherwise. This is exact for
+the minimum of the cost truncated at three. It also applies to
+Blind, which simply discards its preceding proposal.
+
+\tab{floors}{Total lower bounds for the ten registered policies
+outside Table~\ref{tab:orders}. Every one exceeds 64.}
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Policy & Bound & Policy & Bound\\
+\midrule
+Initial &126& Two &126\\
+Rotated &126& Random &126\\
+Local distance &90& Alternating distance &94\\
+Blind &65& Informed minimax &66\\
+One-step minimax &126& Minimax, frequency ties &72\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Only frequency and retrieval can win among the 15. Only case 65
+changes the former's cost, only case 95 the latter's. Under
+independent uniform orders across instruments, frequency costs
+62 or 63 with probabilities $2/3,1/3$. Retrieval costs 62, 63
+or 64 with probabilities $1/7,19/56,29/56$. The total costs are
+independent in this particular comparison despite shared orders.
+Frequency wins outright with probability $125/168$, retrieval
+with $1/21$, and they tie with $5/24$.
+
+\fig{orders}{.97}{A. Ranges and uniform means on a common scale
+for the close comparisons. B. Extra proposals above the 42
+mandatory submissions. Green bars use the exposed tasks in
+hindsight. Keep first requires the learned opening. The last
+bar is the registered value policy.}
+
+\section{Exact room for improvement in hindsight}\label{sec:exposed}
+We now allow the designer to inspect the 42 feasible specifications
+and their solution masks before choosing a policy. The policy
+must still start identically on every task and receives no task
+identifier. It must solve them all. Minimize the sum of calls in
+the worst ordering for each task. A universal bound below refers
+to the whole class in Theorem~\ref{thm:main}. These fitted solutions
+are diagnostics on exposed data. They are ineligible for the
+registered comparison.
+
+\begin{theorem}\label{thm:fitted}
+The best fixed list costs 57 on this panel. With feedback the
+optimum is 53. Forcing the learned first program 8444 raises
+the adaptive optimum to 58. Both adaptive values are attainable
+by policies that also guarantee at most seven calls universally.
+\end{theorem}
+
+\noindent\emph{Proof.}
+For each member of $P$ form its set of solved tasks. There are
+197 distinct sets and 19 maximal ones. All other programs have
+empty coverage or a subset of a retained set. Enumerating unions
+of $r$ maximal sets for $r=1,2,3,4$ gives maximum coverage
+$31,39,41,42$. The single list
+\[
+                    (2704,\ 13556,\ 8432,\ 5175)
+\]
+attains all four prefix maxima. Each task needs one proposal and
+each unsolved task after a prefix needs at least one more. This
+gives $42+11+3+1=57$ with equality.
+
+Any adaptive policy also has one common opening and therefore costs
+at least $42+11=53$. Exactly two programs, 2704 and 11317, hit
+31 tasks. Encode $\delta$ by the base-three integer with digits
+$\delta_i+1$ in profile order, first digit most significant. If
+we start at 2704, tasks 8 and 65 can both return reply 367 and
+have disjoint solution masks. At least one can force a third call.
+Instead use
+\[
+                  w_{11317}=(2,-2,2,-1,1,-1).
+\]
+The only six replies it can receive on the panel appear in
+Table~\ref{tab:answers}. Each admits a simultaneous solution for
+all tasks giving that reply. Thus it always finishes in at most
+two proposals. Interestingly, even the best unfiltered second
+entry after 11317 covers only 38 tasks together with it.
+
+\tab{answers}{All possible first rejections of 11317. The Options
+column counts programs solving every listed case. The last two columns
+are two ways to choose a correct second program.}
+\begin{center}
+\small
+\begin{tabular}{@{}rlr rr@{}}
+\toprule
+Reply & Possible cases & Options & Direct & By ranking\\
+\midrule
+248&111&6&11312&11352\\
+352&105, 116&11&11312&5172\\
+356&40, 77, 95&1&13552&13552\\
+376&8, 13&8&11480&11480\\
+568&105, 116&11&11312&5172\\
+576&97, 113, 122&54&5170&5170\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\noindent\emph{Proof of Theorem~\ref{thm:fitted}, continued.}
+With opening 8444, 27 first hits give a bound of $42+15=57$.
+Tasks 65 and 77 can both return 316 and have disjoint solution
+masks. At least one further call is necessary. Attain 58 by the
+following second choices, indexed by reply,
+\[
+\begin{array}{c|rrrrrrr}
+\delta\text{ code}&292&316&376&388&403&475&576\\ \hline
+\text{program}&11317&13552&13556&13552&2735&2735&84 .
+\end{array}
+\]
+Only case 65 can reach a third call, after replies $(316,292)$
+or $(388,292)$. Submit 8432 in both cases.
+
+Finally test each prescribed action after $r$ failures for
+membership in $A_{7-r}(S)$. All pass, for both constructions
+and both columns of Table~\ref{tab:answers}. At any nonempty
+unlisted successor, continue by \eqref{eq:game} with the remaining
+budget. An empty successor refutes feasibility. This completes
+the universal guarantee and the proof. \hfill$\square$
+
+\lead{Why the extra check matters.}
+After $(316,292)$ only case 65 remains in the panel. Of its four
+solutions, just 8432 passes the five-call safety test at the
+remaining 13-envelope state. For instance, 11317 solves case 65
+but fails this sufficient test. This failure concerns the relaxed
+game. It does not establish a lower bound for that move against
+real instruments.
+
+\subsection{A ranking can implement the optimum, at a price}
+A direct response table maps the first failure to its second
+action. By contrast a filtered ranking takes the first program
+in a fixed order that passes the returned inequality. It is an
+adaptive strategy because it can skip entries without paying for
+them. How many different second actions must each strategy use
+to attain 53 for all orders?
+
+\begin{proposition}\label{prop:width}
+For the exposed panel a direct table needs exactly four distinct
+second actions. A ranking with contradiction filtering needs
+exactly five. Both counts exclude the opening.
+\end{proposition}
+\begin{proof}
+The only possible opening is 11317. For reply $r$, let $H_r$ be
+the intersection of the solution sets of the cases in its row
+of Table~\ref{tab:answers}. Four of these intersections,
+$H_{248},H_{356},H_{376},H_{576}$, are pairwise disjoint.
+Thus the direct column uses the fewest possible actions.
+
+To use four second actions in a ranking, the action chosen for
+352 must be shared with one of those four rows. Direct mask
+intersection gives
+\[
+ H_{352}\cap(H_{248}\cup H_{356}\cup H_{376}\cup H_{576})
+     =\{2704,11312\},\qquad H_{356}=\{13552\}.
+\]
+Both candidates for 352 pass comparison 356. Program 13552 also
+passes comparison 352. Whichever of the two required entries
+comes first in the ranking would preempt the other choice. Thus
+four do not suffice. Filter the list
+\[
+          (11317,\ 5170,\ 5172,\ 11480,\ 11352,\ 13552)
+\]
+to obtain the final column of the table, proving sufficiency.
+\end{proof}
+
+\lead{An attribution bound.}
+Relative to 53, the registered value method spends eleven extra
+calls in its worst ordering. Five are forced in the worst case
+once its opening is fixed. The other six can be removed by changing
+later decisions. This comparison uses no assumption about the
+meaning of the numerical weights. It also explains why charging
+only for first hits can be misleading. Both candidate openings
+with 31 hits leave eleven unsolved tasks. One of them reveals
+enough information to finish every task on the very next call.
+
+\section{Execution and cost}\label{sec:execution}
+\lead{Verifying the synthesized program.}
+The trajectory in Figure~\ref{fig:path} comes from applying the
+lower certificate to the compiled value policy, then fixing the
+resulting instrument and order for the entire run. The ordered
+prefix of failures is $(292,368,355,377,280,388)$. All six
+returned margins are zero. The seventh program,
+$(2,-2,2,-1,1,1)$, passes all 69 required comparisons.
+Enumerating all 2,812 histories gives 2,752 distinct observations.
+The synthesized rule chooses the correct site every time. The
+other two compiled policies are checked on their own hard books.
+
+\tab{walk}{The full search in Figure~\ref{fig:path}. Failures count
+distinct inequalities with nonpositive margin out of 69. The rightmost
+column gives the only outcome the controller sees.}
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Trial & Program & Envelopes left & Failures & Reply\\
+\midrule
+1&$(2,-2,1,-2,1,0)$&75&11&292\\
+2&$(2,-2,2,-1,1,-1)$&19&7&368\\
+3&$(2,-2,2,0,2,-1)$&13&12&355\\
+4&$(2,-2,2,-1,1,0)$&9&4&377\\
+5&$(2,-2,2,-1,2,1)$&4&5&280\\
+6&$(2,-2,1,-1,1,1)$&2&7&388\\
+7&$(2,-2,2,-1,1,1)$&1&0&Accept\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\clearpage
+For example the first rejection imposes $d>b$ on subsequent
+programs. The second imposes $e+f>0$. The third program satisfies
+both, but by setting $d=0$ it fails the new comparison $-d>0$.
+The twelve failed inequalities at step three are counted once
+each, however many histories exhibit the error.
+
+\lead{A separate array workload.}
+Construct one array for each distinct comparison on each primary
+task, using disjoint witnessing causes and putting remaining
+events on separate sites with private readings. The 561 arrays
+have respectively 54, 184 and 323 instances with $n-k=0,1,2$.
+The originally accepted value programs and all three compiled
+variants locate the mark on all arrays. Extending the arrays to
+64 events by adding private singletons also succeeds for the
+compiled value policy.
+
+The universal fallback tests 1,943 unions. The specialized rules
+test none. Neither approach asks about silence here. Over nine
+alternating batches, median process time including the answer
+check was $19.547$ and $16.672$ microseconds per array respectively
+for the universal method and compiled value result. This selected
+workload is close to the occupancy cutoff. Timings start with
+lists, observations and calibrated rules in memory. They do not
+estimate end-to-end savings including calibration.
+
+\lead{Search resources.}
+The registered 1,920 searches made 6,496 submissions. Preparation
+of shared masks and policy tables took 5.345 and 0.207 process
+seconds in the original run. One byte per coefficient gives
+89,376 bytes for $\W$, and bit vectors give 1,862 bytes for a
+survivor set and 1,357,398 for all 729 comparison masks. Policy
+storage in Table~\ref{tab:trial} uses one such vector per score
+level, plus a solution vector and two-byte length and comparison
+indices per feasible retrieved set. These are logical sizes.
+The later three compiled policies together with menu and support
+masks use 22,178 compressed bytes. On all 128 original books the
+compiled value and frequency policies each use 183 submissions,
+including refutations. Simplicity uses 252.
+
+\lead{When might calibration pay?}
+If the total cost of specializing one instrument is $C$ and the
+mean execution time saving per observation on that same instrument
+is $\Delta>0$, a break-even workload requires at least $C/\Delta$
+observations. The aggregate timing difference above is a difference
+of medians on a selected mixture. It does not estimate that
+instrument-specific mean. A deployment study would have to include
+the cost of constructing the verifier, the frequency of recalibration
+and the rate of inputs near the cutoff. The guaranteed improvement
+here is the avoided union search on one additional occupancy level.
+
+\clearpage
+\section{Implications and limitations}
+A failure here can be unusually useful. It can remove many
+programs and even rule out whole classes of specifications. The
+number of errors made by the next program need not improve.
+This is a property of a restricted information interface whose
+value we can measure exactly.
+
+\lead{What transferred.}
+The fitted ranking uses integer statistics of successes on signed
+sums. It does better on the symbolic panel as more training
+blocks are added. Removing feedback or rotating the association
+between program and weight hurts. These observations support a
+learned preference for useful candidates within a fixed class.
+The earlier arithmetic fit also yielded a rule with a universal
+proof in a more general symbol model, described in the appendix.
+
+\lead{What did not follow.}
+Frequency, a simpler trained ranking, defeats the proposed
+objective even when we vary every priority order. Retrieval can
+match or beat it on some orders. A single case supplies the
+entire measured advantage over training on the last block alone.
+The additive updates commute. Replaying pooled data in a different
+order yields exactly the same final parameters. A program-indexed
+table can memorize individual actions. The evidence does not
+establish a curriculum benefit, autonomous representation invention,
+or a steadily improving ability to invent algorithms.
+
+\lead{Threats to transfer.}
+All families were designed within a common routing model.
+Even the private-symbol condition, which makes the envelope
+argument possible, is a supplied assumption. A verifier that
+reveals scores, multiple failures, or the original observations
+changes the experiment. The logical cost of a full verification
+can grow with the underlying codebook. The trial controls its
+number, without equating processor time or working memory. The
+finite controls include a search agent and a retrieval agent.
+There is no matched evaluation against a large pretrained coding
+model. The arithmetic course and small synthetic panel do not
+justify scaling the number of parameters.
+
+\lead{A falsifiable next question.}
+For a training distribution, two equally successful opening
+programs may split the tasks they miss very differently. One
+could learn to value the fraction of failures that still admit
+a \emph{common} second solution. A prospective test must freeze
+this objective and evaluate on new families before attributing
+any benefit to it. The hindsight optimum in this study cannot
+supply that evidence.
+
+\clearpage
+\appendix
+\section{From a local score to a complete decoder}\label{sec:universal}
+This appendix drops the private-symbol requirement except in lower
+bound constructions and allows $n\ge2$ with $m\ge\max(3,n)$.
+Solvability, all routings and independent emissions remain essential.
+The task resembles decoding in multiple-access systems, including
+partition recovery \cite{partition,signatures}. We ask only for the
+site of one marked event. The symbols may have arbitrary causes.
+
+\lead{How the rule was obtained.}
+For each course block in Table~\ref{tab:source}, record the two
+nonquiet symbol signatures and their \emph{excess}, the total
+number of events at the pair minus two. A signature lists every
+subset capable of the symbol. Keep the event transpositions
+preserving the entire block's labeled comparisons. Exactly the
+nuisance transpositions survive. The resulting orbits classify
+subsets by size and marked status. Supplied pooling takes the
+Boolean OR within each orbit. Check that each old orbit is
+the restriction of its new counterpart before carrying parameters
+forward. Extend with zeroes as new features appear.
+
+Try excess limits from the largest seen down. Within each limit,
+try feature subsets by size then index. Reject a zero difference
+or opposite required differences. Otherwise, while a nonpositive
+margin remains, add a difference of minimum margin to the weights,
+breaking ties lexicographically. In these fits every unsuccessful
+attempt has a contradiction, with no timeout needed.
+
+\tab{universal}{Rows are distinct before pooling. Pooled counts
+accumulate across blocks. Updates count additive corrections on
+the selected fit. Cold resets the weights and keeps the data.}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Events & Rows & Pooled & Excess limit & Warm & Cold\\
+\midrule
+2&3&3&0&1&1\\
+3&85&39&1&4&6\\
+4&2,196&300&1&0&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+The result at four events is the same three-term score found at
+three. Cold starts, training on the most recent block alone, and
+reversing the incoming coordinates all reach the same coefficients.
+Fewer corrections do not imply fewer experiments. Training
+supplied the score, while the following proof supplies its range
+of validity on arbitrary instruments.
+
+\subsection{Why the score works}
+\begin{lemma}\label{lem:local}
+For disjoint nonquiet causes with at most three events in total,
+the marked cause's symbol strictly outranks its rival under
+$2M_1-N_1+M_2$.
+\end{lemma}
+\begin{proof}
+If the marked cause is A alone, its score is at least two since
+no unmarked singleton can emit the same symbol. The rival has
+$M_1=0$ and scores at most one. Otherwise the actual causes
+are AB and C. The first symbol has $M_2=1$ and the second has
+$M_1=0,N_1=1$. A tie or reversal requires an unmarked singleton
+at the first and a marked pair at the second as alternative
+causes. The singleton must be B since it must intersect AB.
+The pair must be AC since it must intersect C. Replacing AB and
+C by B and AC preserves the readings and moves A, a contradiction.
+Any unplaced events can be put elsewhere in both histories.
+\end{proof}
+
+\lead{An obstruction at four.}
+Give every nonempty subset a private symbol, allow only empty
+sites to be quiet and add
+\[
+ x:\ \mathrm{B}\text{ or }\mathrm{ABD},\quad
+ y:\ \mathrm{C}\text{ or }\mathrm{ABC},\quad
+ z:\ \mathrm{D}\text{ or }\mathrm{ACD}.
+\]
+Two occupied sites give respectively the requirements $x>y$,
+$y>z$ and $z>x$. A shared symbol cannot occur twice since its
+causes have a common event. Moving the mark between two shared
+symbols would remove and add different extra nuisances. All
+remaining sites retain their causes, since any other shared
+symbol then uses its sole unmarked cause. Hence the instrument
+is solvable. The cycle defeats every context-free scalar ranking,
+even one told that there are two occupied sites.
+
+\lead{A second interface.}
+At execution the decoder knows the observation, which symbol is
+quiet and the complete causes of each observed nonquiet reading.
+It may ask whether a specified nonempty subset can emit quiet.
+There is no other instrument-specific advice in the universal
+problem. Each answer costs one Boolean query. These are individual
+membership questions, distinct from pooled tests for the presence
+of an item in a group \cite{groups}. Computation and storage are
+separate from the number of questions.
+
+\subsection{Silence has an exact size threshold}
+For $k=1$ nonquiet reading its site must carry A. Suppose $k\ge2$
+and put $N=n-1$, $d=n-k-2$ and $T=\sum_{h=1}^d\binom Nh$, with
+empty sums zero. In this appendix $d$ is a size, independent of the
+coefficient denoted by that letter in the main text.
+
+\begin{theorem}\label{thm:silence}
+The smallest universal cap on the size of a queried subset is
+$\max(0,d)$. At this cap every one of the $T$ nuisance subsets
+can be indispensable across inputs. An exact deterministic
+decoder needs between $T/16$ and $T$ queries in the worst case,
+even allowing unrestricted sizes for the lower bound.
+\end{theorem}
+
+\lead{Upper bound.}
+Use a score certified for pairs of at most $2+b$ events, with
+$b=1$ from Lemma~\ref{lem:local} or $b=2$ from a successful
+specialization. Choose a highest scoring nonquiet site as default,
+breaking ties by position. If $n-k\le b$ return it immediately.
+Otherwise enumerate disjoint assignments of causes to visible
+sites. Retain one representative per union. Equal unions have
+identical completion possibilities. If a legal completion exists,
+solvability forces the same marked site in all representatives.
+
+For assignments containing A away from the default, take the
+unplaced set $H$. Test only $|H|\le n-k-b-1$. Check whether $H$
+partitions into quiet groups by trying each part containing a
+fixed element and recurring on the remainder. Accept the empty
+set immediately. Cache every answer and subproblem. Enough quiet
+sites exist even for singletons. Any successful completion proves
+the answer. In the absence of one return the default.
+
+Indeed, a skipped actual assignment leaves at most $k+b$ events
+visible. Any marked site and nonquiet rival then hold at most
+$2+b$ events, so the default must be correct. For $b=1$ this
+proves the size and count upper bounds. Certification with $b=2$
+reduces the size cap to $\max(0,n-k-3)$, one lower whenever the
+old cap was positive. At $n-k=2$ both caps are zero but only the
+specialization can invoke its fast path. A certificate is additional
+information unavailable to a universal decoder.
+
+If visible site $i$ lists $a_i$ causes and the current union count
+is $p_i$, there are $\sum_i p_i a_i$ attempted unions, with
+$p_i\le2^n$. For $b=1$ the partition search tries at most
+$\sum_{h=1}^d\binom Nh2^{h-1}$ parts. These counts exclude bit
+widths. An exhaustive search can instead take its fallback from
+any disjoint visible assignment containing A and at most $k+1$
+events in total. The lemma forces the same winner in all such
+assignments. If none exists the search checks every legal possibility.
+The query bound alone requires no learning.
+
+\subsection{Every small question can matter}
+Assume $d\ge1$. Choose any nuisance set $H$ of size one through
+$d$ and extend it to a set $L$ of size $d+1$. Let $S=L\setminus H$.
+Exactly $k$ nuisances remain outside $L$. Name two B and C.
+In addition to private symbols for all nonempty subsets, give
+the instrument shared readings with the following causes,
+\[
+ x:\ \{\mathrm B\}\ \text{or}\ \{\mathrm A,\mathrm B\}\cup S,
+ \qquad y:\ \{\mathrm C\}\ \text{or}\ \{\mathrm A,\mathrm C\}.
+\]
+In one instrument only $H$ can be quiet among nonempty subsets,
+in another only $L$. Observe $x,y$, private singleton readings
+for the other $k-2$ outside nuisances, and silence everywhere
+else. With $H$ the mark is at $x$. With $L$ it is at $y$.
+
+In either instrument a change of marked site would require an
+exchange of $x$ and $y$ roles. No two $x$ sites or two $y$ sites
+can coexist. Private symbols fix every other visible cause.
+The exchange would add or remove precisely $S$ from quiet sites.
+At most one nonempty quiet group can occur. Neither $H$ nor $L$
+equals $S$. This proves
+solvability on all observations. The two instruments differ on
+quiet membership only at $H,L$. At cap $d$ one has to query $H$.
+Taking $|H|=d$ proves necessity of the cap itself.
+
+\fig{silence}{.96}{Universal silence queries for 64 events.
+At 62 or more nonquiet sites no query is needed. The curves use
+the upper bound $T$ and the best $L(t)$ from the construction on
+the next page. The vertical scale is logarithmic.}
+
+The address argument concerns different inputs. To force many
+questions on one input we need many instruments with exactly
+the same public information.
+
+\subsection{A large family with the same observation}
+Reserve B and C. Partition the other nuisances into $U,V,F$,
+where $|U|=|V|=t$, $1\le t\le\lfloor k/2\rfloor$ and
+$|F|=N-2-2t$. Besides private symbols, use the readings below.
+Omit types requested zero times. Here $u\in U,v\in V,f\in F$
+and $J\subseteq F$ can be chosen separately on each use.
+\par\noindent\begin{minipage}{\linewidth}\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Reading & Possible causes & Occurrences\\
+\midrule
+$x$ & B or $\{\mathrm A,\mathrm B,u\}\cup J$ & 1\\
+$y$ & C or $\{\mathrm A,\mathrm C,v\}\cup J$ & 1\\
+$p$ & $\{u\}$ & $t-1$\\
+$q$ & $\{v\}$ & $t-1$\\
+$r$ & $\{f\}$ & $k-2t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Allow exactly one nonempty subset to emit quiet. It consists of
+a single member of $V$ or $U$ plus at most $d-1$ members of $F$.
+A $V$ choice puts A at $x$, a $U$ choice at $y$. For example, in
+the first case, use the remaining $V$ members for $q$, one $U$
+member at $x$ and the rest for $p$. The slack in $F$ after
+reserving the $r$ occurrences is precisely $d-1$. Put any extra
+members of $F$ at $x$.
+
+Exchanging the mark between $x$ and $y$ would change both $U$
+and $V$ counts there, in opposite directions. Other visible sites
+fix these counts and quiet can change at most one of them in
+a given instrument. Neither $x$ nor $y$ can occur twice. Hence
+every instrument is solvable. The number of choices on either
+side is
+\[
+                     L(t)=t\sum_{j=0}^{d-1}\binom{N-2-2t}{j}.
+\]
+Before $L(t)$ queries, an all-negative transcript leaves both
+answers possible. Even with a randomized decoder and at most $q$
+queries on every input and seed, worst-case error $\epsilon$
+requires $q\ge(1-2\epsilon)L(t)$. Under a uniform input, a fixed
+seed succeeds on at most $q$ cases it can hit along the negative
+path plus $L(t)$ cases by its last guess. Average over the seeds.
+
+\subsection{Comparing the bounds}
+Let $A_j(m)=\sum_{i=0}^j\binom mi$ and take negative lower
+indices as zero. If $12d\ge N-3$, use $t=1$ and $m=N-4$.
+Expanding by Pascal's identity four times gives
+\begin{align*}
+ A_d(N)-16A_{d-1}(m)
+  &=\binom md-11\binom m{d-1}
+    -5\binom m{d-2}-\binom m{d-3}.
+\end{align*}
+The first term is at most $11\binom m{d-1}$ by the assumption
+on $d$. Thus $T\le16L(1)$.
+
+Otherwise use $t=\lfloor N/(4d)\rfloor$. Then $t\ge3$,
+$2t\le k=N-d-1$ and $td/N\ge3/16$. Relative to $\binom Nd$,
+the last summand of $L(t)$ including its factor $t$ equals $td/N$
+times the probability that a uniform $(d-1)$-subset of $N-1$
+items avoids $1+2t$ specified items. By a union bound this
+probability is at least
+\[
+ 1-\frac{(d-1)(1+2t)}{N-1}\ \ge\ 1-\frac1{12}-\frac12
+ =\frac5{12}.
+\]
+Consecutive descending binomial coefficients have ratio at most
+$d/(N-d+1)<1/11$, so $\binom Nd/T\ge10/11$. The product
+$(3/16)(5/12)(10/11)$ exceeds $1/16$, proving
+Theorem~\ref{thm:silence}.
+
+\lead{Small visible lists.}
+For even $n=2k\ge6$ take $t=1$. Remove the optional $J$ at $x,y$
+and let each $r$ take one or two members of $F$. The $k-2$
+occurrences then accommodate any required count from $k-2$
+to $2k-5$. The count argument is unchanged and
+\[
+ L(1)=\sum_{j=0}^{k-3}\binom{2k-5}{j}=2^{n-6}.
+\]
+There are only quadratically many visible cause entries across
+distinct readings. At $n=64,k=32$ this forces at least $2^{58}$
+questions even with unrestricted sizes. This is a bound for the
+specified query interface. Physical laws relating quiet to other
+symbols could remove that information barrier entirely.
+
+\section{Reproduction and scope of the finite checks}\label{sec:checks}
+The full source bundle contains a directory \code{anc/}. Use
+Python 3.12 and a POSIX shell there. No network or external
+data are needed. These commands never record a new trial.\smallskip
+\par\noindent\begin{minipage}{\linewidth}\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Purpose\\
+\midrule
+\code{python3 -IBu verification/quiet\_game.py} & Both worst-case proofs\\
+\code{python3 -IBu verification/seven\_tables.py} & Eleven tables and inputs\\
+\code{python3 -IBu verification/seven.py} & Hindsight and order checks\\
+\code{sh tools/check-seven-paper.sh} & Full reconstruction\\
+\code{sh tools/check-seven-lab.sh} & Optional demo test with Node.js\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+The standalone game proof uses only two compressed inputs,
+\code{model/quiet-game.zlib} and
+\code{results/routed/game-witnesses.zlib}. The verifier checks their
+expanded digests. It reconstructs all comparisons and witnesses,
+validates every reachable transition and checks disjointness of
+the 75 selected solution masks. The full replay separately
+regenerates the policies and adversarial books.
+
+For the trial, independent code derives all rewards, checks the
+trained arrays and reconstructs 1,920 searches from placements and
+policy definitions. It checks each archived proposal, reply and
+stop, the exposure exclusions and aggregate decision. The later
+order audit counts linear extensions and the hindsight checks test
+both coverage and remaining budgets. The interactive document
+\code{demo/seven/index.html} lets a reader choose the comparison
+and inspect histories in Figure~\ref{fig:path}.
+
+The silence checks construct 1,608 address examples, 214 count
+examples and ten compact examples through nine events. A separate
+test exhausts 32,768 possible collections of quiet groups on four
+events. The unrestricted-size claims rely on proofs.
+
+\lead{Chronology and cost.}
+In the full project history, revisions \code{20dad166},
+\code{891ce15c} and \code{a7e134bb} record protocol, registration
+and journal, respectively. The offline archive checks the inputs
+but does not independently establish dates. CPU observations are
+host-specific and excluded from reproducibility comparisons.
+In one reconstruction the local rule, ranking, game compiler and
+lower-certificate search used 0.05, 1.43, 5.47 and 1.85 process
+seconds respectively. The original
+panel recording used 8.26 user and 1.44 system seconds. Exploratory
+time and manual design were not exhaustively metered.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt plus 1pt}
+\bibitem{tensor}
+A. Fawzi et al.
+\href{https://doi.org/10.1038/s41586-022-05172-4}{Discovering faster
+matrix multiplication algorithms with reinforcement learning}.
+\emph{Nature} 610, 47--53, 2022.
+\bibitem{dev}
+D. J. Mankowitz et al.
+\href{https://doi.org/10.1038/s41586-023-06004-9}{Faster sorting
+algorithms discovered using deep reinforcement learning}.
+\emph{Nature} 618, 257--263, 2023.
+\bibitem{fun}
+B. Romera-Paredes et al.
+\href{https://doi.org/10.1038/s41586-023-06924-6}{Mathematical
+discoveries from program search with large language models}.
+\emph{Nature} 625, 468--475, 2024.
+\bibitem{evolve}
+A. Novikov et al.
+\href{https://arxiv.org/abs/2506.13131}{AlphaEvolve: A coding agent
+for scientific and algorithmic discovery}. arXiv:2506.13131, 2025.
+\bibitem{proof}
+T. Hubert et al.
+\href{https://doi.org/10.1038/s41586-025-09833-y}{Olympiad-level
+formal mathematical reasoning with reinforcement learning}.
+\emph{Nature}, online publication, 2025.
+\bibitem{deep}
+M. Balog, A. L. Gaunt, M. Brockschmidt, S. Nowozin and D. Tarlow.
+\href{https://arxiv.org/abs/1611.01989}{DeepCoder: Learning to
+write programs}. arXiv:1611.01989, 2016.
+\bibitem{dream}
+K. Ellis et al.
+\href{https://arxiv.org/abs/2006.08381}{DreamCoder: Growing
+generalizable, interpretable knowledge with wake-sleep Bayesian
+program learning}. arXiv:2006.08381, 2020.
+\bibitem{darwin}
+J. Zhang, S. Hu, C. Lu, R. Lange and J. Clune.
+\href{https://arxiv.org/abs/2505.22954}{Darwin Godel Machine:
+Open-ended evolution of self-improving agents}.
+arXiv:2505.22954, 2025.
+\bibitem{hyper}
+J. Zhang et al.
+\href{https://arxiv.org/abs/2603.19461}{Hyperagents}.
+arXiv:2603.19461, 2026.
+\bibitem{evolution}
+Y.-J. Lee et al.
+\href{https://arxiv.org/abs/2606.29082}{Evolution fine-tuning:
+Learning to discover across 371 optimization tasks}.
+arXiv:2606.29082, 2026.
+\bibitem{musea}
+R. Zhang et al.
+\href{https://arxiv.org/abs/2612.32345}{MUSEA: Towards sample-efficient
+recursive self-improvement in algorithm synthesis}.
+arXiv:2612.32345, 2026.
+\bibitem{waiting}
+A. Surina, T. Foster, L. Kirsch and E. Hughes.
+\href{https://arxiv.org/abs/2612.06167}{Waiting for G\"odel:
+Do self-improving agents improve at improving?}
+arXiv:2612.06167, 2026.
+
+\clearpage
+\bibitem{sketch}
+A. Solar-Lezama, L. Tancau, R. Bodik, V. Saraswat and S. Seshia.
+\href{https://people.csail.mit.edu/asolar/papers/Solar-LezamaTBSS06.pdf}
+{Combinatorial sketching for finite programs}. \emph{ASPLOS}, 2006.
+\bibitem{jha}
+S. Jha and S. A. Seshia.
+\href{https://arxiv.org/abs/1505.03953}{A theory of formal
+synthesis via inductive learning}. arXiv:1505.03953, 2015.
+\bibitem{neural}
+E. Polgreen, R. Abboud and D. Kroening.
+\href{https://arxiv.org/abs/2001.09245}{CounterExample guided
+neural synthesis}. arXiv:2001.09245, 2020.
+\bibitem{chase}
+H. Chase and J. Freitag.
+\href{https://arxiv.org/abs/1904.10122}{Bounds in query learning}.
+arXiv:1904.10122, 2019.
+\bibitem{braverman}
+M. Braverman, R. Livni, Y. Mansour, S. Moran and K. Nissim.
+\href{https://arxiv.org/abs/2604.04535}{Learning from equivalence
+queries, revisited}. arXiv:2604.04535, 2026.
+\bibitem{angluin}
+D. Angluin and T. Dohrn.
+\href{https://proceedings.mlr.press/v76/angluin17a.html}{The power of
+random counterexamples}. \emph{Proceedings of Algorithmic Learning
+Theory}, PMLR 76, 452--465, 2017.
+\bibitem{liu}
+H. Liu, F. Sala, T. Reps and A. Murali.
+\href{https://arxiv.org/abs/2606.11521}{Counterexample guided learning
+in the large using reasoning agents}. arXiv:2606.11521, 2026.
+\bibitem{feedback}
+S. Zhang et al.
+\href{https://arxiv.org/abs/2612.36306}{Feedback is not a free lunch:
+The exploration cost of auxiliary information in agentic algorithm
+discovery}. arXiv:2612.36306, 2026.
+\bibitem{partition}
+S. Wu, S. Wei, Y. Wang, R. Vaidyanathan and J. Yuan.
+\href{https://arxiv.org/abs/1404.0425}{Partition information and its
+transmission over Boolean multi-access channels}.
+arXiv:1404.0425, 2014.
+\bibitem{signatures}
+G. Erdo\u{g}an, G. Maringer and N. Polyanskii.
+\href{https://arxiv.org/abs/2206.10735}{Signature codes for a noisy
+adder multiple access channel}. arXiv:2206.10735, 2022.
+\bibitem{groups}
+M. Aldridge, O. Johnson and J. Scarlett.
+\href{https://arxiv.org/abs/1902.06002}{Group testing: An information
+theory perspective}. arXiv:1902.06002, 2019.
+\end{thebibliography}
+\end{document}

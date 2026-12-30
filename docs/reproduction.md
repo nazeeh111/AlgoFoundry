@@ -1,5 +1,28 @@
 # Reproduction guide
 
+## Seven adaptive proposals or 75 fixed ones
+
+The [paper](../paper/seven/seven.pdf) comes with a
+[standalone offline kit](../paper/seven/source.zip). From the
+repository root or the extracted `anc` directory use Python 3.12
+and a POSIX shell. Set `PYTHON` to the absolute interpreter path
+for the shell commands if necessary.
+
+```sh
+python3 -IBu verification/quiet_game.py
+python3 -IBu verification/seven_tables.py
+sh tools/check-seven-paper.sh
+```
+
+The first check proves the universal proposal bounds from the
+certificates. The second binds the printed tables to the records.
+The full replay retrains both models, replays the registered
+comparison and checks the later analysis. It uses only the
+standard library. With Node.js installed, run
+`sh tools/check-seven-lab.sh` to exercise the interactive demo.
+Run `python3 -IBu tools/quiet_lock.py` separately in a checkout
+with the original Git history to verify registration chronology.
+
 ## Recent studies of discovery cost
 
 Use Python 3.12 with the packages pinned in `requirements-verify.txt`,

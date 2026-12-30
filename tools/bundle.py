@@ -169,6 +169,7 @@ DISCOVERY_RULES=("correction","intervention","frontier","remaining","acquisition
                  "screen","read-order","centering","trial-order","committee")
 DISCOVERY_EVIDENCE=("program-map","proof-game","teaching-order")
 PAPERS={
+    "seven":("seven.tex","path.pdf","readings.pdf","root.pdf","trial.pdf","orders.pdf","silence.pdf"),
     "routed":("routed.tex","lesson.pdf","coverage.pdf","updates.pdf","earlier.pdf","limits.pdf"),
     "ratios":("ratios.tex","correction.pdf","sensitivity.pdf","scaling.pdf","learned.pdf"),
     "space":("space.tex","corner.pdf","gaps.pdf","profiles.pdf","savings.pdf"),
@@ -283,7 +284,7 @@ def pack(dest,revision):
              "second-edits.json":base["model/second-edits.json"],
              "compact-edits.json":base["results/mini/selected.json"],
              "SOURCE_REVISION.txt":(commit+"\n").encode()}
-    for study in ("evidence","transfer","rice","tiles","space","ratios","routed"):
+    for study in ("evidence","transfer","rice","tiles","space","ratios","routed","seven"):
         prefix="paper/"+study+"/"
         release[study+".pdf"]=base[prefix+study+".pdf"]
         for small,suffix in ((True,"arxiv.zip"),(False,"source.zip")):

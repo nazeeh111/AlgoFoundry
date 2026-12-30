@@ -1,0 +1,64 @@
+The value of a counterexample in signal decoder synthesis
+
+Build
+  In the typesetting directory run pdflatex seven.tex three times.
+  The six vector figures are included. There is no external bibliography,
+  network dependency or shell escape. The lean archive contains just
+  the seven typesetting inputs.
+
+Reproduce
+  In the full source archive change into anc/ and run these commands
+  with a POSIX shell and Python 3.12, tested with 3.12.13. Only the
+  Python standard library is required. Set PYTHON to an absolute path
+  for the shell scripts when python3 is not the desired interpreter.
+
+    python3 -IBu verification/quiet_game.py
+    python3 -IBu verification/seven_tables.py
+    sh tools/check-seven-paper.sh
+
+  The first proves both universal proposal bounds using the compiled
+  solver and the lower certificate, without generating the instruments
+  or training any model. The second checks the original input digests,
+  first journal and all eleven numbered tables in ../seven.tex.
+  The last runs the complete numerical reconstruction. It trains the
+  universal three-term rule and the value and frequency rankings,
+  regenerates both game certificates, reconstructs the exclusion list,
+  replays 1,920 searches, independently verifies all paths and reports,
+  checks every feedback order for eight policies and proves the later
+  optima on the exposed panel. All 128 books stay in the journal.
+  No new attempt is recorded. Tests and fitting work in memory.
+
+  The original experiment used a public seed and an immutable first
+  observation. To inspect chronology in the complete Git history, run
+  the following from the repository root.
+
+    python3 -IBu tools/quiet_lock.py
+
+  The protocol, separate registration and first journal are respectively
+    20dad1660f7fdc5c94592177e7de9693e02f8029
+    891ce15ccd229bf1050975353ef239f4e4ab83fc
+    a7e134bbce41d1d36229c42b36e1209c06a80501
+  The offline archive checks inputs and observations but cannot establish
+  publication dates. Links inside the included protocol refer to the
+  full project. They are unnecessary for offline replay.
+
+  Historical process times are observations, not thresholds. To take
+  new measurements on the same workloads without replacing evidence,
+  run either command in anc/ or in the repository.
+
+    python3 -IBu bench/quiet_panel.py --measure
+    python3 -IBu bench/quiet_deploy.py --measure
+
+Interactive demonstration
+  Open demo/seven/index.html in a current browser. The standalone file
+  contains the actual four-event instrument and three compiled policies.
+  Choose any failed comparison to reveal. With Node.js installed, check
+  all reachable choices and compare with the Python implementation using
+
+    sh tools/check-seven-lab.sh
+
+Optional figures
+  From anc/ run python3 -B paper/seven/figures.py with Matplotlib.
+  The six regenerated PDF figures appear under anc/paper/seven. To use
+  them, copy them beside seven.tex before typesetting. Toolchain versions
+  can affect PDF bytes. The supplied figures need no regeneration.

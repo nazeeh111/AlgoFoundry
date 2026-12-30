@@ -16,6 +16,11 @@ candidate algorithms and independent checks separate.
 
 ## Seven adaptive proposals or 75 fixed ones
 
+**[Read the paper](paper/seven/seven.pdf)** ·
+[LaTeX and figures](paper/seven/arxiv.zip) ·
+[Offline experiments and weights](paper/seven/source.zip) ·
+[Reproduction instructions](paper/seven/)
+
 **[Download the interactive lab](https://github.com/nazeeh111/AlgoFoundry/raw/refs/heads/main/demo/seven/index.html)** ·
 [How to play](demo/seven/)
 
@@ -35,6 +40,13 @@ The worst-case guarantee also holds without learning. In the
 [registered trial](docs/quiet-results.md) a simple frequency
 model beat the proposed training objective. Checking every
 possible order of feedback preserves that conclusion.
+
+How much room was left? On the 42 exposed tasks, a designer
+allowed to study the full panel in advance could reach **53**
+proposals with feedback, **57** with a fixed list, or **58**
+when forced to start with the learned choice. These are
+[exact hindsight bounds](paper/seven/). The registered model
+used 64.
 
 [Run the solver](model/quiet-game.md) ·
 [Proof and instruments](docs/quiet-game.md) ·

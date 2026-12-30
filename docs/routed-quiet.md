@@ -130,10 +130,11 @@ $\sum_{h=1}^d \binom{N}{h}2^{h-1}$ candidate parts. These are set
 operations, excluding bit widths and the cost of the oracle.
 The fast path reads the nonquiet lists and computes three flags
 per site. A separate symbolic control pays for the union search
-and takes any assignment with at most $k+1$ visible events as
-its default when one exists. The same lemma proves this control
-has the same query cap. The query bound does not require the
-weights to have been learned.
+and takes any disjoint visible assignment containing A and at most
+$k+1$ events as its default. If none exists the search covers every
+legal possibility. The same lemma proves this control has the same
+query cap. The query bound does not require the weights to have been
+learned.
 
 ## Every small question can be indispensable
 

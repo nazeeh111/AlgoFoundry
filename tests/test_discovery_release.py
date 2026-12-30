@@ -49,7 +49,7 @@ class NumericalRelease(TestCase):
             discovery_weights.verify(lambda k:get(k).replace(b"[0,",b"[false,",1) if k==p else get(k))
 
     def test_manuscripts_and_kit_selection(self):
-        for study in ("transfer","evidence","rice","tiles","space","ratios","routed"):
+        for study in ("transfer","evidence","rice","tiles","space","ratios","routed","seven"):
             root=Path("paper",study)
             short=members((root/"arxiv.zip").read_bytes())
             self.assertEqual(set(short),set(bundle.PAPERS[study]))
