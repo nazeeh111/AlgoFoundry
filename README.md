@@ -14,6 +14,26 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## Seven adaptive proposals or 75 fixed ones
+
+How much is one counterexample worth? A program tries to locate
+a marked signal when several signals arrive at the same site.
+Each failed proposal reveals just one comparison it got wrong.
+For [this library and class of instruments](docs/quiet-game.md),
+**seven proposals are necessary and sufficient** in the worst
+case. Choosing the programs in advance requires **75**.
+
+The learned priorities influence which safe program to try.
+The worst-case guarantee also holds without learning. In the
+[registered trial](docs/quiet-results.md) a simple frequency
+model beat the proposed training objective. Checking every
+possible order of feedback preserves that conclusion.
+
+[Run the solver](model/quiet-game.md) ·
+[Proof and instruments](docs/quiet-game.md) ·
+[Try all reply orders](docs/quiet-orders.md) ·
+[Independent checker](verification/quiet_game.py)
+
 ## One earlier example changes the answer
 
 **[Read the paper](paper/routed/routed.pdf)** ·
