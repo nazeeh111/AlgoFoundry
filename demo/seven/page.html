@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Find the marked signal · Seven proposals</title>
+<style>/* style */</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="name">
+    <svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M3 24C12 24 10 7 18 7H31M3 15H31M3 6C12 6 10 23 18 23H31"/>
+      </g><circle cx="3" cy="6" r="3" fill="#cf5424"/>
+    </svg>
+    <span>AlgoFoundry <span class="sub">Signal lab</span></span>
+  </div>
+  <a href="#principle">Why seven?</a>
+</div></header>
+<main>
+  <section class="intro" aria-labelledby="headline">
+    <div><h1 id="headline">Find the marked signal.</h1>
+      <p>Four signals land on four sites. The decoder sees only the readings. Show it one mistake at a time until it can always locate A.</p>
+    </div>
+    <label for="policy" class="policy">Choose the next rule
+      <select id="policy">
+        <option value="trained">Learned value</option>
+        <option value="frequency">Success frequency</option>
+        <option value="simple">Simplicity</option>
+      </select>
+    </label>
+  </section>
+  <noscript><p>Enable JavaScript to run the local experiment. With the default replies the number of possible groups falls from 75 to 19, 13, 9, 4, 2 and 1. The seventh program passes every test.</p></noscript>
+  <section class="lab" aria-label="Live search">
+    <div class="left">
+      <div class="statusline"><span id="trial">Proposal 1</span><span id="progressText">At most 7</span></div>
+      <div class="track" id="progress" aria-hidden="true"></div>
+      <h2 id="outcome" role="status"></h2>
+      <p class="explain" id="explain"></p>
+      <figure><div id="instrumentView"></div><figcaption id="story"></figcaption></figure>
+      <div class="checkStatus">
+        <label for="accuracy">Histories decoded correctly</label><b id="hits"></b>
+        <progress id="accuracy" max="2812" value="0"></progress>
+      </div>
+    </div>
+    <aside class="right" aria-label="Choose feedback">
+      <div class="targets"><h3 id="countTitle">Possible groups</h3>
+        <div id="count" aria-labelledby="countTitle"></div>
+        <div id="dots"></div>
+        <p id="reduction"></p>
+      </div>
+      <div id="asking">
+        <label for="reply">Which mistake should it see?</label>
+        <select id="reply" aria-describedby="replyTip"></select>
+        <p class="hint" id="replyTip"></p>
+      </div>
+      <div id="checked" hidden>
+        <div class="row"><label for="history">Inspect a history</label><span class="numbers" id="historyNo"></span></div>
+        <input id="history" type="range" min="1" max="2812" value="1">
+        <p class="hint">Each position chooses a legal landing and reading for every site. Move the slider to try another.</p>
+      </div>
+      <div class="actions">
+        <button id="back" type="button">Back</button>
+        <button id="advance" type="button">Send correction</button>
+      </div>
+      <div class="secondary"><button type="button" id="reset">Start over</button><button type="button" id="finish">Finish search</button></div>
+    </aside>
+  </section>
+
+  <section class="explanation" aria-labelledby="weightsTitle">
+    <div>
+      <h2 id="weightsTitle">Why that score?</h2>
+      <p>Different events can make the same reading. Each row asks whether a particular kind of event group could have produced it. Add its weight once if the answer is yes. The greatest score should belong to the site that received A.</p>
+      <div class="causes" id="causes"></div>
+    </div>
+    <div class="equation">
+      <table><caption>Current scoring program</caption>
+        <thead><tr><th scope="col">Possible cause</th><th scope="col">Weight</th><th scope="col" class="a" id="markedLabel"></th><th scope="col" class="b" id="otherLabel"></th></tr></thead>
+        <tbody id="terms"></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Score</th><td class="a" id="markedScore"></td><td class="b" id="otherScore"></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="principle" class="end" aria-labelledby="whyTitle">
+    <h2 id="whyTitle">Why seven?</h2>
+    <div><p>Start with 14,896 small integer programs. Only 644 pass six comparisons every instrument here must satisfy. A proof reduces the possibilities to 75 groups of comparisons. Each group has a program that passes all its comparisons.</p>
+    <p>A verifier can force six rejections before accepting a program. Without seeing any corrections, a fixed list needs 75 proposals in the worst case. The lab starts with one instrument and an order that makes the learned value policy use all seven. Try another reply or priority rule to find a shorter path.</p>
+    <details><summary>What the model learned</summary>
+      <p>Training on small signed sums assigned a value to each program. One model rewards hits more on tasks with few solutions. Frequency gives all hits equal weight. Simplicity uses a fixed order. Here all three choose among programs with the same worst-case guarantee. The guarantee comes from the search proof.</p>
+      <p>On 42 previously unscored problems, the original value policy took 64 trials. Frequency took 62. The seven-trial guarantee was developed after that comparison.</p>
+    </details>
+    <details><summary>What is being checked?</summary>
+      <p>Each signal independently chooses one site. Every nonempty subset has its own private reading and can also share readings with other subsets. Only an empty site is quiet on this instrument. R01 through R15 are private. R16 through R31 can have multiple causes.</p>
+      <p>This page enumerates all 256 placements and 2,812 legal histories. Those histories produce 2,752 distinct observations and 69 different comparison requirements. A correction tells the search one failed feature difference. It never sends the event routing.</p>
+    </details></div>
+  </section>
+</main>
+<footer>One fixed instrument · All calculations run locally</footer>
+<script type="application/json" id="instrument">/* instrument */</script>
+<script>/* core */</script>
+<script>/* view */</script>
+</body>
+</html>

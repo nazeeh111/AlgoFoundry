@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Find the marked signal · Seven proposals</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f34;--dim:#435f60;--line:#c9d4cf;--green:#006b59;--warm:#a23e1d;--paper:#f7f7f1;--white:#fffefa;--mint:#c6f5dd;--night:#112f32}
+html{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+.bar,main,footer{max-width:1160px;width:calc(100% - 96px);margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.row,.statusline,.name,.actions,.secondary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:72px}
+.bar a{color:var(--green);text-underline-offset:4px;font-weight:600;font-size:.93rem}
+.name{font-size:1.06rem;letter-spacing:-.45px;font-weight:700}
+.name svg{color:var(--green)}
+.sub{border-left:1px solid #adbfba;padding-left:14px;margin-left:9px;font-weight:450;color:var(--dim)}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:44px 0 32px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.08;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,4.5vw,4.25rem)}
+.intro p{font-size:clamp(1rem,1.4vw,1.16rem);max-width:630px;margin-top:12px;color:var(--dim);text-wrap:pretty}
+h2{font-size:clamp(2rem,3.5vw,2.75rem)}
+h3,.statusline,label,.secondary button{font:600 .92rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+label{display:block}
+.policy{width:228px;flex-shrink:0}
+select,button,input{font:inherit;max-width:100%;cursor:pointer;accent-color:var(--green)}
+select{display:block;width:100%;font-weight:500;font-size:1rem;min-height:46px;color:var(--ink);border:1px solid #9eb2ad;border-radius:6px;background:var(--white);padding:9px 10px;margin-top:7px}
+button{border:1px solid transparent;background:none;color:inherit;min-height:46px;border-radius:6px;font-weight:650;padding:8px 16px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e7803f;outline-offset:4px}
+button:disabled{opacity:.48;cursor:default}
+.lab{display:grid;grid-template-columns:1.6fr 1fr;align-items:stretch;border-radius:16px;background:var(--white);box-shadow:0 0 0 1px var(--line)}
+.left,.right{padding:32px clamp(24px,3vw,40px);min-width:0;display:flex;flex-direction:column}
+.left{justify-content:space-between}
+.statusline span:first-child{color:var(--green)}
+#progressText{color:var(--dim);font-weight:450}
+.track{display:flex;gap:6px;margin:10px 0 23px}
+.track i{height:4px;background:#e2e7e2;flex:1;border-radius:10px}
+.track .now{background:#c45022}
+.track .done{background:var(--green)}
+.explain,figcaption,.explanation p,.end p{color:var(--dim);text-wrap:pretty}
+.explain{margin-top:8px}
+figure{margin:20px 0}
+figure svg,#dots svg{display:block;max-width:100%;width:100%;height:auto}
+figure svg{max-width:548px;margin:0 auto}
+figcaption{font-size:.94rem;margin-top:8px}
+.checkStatus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px}
+.checkStatus b{justify-self:end;font-size:.92rem;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;grid-column:1/-1;appearance:none;border:0;height:7px;border-radius:9px;background:#e3ebe4;color:var(--green)}
+progress::-webkit-progress-bar{background:#e3ebe4;border-radius:9px}
+progress::-webkit-progress-value{background:var(--green);border-radius:9px}
+progress::-moz-progress-bar{background:var(--green);border-radius:9px}
+.right{color:#f6fffb;background:var(--night);border-radius:0 16px 16px 0;gap:19px}
+.targets{padding-bottom:20px;border-bottom:1px solid #436062}
+#count{font:500 2.9rem/1.08 Georgia,serif;letter-spacing:-.03em;margin:6px 0 13px;font-variant-numeric:tabular-nums}
+#count span{color:var(--mint)}
+#dots{max-width:350px}
+#reduction,.hint{color:#bed2ce;line-height:1.45;font-size:.91rem;margin-top:10px}
+#reduction{min-height:2.9em}
+#reply{background:#1c4042;color:white;border:1px solid #73918d}
+#checked input{width:100%;accent-color:#78dfad}
+.numbers{font-variant-numeric:tabular-nums}
+.actions{margin-top:auto}
+#advance{background:var(--mint);color:#143630;flex:1}
+#advance:hover{background:#a7eac8}
+#back{border-color:#799391}
+#back:not(:disabled):hover{background:#254c4d}
+.secondary{margin-top:-11px}
+.secondary button{color:#d3e3df;padding:5px 0;min-height:38px;text-decoration:underline;text-underline-offset:3px;font-weight:450}
+.explanation,.end{display:grid;gap:clamp(24px,5vw,76px);grid-template-columns:1fr 1.27fr;padding:52px 0;align-items:start}
+.explanation h2,.end h2{font-size:clamp(1.9rem,3vw,2.45rem)}
+.explanation p{margin-top:14px}
+.causes{margin-top:23px;font-size:.92rem;line-height:1.55}
+.causes p{margin-top:10px}
+.causes b{font-variant-numeric:tabular-nums}
+.a{color:var(--green)}
+.b{color:var(--warm)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:.95rem}
+caption{text-align:left;font-weight:650;font-size:1rem;padding-bottom:10px}
+th,td{border-top:1px solid var(--line);padding:8px}
+th:first-child{text-align:left;padding-left:0}
+thead,tbody th{color:var(--dim);font-size:.91rem}
+tbody th{font-weight:400}
+td.a,td.b,tfoot th{font-weight:650}
+td.miss{color:#798888;font-weight:400}
+tfoot td,tfoot th{border-top:1px solid #597274;font-size:1.04rem}
+.end,footer{border-top:1px solid var(--line)}
+.end p+p{margin:12px 0 24px}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+footer{padding:20px 0 32px;font-size:.86rem;color:var(--dim)}
+@media(max-width:940px){
+  .bar,main,footer{width:calc(100% - 48px)}
+  .lab{grid-template-columns:1.28fr 1fr}
+  .left,.right{padding:24px}
+  .intro{padding:32px 0 26px}
+  .explanation{grid-template-columns:1fr 1.2fr}
+}
+@media(max-width:760px){
+  .bar,main,footer{width:calc(100% - 36px)}
+  .bar{height:60px}
+  .intro,.lab,.explanation,.end{display:block}
+  .intro{padding:26px 0 20px}
+  .policy{display:flex;gap:14px;align-items:center;width:100%;margin-top:16px}
+  .policy select{margin:0 0 0 auto;width:min(55%,228px)}
+  .left,.right{padding:22px}
+  .right{border-radius:0 0 16px 16px;gap:16px}
+  .track{margin-bottom:18px}
+  figure{margin:14px 0 17px}
+  .targets{display:grid;grid-template-columns:2fr 3fr;gap:4px 10px;align-items:center;padding-bottom:13px}
+  .targets h3{align-self:end}
+  #count{font-size:clamp(1.7rem,7vw,2.5rem);align-self:start;margin:0}
+  #dots{grid-column:2;grid-row:1/3}
+  #reduction{grid-column:1/-1;margin-top:5px;min-height:0}
+  .explanation,.end{padding:34px 0}
+  .equation,.end h2{margin:22px 0 16px}
+  th,td{padding:7px 5px}
+}
+@media(max-width:420px){
+  .bar,main,footer{width:calc(100% - 24px)}
+  .sub{display:none}
+  .left,.right{padding:18px 15px}
+  .checkStatus label,.checkStatus b,thead,tbody th{font-size:.82rem}
+  .name{font-size:1rem}
+  h1{font-size:2.26rem}
+  .policy{font-size:.83rem}
+  table{font-size:.87rem}
+  th,td{padding:6px 3px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="name">
+    <svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M3 24C12 24 10 7 18 7H31M3 15H31M3 6C12 6 10 23 18 23H31"/>
+      </g><circle cx="3" cy="6" r="3" fill="#cf5424"/>
+    </svg>
+    <span>AlgoFoundry <span class="sub">Signal lab</span></span>
+  </div>
+  <a href="#principle">Why seven?</a>
+</div></header>
+<main>
+  <section class="intro" aria-labelledby="headline">
+    <div><h1 id="headline">Find the marked signal.</h1>
+      <p>Four signals land on four sites. The decoder sees only the readings. Show it one mistake at a time until it can always locate A.</p>
+    </div>
+    <label for="policy" class="policy">Choose the next rule
+      <select id="policy">
+        <option value="trained">Learned value</option>
+        <option value="frequency">Success frequency</option>
+        <option value="simple">Simplicity</option>
+      </select>
+    </label>
+  </section>
+  <noscript><p>Enable JavaScript to run the local experiment. With the default replies the number of possible groups falls from 75 to 19, 13, 9, 4, 2 and 1. The seventh program passes every test.</p></noscript>
+  <section class="lab" aria-label="Live search">
+    <div class="left">
+      <div class="statusline"><span id="trial">Proposal 1</span><span id="progressText">At most 7</span></div>
+      <div class="track" id="progress" aria-hidden="true"></div>
+      <h2 id="outcome" role="status"></h2>
+      <p class="explain" id="explain"></p>
+      <figure><div id="instrumentView"></div><figcaption id="story"></figcaption></figure>
+      <div class="checkStatus">
+        <label for="accuracy">Histories decoded correctly</label><b id="hits"></b>
+        <progress id="accuracy" max="2812" value="0"></progress>
+      </div>
+    </div>
+    <aside class="right" aria-label="Choose feedback">
+      <div class="targets"><h3 id="countTitle">Possible groups</h3>
+        <div id="count" aria-labelledby="countTitle"></div>
+        <div id="dots"></div>
+        <p id="reduction"></p>
+      </div>
+      <div id="asking">
+        <label for="reply">Which mistake should it see?</label>
+        <select id="reply" aria-describedby="replyTip"></select>
+        <p class="hint" id="replyTip"></p>
+      </div>
+      <div id="checked" hidden>
+        <div class="row"><label for="history">Inspect a history</label><span class="numbers" id="historyNo"></span></div>
+        <input id="history" type="range" min="1" max="2812" value="1">
+        <p class="hint">Each position chooses a legal landing and reading for every site. Move the slider to try another.</p>
+      </div>
+      <div class="actions">
+        <button id="back" type="button">Back</button>
+        <button id="advance" type="button">Send correction</button>
+      </div>
+      <div class="secondary"><button type="button" id="reset">Start over</button><button type="button" id="finish">Finish search</button></div>
+    </aside>
+  </section>
+
+  <section class="explanation" aria-labelledby="weightsTitle">
+    <div>
+      <h2 id="weightsTitle">Why that score?</h2>
+      <p>Different events can make the same reading. Each row asks whether a particular kind of event group could have produced it. Add its weight once if the answer is yes. The greatest score should belong to the site that received A.</p>
+      <div class="causes" id="causes"></div>
+    </div>
+    <div class="equation">
+      <table><caption>Current scoring program</caption>
+        <thead><tr><th scope="col">Possible cause</th><th scope="col">Weight</th><th scope="col" class="a" id="markedLabel"></th><th scope="col" class="b" id="otherLabel"></th></tr></thead>
+        <tbody id="terms"></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Score</th><td class="a" id="markedScore"></td><td class="b" id="otherScore"></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="principle" class="end" aria-labelledby="whyTitle">
+    <h2 id="whyTitle">Why seven?</h2>
+    <div><p>Start with 14,896 small integer programs. Only 644 pass six comparisons every instrument here must satisfy. A proof reduces the possibilities to 75 groups of comparisons. Each group has a program that passes all its comparisons.</p>
+    <p>A verifier can force six rejections before accepting a program. Without seeing any corrections, a fixed list needs 75 proposals in the worst case. The lab starts with one instrument and an order that makes the learned value policy use all seven. Try another reply or priority rule to find a shorter path.</p>
+    <details><summary>What the model learned</summary>
+      <p>Training on small signed sums assigned a value to each program. One model rewards hits more on tasks with few solutions. Frequency gives all hits equal weight. Simplicity uses a fixed order. Here all three choose among programs with the same worst-case guarantee. The guarantee comes from the search proof.</p>
+      <p>On 42 previously unscored problems, the original value policy took 64 trials. Frequency took 62. The seven-trial guarantee was developed after that comparison.</p>
+    </details>
+    <details><summary>What is being checked?</summary>
+      <p>Each signal independently chooses one site. Every nonempty subset has its own private reading and can also share readings with other subsets. Only an empty site is quiet on this instrument. R01 through R15 are private. R16 through R31 can have multiple causes.</p>
+      <p>This page enumerates all 256 placements and 2,812 legal histories. Those histories produce 2,752 distinct observations and 69 different comparison requirements. A correction tells the search one failed feature difference. It never sends the event routing.</p>
+    </details></div>
+  </section>
+</main>
+<footer>One fixed instrument · All calculations run locally</footer>
+<script type="application/json" id="instrument">
+{"groups":[[3,6],[3,11],[4,5],[4,5,7,12],[4,5,12,14],[4,7],[4,7,12,14],[4,7,14],[4,12],[4,12,14],[4,14],[5,7],[6,11,14],[6,14],[7,12],[12,14]],"masks":{"247":"6bbe7306881d4040400","249":"120221400910400280","257":"10002000810003002c","259":"6bf673da381c6430544","269":"100000028140000000","271":"6bbe7307881c4840400","273":"11f4b25f2ed57d4c782","274":"7bfff3fe8fdc7e4e592","276":"7ffffffffffffffffff","277":"7ffffffffffffffffff","280":"20043003019c1b046c","282":"6bd7b3ebbaddef7d7ee","283":"7bfff3ffbfddffff5fe","285":"7ffff7ffbfdffffffff","286":"7ffffffffffffffffff","287":"7bfadbcefd7ffebbeff","292":"8007000815c218740a","293":"110402002454102241a","295":"7bfe737abd5c7d97ebb","296":"19aa124ead7d74b36fb","297":"1124a01106d4354c302","300":"7ffffffffffffffffff","301":"7ffffffffffffffffff","303":"7ffffffffffffffffff","304":"7ffffffffffffffffff","306":"193b20aaad5777d6ea","307":"7bfff37ebfdc7dde4fa","309":"7ffffffffffffffffff","310":"7ffffffffffffffffff","312":"7fffffffbffffffffff","313":"7ffffffffffffffffff","315":"80100880154001488","316":"a007320005d79a0488","318":"6fda77ba981fddd1d8d","319":"6ffe7fbef87ffdf3f8d","355":"6ffe7fbff83fddf1ded","367":"7bfff3ffbfdc7fde7ba","368":"1b7b21baad5777d7ea","377":"1124a01106d4354c302","378":"19aa124ead7d74b36fb","379":"6bf6733a391c5d97ceb","381":"7ffefffffffffffffff","382":"7ffffffffffffffffff","384":"7ffefffffffffffffff","385":"7ffffffffffffffffff","388":"200432400195823c81","390":"6ffa7ffe983ffcd1d8d","391":"6ffe7ffef9fffdf3f8d","401":"120221400d50500680","403":"6bfe734e885c4940400","463":"6bf673da381cec30704","473":"120221600910400280","475":"6bfe734e885c4840400","487":"6bbe7306881c4040400","489":"1f4325f28d54d40680","499":"6bf673da381c65b052c","513":"11f4b25b2ed57d4c702","516":"7ffffffffffffffffff","517":"7ffffffffffffffffff","522":"6bd3b3eabadde77d6ee","523":"7bfff37ebfdc7dfe4be","525":"7ffff7ffbfdffffffff","526":"7ffffffffffffffffff","571":"6ffe7fbef83fddf1dad","594":"7bfa5beefd7ffcb3eff","595":"6ff67f3e393fddb7caf","597":"7ffefffffffffffffff","598":"7ffffffffffffffffff","606":"7ffffffffffffffffff"},"order":[292,368,355,377,280,388,247,249,257,259,269,271,273,274,276,277,282,283,285,286,287,293,295,296,297,300,301,303,304,306,307,309,310,312,313,315,316,318,319,367,378,379,381,382,384,385,390,391,401,403,463,473,475,487,489,499,513,516,517,522,523,525,526,571,594,595,597,598,606],"policies":{"frequency":{"100000000":[2,-2,2,-1,1,1],"100000000100000000":[2,-2,2,-2,2,1],"100000000140000000":[2,-2,2,-1,2,0],"100000008":[2,-2,1,-1,1,0],"100000020140000000":[2,-2,2,-2,2,1],"100000028140000000":[2,-2,2,-2,2,1],"100020000100000000":[2,-2,2,-2,2,1],"100020000100020008":[2,-2,2,-2,2,1],"100100000":[2,-2,1,-1,1,1],"101000000":[2,-2,2,-1,1,1],"104000000540000000":[2,-2,2,-1,2,0],"104020000540000400":[2,-2,2,-1,1,0],"110000000":[2,-2,2,-1,1,1],"110000080":[2,-1,2,-1,1,0],"1104000004541000002":[2,-2,2,-1,2,0],"110402002454102241a":[2,-2,2,-1,1,0],"1124a01106d4354c302":[2,-2,2,-1,2,0],"120000000100000000":[2,-2,2,-2,2,1],"120200000100000000":[2,-2,2,-1,2,1],"120200000540000000":[2,-2,2,-1,2,0],"120200000540100000":[2,-2,2,-1,2,0],"120201000900400200":[2,-2,2,-2,2,1],"120201000d40500200":[2,-2,2,-1,2,0],"120220400100000000":[2,-2,2,-2,2,1],"120220400110000000":[2,-2,2,-2,2,1],"120220400540000400":[2,-2,2,-1,1,0],"120220400540100400":[2,-2,2,-1,1,0],"120220600100000000":[2,-1,2,-2,2,0],"120220600110000000":[2,-2,2,-2,2,1],"120221400910400280":[2,-1,2,-1,2,0],"120221400d50500680":[2,-2,2,-1,1,0],"120221600910400280":[2,-1,2,-1,2,0],"124200000540040000":[2,-2,2,-1,2,0],"124200000540140000":[2,-2,2,-2,2,1],"140000000":[2,-2,2,-1,2,0],"200000100000000":[2,-2,2,-1,2,1],"200000142000000":[2,-2,2,-1,2,0],"200000143000000":[2,-2,2,-1,2,0],"200000540000000":[2,-2,2,-1,2,0],"200000540100000":[2,-2,2,-1,2,1],"200000542104002":[2,-2,1,-1,1,1],"200000543100000":[2,-2,1,-1,1,1],"20000100000000":[2,-2,2,-2,1,1],"20000100000400":[2,-2,2,-1,1,0],"20000100020000":[2,-2,2,-2,1,1],"20000100020008":[2,-2,1,-1,1,0],"20000110000000":[2,-2,2,-2,1,1],"200430000184000400":[2,-2,2,-2,1,0],"200430000184100400":[2,-2,2,-1,1,0],"200430400184800400":[2,-2,2,-2,1,0],"200432400195823c81":[2,-2,2,-1,1,0],"20100000000":[2,-2,1,-2,1,1],"20400100000000":[2,-2,2,-2,1,1],"20400100000400":[2,-2,2,-1,1,0],"20400110000000":[2,-2,2,-2,1,1],"20400110000080":[2,-1,2,-1,1,0],"220000100000000":[2,-2,2,-1,1,1],"220000110000000":[2,-2,2,-2,1,1],"220000110000080":[2,-1,2,-1,1,0],"400000180000400":[2,-2,2,-1,1,0],"540000000":[2,-2,2,-1,2,0],"542000002":[2,-2,2,-1,2,0],"543000000":[2,-2,2,-1,2,0],"6bfe734e885c4840400":[2,-2,1,-2,2,0],"6bfe734e885c4940400":[2,-2,1,-2,2,0],"7ffffffffffffffffff":[2,-2,1,-2,1,0],"8007000805c0000400":[2,-2,2,-1,1,0],"8007000805c0100400":[2,-2,2,-1,1,0],"8007000815c218740a":[2,-2,2,-1,1,0],"80100880144000400":[2,-2,2,-1,1,0],"80100880154001488":[2,-2,2,-1,1,0],"a007300005c4800400":[2,-2,2,-1,1,0],"a007300005c4900400":[2,-2,2,-1,1,0],"a007320005d79a0488":[2,-2,2,-1,1,0]},"simple":{"100000000":[2,-2,2,-1,1,1],"100000000100000000":[2,-2,2,-1,1,1],"100000000140000000":[2,-2,2,-1,2,0],"100000000540000000":[2,-2,2,-1,2,0],"100000008":[1,-2,1,-1,1,0],"100000008100000000":[2,-2,2,-2,2,1],"100000020140000000":[2,-2,2,-1,1,1],"100000028140000000":[2,-2,2,-2,2,1],"100000400":[2,-2,2,-1,1,0],"100000408":[1,-2,1,-1,1,0],"100020000100000000":[2,-2,2,-1,1,1],"100020000100020000":[2,-2,2,-1,1,1],"100020000540000400":[2,-2,2,-1,1,0],"100020008100000000":[2,-2,2,-1,1,1],"100020008100030004":[1,-2,1,-2,1,0],"10002000810003002c":[1,-2,1,-1,1,0],"100080140000400":[2,-2,2,-1,1,0],"100100000":[2,-2,1,-1,1,1],"100100400":[2,-2,2,-1,1,0],"100100408":[2,-2,2,-1,1,0],"101000000":[2,-1,2,-1,1,1],"104000000140000000":[2,-2,2,-1,2,0],"104000000141000000":[2,-2,2,-1,2,0],"104000000540000000":[2,-2,2,-1,2,0],"104020000540000400":[2,-2,2,-1,1,0],"104020020140020400":[2,-2,2,-2,1,1],"110000000":[2,-2,2,-2,0,1],"110000080":[2,-1,2,-1,1,0],"1104000004541000002":[2,-1,2,0,1,0],"110402002454102241a":[1,-2,1,-1,1,0],"1124a01106d4354c302":[2,-1,2,-1,2,0],"114000400":[2,-2,2,-1,1,0],"120200000100000000":[2,-2,2,-1,1,1],"120200000140000000":[2,-2,2,-1,2,0],"120201000900400200":[2,-2,2,-2,2,1],"120201000d40500200":[2,-1,2,-1,2,0],"120220000100000000":[2,-2,2,-2,2,1],"120220400100000000":[2,-2,2,-2,2,1],"120220400110000000":[2,-2,2,-2,0,1],"120220400150000400":[2,-2,2,-1,1,0],"120220600110000000":[2,-2,2,-2,1,1],"120221000100400000":[2,-1,2,-1,2,0],"120221000140400400":[2,-2,2,-1,2,0],"120221200100400000":[2,-2,2,-2,2,1],"120221400d50500680":[2,-1,2,-1,1,0],"120221600910400280":[2,-1,2,-1,1,0],"124200000140040000":[2,-2,2,-1,2,0],"124200100140040000":[2,-2,2,-1,2,0],"140000000":[2,-2,2,-1,2,0],"140000002":[2,-2,2,-1,2,0],"140000400":[2,-2,2,-1,1,0],"140000408":[2,-2,2,-1,1,0],"141000000":[2,-2,2,-1,1,1],"180000400":[2,-2,2,-1,1,0],"200000100000000":[2,-2,2,-1,1,1],"200000140000000":[2,-2,2,-1,2,0],"200000140000400":[2,-2,2,-1,2,0],"200000140100000":[2,-2,2,-1,2,1],"200000140104002":[2,-2,2,-1,2,1],"200000141100000":[2,-2,2,-1,2,1],"200000142000000":[2,-2,2,-1,2,0],"200000540000000":[2,-2,2,-1,2,0],"200000540100000":[2,-2,2,-1,2,1],"200000540100400":[2,-2,2,-1,1,0],"200000542100000":[1,-1,1,0,1,0],"200000542104002":[1,-1,1,0,1,0],"200000543100000":[1,-1,1,0,1,0],"20000100000000":[2,-2,2,-1,1,1],"20000100000400":[2,-2,2,-1,1,0],"20000100010000":[1,-2,1,-2,1,0],"20000100020000":[2,-2,2,-2,1,1],"20000100020008":[1,-2,1,-1,1,0],"20000100020400":[2,-2,2,-1,1,0],"20000100030000":[1,-2,1,-2,1,0],"20000100030004":[1,-2,1,-2,1,0],"2000010003002c":[1,-2,1,-1,1,0],"20000101022400":[2,-2,2,-1,1,0],"20000104000400":[2,-2,2,-1,1,0],"20000110000000":[2,-2,2,-2,0,1],"20000110000400":[2,-2,2,-1,1,0],"20000110100400":[2,-2,2,-1,1,0],"20000114020400":[2,-2,2,-2,1,1],"20000194020400":[2,-2,2,-2,1,1],"20020100000400":[2,-2,2,-2,1,1],"20020100020400":[2,-2,2,-2,1,1],"20020100020408":[1,-2,1,-1,1,0],"20020104030400":[2,-2,2,-2,1,0],"20020114130468":[1,-2,1,-1,1,0],"20020184030400":[2,-2,2,-2,1,0],"200430000184000400":[2,-2,2,-1,1,0],"200430000184020400":[2,-2,2,-1,1,0],"200430000194020400":[1,-1,1,-1,0,0],"200430030184010400":[2,-2,2,-2,1,0],"20043003018c030404":[2,-2,1,-2,0,0],"20043003019c1b046c":[1,-2,1,-1,1,-1],"200432400195823c81":[2,-2,2,-1,1,0],"20100000000":[2,-2,2,-1,1,1],"20400100000000":[2,-2,2,-2,1,1],"20400110000000":[2,-2,2,-2,0,1],"20400110000080":[2,-1,2,-1,1,0],"220000100000000":[2,-2,2,-1,1,1],"220000110000000":[2,-2,2,-2,0,1],"220000110000080":[2,-1,2,-1,1,0],"300000140000400":[2,-2,2,-1,2,0],"300000142000400":[2,-2,2,-1,2,0],"300080140000400":[1,-2,1,-1,2,0],"300080140101408":[2,-2,2,-1,1,0],"30008054210540a":[2,-1,2,0,1,0],"400000180000400":[2,-2,2,-1,1,0],"400000180003400":[2,-2,2,-1,1,0],"400000180180408":[1,-2,1,-1,1,0],"540000000":[2,-2,2,-1,2,0],"54000240a":[2,-1,2,0,1,0],"542000000":[2,-1,2,0,2,-1],"542000002":[2,-2,2,-1,2,0],"543000000":[2,-2,2,-1,2,0],"7ffffffffffffffffff":[1,-1,1,-1,1,0],"8007000001c0000400":[2,-2,2,-1,1,0],"8007000001c0181408":[2,-2,2,-1,1,0],"8007000001c2000400":[2,-2,2,-1,1,0],"8007000005c0000400":[2,-2,2,-1,1,0],"8007000005c2180408":[2,-2,1,-1,1,0],"8007000011c018740a":[2,-1,2,0,1,0],"8007000805c0000400":[2,-2,2,-1,1,0],"8007000805c0100400":[2,-2,2,-1,1,0],"8007000815c2183408":[2,-2,1,-1,1,0],"8007000815c218740a":[0,-2,0,-1,1,-1],"80100880154001488":[2,-2,2,-1,1,0],"a007320005d79a0488":[2,-2,2,-1,1,0]},"trained":{"100000000":[2,-2,2,-1,1,1],"100000000100000000":[2,-2,2,-2,2,1],"100000000140000000":[2,-2,2,-1,2,0],"100000008":[2,-2,1,-1,1,0],"100000008100000000":[2,-2,2,-2,2,1],"100000008140000000":[2,-2,2,-1,2,0],"100000020140000000":[2,-2,2,-2,2,1],"100000028140000000":[2,-2,2,-2,2,1],"100000400":[2,-2,2,-1,1,0],"100000408":[2,-2,2,-1,1,0],"100001400":[2,-2,2,-1,1,0],"100002400":[2,-2,2,-1,1,0],"100020000100000000":[2,-2,2,-2,2,1],"100020000100020008":[2,-2,2,-2,2,1],"100020008100000000":[2,-2,2,-2,2,1],"100100000":[2,-2,1,-1,1,1],"100100408":[2,-2,2,-1,1,0],"101000000":[2,-2,2,-1,1,1],"104000000140000000":[2,-2,2,-1,2,0],"104000000141000000":[2,-2,2,-1,2,0],"104000000141000002":[2,-2,2,-1,2,0],"104000000540000000":[2,-2,2,-1,2,0],"104020000540000400":[2,-2,2,-1,1,0],"110000000":[2,-2,2,-1,1,1],"110000080":[2,-1,2,-1,1,0],"1104000004541000002":[2,-2,2,0,2,-1],"110402002454102241a":[2,-2,2,-1,1,0],"1124a01106d4354c302":[2,-2,2,-1,2,0],"120000000100000000":[2,-2,2,-2,2,1],"120200000100000000":[2,-2,2,-1,2,1],"120200000540000000":[2,-2,2,-1,2,0],"120200000540100000":[2,-2,2,-1,2,0],"120201000900400200":[2,-2,2,-2,2,1],"120201000d40500200":[2,-2,2,-1,2,0],"120220000100000000":[2,-2,2,-2,2,1],"120220200100000000":[2,-1,2,-2,2,0],"120220400100000000":[2,-2,2,-2,2,1],"120220400110000000":[2,-2,2,-2,2,1],"120220400540000400":[2,-2,2,-1,1,0],"120220400540100400":[2,-2,2,-1,1,0],"120220600100000000":[2,-1,2,-2,2,0],"120220600110000000":[2,-2,2,-2,2,1],"120221400910400280":[2,-1,2,-1,2,0],"120221400d50500680":[2,-2,2,-1,1,0],"120221600910400280":[2,-1,2,-1,2,0],"124200000540040000":[2,-2,2,-1,2,0],"124200000540140000":[2,-2,2,-2,2,1],"140000000":[2,-2,2,-1,2,0],"140000002":[2,-2,2,-1,2,0],"140000400":[2,-2,2,-1,1,0],"140000408":[2,-2,2,-1,1,0],"14000240a":[2,-2,2,-1,1,0],"141000000":[2,-2,2,-1,1,1],"1b6320a88544040400":[2,-2,2,-1,1,0],"1b6320a88544140400":[2,-2,2,-1,1,0],"200000100000000":[2,-2,2,-1,2,1],"200000140000000":[2,-2,2,-1,2,0],"200000140000400":[2,-2,2,-1,2,0],"200000140100000":[2,-2,2,-1,2,1],"200000140104002":[2,-2,2,-1,2,1],"200000141100000":[2,-2,2,-1,2,1],"200000142000000":[2,-2,2,-1,2,0],"200000540000400":[2,-2,2,-1,2,0],"200000540100000":[2,-2,2,-1,2,1],"200000540100400":[2,-2,1,-1,1,1],"200000542104002":[2,-2,2,0,2,-1],"200000543100000":[2,-2,2,0,2,-1],"20000100000000":[2,-2,2,-2,1,1],"20000100020000":[2,-2,2,-2,1,1],"20000100020008":[2,-2,1,-1,1,0],"20000110000000":[2,-2,2,-2,1,1],"200432400195823c81":[2,-2,2,-1,1,0],"20100000000":[2,-2,1,-2,1,1],"20400100000000":[2,-2,2,-2,1,1],"20400110000000":[2,-2,2,-2,1,1],"20400110000080":[2,-1,2,-1,1,0],"220000100000000":[2,-2,2,-1,1,1],"220000110000000":[2,-2,2,-2,1,1],"220000110000080":[2,-1,2,-1,1,0],"30000014010540a":[2,-2,2,-1,1,0],"300000142000400":[2,-2,2,-1,2,0],"300080140000400":[2,-2,2,-1,1,0],"300080140101408":[2,-2,2,-1,1,0],"30008054210540a":[2,-2,2,0,2,-1],"540000000":[2,-2,2,-1,2,0],"540000400":[2,-2,2,-1,1,0],"54000240a":[2,-2,2,0,2,-1],"6bfe734e885c4840400":[2,-2,2,-1,1,-1],"6bfe734e885c4940400":[2,-2,2,-1,1,-1],"7ffffffffffffffffff":[2,-2,1,-2,1,0],"8007000815c218740a":[2,-2,2,-1,1,-1],"80100880154001488":[2,-2,2,-1,1,0],"a007320005d79a0488":[2,-2,2,-1,1,0]}}}</script>
+<script>
+/* All observations and all verifier failures are computed in this document. */
+"use strict";
+function openInstrument(source) {
+  const keys = "ABCD", full = (1n << 75n) - 1n;
+  const mask = d => BigInt("0x" + source.masks[d]);
+  const count = x => x.toString(2).replace(/0/g, "").length;
+  const names = s => [...keys].filter((_,i) => s & (1<<i)).join("");
+  const groups = [[0], ...Array.from({length:15},(_,i)=>[i+1]), ...source.groups];
+  const symbol = j => j ? "R" + String(j).padStart(2,"0") : "Quiet";
+  const flags = groups.map(row => Array.from({length:6},(_,i) =>
+    +row.some(m=>count(m)===1+Math.floor(i/2) && m%2===1-i%2)));
+  const options = Array.from({length:16},()=>[]);
+  groups.forEach((row,label)=>row.forEach(m=>options[m].push(label)));
+  const diff = (x,y)=>flags[x].map((v,i)=>v-flags[y][i]);
+  const code = d=>d.reduce((a,x)=>3*a+1+x,0);
+  const gap = (w,d)=>d.reduce((s,x,j)=>s+x*w[j],0);
+  const histories=[], labels=new Map(), examples=new Map();
+  for (let route=0;route<256;route++) {
+    const receivers=[0,0,0,0];
+    for (let i=0;i<4;i++) receivers[(route>>(2*i))&3] |= 1<<i;
+    const chosen=[];
+    function emit() {
+      const site=chosen.length;
+      if (site<4) {
+        for (const which of options[receivers[site]]) {
+          chosen.push(which);
+          emit();
+          chosen.pop();
+        }
+        return;
+      }
+      const readings=chosen.slice(), marked=route&3, key=readings.join("/");
+      if (labels.has(key) && labels.get(key)!==marked) throw Error("Ambiguous assignment");
+      labels.set(key,marked);
+      const index=histories.length;
+      histories.push({route,receivers,readings,marked});
+      if (marked===0 && readings[1]) {
+        const d=diff(readings[0],readings[1]), k=code(d);
+        // Prefer examples with few crossings and simple explanations.
+        const who=Array.from({length:4},(_,i)=>(route>>(2*i))&3);
+        let inversions=0;
+        who.forEach((x,i)=>who.slice(i+1).forEach(y=>{if(y<x)inversions++;}));
+        const weight=inversions*8+groups[readings[0]].length+groups[readings[1]].length;
+        if (!examples.has(k) || examples.get(k).weight>weight) examples.set(k,{index,d,weight});
+      }
+    }
+    emit();
+  }
+  if (histories.length!==2812 || labels.size!==2752 || examples.size!==69 ||
+      source.order.length!==69 || source.order.some(k=>!examples.has(k))) throw Error("Incomplete example");
+  const memo=new Map();
+  function inspect(mode,state) {
+    const w=source.policies[mode][state.toString(16)];
+    if (!w) throw Error("Outside the verified policy");
+    const key=w.join("/");
+    if (memo.has(key)) return memo.get(key);
+    const scores=flags.map(f=>gap(w,f));
+    const failed=source.order.filter(k=>gap(w,examples.get(k).d)<=0);
+    const correct=histories.filter(({marked,readings})=>readings.every((r,j)=>
+      !r || j===marked || scores[r]<scores[readings[marked]])).length;
+    if ((!failed.length)!==(correct===histories.length)) throw Error("History test disagrees");
+    const test={w,scores,failed,correct};
+    memo.set(key,test);
+    return test;
+  }
+  function advance(mode,state,reply) {
+    if (!inspect(mode,state).failed.includes(reply)) throw Error("This comparison passes");
+    const next=state & mask(reply);
+    if (!next || next===state || !source.policies[mode][next.toString(16)]) throw Error("Invalid next state");
+    return next;
+  }
+  function example(reply) {
+    return histories[examples.get(reply).index];
+  }
+  function rival(observation,scores) {
+    let other=-1;
+    observation.readings.forEach((label,i)=>{
+      if (label && i!==observation.marked &&
+          (other===-1 || scores[label]>scores[observation.readings[other]])) other=i;
+    });
+    return other;
+  }
+  return {source,full,count,names,groups,symbol,flags,examples,histories,labels,
+          inspect,advance,example,rival};
+}
+if (typeof module!=="undefined") module.exports=openInstrument;
+</script>
+<script>
+"use strict";
+const ui = id => document.getElementById(id);
+const lab = openInstrument(JSON.parse(ui("instrument").textContent));
+const number = v => v.toLocaleString("en-US");
+const signed = v => v<0?"−"+Math.abs(v):v>0?"+"+v:"0";
+const write = (id,text) => {ui(id).textContent=text;};
+const modes = {trained:"Learned value",frequency:"Success frequency",simple:"Simplicity"};
+const questions = ["A alone","One other signal","A and one other","Two others","A and two others","Three others"];
+let mode="trained", trace=[], selected=null, index=0, optionGroup="";
+
+function routingPicture(obs,rival,scores) {
+  const teal="#006b59",rust="#a23e1d",ink="#182f34",quiet="#597274";
+  const where = [..."ABCD"].map((_,i)=>(obs.route>>(i*2))&3);
+  const X=i=>58+i*116;
+  const text=(x,y,tone,s,caption,weight=500)=>
+    `<text x="${x}" y="${y}" text-anchor="middle" fill="${tone}" font-family="Arial, sans-serif" font-size="${s}" font-weight="${weight}">${caption}</text>`;
+  const desc=where.map((j,i)=>`${"ABCD"[i]} lands at site ${j+1}`).join(", ");
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="464" height="210" viewBox="0 0 464 210" role="img" aria-labelledby="seven-title seven-desc"><title id="seven-title">Routing the four signals</title><desc id="seven-desc">${desc}.</desc>`;
+  svg+='<rect width="464" height="210" fill="#fffefa"/>';
+  const pins=[0,0,0,0];
+  const starts=where.map(dest=>X(dest)+12*(pins[dest]++-(lab.count(obs.receivers[dest])-1)/2));
+  for(const i of [3,2,1,0]){
+    const to=starts[i],from=X(i),color=i===0?teal:"#6e8c8b";
+    const path=`M${from} 46C${from} 78 ${to} 73 ${to} 107`;
+    svg+=`<path d="${path}" fill="none" stroke="#fffefa" stroke-width="9"/><path d="${path}" fill="none" stroke="${color}" stroke-width="${i===0?4:2.5}"/>`;
+    svg+=`<path d="M${to-5} 101h10l-5 8z" fill="${color}"/>`;
+  }
+  for(let i=0;i<4;i++){
+    const x=X(i),a=i===obs.marked,b=i===rival,id=obs.readings[i];
+    const tone=a?teal:b?rust:id?ink:quiet;
+    svg+=`<circle cx="${x}" cy="24" r="20" stroke="${i===0?teal:"#9fb4b1"}" stroke-width="1.4" fill="${i===0?teal:"#f3f6f1"}"/>`;
+    svg+=text(x,30,i===0?"white":ink,18,"ABCD"[i],700);
+    svg+=`<rect x="${x-52}" y="110" width="104" height="94" rx="7" fill="${a?"#e3f3ea":b?"#faede4":"#f5f6f2"}" stroke="${a||b?tone:"#c5d3ce"}" stroke-width="${a||b?1.7:1}"/>`;
+    svg+=text(x,131,tone,14,"Site "+(i+1),600);
+    svg+=text(x,156,tone,19,lab.symbol(id),700);
+    svg+=text(x,185,tone,15,id?"Score "+signed(scores[id]):"No score",500);
+  }
+  return svg+"</svg>";
+}
+
+function dotPicture(live,after) {
+  const desc=`${lab.count(live)} groups remain possible and ${lab.count(after)} survive the selected reply.`;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90" role="img" aria-labelledby="groups-title groups-desc"><title id="groups-title">Groups of possible comparisons</title><desc id="groups-desc">${desc}</desc><rect width="300" height="90" fill="#112f32"/>`;
+  for(let i=0;i<75;i++){
+    const x=10+(i%15)*20,y=9+Math.floor(i/15)*18,bit=1n<<BigInt(i);
+    if (after&bit) svg+=`<circle cx="${x}" cy="${y}" r="5.7" fill="#b4f7d1"/>`;
+    else if(live&bit) svg+=`<circle cx="${x}" cy="${y}" r="5" stroke="#ffaf80" fill="none" stroke-width="1.65"/>`;
+    else svg+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#658482"/>`;
+  }
+  return svg+"</svg>";
+}
+
+function explainScores(obs,other,v) {
+  const a=obs.readings[obs.marked],b=other<0?0:obs.readings[other];
+  const td=(id,i,cls)=>lab.flags[id][i]?`<td class="${cls}">${signed(v.w[i])}</td>`:'<td class="miss">—</td>';
+  ui("terms").innerHTML=questions.map((text,i)=>
+    `<tr><th scope="row">${text}</th><td>${signed(v.w[i])}</td>${td(a,i,"a")}${td(b,i,"b")}</tr>`).join("");
+  write("markedLabel",lab.symbol(a));
+  write("otherLabel",b?lab.symbol(b):"Rival");
+  write("markedScore",signed(v.scores[a]));
+  write("otherScore",b?signed(v.scores[b]):"—");
+  function origin(id,tone){
+    const choices=lab.groups[id].map(lab.names);
+    return `<p><b class="${tone}">${lab.symbol(id)}</b> can come from ${choices.length===1?choices[0]:choices.slice(0,-1).join(", ")+" or "+choices.at(-1)}.</p>`;
+  }
+  ui("causes").innerHTML=origin(a,"a")+(b?origin(b,"b"):"<p>All other sites are quiet.</p>")+
+    "<p>Letters together mean signals that landed on the same site.</p>";
+}
+
+function start(variant) {
+  mode=variant;
+  trace=[{state:lab.full,reply:null}];
+  ui("policy").value=mode;
+  selected=null;
+  index=lab.examples.get(lab.source.order[0]).index;
+  paint();
+}
+function paint() {
+  const trial=trace.length,state=trace.at(-1).state,verdict=lab.inspect(mode,state);
+  const solved=verdict.failed.length===0;
+  if(!solved && !verdict.failed.includes(selected)) selected=verdict.failed[0];
+  const obs=solved?lab.histories[index]:lab.example(selected);
+  const other=solved?lab.rival(obs,verdict.scores):1;
+  const a=obs.readings[obs.marked],b=other>=0?obs.readings[other]:0;
+  const margin=verdict.scores[a]-verdict.scores[b];
+  const following=solved?state:lab.advance(mode,state,selected);
+  const before=lab.count(state),after=lab.count(following);
+  write("trial","Proposal "+trial+" of at most 7");
+  write("progressText",solved?"Certified":verdict.failed.length+" failed comparison"+(verdict.failed.length===1?"":"s"));
+  ui("progress").innerHTML=Array.from({length:7},(_,j)=>
+    `<i class="${j<trial-1||(solved&&j===trial-1)?"done":j===trial-1?"now":""}"></i>`).join("");
+  if(solved) {
+    write("outcome","All 2,812 histories pass.");
+    write("explain",`${modes[mode]} found a rule in ${trial} proposals. It correctly locates A in all 2,752 distinct observations.`);
+  } else {
+    write("outcome",margin===0?"A tie at "+signed(verdict.scores[a])+".":"The rival leads by "+Math.abs(margin)+".");
+    write("explain",`Site ${obs.marked+1} received A. Its reading ${lab.symbol(a)} should score higher than ${lab.symbol(b)} at site ${other+1}.`);
+  }
+  ui("instrumentView").innerHTML=routingPicture(obs,other,verdict.scores);
+  const partners=lab.names(obs.receivers[obs.marked]).slice(1);
+  const landed=partners?"A lands with "+[...partners].join(" and "):"A lands alone";
+  write("story",`${landed} at site ${obs.marked+1}. ${other>=0?"Site "+(other+1)+" is the rival in this comparison.":"The other sites are quiet."}`);
+  write("hits",`${number(verdict.correct)} / 2,812`);
+  ui("accuracy").value=verdict.correct;
+  ui("count").innerHTML=solved?`<span>${before}</span>`:`${before} <span>→ ${after}</span>`;
+  ui("dots").innerHTML=dotPicture(state,following);
+  write("reduction",solved?"The rule satisfies all 69 required comparisons. You can now test any history.":`This correction removes ${before-after} of the ${before} remaining groups. The green dots survive.`);
+  ui("asking").hidden=solved;
+  ui("checked").hidden=!solved;
+  if(!solved){
+    if(optionGroup!==verdict.w.join("/")) ui("reply").innerHTML=verdict.failed.map(k=>{
+      const [a0,b0]=lab.example(k).readings;
+      const lead=verdict.scores[b0]-verdict.scores[a0];
+      return `<option value="${k}">${lab.symbol(a0)} vs ${lab.symbol(b0)} · ${lead?"behind by "+lead:"tie"}</option>`;
+    }).join("");
+    optionGroup=verdict.w.join("/");
+    ui("reply").value=String(selected);
+    write("replyTip",verdict.failed.length===1?"This is the only failed comparison.":"The first option follows the recorded order. A different choice can change the search.");
+  } else {
+    ui("history").value=String(index+1);
+    write("historyNo",number(index+1)+" / 2,812");
+  }
+  ui("back").disabled=trial===1;
+  ui("reset").disabled=trial===1 && selected===verdict.failed[0];
+  ui("finish").hidden=solved;
+  write("advance",solved?"Next history":"Send correction");
+  explainScores(obs,other,verdict);
+}
+function advance() {
+  const here=trace.at(-1);
+  if(lab.inspect(mode,here.state).failed.length===0){
+    index=(index+1)%lab.histories.length;
+    return;
+  }
+  here.reply=selected;
+  trace.push({state:lab.advance(mode,here.state,selected),reply:null});
+  selected=null;
+  const next=lab.inspect(mode,trace.at(-1).state).failed;
+  if(next.length) selected=next[0];
+}
+ui("policy").addEventListener("change",e=>start(e.target.value));
+ui("reply").addEventListener("change",e=>{selected=Number(e.target.value);paint();});
+ui("history").addEventListener("input",e=>{index=Number(e.target.value)-1;paint();});
+ui("advance").addEventListener("click",()=>{advance();paint();});
+ui("back").addEventListener("click",()=>{
+  if(trace.length>1){trace.pop();selected=trace.at(-1).reply;paint();}
+});
+ui("reset").addEventListener("click",()=>start(mode));
+ui("finish").addEventListener("click",()=>{
+  while(trace.length<7 && lab.inspect(mode,trace.at(-1).state).failed.length) advance();
+  paint();
+  ui("advance").focus();
+});
+start("trained");
+</script>
+</body>
+</html>

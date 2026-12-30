@@ -16,6 +16,13 @@ candidate algorithms and independent checks separate.
 
 ## Seven adaptive proposals or 75 fixed ones
 
+**[Download the interactive lab](https://github.com/nazeeh111/AlgoFoundry/raw/refs/heads/main/demo/seven/index.html)** ·
+[How to play](demo/seven/)
+
+Open the downloaded file in a browser. Pick a mistake to reveal,
+switch the model's priorities or follow the full seven-step example.
+All 2,812 histories are checked locally.
+
 How much is one counterexample worth? A program tries to locate
 a marked signal when several signals arrive at the same site.
 Each failed proposal reveals just one comparison it got wrong.
