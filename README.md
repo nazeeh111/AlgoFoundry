@@ -105,8 +105,15 @@ individual events suffices. Both cutoffs are optimal under the
 Can a particular instrument admit a stronger rule? A
 [trained selector](model/quiet-rank.md) ranks 14,896 short programs.
 It gets one counterexample per failed proposal. The
-[prospective comparison](docs/quiet-trial.md) fixes a budget of
-eight proposals and compares 15 policies on unfamiliar instruments.
+[prospective comparison](docs/quiet-trial.md) gave 15 policies up to
+eight proposals per instrument. On 42 distinct eligible problems,
+checkpoint costs fell from 291 to 277 to 95 to **64**. Frequency
+and retrieval each scored **62**. The final model solved all 42
+and missed the registered superiority criterion.
+
+[Read the result](docs/quiet-results.md) ·
+[Replay all 1,920 paths](tools/check-quiet-panel.sh) ·
+[Inspect the original journal](results/quiet/attempt.jsonl)
 
 ### An 86-step prediction from two sites
 
