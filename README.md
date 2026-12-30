@@ -102,6 +102,12 @@ individual events suffices. Both cutoffs are optimal under the
 [Training trace](results/routed/quiet-fit.zlib) ·
 [Run the checks](tools/check-routed-quiet.sh)
 
+Can a particular instrument admit a stronger rule? A
+[trained selector](model/quiet-rank.md) ranks 14,896 short programs.
+It gets one counterexample per failed proposal. The
+[prospective comparison](docs/quiet-trial.md) fixes a budget of
+eight proposals and compares 15 policies on unfamiliar instruments.
+
 ### An 86-step prediction from two sites
 
 The earlier search policy picked step 43 and produced a program
