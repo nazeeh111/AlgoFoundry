@@ -14,6 +14,20 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## Transfer test on four new measurement families
+
+The [registered experiment](docs/field-trial.md) **failed its main
+criterion**. Among 34 methods on 177 previously unseen feasible tasks,
+a planner with learned priorities used 260 calls, down from 379 with
+the same untrained planner. Simpler pooled counts won with 257.
+An intermediate checkpoint got worse. Reversing verifier priorities
+preserved the ranking of these three methods.
+
+[Read the findings](docs/field-evidence.md) ·
+[Use the 1,728-byte model](model/quiet-field.md) ·
+[Inspect all 54,787 calls](results/field/observations.zlib) ·
+[Reproduce the trial](tools/check-field.sh)
+
 ## A single vote changes the worst case
 
 On the hidden signal problem, giving equal weight to every

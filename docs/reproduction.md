@@ -1,5 +1,21 @@
 # Reproduction guide
 
+## Measurement transfer
+
+The [new measurement trial](field-evidence.md) has a frozen plan,
+a seed receipt and two verifier orders. Use Python 3.12 and a POSIX
+shell from the project root.
+
+```sh
+sh tools/check-field-plan.sh
+sh tools/check-field.sh
+python3 -IBu tools/field_lock.py
+```
+
+The first command checks development fixtures. The second refits
+the model, replays 288 instruments and verifies the trial independently.
+The third checks publication history and needs the full Git checkout.
+
 ## Seven calls with a one-call downside
 
 Use Python 3.12 and a POSIX shell for the [guarded solver](quiet-guard.md).
