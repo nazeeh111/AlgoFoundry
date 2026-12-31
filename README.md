@@ -14,6 +14,26 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## A single vote changes the worst case
+
+On the hidden signal problem, giving equal weight to every
+possibility costs **eight proposals** in the worst case for a
+greedy solver. A [152-byte model](model/quiet-balance.md) trained
+on small signed sums shifts one vote out of 150 and reaches
+**seven**, the best possible bound even with unrestricted planning.
+No smaller change to the weight distribution suffices.
+
+One early example can teach the solver which rival to discount.
+The effect fits in a single bit. It also has a downside. The fit
+can save or lose up to four calls on the same instrument and ties
+the controls on the original panel. This is an exact follow-up
+analysis of a known problem class.
+
+[Run the model](model/quiet-balance.md) ·
+[See which weights work](docs/quiet-balance.md) ·
+[Find the four decisive ratios](docs/quiet-sources.md) ·
+[Verify the result](tools/check-quiet-balance.sh)
+
 ## Seven adaptive proposals or 75 fixed ones
 
 **[Read the paper](paper/seven/seven.pdf)** ·

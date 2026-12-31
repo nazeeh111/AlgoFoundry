@@ -1,5 +1,20 @@
 # Reproduction guide
 
+## The minimum weight change for greedy synthesis
+
+For the [learned one-step solver](quiet-balance.md), use Python
+3.12 and a POSIX shell from this checkout.
+
+```sh
+sh tools/check-quiet-balance.sh
+```
+
+The command fits the published weights, regenerates the hard
+instruments, verifies the universal and greedy bounds, checks the
+whole continuous boundary, enumerates the signed lessons and
+replays deployments. This later study is separate from the older
+paper archive below.
+
 ## Seven adaptive proposals or 75 fixed ones
 
 The [paper](../paper/seven/seven.pdf) comes with a
