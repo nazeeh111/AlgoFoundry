@@ -34,6 +34,15 @@ analysis of a known problem class.
 [Find the four decisive ratios](docs/quiet-sources.md) ·
 [Verify the result](tools/check-quiet-balance.sh)
 
+### One extra call is the smallest possible penalty
+
+A [guarded version](docs/quiet-guard.md) keeps the worst case at
+seven while limiting the cost of a bad prediction to **one extra
+call** on each feasible instrument, relative to the chosen greedy
+reference under the same fixed order. It can still save four calls.
+A proof shows why zero losses are impossible. The correction uses
+four stored decisions in addition to the trained recommendation.
+
 ## Seven adaptive proposals or 75 fixed ones
 
 **[Read the paper](paper/seven/seven.pdf)** ·

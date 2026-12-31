@@ -1,5 +1,18 @@
 # Reproduction guide
 
+## Seven calls with a one-call downside
+
+Use Python 3.12 and a POSIX shell for the [guarded solver](quiet-guard.md).
+
+```sh
+sh tools/check-quiet-guard.sh
+```
+
+This includes the one-vote checks below. It also synthesizes the four
+stored decisions, verifies absolute and paired costs independently,
+replays both order-sensitive and order-breaking examples and tests
+every surviving last-call prefix of the replay branch.
+
 ## The minimum weight change for greedy synthesis
 
 For the [learned one-step solver](quiet-balance.md), use Python
