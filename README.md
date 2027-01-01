@@ -22,6 +22,11 @@ at most **16 paid proposals** to recover all 644 eligible labels.
 A ten-instrument construction proves that some inputs require at
 least nine. The exact minimum is open.
 
+[Download the interactive label lab](https://raw.githubusercontent.com/nazeeh111/AlgoFoundry/main/demo/labels/index.html)
+and open the saved file in a browser. Change one of the shared
+signals, choose which failure to return and step through each of
+the 644 training labels. [How the lab works](demo/labels/)
+
 The [446-byte checkpoint](model/quiet-active.md) recovers the same
 weights in 325 calls as a complete 22,540-call sweep. A simple
 uncapped strategy took 238. Both results use previously exposed

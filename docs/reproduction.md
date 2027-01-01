@@ -9,6 +9,10 @@ alternative methods. See the [model card](../model/quiet-active.md)
 and [proof](acquire.md). Fitting the discovery weights and compiling
 the acquisition decisions have separate checks.
 
+With Node.js 22 or newer, run `sh tools/check-labels.sh` to compare
+the [standalone training lab](../demo/labels/) against the Python
+policy on all ten instruments and three verifier orders.
+
 ## Measurement transfer
 
 The [new measurement trial](field-evidence.md) has a frozen plan,

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>644 answers · The counterexample lab</title>
+<style>/* style.css */</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Experimental notebook <span>/</span> Signal decoders</p>
+<a href="#mechanism">How it works ↓</a>
+</div></header>
+<main class="wrap">
+<section class="lead">
+<div>
+<h1>644 answers.<br>How many experiments?</h1>
+<p>Test one program at a time. A single rejection can eliminate hundreds of candidates. A single success can certify many more.</p>
+</div>
+<div class="instrument">
+<label for="sample">Hidden instrument</label>
+<select id="sample" aria-describedby="setup">
+<option value="0">Original · six shared readings</option>
+<option value="1">Remove reading 1</option>
+<option value="2">Remove reading 2</option>
+<option value="3">Remove reading 3</option>
+<option value="4">Remove reading 4</option>
+<option value="5">Remove reading 5</option>
+<option value="6">Remove reading 6</option>
+<option value="7">Add reading 7</option>
+<option value="8">Add reading 8</option>
+<option value="9">Add reading 9</option>
+</select>
+<label for="priority">First failure to return</label>
+<select id="priority">
+<option value="0">Lowest comparison code</option>
+<option value="1">Highest comparison code</option>
+<option value="2">Fixed mixed order</option>
+</select>
+<p id="setup"></p>
+</div>
+</section>
+<section class="experiment" aria-label="Training experiment">
+<section class="map">
+<div class="row"><h2>Every candidate</h2><span id="located"></span></div>
+<div id="grid"></div>
+<div class="legend">
+<span><i class="wait"></i>Open <b id="open"></b></span>
+<span><i class="no"></i>Ruled out <b id="ruled"></b></span>
+<span><i class="yes"></i>Correct <b id="correct"></b></span>
+</div>
+<div class="search"><label for="focusIndex">Inspect a tile</label>
+<input type="range" id="focusIndex" min="0" max="643" value="0" step="1">
+<output for="focusIndex" id="tile"></output></div>
+<div class="detail">
+<strong id="focusProgram"></strong><span id="focusWeights"></span>
+<p id="focusText"></p>
+</div>
+</section>
+<section class="step">
+<div class="row"><span class="eyebrow">Experiment log</span><span id="meter"></span></div>
+<div id="track" aria-hidden="true"></div>
+<div class="news" role="status" aria-live="polite" aria-atomic="true">
+<h2 id="headline"></h2>
+<p id="reason"></p>
+</div>
+<div class="reply">
+<p id="testLabel"></p>
+<div class="vector" id="probe"></div>
+<div id="calculation"></div>
+</div>
+<button type="button" id="next">Test next program →</button>
+<div class="transport">
+<button type="button" id="back">← Back</button>
+<button type="button" id="reset">Restart</button>
+<button type="button" id="finish">Run to end ↗</button>
+</div>
+</section>
+</section>
+<details id="journal">
+<summary>Inspect the paid calls <span id="tally"></span></summary>
+<div class="scroll"><table><thead><tr><th>Call</th><th>Program</th><th>Verifier</th><th>New labels</th><th>Open</th></tr></thead><tbody id="log"></tbody></table></div>
+</details>
+<section id="mechanism">
+<div>
+<p class="eyebrow">The instrument</p><h2>Find event A</h2>
+<p>Four events arrive at four sites. Each site can report exactly which events arrived, or it can give one of the shared readings listed here. Letters together mean simultaneous events. A dot separates different causes of the same reading.</p>
+<div class="letters" id="letters"></div>
+</div>
+<div>
+<p class="eyebrow">The inference</p><h2>Why keep testing?</h2>
+<p>Each program gives six weights. A reading earns a weight when a cause of the indicated size is possible, marked or unmarked. The site carrying A must score strictly above every nonempty rival.</p>
+<p>With a success, every real comparison must be possible for that program. With a failure, every program incompatible with the answer can be ruled out. The learner recovers the entire training label vector, so it keeps going after its first success.</p>
+<p>The policy needs at most 16 calls on any allowed instrument. At least nine are needed on the original here. Each correct label would add one hit to the model. This page keeps no changes when closed.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Self-contained experiment · All programs and decisions run locally</div></footer>
+<script id="dataset" type="application/json">/* model */</script>
+<script>/* core.js */</script>
+<script>/* view.js */</script>
+</body>
+</html>
