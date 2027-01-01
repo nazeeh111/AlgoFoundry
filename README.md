@@ -14,6 +14,19 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+## Learn every correct program in at most 16 calls
+
+A single verifier answer can determine the training labels for many
+programs at once. The [acquisition algorithm](docs/acquire.md) needs
+at most **16 paid proposals** to recover all 644 eligible labels.
+A ten-instrument construction proves that some inputs require at
+least nine. The exact minimum is open.
+
+The [446-byte checkpoint](model/quiet-active.md) recovers the same
+weights in 325 calls as a complete 22,540-call sweep. A simple
+uncapped strategy took 238. Both results use previously exposed
+examples. [Reproduce the bound and the fit](tools/check-acquire.sh).
+
 ## Transfer test on four new measurement families
 
 The [registered experiment](docs/field-trial.md) **failed its main

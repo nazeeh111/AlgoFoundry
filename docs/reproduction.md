@@ -1,5 +1,14 @@
 # Reproduction guide
 
+## Training from one comparison at a time
+
+Run `sh tools/check-acquire.sh` with Python 3.12. This re-synthesizes
+the 16-call policy in memory, verifies the upper and lower bounds,
+refits all weights from the verifier alone, and compares several
+alternative methods. See the [model card](../model/quiet-active.md)
+and [proof](acquire.md). Fitting the discovery weights and compiling
+the acquisition decisions have separate checks.
+
 ## Measurement transfer
 
 The [new measurement trial](field-evidence.md) has a frozen plan,
