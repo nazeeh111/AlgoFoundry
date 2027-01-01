@@ -28,6 +28,12 @@ preserved the ranking of these three methods.
 [Inspect all 54,787 calls](results/field/observations.zlib) ·
 [Reproduce the trial](tools/check-field.sh)
 
+A [follow-up proof of the ranking](docs/priority.md) checks every
+shared failure order. On the same 177 problems, adding one training
+family first saves at least 25 calls. Adding it last costs at least
+four. The analysis reports all 24 orders of the training families
+and identifies where the effect fails on a stricter subset.
+
 ## A single vote changes the worst case
 
 On the hidden signal problem, giving equal weight to every

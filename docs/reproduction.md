@@ -16,6 +16,11 @@ The first command checks development fixtures. The second refits
 the model, replays 288 instruments and verifies the trial independently.
 The third checks publication history and needs the full Git checkout.
 
+To check the [retrospective priority analysis](priority.md),
+run `sh tools/check-priorities.sh` after the measurement study.
+This compares joint orders and training subsets on the saved tasks.
+It does not record new cases.
+
 ## Seven calls with a one-call downside
 
 Use Python 3.12 and a POSIX shell for the [guarded solver](quiet-guard.md).
