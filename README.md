@@ -14,10 +14,16 @@ candidate algorithms and independent checks separate.
 [Model card](model/README.md) · [Reproduce](docs/reproduction.md) ·
 [Downloads](https://github.com/nazeeh111/AlgoFoundry/releases)
 
+**[How one vote changes the cost of program discovery](paper/vote/vote.pdf)** ·
+[LaTeX and figures](paper/vote/arxiv.zip) ·
+[Offline experiments and weights](paper/vote/source.zip) ·
+[Reproduction guide](paper/vote/)
+
 ## Learn every correct program in at most 16 calls
 
 A single verifier answer can determine the training labels for many
-programs at once. The [acquisition algorithm](docs/acquire.md) needs
+programs at once. On the [private-symbol problem](docs/quiet-game.md)
+with at least four events, the [acquisition algorithm](docs/acquire.md) needs
 at most **16 paid proposals** to recover all 644 eligible labels.
 A ten-instrument construction proves that some inputs require at
 least nine. The exact minimum is open.

@@ -1,5 +1,16 @@
 # Research papers
 
+[How one vote changes the cost of program discovery](vote/)
+shows why a lesson can help a learner select a program that fails
+the lesson. It proves a sharp cost bound and reports a failed
+transfer prediction on 177 new problems. [PDF](vote/vote.pdf) ·
+[LaTeX](vote/arxiv.zip) · [Offline kit](vote/source.zip)
+
+[The value of a counterexample in signal decoder synthesis](seven/)
+establishes the underlying seven-call search bound and the price
+of a fixed list. [PDF](seven/seven.pdf) · [LaTeX](seven/arxiv.zip) ·
+[Offline kit](seven/source.zip)
+
 [The price of skipping zeros in exact Rice parameter selection](rice/rice.pdf)
 derives the 22-bit threshold, the exact cost of skipping every zero
 and the timing of one permitted rewrite. The [verification kit](rice/source.zip)

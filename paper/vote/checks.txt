@@ -1,0 +1,59 @@
+How one vote changes the cost of program discovery
+
+Build the paper
+  Run pdflatex vote.tex three times in the typesetting directory.
+  The lean archive contains the manuscript and seven PDF figures.
+  References are embedded. No shell escape or network is needed.
+
+Verify and reproduce
+  In the full archive change into anc/ and run the following commands
+  with Python 3.12 and a POSIX shell. The numerical checks use the
+  standard library. The interpreter used for the release was 3.12.13.
+  Set PYTHON to its absolute path if python3 points elsewhere.
+
+    python3 -IBu verification/vote_tables.py
+    sh tools/check-vote-paper.sh
+
+  The first command reconstructs the nine numbered tables, checks
+  the reference keys and matches the figure names in ../vote.tex.
+  It uses the recorded experiments. The second repeats training
+  and verification in memory. It checks the sharp voting radius,
+  the geometry of the real priors, the signed lessons, the cost
+  of guarding a reference, the registered measurement panel and
+  the later analyses of verifier orders and label acquisition.
+  It leaves all recorded trials intact. Run without optimization
+  so that Python assertions are enabled.
+
+  To run just one part of the replay, use one of these commands.
+
+    sh tools/check-quiet-guard.sh
+    sh tools/check-field.sh
+    sh tools/check-priorities.sh
+    sh tools/check-acquire.sh
+
+  The field plan, separate registration and first outcomes are
+  stored in these three consecutive project revisions.
+
+    d40a292e35325d78655d5477857573cf88a3c5bf
+    1c059702d86095fc8abe24ac3dd3370152bc4055
+    06c8b26b765e3838bcc141be95a93432e6f34ac8
+
+  Only a complete project checkout can check Git ancestry. Use
+  python3 -IBu tools/field_lock.py there. The offline kit checks
+  the registered inputs and observations. It cannot prove when
+  the study was designed or rule out private pilot work. Links
+  in ancillary documentation can refer to other project files.
+
+Interactive example
+  Open anc/demo/labels/index.html in a browser. Pick a hidden
+  instrument, change the order of failures and step through the
+  labels inferred from paid proposals. With Node.js 22 or newer,
+  compare the demonstration with the Python policy from anc/.
+
+    sh tools/check-labels.sh
+
+Optional figures
+  With Matplotlib installed, run python3 -B paper/vote/figures.py
+  from anc/. New PDFs appear under anc/paper/vote. Copy them beside
+  vote.tex if you want to use them. The included figures require
+  no regeneration. Tool versions can affect the PDF bytes.

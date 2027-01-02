@@ -1,5 +1,15 @@
 # Reproduction guide
 
+## How one vote changes the cost of program discovery
+
+[Read the paper](../paper/vote/vote.pdf) or download the
+[offline kit](../paper/vote/source.zip). From the project root or
+the kit's `anc` directory, run `python3 -IBu verification/vote_tables.py`
+to check the nine numbered tables against the saved records. Run
+`sh tools/check-vote-paper.sh` to repeat the training, proofs and
+measurement study with Python 3.12. The [build guide](../paper/vote/checks.txt)
+includes the optional interactive check and figure generation.
+
 ## Training from one comparison at a time
 
 Run `sh tools/check-acquire.sh` with Python 3.12. This re-synthesizes
